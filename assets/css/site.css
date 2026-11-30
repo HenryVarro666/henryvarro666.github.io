@@ -524,6 +524,16 @@ main { flex: 1; padding-block: 0.6rem 2.5rem; }
 }
 .prose blockquote > :last-child { margin-bottom: 0; }
 
+.prose .question-highlight {
+  color: #17232c;
+  background: #d3ebff;
+  padding: 0.04em 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.prose .question-highlight[data-kind="format"] { background: #e2e6eb; }
+.prose .question-highlight[data-kind="practice"] { background: #ffe9aa; }
+
 /* A folded aside in a note (the built-in "details" shortcode). */
 .prose details { margin: 0 0 1rem; }
 .prose summary { cursor: pointer; color: var(--muted); font-size: var(--step--1); }
