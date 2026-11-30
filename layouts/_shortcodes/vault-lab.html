@@ -1,0 +1,11 @@
+{{- /* A Vault page is published as encrypted HTML only. Embed the lab in that HTML. */ -}}
+{{- $name := .Get 0 -}}
+{{- if ne .Page.Section "vault" -}}{{ errorf "vault-lab is restricted to the Vault: %s" .Position }}{{- end -}}
+{{- with .Page.Resources.Get $name -}}
+  {{- $code := printf "%s" .Content -}}
+  {{- $zh := eq $.Page.Language.Lang "zh" -}}
+  <p><a download="{{ $name }}" href="{{ printf "data:application/octet-stream;base64,%s" (base64Encode $code) | safeURL }}">{{ if $zh }}下载完整脚本{{ else }}Download the complete script{{ end }} ({{ $name }})</a></p>
+  <details><summary>{{ if $zh }}查看完整 Python 源码{{ else }}View the complete Python source{{ end }}</summary><pre translate="no"><code>{{ $code }}</code></pre></details>
+{{- else -}}
+  {{- errorf "Missing lab %s at %s" $name $.Position -}}
+{{- end -}}
