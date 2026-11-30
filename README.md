@@ -145,7 +145,7 @@ python3 tools/notes/precision_vs_recall_figs.py   # 写出 content/notes/precisi
 
 ## Vault（密码保护的栏目）
 
-页脚的 Vault 链接通向一个需要密码的栏目，进去之后和 Notes 一样是文章列表，导航里多一个 Vault。它的 Markdown 源稿不放在这个仓库里，仓库里只有加密后的页面（`static/vault/`、`static/zh/vault/`）。
+页脚的 Vault 链接通向一个需要密码的双语学习目录。目录正文在仓库外的 `_index.md`，按练习目的链接到两种语言的文章。仓库里保存加密后的页面（`static/vault/`、`static/zh/vault/`）。
 
 新增或修改一篇：在仓库外的源稿文件夹里按 Notes 的写法放一个 `文章名/index.md`（要中文版就再放 `index.zh.md`），然后运行
 
@@ -153,7 +153,9 @@ python3 tools/notes/precision_vs_recall_figs.py   # 写出 content/notes/precisi
 STATICRYPT_PASSWORD='密码' python3 tools/vault/build.py /path/to/vault-src
 ```
 
-脚本用本站模板渲染、逐页加密，再写回 `static/`；提交这些加密文件即可上线。只想更新其中几篇时，在命令末尾加 `--only 文章名`（可以写多个），其余加密页面和栏目列表保持原样；手里的源稿不是每一篇都最新时，一定要这样用。需要本机装有 Hugo 和 Node.js。文章文件夹里的图片会被写进页面里一起加密；附件这类其他文件无法加密，脚本不会复制它们。
+脚本用 Hugo 和 Node.js 逐页渲染、加密，再写回 `static/`。局部更新可在命令末尾加 `--only 文章名`，多个文章名用空格隔开。新增文章时，在私有目录正文补上入口，并在文章名旁加 `@index` 重新加密目录。原 Markdown 已丢失的页面可以保留经验证的旧版 HTML，私有源的路径见脚本说明。
+
+插图随页面加密。需要让读者下载完整 Python 实验时，把脚本放在文章目录，然后在正文中使用 `{{< vault-lab "example.py" >}}`。浏览器解锁后能查看或下载源码。迁移前的文章书签通过 `hugo.toml` 的文件映射提供同一份加密 HTML，章节锚点仍然有效。
 
 ## 常改的地方
 

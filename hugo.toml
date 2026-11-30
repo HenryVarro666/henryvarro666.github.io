@@ -94,3 +94,18 @@ capitalizeListTitles = false
   weight = 2
   hasCJKLanguage = true
   disableKinds = ["home", "section", "taxonomy", "term", "rss", "404"]
+
+# Keep existing bookmarks to these retired Notes working, including section fragments.
+# Each former URL serves the same encrypted HTML as its Vault counterpart. The allowlist
+# excludes labs, figures and the private index. Missing sources during a Vault build are OK.
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "static/vault"
+  target = "static/notes"
+  files = ["fraud-detection-practice/index.html", "ml-stats-fundamentals/index.html", "ml-stats-next-layer/index.html"]
+[[module.mounts]]
+  source = "static/zh/vault"
+  target = "static/zh/notes"
+  files = ["fraud-detection-practice/index.html", "ml-stats-fundamentals/index.html", "ml-stats-next-layer/index.html"]

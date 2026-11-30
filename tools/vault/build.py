@@ -8,7 +8,8 @@ encrypts every rendered page with StatiCrypt, and writes only the encrypted page
     STATICRYPT_PASSWORD='...' python3 tools/vault/build.py /path/to/vault-src --only some-post
 
 With --only and one or more post folder names, just those posts are replaced, in both
-languages. Every other encrypted file, the section list included, stays as it is. Use it when
+languages. Include @index to replace the section list as well. Every other encrypted file
+stays as it is. Use it when
 your source folder does not hold the latest version of every post.
 
 The source folder is laid out like a section under content/:
@@ -17,6 +18,11 @@ The source folder is laid out like a section under content/:
       _index.md              title, intro, the "Vault" menu entry, and the cascade (toc, noindex)
       _index.zh.md           the same cascade for Chinese pages
       some-post/index.md     one post per folder; add index.zh.md for a Chinese version
+
+For an older page whose Markdown is unavailable, the private source tree may keep its
+authenticated, previously rendered HTML at _rendered/{vault,zh/vault}/<post>/index.html.
+It goes straight to the encryption step, preserving the original formatting and bilingual
+content. A page must have only one source. Never put _rendered in the public repository.
 
 Needs Hugo (the version in .github/workflows/hugo.yml) and Node.js; StatiCrypt is fetched with
 npx. The password is read from the environment and is never written to disk. The salt in
@@ -88,21 +94,32 @@ def main():
         shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns(".git", "public", "resources", "preview"))
         for target in TARGETS:  # the encrypted pages would collide with the pages rendered below
             shutil.rmtree(site / "static" / target, ignore_errors=True)
-        shutil.copytree(src, site / "content" / "vault")
+        shutil.copytree(src, site / "content" / "vault",
+                        ignore=lambda path, names: {"_rendered"} if Path(path) == src else set())
 
         env = dict(os.environ, HUGO_PARAMS_INLINECSS="true", HUGO_PARAMS_EMBEDTRANSLATION="true",
                    HUGO_ENVIRONMENT="production")
         env.pop("STATICRYPT_PASSWORD")
         run(["hugo", "--gc", "--minify", "-d", str(out)], cwd=site, env=env)
 
+        for target in TARGETS:
+            for snapshot in (src / "_rendered" / target).glob("*/index.html"):
+                page = out / snapshot.relative_to(src / "_rendered")
+                if page.exists():
+                    sys.exit(f"Both Markdown and a rendered source exist for {page.relative_to(out)}")
+                page.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(snapshot, page)
+
         pages = [p for target in TARGETS for p in sorted((out / target).rglob("index.html"))]
+        selected_posts = [slug for slug in only if slug != "@index"]
         if only:
-            missing = [slug for slug in only
+            missing = [slug for slug in selected_posts
                        if not any((out / t / slug / "index.html").is_file() for t in TARGETS)]
             if missing:
                 sys.exit(f"--only: no post named {', '.join(missing)} in {src}")
-            pages = [p for p in pages if p.parent.name in only
-                     and p.parent.parent in [out / t for t in TARGETS]]
+            sections = {out / t for t in TARGETS}
+            pages = [p for p in pages if (p.parent in sections and "@index" in only)
+                     or (p.parent.parent in sections and p.parent.name in selected_posts)]
         if not pages:
             sys.exit("Hugo rendered no Vault pages.")
         others = [p for target in TARGETS for p in sorted((out / target).rglob("*"))
@@ -144,7 +161,11 @@ def main():
 
         for target in TARGETS:
             if only:
-                for slug in only:
+                index = enc / target / "index.html"
+                if "@index" in only and index.is_file():
+                    (ROOT / "static" / target).mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(index, ROOT / "static" / target / "index.html")
+                for slug in selected_posts:
                     if (enc / target / slug).is_dir():
                         shutil.rmtree(ROOT / "static" / target / slug, ignore_errors=True)
                         shutil.copytree(enc / target / slug, ROOT / "static" / target / slug)
