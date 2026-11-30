@@ -1,0 +1,10 @@
+{{- $kind := .Get 0 -}}
+{{- $labels := dict
+  "reported" (slice "Reported question" "相近岗位问过")
+  "format" (slice "Reported topic or format" "只确认主题或形式")
+  "practice" (slice "Possible question · practice" "可能会问 · 自拟练习")
+-}}
+{{- $label := index $labels $kind -}}
+{{- if not $label -}}{{ errorf "Unknown question label %q at %s" $kind .Position }}{{- end -}}
+{{- $lang := cond (eq .Page.Language.Lang "zh") 1 0 -}}
+<mark class="question-highlight" data-kind="{{ $kind }}"><strong>{{ index $label $lang }}</strong> · {{ .Inner | plainify }}</mark>
