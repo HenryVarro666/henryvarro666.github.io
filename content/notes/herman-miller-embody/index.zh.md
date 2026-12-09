@@ -13,7 +13,7 @@ topics: [ergonomics]
 - [Herman Miller × Logitech G Embody 官方调节说明书（英文 PDF，2 页）](https://www.hermanmiller.com/content/dam/hermanmiller/documents/user_information/herman_miller_x_logitech_g_embody_gaming_chair_adjustment_guide.pdf)
 - [Herman Miller 中文官网调节演示（2 分 02 秒）](https://www.hermanmiller.com/zh_cn/products/seating/office-chairs/embody-chairs/product-details/)
 
-两份 PDF 都用红圈标出调节位置，列出的七项操作方向一致。办公版说明书把座深、后仰限位和 BackFit 标为部分型号提供，找开关时以实物配置为准。
+两份 PDF 都有标出调节位置的图解，列出的七项操作方向一致。办公版说明书把座深、后仰限位和 BackFit 标为部分型号提供，找开关时以实物配置为准。
 
 ## 座面 {#seat}
 
