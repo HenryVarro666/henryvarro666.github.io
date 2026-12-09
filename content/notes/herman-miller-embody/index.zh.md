@@ -19,7 +19,7 @@ topics: [ergonomics]
 
 ### 座椅升降 {#seat-height}
 
-摸到**右侧座面下的大旋钮**，抓住中间的小摇杆，向上拨住。臀部抬起时座面升高，坐着加重时座面降低。双脚能平放地面时松手。 [看座高操作（0:50）](https://www.youtube.com/watch?v=7jh90J4P2hQ&t=50s)
+摸到**右侧座面下的大旋钮**，抓住中间的小摇杆，向上拨住。臀部抬起时座面升高，保持坐姿时座面降低。双脚能平放地面时松手。 [看座高操作（0:50）](https://www.youtube.com/watch?v=7jh90J4P2hQ&t=50s)
 
 ### 座垫深浅 {#seat-depth}
 

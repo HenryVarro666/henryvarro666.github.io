@@ -11,7 +11,7 @@ If you're sitting in an Embody for the first time, set the seat height and depth
 
 - [Embody office chair adjustment guide (PDF, 2 pages)](https://www.hermanmiller.com/content/dam/hermanmiller/documents/user_information/Embody_Chairs_adjustment_guide.pdf)
 - [Herman Miller × Logitech G Embody adjustment guide (PDF, 2 pages)](https://www.hermanmiller.com/content/dam/hermanmiller/documents/user_information/herman_miller_x_logitech_g_embody_gaming_chair_adjustment_guide.pdf)
-- [Herman Miller adjustment demo (2:02)](https://www.hermanmiller.com/video-gallery/adjusting-embody/)
+- [Herman Miller adjustment demo (2:02)](https://www.hermanmiller.com/products/seating/office-chairs/embody-chairs/product-details/)
 
 Both PDFs include diagrams showing where to find the controls. Both guides describe the same seven adjustments. The office chair manual marks seat depth, the tilt limiter, and BackFit as available on certain models.
 
