@@ -5,6 +5,7 @@
     tx-ca-salary:not(:defined) { display: none; }
     tx-ca-salary { display:block; margin:1rem 0; padding:1rem; background:var(--wash); color:var(--ink); font-size:var(--step--1); }
     tx-ca-salary .pay-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap:0.9rem 1rem; }
+    tx-ca-salary [hidden] { display:none; }
     tx-ca-salary label { display:flex; flex-direction:column; justify-content:flex-end; font-weight:500; gap:0.25rem; }
     tx-ca-salary :is(input,select,button) { font:inherit; font-size:1rem; padding:0.42rem 0.5rem; background:var(--paper); color:var(--ink); border:1px solid var(--muted); border-radius:3px; min-width:0; }
     tx-ca-salary :is(input,select) { box-sizing:border-box; width:100%; }
@@ -12,6 +13,7 @@
     tx-ca-salary .pay-context { margin:0.8rem 0 0; display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; }
     tx-ca-salary output { display:block; margin-top:0.85rem; padding-top:0.8rem; border-top:1px solid var(--rule); font-variant-numeric:tabular-nums; }
     tx-ca-salary output div { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0 1rem; }
+    tx-ca-salary output small { flex-basis:100%; font-size:0.85rem; margin-bottom:0.45rem; }
     tx-ca-salary output div:nth-child(4) { margin-top:0.65rem; border-top:1px solid var(--rule); padding-top:0.65rem; }
     tx-ca-salary output strong {font-weight:650; font-size:1.13rem; }
   </style>
@@ -25,34 +27,46 @@
           <option value="140000">$140,000</option>
         </select>
       </label>
-      <label>{{ if $zh }}加州地区{{ else }}California area{{ end }}
+      <label>{{ if $zh }}目的地{{ else }}Destination{{ end }}
         <select name="city">
-          {{/* One-bedroom monthly gross rent and annual expenses excluding housing and health care. */}}
-          <option value="2982" data-cost="26593">{{ if $zh }}圣何塞{{ else }}San Jose{{ end }}</option>
-          <option value="2977" data-cost="25704">{{ if $zh }}圣马特奥{{ else }}San Mateo{{ end }}</option>
-          <option value="2977" data-cost="23337">{{ if $zh }}旧金山{{ else }}San Francisco{{ end }}</option>
-          <option value="2746" data-cost="24201">{{ if $zh }}尔湾{{ else }}Irvine{{ end }}</option>
-          <option value="2459" data-cost="24200">{{ if $zh }}圣迭戈{{ else }}San Diego{{ end }}</option>
-          <option value="2385" data-cost="24918">{{ if $zh }}奥克兰{{ else }}Oakland{{ end }}</option>
-          <option value="2328" data-cost="23529">{{ if $zh }}洛杉矶{{ else }}Los Angeles{{ end }}</option>
-          <option value="1832" data-cost="23839">{{ if $zh }}萨克拉门托{{ else }}Sacramento{{ end }}</option>
+          {{/* Annual non-housing, non-medical expense delta vs. Texas. EPI metros for WA/NY,
+               Living Wage Institute counties for CA. The note lists sources and inputs. */}}
+          <option value="seattle" data-region="wa" data-rent="2146" data-delta="3985">{{ if $zh }}西雅图{{ else }}Seattle{{ end }}</option>
+          <option value="nyc" data-region="nyc" data-rent="2655" data-delta="763">{{ if $zh }}纽约市{{ else }}New York City{{ end }}</option>
+          <option value="san-jose" data-region="ca" data-rent="2982" data-delta="5022">{{ if $zh }}圣何塞{{ else }}San Jose{{ end }}</option>
+          <option value="san-mateo" data-region="ca" data-rent="2977" data-delta="4133">{{ if $zh }}圣马特奥{{ else }}San Mateo{{ end }}</option>
+          <option value="san-francisco" data-region="ca" data-rent="2977" data-delta="1766">{{ if $zh }}旧金山{{ else }}San Francisco{{ end }}</option>
+          <option value="irvine" data-region="ca" data-rent="2746" data-delta="2630">{{ if $zh }}尔湾{{ else }}Irvine{{ end }}</option>
+          <option value="san-diego" data-region="ca" data-rent="2459" data-delta="2629">{{ if $zh }}圣迭戈{{ else }}San Diego{{ end }}</option>
+          <option value="oakland" data-region="ca" data-rent="2385" data-delta="3347">{{ if $zh }}奥克兰{{ else }}Oakland{{ end }}</option>
+          <option value="los-angeles" data-region="ca" data-rent="2328" data-delta="1958">{{ if $zh }}洛杉矶{{ else }}Los Angeles{{ end }}</option>
+          <option value="sacramento" data-region="ca" data-rent="1832" data-delta="2268">{{ if $zh }}萨克拉门托{{ else }}Sacramento{{ end }}</option>
+        </select>
+      </label>
+      <label>{{ if $zh }}目的地住房参考{{ else }}Housing scenario{{ end }}
+        <select name="scenario"></select>
+      </label>
+      <label>{{ if $zh }}华州长期护理保险{{ else }}WA Cares coverage{{ end }}
+        <select name="cares">
+          <option value="covered">{{ if $zh }}参保（0.58%）{{ else }}Covered (0.58%){{ end }}</option>
+          <option value="exempt">{{ if $zh }}符合免缴条件{{ else }}Eligible for exemption{{ end }}</option>
         </select>
       </label>
       <label>{{ if $zh }}德州月租（含基本水电）{{ else }}Texas rent with utilities / month{{ end }}
         <input type="number" name="tx" min="0" step="any" value="1648" required>
       </label>
-      <label>{{ if $zh }}加州月租（含基本水电）{{ else }}California rent with utilities / month{{ end }}
-        <input type="number" name="ca" min="0" step="any" value="2982" required>
+      <label>{{ if $zh }}目的地月租（含基本水电）{{ else }}Destination rent with utilities / month{{ end }}
+        <input type="number" name="rent" min="0" step="any" value="2146" required>
       </label>
-      <label>{{ if $zh }}加州其他月支出调整（可填负数）{{ else }}Other monthly adjustment in California (±){{ end }}
+      <label>{{ if $zh }}其他月支出调整（可填负数）{{ else }}Other monthly adjustment (±){{ end }}
         <input type="number" name="extra" step="any" value="0" required>
       </label>
-      <label>{{ if $zh }}加州底薪（可选）{{ else }}California base offer (optional){{ end }}
+      <label>{{ if $zh }}新底薪（可选）{{ else }}New base offer (optional){{ end }}
         <input type="number" name="offer" min="110000" max="230000" step="any" value="180000">
       </label>
     </div>
     <div class="pay-context">
-      <span>{{ if $zh }}所有金额均为美元。{{ else }}All amounts in US dollars.{{ end }}</span>
+      <span>{{ if $zh }}金额均为美元，按全年单身申报估算。{{ else }}US dollars, full-year single filer.{{ end }}</span>
       <button type="button">{{ if $zh }}恢复默认值{{ else }}Reset example{{ end }}</button>
     </div>
     <output aria-live="polite" aria-atomic="true"></output>
