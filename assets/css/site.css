@@ -1342,21 +1342,3 @@ body.homepage {
   margin: -10px -12px;
   border-radius: 6px;
 }
-#playlist-prompt {
-  width: min(360px, 90vw);
-  margin: auto;
-  padding: 24px;
-  color: var(--text);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 16px;
-  font-size: 15px;
-  line-height: 1.6;
-}
-#playlist-prompt::backdrop { background: rgb(15 28 22 / 42%); }
-#playlist-prompt h2 { margin: 0; font-size: 21px; color: var(--ink); }
-#playlist-prompt p { margin: 12px 0; }
-#playlist-host { padding: 9px 12px; border-radius: 6px; background: var(--wash); font-family: monospace; }
-#playlist-prompt div { display: flex; gap: 8px; justify-content: flex-end; margin-top: 22px; }
-#playlist-prompt button { min-height: 44px; font: inherit; background: none; color: var(--text); cursor: pointer; padding: 6px 12px; border: none; border-radius: 7px; }
-#playlist-prompt [data-apply] { background: var(--home-button); color: var(--home-button-text); }

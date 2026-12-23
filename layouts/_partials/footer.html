@@ -4,6 +4,13 @@
     {{ with hugo.Sites.Default.GetPage "/topics" }}<a href="{{ .RelPermalink }}">Topics</a>{{ end }}
     {{- /* Password-protected page in static/vault/ (see MAINTENANCE.md). */}}
     <a href="/vault/" rel="nofollow">Vault</a>
+    {{- if not site.Params.preview }}
+    <a class="playlist-shortcut" href="http://100.79.19.89:8788/#lists" lang="zh-Hans" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" aria-label="打开拾音歌单（新标签页）" title="打开拾音歌单 · 需连接 Tailscale 并登录">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21 3a1 1 0 0 0-1.2-1l-13 2.7A1 1 0 0 0 6 5.7v10.1a5 5 0 0 0-1.6.1C2.2 16.4.8 18.1 1.2 20s2.4 2.7 4.5 2.2C7.5 21.8 8 20.4 8 19V10L19 7.7v5.4a5 5 0 0 0-1.6.1c-2.2.5-3.6 2.2-3.2 4.1s2.4 2.7 4.5 2.2c1.8-.4 2.3-1.8 2.3-3.2Z"/>
+      </svg>
+    </a>
+    {{- end }}
     {{- with site.Params.github }}
     <a href="{{ . }}" class="gh" aria-label="GitHub">
       <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -11,4 +18,3 @@
     {{- end }}
   </p>
 </footer>
-{{ if and .IsHome (not site.Params.preview) }}{{ partial "playlist-shortcut.html" . }}{{ end }}
