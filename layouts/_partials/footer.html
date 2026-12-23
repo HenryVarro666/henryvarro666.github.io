@@ -11,3 +11,4 @@
     {{- end }}
   </p>
 </footer>
+{{ if and .IsHome (not site.Params.preview) }}{{ partial "playlist-shortcut.html" . }}{{ end }}
