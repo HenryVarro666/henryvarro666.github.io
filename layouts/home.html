@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{ if not site.Params.preview }}{{ partial "playlist-shortcut.html" . }}{{ end }}
 {{ partial "home-hero.html" . }}
 {{- with site.GetPage "/about" }}
 <section class="home-background" aria-labelledby="home-background-title">
