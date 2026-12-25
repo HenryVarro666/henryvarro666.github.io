@@ -787,7 +787,7 @@ main { flex: 1; padding-block: 0.6rem 2.5rem; }
   color: var(--muted);
 }
 .site-footer p { margin: 0; }
-.footer-links { display: flex; align-items: center; gap: 1rem; }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .footer-links a { color: var(--muted); }
 .footer-links a:hover { color: var(--accent-hover); }
 .footer-links .gh { display: inline-flex; }

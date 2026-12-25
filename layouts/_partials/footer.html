@@ -2,6 +2,9 @@
   <p>© {{ now.Year }} {{ site.Params.name }}{{ with site.Params.email }} · <span class="mail">{{ . }}</span>{{ end }}</p>
   <p class="footer-links">
     {{ with hugo.Sites.Default.GetPage "/topics" }}<a href="{{ .RelPermalink }}">Topics</a>{{ end }}
+    {{- with hugo.Sites.Default.GetPage "/notes/garage" }}
+    <a href="{{ .RelPermalink }}" lang="zh-Hans" hreflang="zh-Hans">RS 7 学修车</a>
+    {{- end }}
     {{- /* Password-protected page in static/vault/ (see MAINTENANCE.md). */}}
     <a href="/vault/" rel="nofollow">Vault</a>
     {{- if not site.Params.preview }}
