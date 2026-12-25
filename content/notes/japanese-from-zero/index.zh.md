@@ -57,9 +57,19 @@ homeNote: true
 
 {{< kana-board >}}
 
-- **第 1–2 周练平假名。** 第一周认到「は」行，第二周补「ま、や、ら、わ」各行和「ん」。用 01-30 至 33 对照[平假名笔顺表](https://a1.marugotoweb.jp/en/hiragana.php)听。注意「か」加两点变「が」（ka → ga），「は」加小圆圈变「ぱ」（ha → pa）。试着读「いえ」（家）、「あお」（蓝色）、「すし」（寿司）。乱序认不出时，回去只练容易混的一对，如「ぬ、め」。
+**加两点、加圆圈，还是加小字？** 在表格上方切换分组，听完点「练本组听力」。也可以直接从下面选一组。
+
+| 先听什么 | 跟着读 | 听力练习 |
+| --- | --- | --- |
+| 浊音 · 20 个 | 「か」加两点变「が」。交替读「か・が」「さ・ざ」。 | [练浊音](/media/japanese-from-zero/kana.html?mode=listen&group=voiced) |
+| 半浊音 · 5 个 | 「は」加小圆圈变「ぱ」。再把两点和圆圈放在一起比，读「は・ば・ぱ」。 | [练半浊音](/media/japanese-from-zero/kana.html?mode=listen&group=semi) · [对比三行](/media/japanese-from-zero/kana.html?mode=listen&group=contrast) |
+| 常用拗音 · 33 个 | 读「きゃ・きゅ・きょ」，每个组合只拍一下手。再读「き・や」，拍两下。 | [练拗音](/media/japanese-from-zero/kana.html?mode=listen&group=yoon) |
+
+熟悉后试试[常用综合练习](/media/japanese-from-zero/kana.html?mode=listen&group=all)。如果在教材里见到「ぢゃ、ぢゅ、ぢょ」，勾选拗音表下方的「加入少见写法」即可点读。[《IRODORI》假名表](https://www.irodori.jpf.go.jp/assets/data/Kana_all.pdf)也把它们标作少见写法。
+
+- **第 1–2 周练平假名。** 第一周认到「は」行，第二周补「ま、や、ら、わ」各行和「ん」。用 01-30 至 33 对照[平假名笔顺表](https://a1.marugotoweb.jp/en/hiragana.php)听。试着读「いえ」（家）、「あお」（蓝色）、「すし」（寿司）。乱序认不出时，回去只练容易混的一对，如「ぬ、め」。
 - **第 3–4 周练片假名。** 按相同顺序练[片假名表](https://a1.marugotoweb.jp/en/katakana.php)和[第 2 课音轨](https://www.irodori.jpf.go.jp/en/starter/audio/lesson02.html) 02-24 至 30。对比「シ、ツ」和「ソ、ン」的笔顺，再到菜单上找「パン」「カレー」「コーヒー」。
-- **每天双向自测。** 先[听音选假名](/media/japanese-from-zero/kana.html?mode=listen)，点播放后，从四个假名里选出听到的音。每轮五题，可以重听，做完只重练错题。再[看字选读音](/media/japanese-from-zero/kana.html?mode=read)，检验能否反过来认出同一组字。混合模式逐题切换两套字形，「お」和「を」不会出现在同一道听力题的选项里。
+- **每天双向自测。** 先[听音选假名](/media/japanese-from-zero/kana.html?mode=listen)，点播放后，从四个假名里选出听到的音。每轮五题，可以重听，做完只重练错题。再[看字选读音](/media/japanese-from-zero/kana.html?mode=read)，检验能否反过来认出同一组字。混合模式逐题切换两套字形，「お／を」「じ／ぢ」「ず／づ」等同音写法会分开出题。
 
 ### 汉字看得懂，为什么听不出 {#sound}
 

@@ -68,3 +68,40 @@ html[data-theme="dark"] #kana-board { --tone: #85dfce; }
   #chart tr > th { width: 2.55rem; }
   #chart span + span { margin-left: .04em; }
 }
+#kana-board .kana-groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .3rem;
+  margin-bottom: .65rem;
+}
+#kana-board .kana-groups button {
+  min-width: 0;
+  padding: .25rem .1rem;
+  font-size: .93rem;
+  font-weight: 550;
+}
+#kana-board .kana-groups button[aria-pressed="true"] {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: var(--paper);
+}
+#kana-board .kana-groups button:hover { border-color: var(--tone); }
+#kana-board .kana-rare[hidden] { display: none; }
+#kana-board .kana-instructions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem .5rem;
+  justify-content: space-between;
+}
+#kana-board .kana-practice { font-weight: 550; white-space: nowrap; }
+#chart.contracted span { font-size: clamp(1rem, 5.4cqi, 1.55rem); }
+#chart.contracted span + span { margin-left: .35em; }
+@container (max-width: 365px) {
+  #chart.contracted span + span { display: block; margin-left: 0; }
+  #chart.contracted span { font-size: 1.25rem; }
+}
+@container (max-width: 420px) {
+  #kana-board:lang(en) .kana-groups { grid-template-columns: 1fr 1.24fr 1.74fr 1fr; }
+  #kana-board:lang(en) .kana-groups button { font-size: .83rem; }
+}

@@ -57,9 +57,19 @@ In **水を飲みます（みずを のみます）** (“I drink water”), the
 
 {{< kana-board >}}
 
-- **Weeks 1–2, hiragana.** Work through the は row in week one. Add the ま, や, ら and わ rows plus ん in week two. Follow the [hiragana stroke chart](https://a1.marugotoweb.jp/en/hiragana.php) with 01-30 through 01-33 to hear basic sounds, voiced sounds and combinations. Two small marks change か to が (ka → ga), and a small circle changes は to ぱ (ha → pa). Try reading いえ (house), あお (blue) and すし (sushi). If shuffling the characters throws you off, practice one confusing pair at a time, such as ぬ and め.
+**Two strokes, a circle or a small kana?** Choose a set above, then tap “Quiz this set.” You can also open a listening round below.
+
+| Sound group | Say it aloud | Listening practice |
+| --- | --- | --- |
+| Dakuon · 20 voiced kana | Two strokes turn か into が. Alternate か・が and さ・ざ. | [Voiced kana](/media/japanese-from-zero/kana.html?mode=listen&group=voiced&lang=en) |
+| Handakuon · 5 semi-voiced kana | A circle turns は into ぱ. Compare は・ば・ぱ and listen to the first consonant. | [P sounds](/media/japanese-from-zero/kana.html?mode=listen&group=semi&lang=en) · [Compare three rows](/media/japanese-from-zero/kana.html?mode=listen&group=contrast&lang=en) |
+| Yōon · 33 common combinations | Clap once for each of きゃ, きゅ and きょ. Then clap twice for き・や. | [Contracted sounds](/media/japanese-from-zero/kana.html?mode=listen&group=yoon&lang=en) |
+
+When you’re ready, try [all the common forms together](/media/japanese-from-zero/kana.html?mode=listen&group=all&lang=en). For the three rare spellings ぢゃ, ぢゅ and ぢょ marked in the [IRODORI chart](https://www.irodori.jpf.go.jp/assets/data/Kana_all.pdf), check the box below the Yōon table.
+
+- **Weeks 1–2, hiragana.** Work through the は row in week one. Add the ま, や, ら and わ rows plus ん in week two. Follow the [hiragana stroke chart](https://a1.marugotoweb.jp/en/hiragana.php) with 01-30 through 01-33 to hear basic sounds, voiced sounds and combinations. Try reading いえ (house), あお (blue) and すし (sushi). If shuffling the characters throws you off, practice one confusing pair at a time, such as ぬ and め.
 - **Weeks 3–4, katakana.** Follow the same sequence on the [katakana chart](https://a1.marugotoweb.jp/en/katakana.php) with [Lesson 2 tracks](https://www.irodori.jpf.go.jp/en/starter/audio/lesson02.html) 02-24 through 02-30. Compare the strokes in シ and ツ, then ソ and ン. Look for パン (bread), カレー (curry) and コーヒー (coffee) on a menu.
-- **Test yourself in both directions each day.** [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) from four choices. Replay the clip as needed and retry just the missed questions after each round of five. Then [read kana and pick the sound](/media/japanese-from-zero/kana.html?mode=read&lang=en). Mixed mode varies the script between questions. The listening quiz keeps お and を out of the same set of choices.
+- **Test yourself in both directions each day.** [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) from four choices. Replay the clip as needed and retry just the missed questions after each round of five. Then [read kana and pick the sound](/media/japanese-from-zero/kana.html?mode=read&lang=en). Mixed mode varies the script between questions. The quiz keeps homophones such as お and を, じ and ぢ, or ず and づ out of the same set of choices.
 
 ### When you recognize a word on paper but miss it by ear {#sound}
 
