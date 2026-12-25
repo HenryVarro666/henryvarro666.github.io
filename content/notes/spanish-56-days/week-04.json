@@ -1,0 +1,72 @@
+[
+  {
+    "title": ["选吃的和喝的", "Choose food and a drink"],
+    "line": ["Para mí, pan y un jugo de naranja.", "我要面包和一杯橙汁。", "Bread and an orange juice for me."],
+    "video": "https://www.videoele.com/A1-La-comida-latino.html",
+    "watch": ["听到 En casa bebemos 时留意接下来的两样饮料。先别记父母另外喝的东西。", "Listen for En casa bebemos. What two drinks come next, before the speaker mentions her parents?"],
+    "key": ["先说的是 agua（水）和 jugo（果汁）。", "The first two drinks are agua (water) and jugo (juice)."],
+    "drill": ["说 Para mí，再从 pan（面包）、queso（奶酪）里选一样，用 y 接上 un jugo de naranja（橙汁）或 un té（茶）。四种搭配都说一遍。", "Start with Para mí. Choose pan (bread) or queso (cheese), then add y and either un jugo de naranja (orange juice) or un té (tea). Try all four combinations."],
+    "task": ["不看稿。早餐桌上传来一句 ¿Y para ti? 请用一句话要面包和一杯茶，结尾加上“请”。", "Without notes, answer ¿Y para ti? at breakfast. Ask for bread and a cup of tea in one sentence, ending with “please.”"],
+    "model": "Para mí, pan y un té, por favor."
+  },
+  {
+    "title": ["换奶和选冷热", "Choose milk and temperature"],
+    "line": ["¿Me lo puede preparar con leche de almendra?", "可以帮我换成杏仁奶吗？", "Could you make it with almond milk?"],
+    "video": "https://spanishandgo.com/learn/how-to-order-coffee-in-spanish/",
+    "watch": ["看墨西哥咖啡馆点 chai 的片段。店员介绍了几种选择，顾客最后指定哪一种植物奶？", "Watch the chai order in the Mexican café. After hearing the options, which plant milk does the customer ask for?"],
+    "key": ["顾客选了 leche de almendra（杏仁奶）。", "The customer chooses leche de almendra (almond milk)."],
+    "drill": ["先说 Un café, por favor，再跟读换奶问句。把 almendra 换成 avena（燕麦）。听到 ¿Frío o caliente? 时，分别练习回答“冷的”和“热的”。", "Start with Un café, por favor and repeat the milk request. Replace almendra with avena (oat). Practice both replies to ¿Frío o caliente? using frío for cold and caliente for hot."],
+    "task": ["把菜单翻过去。先点一杯咖啡，再问能否用燕麦奶，最后告诉店员要热的。", "Turn the menu over. Order a coffee, ask for oat milk, then tell the barista you want it hot."],
+    "model": "Un café, por favor. ¿Me lo puede preparar con leche de avena? Caliente, gracias."
+  },
+  {
+    "title": ["两人入座点早餐", "Order breakfast for two"],
+    "line": ["¿Hay una mesa para dos?", "有两个人的位子吗？", "Do you have a table for two?"],
+    "video": "https://www.learnwithablas.com/videos/spanish-lesson-order-in-a-spanish-cafe-like-a-local/",
+    "watch": ["看菜单点单那一段。Marco 第一次点了哪种咖啡和哪样点心？先别算后来加点的。", "Watch the menu scene. Which coffee and pastry does Marco order before asking for anything extra?"],
+    "key": ["他先点了 café con leche（牛奶咖啡）和 cruasán（可颂）。", "He orders café con leche (coffee with milk) and a cruasán (croissant)."],
+    "drill": ["把人数换成 dos 和 tres。再用 Para mí 和 Para ella 分别报两份餐，轮换 un cruasán、un café con leche 和 un chocolate caliente（热巧克力）。", "Switch between dos and tres for the table size. Start two orders with Para mí and Para ella. Mix and match un cruasán, un café con leche and un chocolate caliente (hot chocolate)."],
+    "task": ["合上笔记。先问有没有两人桌，再给自己点牛奶咖啡和可颂，给同行的女士点热巧克力。", "Close your notes. Ask for a table for two, then order coffee with milk and a croissant for yourself and hot chocolate for your friend."],
+    "model": "¿Hay una mesa para dos? Para mí, un café con leche y un cruasán. Y para ella, un chocolate caliente, por favor."
+  },
+  {
+    "title": ["按顺序点两道菜", "Order two courses"],
+    "line": ["De primero, una sopa, y de segundo, pollo.", "第一道要汤，第二道要鸡肉。", "Soup to start, then chicken for the main course."],
+    "video": "https://www.videoele.com/A1-Numeros-ordinales-latino.html",
+    "watch": ["跳到报住址之后的菜单画面。听 primero 和 segundo 后面的菜名，哪一道先上？", "Find the menu just after the address. Listen for the dishes after primero and segundo. Which comes first?"],
+    "key": ["先是 gazpacho（西班牙冷汤），然后是 tortilla de queso（奶酪煎蛋）。", "First comes gazpacho (chilled soup), then tortilla de queso (a cheese omelet)."],
+    "drill": ["跟读后把 sopa 换成 ensalada（沙拉），把 pollo 换成 pescado（鱼）。最后加上 Para beber, un vaso de agua（喝的要一杯水）。", "Repeat the order, swapping sopa for ensalada (salad) and pollo for pescado (fish). Add Para beber, un vaso de agua (a glass of water to drink)."],
+    "task": ["遮住菜单。午餐要先吃沙拉，再吃鱼，饮料要一杯水。把上菜顺序和饮料都说清楚。", "Cover the menu. Order salad first and fish second, then ask for a glass of water. Make the order of the courses clear."],
+    "model": "De primero, una ensalada, y de segundo, pescado. Para beber, un vaso de agua, por favor."
+  },
+  {
+    "title": ["要账单和问刷卡", "Ask for the bill and pay"],
+    "line": ["¿Puedo pagar con tarjeta?", "我可以刷卡吗？", "Can I pay by card?"],
+    "video": "https://spanishandgo.com/learn/how-to-order-food-in-spanish/",
+    "watch": ["看页面第一个餐馆视频。Jim 点完自己的饮料，又说了 Limoncito。第二杯是给谁点的？听 para 后面的词。", "Watch the first restaurant video. After ordering his drink, Jim asks for a Limoncito. Who is it for? Listen to the word after para."],
+    "key": ["他说 para ella，这一杯是替同行的女士点的。", "He says para ella. The drink is for the woman with him."],
+    "drill": ["先练给同伴点茶，把 para ella 换成 para él。再练 La cuenta, por favor（请结账），接着问能否刷卡。把 con tarjeta 换成 en efectivo（用现金）。", "Order tea for a friend, switching para ella to para él. Say La cuenta, por favor (the bill, please), then ask about paying by card. Replace con tarjeta with en efectivo (in cash)."],
+    "task": ["不看稿模拟两个时刻。先替同行的男士点一杯茶。用餐结束后要账单，再问能不能刷卡。", "Act out two moments without notes. Order tea for the man with you. After the meal, ask for the bill and check whether you can pay by card."],
+    "model": "Un té para él, por favor. La cuenta, por favor. ¿Puedo pagar con tarjeta?"
+  },
+  {
+    "title": ["复习从点单到结账", "Review ordering and paying"],
+    "line": ["¿Cuánto es en total?", "一共多少钱？", "How much is it altogether?"],
+    "video": "https://www.learnwithablas.com/videos/spanish-lesson-order-in-a-spanish-cafe-like-a-local/",
+    "watch": ["重看结账那段。记下金额，再听 Elena 选了现金还是刷卡。", "Replay the payment scene. Note the total and listen for whether Elena chooses cash or card."],
+    "key": ["账单是 14.50 欧元。Elena 说 en efectivo，付的是现金。", "The bill is €14.50. Elena says en efectivo, so she pays in cash."],
+    "drill": ["听完报价暂停，跟读 catorce euros con cincuenta。再假装听到 ¿En efectivo o con tarjeta? 先按片中方式回答，再改成刷卡。", "Pause after the total and repeat the price in Spanish. Answer ¿En efectivo o con tarjeta? first as Elena does, then choose the other option."],
+    "task": ["关掉视频。你在咖啡馆点牛奶咖啡和可颂，结账时问总价。这次告诉店员你要刷卡。", "Close the video. Order coffee with milk and a croissant, ask for the total at checkout, then choose to pay by card."],
+    "model": "Un café con leche y un cruasán, por favor. ¿Cuánto es en total? Con tarjeta, gracias."
+  },
+  {
+    "title": ["小测餐馆午餐", "Quiz at a restaurant"],
+    "line": ["Sin postre, gracias.", "不用甜点了，谢谢。", "No dessert, thanks."],
+    "video": "https://spanishandgo.com/learn/how-to-order-food-in-spanish/",
+    "watch": ["重看第一个视频的用餐结尾。两人最后点甜点了吗？听不清时用讲义的 Ordering Dessert 一段核对原因。", "Replay the end of the meal in the first video. Did they order dessert? Check the reason in the Ordering Dessert section if needed."],
+    "key": ["没有。他们已经吃得很饱了。llenos 在这里指吃饱。", "No. They were already full. Here, llenos means full after eating."],
+    "drill": ["想象服务员依次问 ¿De primero?、¿De segundo?、¿Algo de postre? 每次开口作答，第二轮把汤和鸡肉换成沙拉和鱼。", "Answer ¿De primero?, ¿De segundo? and ¿Algo de postre? out loud. In the second round, switch from soup and chicken to salad and fish."],
+    "task": ["不看稿，扮演顾客录下三句话。先点汤和鸡肉两道菜，再婉拒甜点，最后要账单。", "Record three customer lines from memory. Order soup followed by chicken, politely decline dessert, then ask for the bill."],
+    "model": "De primero, una sopa, y de segundo, pollo. Sin postre, gracias. La cuenta, por favor."
+  }
+]

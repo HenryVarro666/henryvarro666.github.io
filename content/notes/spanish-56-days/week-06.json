@@ -1,0 +1,72 @@
+[
+  {
+    "title": ["说说喜欢做什么", "Talk about hobbies"],
+    "line": ["Me gusta caminar por el parque.", "我喜欢在公园里散步。", "I like walking in the park."],
+    "video": "https://www.videoele.com/A1-Las-cosas-que-me-gustan-latino.html",
+    "watch": ["Cristina 更喜欢海滩还是泳池？比起足球，她更喜欢做什么？", "Does Cristina prefer the beach or the pool? What does she like better than soccer?"],
+    "key": ["她更喜欢泳池，也更喜欢读书。这里的 pileta 在阿根廷指游泳池。", "She prefers the pool and likes reading better than soccer. Here pileta is the Argentine word for pool."],
+    "drill": ["把 caminar（散步）换成 correr（跑步），再把整项活动换成 leer en casa（在家读书）。说完 Me gusta…，再问 ¿Y a ti?（你呢？）", "Replace caminar (walk) with correr (run), then change the whole activity to leer en casa (read at home). After each Me gusta… sentence, add ¿Y a ti? (How about you?)"],
+    "task": ["合上提示，告诉朋友你喜欢在公园散步，再问对方喜欢做什么。", "Without notes, tell a friend you like walking in the park and ask what they like to do."],
+    "model": "Me gusta caminar por el parque. ¿Y a ti qué te gusta hacer?"
+  },
+  {
+    "title": ["喜欢一项或一类运动", "Say which sports you like"],
+    "line": ["Me gusta el tenis y me gustan los deportes de equipo.", "我喜欢网球，也喜欢团队运动。", "I like tennis and team sports."],
+    "video": "https://www.videoele.com/A1-Hacer-deporte-latino.html",
+    "watch": ["听到 tenis 时，留意后面列出的三样东西。打网球需要什么？", "Listen for tenis and the three items that follow. What do you need to play tennis?"],
+    "key": ["球网 una red、球拍 una raqueta 和球 una pelota。", "A net (una red), a racket (una raqueta) and a ball (una pelota)."],
+    "drill": ["抽换 el tenis、el fútbol（足球）和 los deportes de equipo。单数前说 me gusta，复数前说 me gustan，再在前面加 no 试一遍。", "Rotate through el tenis, el fútbol (soccer) and los deportes de equipo. Use me gusta before a singular noun and me gustan before a plural. Repeat with no at the start."],
+    "task": ["不看例句，说你喜欢团队运动，但不喜欢足球。再问朋友喜不喜欢网球。", "From memory, say you like team sports but don’t like soccer. Ask a friend if they like tennis."],
+    "model": "Me gustan los deportes de equipo, pero no me gusta el fútbol. ¿Te gusta el tenis?"
+  },
+  {
+    "title": ["讲自己的早晨", "Describe your morning"],
+    "line": ["Por la mañana desayuno en casa.", "早上我在家吃早餐。", "In the morning I have breakfast at home."],
+    "video": "https://www.videoele.com/A1-En-el-presente-latino.html",
+    "watch": ["前半段的“我们”早餐喝什么？后半段的狗在哪里跑？", "What do the speakers have to drink for breakfast? Where do the dogs run later on?"],
+    "key": ["早餐喝牛奶咖啡 café con leche。狗在公园里跑，en el parque。", "Coffee with milk (café con leche). The dogs run in the park (en el parque)."],
+    "drill": ["先说早餐地点 en casa，再换成 en una cafetería（在咖啡店）。接着用 Después…（然后）加上 leo（我读书）或 corro（我跑步）。", "Change your breakfast location from en casa to en una cafetería (at a café). Add Después… (then) and either leo (I read) or corro (I run)."],
+    "task": ["合上提示，用两句话说你早上在家吃早餐，然后在公园里跑步。", "Without notes, use two sentences to say you have breakfast at home in the morning and then run in the park."],
+    "model": "Por la mañana desayuno en casa. Después corro en el parque."
+  },
+  {
+    "title": ["起床和睡觉", "Talk about sleep routines"],
+    "line": ["Los domingos me levanto tarde.", "我每周日都起得晚。", "I get up late on Sundays."],
+    "video": "https://www.videoele.com/A2-Verbos-reflexivos-latino.html",
+    "watch": ["这段是 A2。只留意两个动作。洗车之后，女孩洗哪里？刷鞋之后，她刷什么？", "This is an A2 clip. Focus on two actions. What does the girl wash after the car? What does she brush after the shoes?"],
+    "key": ["她洗手 se lava las manos，又刷牙 se cepilla los dientes。", "She washes her hands (se lava las manos) and brushes her teeth (se cepilla los dientes)."],
+    "drill": ["跟读片中的 se levanta（她起床）和 se acuesta（她上床睡觉），改成 me levanto 和 me acuesto。各加一次 temprano（早）或 tarde（晚）。", "Echo se levanta (she gets up) and se acuesta (she goes to bed). Change them to me levanto and me acuesto. Add temprano (early) or tarde (late) to each."],
+    "task": ["不看文字，说你周日起得晚，但晚上睡得早。把起床和睡觉连成一句。", "From memory, say in a single sentence that on Sundays you get up late but go to bed early."],
+    "model": "Los domingos me levanto tarde, pero me acuesto temprano."
+  },
+  {
+    "title": ["周六通常做什么", "Describe a typical Saturday"],
+    "line": ["Los sábados por la mañana normalmente camino por el parque.", "周六早上我通常在公园里散步。", "On Saturday mornings I usually walk in the park."],
+    "video": "https://www.videoele.com/A1-Buen-fin-semana-latino.html",
+    "watch": ["听到 siempre 时记下说话人周六早上做什么。周日下午又做什么？", "Listen for siempre. What does the speaker always do on Saturday mornings? What about Sunday afternoons?"],
+    "key": ["周六早上总打扫房子。周日下午待在家里看电视。", "The speaker always cleans the house on Saturday mornings and stays home to watch TV on Sunday afternoons."],
+    "drill": ["把 camino（我散步）换成 leo（我读书）。再把 normalmente（通常）换成 a veces（有时）或 siempre（总是），每换一次都说完整句。", "Swap camino (I walk) for leo (I read). Replace normalmente (usually) with a veces (sometimes) or siempre (always). Say the whole sentence after each change."],
+    "task": ["合上提示，回答 ¿Qué haces los sábados? 说早上通常在公园读书，下午有时在家看电视。", "Answer ¿Qué haces los sábados? from memory. Say you usually read in the park in the morning and sometimes watch TV at home in the afternoon."],
+    "model": "Los sábados por la mañana normalmente leo en el parque. Por la tarde a veces veo la televisión en casa."
+  },
+  {
+    "title": ["复习偏好与反问", "Review preferences"],
+    "line": ["Me gusta correr, pero prefiero caminar.", "我喜欢跑步，但更喜欢散步。", "I like running, but I prefer walking."],
+    "video": "https://www.videoele.com/A1-Las-cosas-que-me-gustan-latino.html",
+    "watch": ["这次听 helados（冰淇淋）那一段。Cristina 说了两种口味，她更喜欢哪种？", "Replay the part about helados (ice cream). Which of the two flavors does Cristina prefer?"],
+    "key": ["她更喜欢柠檬味 limón。她也觉得草莓味 frutilla 很好吃。", "She prefers lemon (limón). She also says the strawberry flavor (frutilla) is very good."],
+    "drill": ["把 correr 和 caminar 对调，再换成 nadar（游泳）和 leer（读书）。让 prefiero 后面跟着你更喜欢的活动。", "Switch correr and caminar. Then try nadar (swim) and leer (read). Put the activity you prefer after prefiero."],
+    "task": ["不看提示，告诉朋友你喜欢游泳，但更喜欢读书，再反问他更喜欢什么。", "Without notes, tell a friend you like swimming but prefer reading. Ask what they prefer."],
+    "model": "Me gusta nadar, pero prefiero leer. ¿Y tú qué prefieres?"
+  },
+  {
+    "title": ["小测聊整个周末", "Tell your weekend story"],
+    "line": ["¿Qué te gusta hacer los fines de semana?", "你周末喜欢做什么？", "What do you like to do on weekends?"],
+    "video": "https://www.videoele.com/A1-Buen-fin-semana-latino.html",
+    "watch": ["这次只听结尾。说话人周日晚上为什么从不熬夜？", "Focus on the ending this time. Why does the speaker never stay up late on Sundays?"],
+    "key": ["因为周一要回去上班。留意表示原因的 porque。", "The speaker has to go back to work on Monday. Listen for porque (because)."],
+    "drill": ["依次用 Los sábados…、Los domingos… 和 ¿Y a ti…? 开头，把散步、早睡和询问爱好串起来。录音后再说一遍。", "Start with Los sábados…, Los domingos… and ¿Y a ti…? in turn. Link a walk, an early bedtime and a question about hobbies. Record yourself and try again."],
+    "task": ["合上材料录三句。说周六早上喜欢在公园散步，周日因为周一要上班而早睡，最后问朋友周末喜欢做什么。", "Record three sentences from memory. Say you like walking in the park on Saturday mornings, go to bed early on Sunday because you work Monday and ask what your friend likes to do on weekends."],
+    "model": "Los sábados por la mañana me gusta caminar por el parque. Los domingos me acuesto temprano porque el lunes trabajo. ¿Y a ti qué te gusta hacer los fines de semana?"
+  }
+]

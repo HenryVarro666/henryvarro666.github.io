@@ -11,7 +11,9 @@ toc: true
 
 今天留 **25 分钟**，只用一段[初次见面的录音](https://trayectosoer.org/v1/mod0/introduccion-comunicativa/)和一份[有中文提示的入门教材](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=6)。先练到能说出自己的名字、来自哪里，再把问题问回去。两份材料都可以免费打开。
 
-[开始接话练习](#practice) · [八周安排](#weeks) · [按需要找资料](#resources) · [下载四页练习册（PDF）](/notes/spanish-from-zero/workbook.pdf)
+**[进入 56 天打卡页](/zh/notes/spanish-56-days/)** · [开始接话练习](#practice) · [八周安排](#weeks) · [按需要找资料](#resources) · [下载四页练习册（PDF）](/notes/spanish-from-zero/workbook.pdf)
+
+想每天照着练，可以直接从[第 1 天的视频课](/zh/notes/spanish-56-days/#day-1)开始。下面的教材和录音是另一种练法，选一套就够了。
 
 ## 今天的 25 分钟 {#today}
 
@@ -34,7 +36,7 @@ Kareza 来自 **Houston**，Jessica 来自 **Laredo**。再听一遍，留意是
 
 ## 第一周怎么过 {#week-one}
 
-每周练五天，另两天留作休息或补练。第一天照上面做。接下来继续用 [Trayectos 同一课的三段对话](https://trayectosoer.org/v1/mod0/introduccion-comunicativa/)，每次只改一个地方。
+每周五天学新内容，另两天可以休息，也可以做[打卡页](/zh/notes/spanish-56-days/)的短复习和小测。第一天照上面做。接下来继续用 [Trayectos 同一课的三段对话](https://trayectosoer.org/v1/mod0/introduccion-comunicativa/)，每次只改一个地方。
 
 | 天数 | 今天练什么 | 合上材料试一试 |
 | --- | --- | --- |
@@ -55,20 +57,20 @@ Kareza 来自 **Houston**，Jessica 来自 **Laredo**。再听一遍，留意是
 
 ## 八周学习计划 {#weeks}
 
-按每周 5 天、每天 25 分钟安排，八周共 **16 小时 40 分钟**。目标是在对方愿意放慢、重复的情况下，能把几件日常小事说清楚。每周先做一组[接话练习](#practice)，再选一份材料。下表的播客课号都指 [Coffee Break Spanish 第一季](https://coffeebreaklanguages.com/tag/cbs-season-1/)，按情景选听，英文讲解可以跳过。
+按每周 5 天、每天 25 分钟安排，八周的新课共 **16 小时 40 分钟**。如果每周再做 10 分钟复习和 15 分钟小测，八周合计 **20 小时**。目标是在对方愿意放慢、重复的情况下，能把几件日常小事说清楚。每周先做一组[接话练习](#practice)，再选一份材料。下表的播客课号都指 [Coffee Break Spanish 第一季](https://coffeebreaklanguages.com/tag/cbs-season-1/)，按情景选听，英文讲解可以跳过。
 
-**每天怎么分配**　先用 5 分钟回忆旧句，听 8 分钟新材料，用 8 分钟轮流扮演两个人，最后 4 分钟写两句话。周末自测时换一份菜单、一张地图或一个时间。
+**点击周次**可以跳到该周第一天。打卡页的新课分三步，先用 7 分钟看视频、核对听力，再用 8 分钟跟读、换词和填空，最后用 10 分钟脱稿说或写。周末自测时换一份菜单、一张地图或一个时间。
 
 | 周次 | 学习材料和句型 | 周末任务 |
 | --- | --- | --- |
-| 01 初次见面 | 上面的第一周计划，或播客 1–3。*Me llamo… / Soy de…* | 不看稿问候、报名字、说自己来自哪里并反问。 |
-| 02 说自己 | [语言](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=52)和[请求帮助](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=65)，或播客 4、11。*Vivo en… / Hablo…* | 介绍住处和语言，听漏一句时请对方慢点重复。 |
-| 03 买东西 | [墨西哥老师读 1–20](https://www.videoele.com/A1-numeros-20-latino.html)。*¿Cuánto cuesta?* 多少钱？ | 把四个苹果换成两个，问总价，听到金额后复述一遍。 |
-| 04 点餐 | [食物词汇](https://www.videoele.com/A1-La-comida-latino.html)，或播客 15–18。*con* 是加，*sin* 是不加。 | 点一杯饮料，指定加奶或不加糖，听懂堂食还是带走。 |
-| 05 找地方 | [我的街区](https://www.videoele.com/A1-En-mi-barrio-hay-latino.html)，或播客 13–14。*¿Hay…? / ¿Dónde está…?* | 画一条街，在图上标出银行右边的药房，再改到左边（*a la izquierda del banco*）。 |
-| 06 聊周末 | [爱好](https://www.videoele.com/A1-Las-cosas-que-me-gustan-latino.html)与[现在时](https://www.videoele.com/A1-En-el-presente-latino.html)，或播客 8。 | 说周六常做的两件事，再问对方喜欢什么。 |
-| 07 约见面 | [听时间](https://www.videoele.com/A1-Que-hora-es-latino.html)和[做计划](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=82)，或播客 12、20。 | 写两句西语消息，约朋友周六下午三点在公园咖啡店见。 |
-| 08 改约 | 连练第 07、08 组。*¿A la misma hora?* 还是原来的时间吗？*Mejor a las…* 最好改到…… | 听到时间变更，确认日期、时间、地点，再把最终安排写下来。 |
+| [01](/zh/notes/spanish-56-days/#day-1) 初次见面 | 上面的第一周计划，或播客 1–3。*Me llamo… / Soy de…* | 不看稿问候、报名字、说自己来自哪里并反问。 |
+| [02](/zh/notes/spanish-56-days/#day-8) 说自己 | [语言](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=52)和[请求帮助](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=65)，或播客 4、11。*Vivo en… / Hablo…* | 介绍住处和语言，听漏一句时请对方慢点重复。 |
+| [03](/zh/notes/spanish-56-days/#day-15) 买东西 | [墨西哥老师读 1–20](https://www.videoele.com/A1-numeros-20-latino.html)。*¿Cuánto cuesta?* 多少钱？ | 把四个苹果换成两个，问总价，听到金额后复述一遍。 |
+| [04](/zh/notes/spanish-56-days/#day-22) 点餐 | [食物词汇](https://www.videoele.com/A1-La-comida-latino.html)，或播客 15–18。*con* 是加，*sin* 是不加。 | 点一杯饮料，指定加奶或不加糖，听懂堂食还是带走。 |
+| [05](/zh/notes/spanish-56-days/#day-29) 找地方 | [我的街区](https://www.videoele.com/A1-En-mi-barrio-hay-latino.html)，或播客 13–14。*¿Hay…? / ¿Dónde está…?* | 画一条街，在图上标出银行右边的药房，再改到左边（*a la izquierda del banco*）。 |
+| [06](/zh/notes/spanish-56-days/#day-36) 聊周末 | [爱好](https://www.videoele.com/A1-Las-cosas-que-me-gustan-latino.html)与[现在时](https://www.videoele.com/A1-En-el-presente-latino.html)，或播客 8。 | 说周六常做的两件事，再问对方喜欢什么。 |
+| [07](/zh/notes/spanish-56-days/#day-43) 约见面 | [听时间](https://www.videoele.com/A1-Que-hora-es-latino.html)和[做计划](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=82)，或播客 12、20。 | 写两句西语消息，约朋友周六下午三点在公园咖啡店见。 |
+| [08](/zh/notes/spanish-56-days/#day-50) 改约 | 连练第 07、08 组。*¿A la misma hora?* 还是原来的时间吗？*Mejor a las…* 最好改到…… | 听到时间变更，确认日期、时间、地点，再把最终安排写下来。 |
 
 ### 语法跟着场景学 {#patterns}
 
@@ -106,7 +108,7 @@ Kareza 来自 **Houston**，Jessica 来自 **Laredo**。再听一遍，留意是
 
 - **想看中文提示。** 上海塞万提斯学院[出版物页](https://shanghai.cervantes.es/cn/library_chinese/publications_spanish.htm)的 *Curso inicial de español A1.1-a* 是给中文母语者的起步练习，约 15 MB。图和短句配合使用，在线配套另有注册要求。需要老师讲解时看南京大学[《基础西班牙语：语音与会话》](https://www.icourse163.org/course/NJU-1462051167)，按[课程大纲](https://higher.smartedu.cn/course/69ab427995df98bb279df464)选 1.3 元音、1.5 问候、2.6 自我介绍、4.4 颤音、6.3 外出就餐。开课、登录和选课权限以当期平台为准。
 - **能用英语听课。** 从 [Coffee Break Spanish 第 1 课](https://coffeebreaklanguages.com/2008/10/lesson-01-coffee-break-spanish/)开始。第一季 40 课，播客免费，[视频、完整讲义和测验另收费](https://coffeebreaklanguages.com/courses/coffee-break-spanish-level-1/)。喜欢先自己造句，可以换成 [Language Transfer](https://www.languagetransfer.org/courses) 的 *Complete Spanish*，从第 1 轨听，在学员回答前暂停。免费，可下载。
-- **想多听拉美西语。** [VideoEle A1](https://www.videoele.com/menu-A1.html) 的[免费短片和练习](https://www.videoele.com/Que-es-videoele.html)通常每段 3–6 分钟，网页嵌入 YouTube。先看[哥伦比亚老师的第一课](https://www.videoele.com/A1-Primera-clase-de-espanol-latino.html)，记下三个凭画面猜懂的词，第二遍再查文字稿。
+- **想多听拉美西语。** [VideoEle A1](https://www.videoele.com/menu-A1.html) 的[免费短片和练习](https://www.videoele.com/Que-es-videoele.html)通常每段 3–6 分钟，网页嵌入 YouTube。先看[哥伦比亚老师的第一课](https://www.videoele.com/A1-Primera-clase-de-espanol-latino.html)，记下三个凭画面猜懂的词，第二遍遮住文字，看看能不能听出来。
 - **查词和变位。** 先试[西语助手的 hablar 词条](https://www.esdict.cn/dicts/es/hablar)，只查今天要用的 *hablo*（我说）、*hablas*（你说）。想对比口音，可按 [SpanishDictionary 发音说明](https://help.spanishdict.com/pronunciation/phonetic-pronunciations/)切换拉美和西班牙读音。查完关掉词典，试着说出“我会一点西语”（*Hablo un poco de español.*）。
 - **想按教材系统读写。** 可以试借[外研社《现代西班牙语 学生用书 1》第二版](https://mlp.fltrp.com/wys/bookstore/detail?id=925&mid=)。董燕生、刘建编著，ISBN 978-7-5213-6914-4，出版社标价 75 元人民币，配有西班牙和拉美口音录音。它是大学精读教材，一课可以分几天学。
 - **在美国想找免费课程。** 在 [Find Mango](https://www.mangolanguages.com/find-mango) 输入城市或邮编，查合作图书馆或学校。符合机构条件才有免费权限。也可以直接查本地图书馆的语言数据库，例如[得州 Arlington 公共图书馆的 Transparent Language](https://arlingtonlibrary.org/az/databases?q=transparent)。

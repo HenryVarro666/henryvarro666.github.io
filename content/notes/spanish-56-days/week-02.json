@@ -1,0 +1,72 @@
+[
+  {
+    "title": ["说出现在住哪儿", "Say where you live"],
+    "line": ["Vivo en Austin. ¿Y tú?", "我住在奥斯汀。你呢？", "I live in Austin. How about you?"],
+    "video": "https://www.youtube.com/watch?v=t87dJGZYvpM",
+    "watch": ["街访里问住处时，主持人用的是 dónde 还是 de dónde？听清楚后把整句问话说出来。", "When the host asks where someone lives, do you hear dónde or de dónde? Say the whole informal question."],
+    "key": ["问住处用 ¿Dónde vives?。加上 de 的 ¿De dónde eres? 问的是来处。", "¿Dónde vives? asks where you live. ¿De dónde eres? asks where you’re from."],
+    "drill": ["轮流扮演采访者和路人。先问 ¿Dónde vives?，再用 Vivo en 接上 Austin、Dallas 或 Lima。每轮换一座城市。", "Play both interviewer and passerby. Ask ¿Dónde vives? and reply with Vivo en plus Austin, Dallas or Lima. Change cities each round."],
+    "task": ["新同学问你住哪儿。不看稿说出城市，再用完整问句问对方住在哪里。", "A new classmate asks where you live. Without notes, name your city and ask where they live using a full question."],
+    "model": "Vivo en Austin. ¿Y tú, dónde vives?"
+  },
+  {
+    "title": ["给朋友介绍家里", "Describe your home"],
+    "line": ["En mi casa hay un balcón.", "我家有一个阳台。", "There’s a balcony in my home."],
+    "video": "https://www.videoele.com/A1-Mi-casa-latino.html",
+    "watch": ["听开头列举房间的部分。听到 tres habitaciones 后，记下这三间卧室分别是谁的。", "Listen to the list of rooms at the start. After tres habitaciones, note who each bedroom belongs to."],
+    "key": ["分别是讲述者、兄弟和父母的卧室。这里的 recámara 指卧室。", "One is the speaker’s, one is her brother’s and one is her parents’. Recámara means bedroom here."],
+    "drill": ["先说 Hay un balcón，再把 un balcón（一个阳台）换成 una cocina（一个厨房）和 dos habitaciones（两个房间）。每次保留 hay。", "Start with Hay un balcón. Replace un balcón (a balcony) with una cocina (a kitchen) and dos habitaciones (two rooms). Keep hay each time."],
+    "task": ["朋友打来视频电话。把文字挡住，告诉朋友你住在哪座城市，再介绍家里的两处空间。可以用虚构的房子。", "A friend calls on video. Hide the text, name your city and mention two spaces in your home. You can invent the home."],
+    "model": "Vivo en Austin. En mi casa hay una cocina y un balcón."
+  },
+  {
+    "title": ["会说什么语言", "Talk about languages"],
+    "line": ["Hablo chino y un poco de español.", "我会说中文和一点西班牙语。", "I speak Chinese and a little Spanish."],
+    "video": "https://www.youtube.com/watch?v=JsGQizTuPSo&t=611s",
+    "watch": ["从链接定位的语言章节开始。问“你会说哪些语言”时，听到的是 idioma 还是 idiomas？最后一个动词是什么？", "Start at the linked chapter on languages. In the question, do you hear idioma or idiomas? What’s the final verb?"],
+    "key": ["¿Qué idiomas hablas? 用复数 idiomas，最后是 hablas。回答时换成 hablo。", "The question is ¿Qué idiomas hablas? It uses plural idiomas and ends in hablas. Answer with hablo."],
+    "drill": ["先说 Hablo chino，再加 y un poco de español。把 chino 换成 inglés 后重新说一遍。注意 español 前面的 de。", "Say Hablo chino, then add y un poco de español. Try again with inglés in place of chino. Keep de before español."],
+    "task": ["语言交换活动开始了。不看稿说出一种你会的语言和一种只会一点的语言，再问搭档会说哪些语言。", "At a language exchange, name one language you speak and one you speak a little. Ask your partner which languages they speak, all without notes."],
+    "model": "Hablo chino y un poco de español. ¿Qué idiomas hablas?"
+  },
+  {
+    "title": ["忘了一个词怎么办", "Ask for a missing word"],
+    "line": ["¿Cómo se dice «coffee» en español?", "“咖啡”用西班牙语怎么说？", "How do you say “coffee” in Spanish?"],
+    "video": "https://fabling.app/watch/es/i-have-no-idea",
+    "watch": ["短片开头有两种说“不知道”的方式。哪一句只有两个词？哪一句还带有 idea？", "Listen to the first two ways of saying you don’t know. Which has just two words? Which includes idea?"],
+    "key": ["No sé 是“我不知道”。No tengo ni idea 语气更强，意思是“我完全不知道”。", "No sé means “I don’t know.” No tengo ni idea is stronger and means “I have no idea.”"],
+    "drill": ["先跟读 No sé。接着自己加一句 ¿Cómo se dice … en español?，依次填入 coffee、water 和 book。试着用 café、agua 和 libro 回答。", "Repeat No sé. Add your own question, ¿Cómo se dice … en español? Try coffee, water and book. Answer with café, agua and libro."],
+    "task": ["同学指着书考你，你想不起西语单词。别看稿，先承认不知道，再用英语单词 book 向同学求助。", "A classmate points at a book and you draw a blank. Without notes, say you don’t know, then use the English word “book” to ask for help."],
+    "model": "No sé. ¿Cómo se dice «book» en español?"
+  },
+  {
+    "title": ["请对方再说一遍", "Ask someone to repeat"],
+    "line": ["¿Puede repetirlo más despacio, por favor?", "能请您慢一点再说一遍吗？", "Could you repeat that more slowly, please?"],
+    "video": "https://fabling.app/watch/es/say-it-again",
+    "watch": ["听短片开头的两个问题。哪一个词表示“重复”？哪两个词表示“更慢一点”？", "Listen to the first two questions. Which word means “repeat,” and which two words mean “more slowly”?"],
+    "key": ["repetir 是“重复”，más despacio 是“更慢一点”。片里对熟人用 puedes。", "Repetir means “repeat” and más despacio means “more slowly.” The clip uses the informal puedes."],
+    "drill": ["先对朋友说 ¿Puedes repetir?，再把 puedes 换成礼貌的 puede。把 repetirlo（重复刚才的话）和 más despacio 连起来，最后加 por favor。", "Ask a friend ¿Puedes repetir? Switch puedes to formal puede. Join repetirlo (repeat that) to más despacio and finish with por favor."],
+    "task": ["前台人员说得太快。移开视线，告诉对方你没听懂，再礼貌地请对方慢一点重复刚才的话。", "The receptionist speaks too fast. Look away, say you don’t understand and politely ask them to repeat that more slowly."],
+    "model": "No entiendo. ¿Puede repetirlo más despacio, por favor?"
+  },
+  {
+    "title": ["说说房间里有什么", "Describe what’s in a room"],
+    "line": ["En mi habitación hay una mesa.", "我的房间里有一张桌子。", "There’s a table in my room."],
+    "video": "https://www.videoele.com/A1-Mi-casa-latino.html",
+    "watch": ["重看讲述者介绍兄弟房间的片段。房间偏大还是偏小？桌上有什么？", "Replay the description of the brother’s room. Is it on the large or small side? What’s on his desk?"],
+    "key": ["房间有点小，桌上有一台电脑。留意 un poco pequeña 和 una computadora。", "It’s a little small and there’s a computer on the desk. Listen for un poco pequeña and una computadora."],
+    "drill": ["说 En mi habitación hay una mesa，再加 y una silla（一把椅子）。把两件东西换成 una cama（一张床）和 un armario（一个衣柜）。", "Say En mi habitación hay una mesa and add y una silla (a chair). Swap them for una cama (a bed) and un armario (a wardrobe)."],
+    "task": ["想象你正在给新室友留语音。不看稿，先告诉对方你住在哪儿，再说房间里的两件家具和你会说的语言。", "Leave a voice message for a new roommate. Without notes, give your city, name two pieces of furniture in the room and say what language you speak."],
+    "model": "Vivo en Dallas. En mi habitación hay una mesa y una silla. Hablo chino."
+  },
+  {
+    "title": ["听漏一句也能接话", "Keep the conversation going"],
+    "line": ["Perdón, ¿puede repetirlo?", "不好意思，您能再说一遍吗？", "Sorry, could you repeat that?"],
+    "video": "https://fabling.app/watch/es/say-it-again",
+    "watch": ["重看短片，找到含有 el principio 的一句。说话人听懂的是开头还是最后一部分？", "Replay the sentence containing el principio. Did the speaker understand the beginning or the last part?"],
+    "key": ["听懂了开头，没听懂最后一部分。el principio 指开头，la última parte 指最后一部分。", "The speaker understood the beginning, el principio, and missed the last part, la última parte."],
+    "drill": ["把 Vivo en…、Hablo… 和 ¿Puede repetirlo…? 各写在一张卡片上。分别填入 Lima、inglés 和 más despacio，再收起卡片连说一遍。", "Write Vivo en…, Hablo… and ¿Puede repetirlo…? on three cards. Add Lima, inglés and más despacio. Put the cards away and say all three."],
+    "task": ["模拟在语言学校登记，全程不看稿。报出住处和会说的语言。停一下，假设没听清下一个问题，请工作人员慢一点再说一遍。", "Register at a language school without notes. Give your city and the languages you speak. Pause as if you missed the next question, then ask the staff member to repeat it more slowly."],
+    "model": "Vivo en Lima. Hablo chino y un poco de inglés. ¿Puede repetirlo más despacio, por favor?"
+  }
+]

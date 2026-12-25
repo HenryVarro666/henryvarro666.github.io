@@ -1,0 +1,72 @@
+[
+  {
+    "title": ["见面先报名字", "Say hello and give your name"],
+    "line": ["Hola, me llamo Ana.", "你好，我叫安娜。", "Hi, my name is Ana."],
+    "video": "https://www.videoele.com/A1-Como-se-llama.html",
+    "watch": ["跳到真人轮流介绍自己的部分。谁说自己来自墨西哥？听到 México 就倒回去找名字。", "Skip to the people introducing themselves. Who says they’re from Mexico? When you hear México, rewind for the name."],
+    "key": ["Gema 来自墨西哥。她先说 Me llamo Gema，再说 soy de México。", "It’s Gema. Listen for Me llamo Gema followed by soy de México."],
+    "drill": ["把 Me llamo Ana 和 Soy de China 分开跟读，再连起来说。换成 Luis 和 México 练一遍，最后换成自己的信息。", "Repeat Me llamo Ana and Soy de China separately, then together. Try Luis and México, then use your own details."],
+    "task": ["合上页面，想象第一次见到语伴，打个招呼，说出名字和来自哪里。", "Look away. Greet a new language partner and tell them your name and where you’re from."],
+    "model": "Hola, me llamo Ana. Soy de China."
+  },
+  {
+    "title": ["今天过得怎么样", "How are you today?"],
+    "line": ["Bien, gracias. ¿Y tú?", "挺好的，谢谢。你呢？", "Fine, thanks. And you?"],
+    "video": "https://www.youtube.com/watch?v=n2WjJ5SnlOw",
+    "watch": ["看街访，听主持人怎样用熟人之间的口吻问“你好吗”。最后一个词有没有 s 音？", "Listen for the host’s informal way of asking how someone is. Does the last word end in an s sound?"],
+    "key": ["¿Cómo estás? 末尾的 estás 写有 s。不同说话人的尾音轻重会有差别。", "¿Cómo estás? The final word is estás, with an s. Some speakers pronounce it more lightly than others."],
+    "drill": ["自己问 ¿Cómo estás?，轮流用 Muy bien（很好）和 Más o menos（一般般）回答。每次加上 gracias 和 ¿Y tú?。", "Ask yourself ¿Cómo estás? Alternate Muy bien (very well) and Más o menos (so-so). Add gracias and ¿Y tú? each time."],
+    "task": ["朋友问你今天怎么样。别看提示，告诉他今天一般般，说声谢谢，再问问他。", "A friend asks how you are. From memory, say you’re doing so-so, thank them and ask how they are."],
+    "model": "Más o menos, gracias. ¿Y tú?"
+  },
+  {
+    "title": ["把名字拼出来", "Spell your name"],
+    "line": ["Ana se escribe a, ene, a.", "Ana 拼作 A、N、A。", "Ana is spelled A, N, A."],
+    "video": "https://www.videoele.com/A1-Numeros-y-letras.html",
+    "watch": ["只听开头的汽车牌照，先放过数字。听到 ce、pe、jota 时，在纸上写出这三个字母。", "Focus on the car plate near the start. Skip the numbers. Write the three letters you hear as ce, pe, jota."],
+    "key": ["按顺序是 C、P、J。jota 是字母 J 的名称。", "The letters are C, P, J, in that order. Jota is the name of the letter J."],
+    "drill": ["一拍读一个字母，先读 Ana（a, ene, a），再读 Juan（jota, u, a, ene）。录下来，回听时把字母写回纸上。", "Say one letter per beat. Spell Ana (a, ene, a), then Juan (jota, u, a, ene). Record yourself and write the letters back as you listen."],
+    "task": ["电话订位时对方没听清名字。假设你叫 Juan，不看稿报名字，再逐个字母拼出来。", "The person taking your reservation misses your name. Pretend you’re Juan. Without notes, give your name and spell it."],
+    "model": "Me llamo Juan. Se escribe jota, u, a, ene."
+  },
+  {
+    "title": ["来处和住处", "Origin and home"],
+    "line": ["Soy de Perú y vivo en Dallas.", "我来自秘鲁，现在住在达拉斯。", "I’m from Peru and I live in Dallas."],
+    "video": "https://www.videoele.com/A1-Paises-y-nacionalidades.html",
+    "watch": ["听开头提到 Perú 的两个人。说到男性和女性时，表示“秘鲁人”的词尾怎么变？", "Listen for the two people from Peru near the start. How does the ending of the word for Peruvian change?"],
+    "key": ["男性用 peruano，女性用 peruana。只说来自秘鲁时，两人都可以说 Soy de Perú。", "You hear peruano for the man and peruana for the woman. Either person can say Soy de Perú."],
+    "drill": ["把 Lima 和 Dallas 写在两张纸上。问 ¿De dónde eres? 时指着来处说 Soy de Lima，问 ¿Dónde vives? 时指着住处说 Vivo en Dallas。再交换两地。", "Write Lima and Dallas on two slips. For ¿De dónde eres? point to your hometown and say Soy de Lima. For ¿Dónde vives? point to your home now and say Vivo en Dallas. Swap cities."],
+    "task": ["假设你从利马搬到了达拉斯。合上页面，先说现在住哪儿，再说原来来自哪儿。", "Imagine you moved from Lima to Dallas. Without notes, say where you live now, then where you’re from."],
+    "model": "Vivo en Dallas. Soy de Lima."
+  },
+  {
+    "title": ["礼貌反问和道别", "Ask politely and say goodbye"],
+    "line": ["Muy bien, gracias. ¿Y usted?", "很好，谢谢。您呢？", "Very well, thanks. And you? (formal)"],
+    "video": "https://www.videoele.com/A1-Primera-clase-de-espanol.html",
+    "watch": ["直接听结尾。说完 Adiós，旁白又用了哪三个词来道别？", "Go to the ending. What three-word farewell follows Adiós?"],
+    "key": ["Hasta la vista，意思是“再见”。平常也可以说 Hasta luego。", "Hasta la vista means “see you.” Hasta luego is another everyday option."],
+    "drill": ["把 ¿Y tú? 换成 ¿Y usted?。分别想象面前是同学和第一次见面的老师，先回答 Bien, gracias，再反问，停一下后说 Hasta luego。", "Switch from ¿Y tú? to ¿Y usted? Picture a classmate, then a teacher you’ve just met. Answer Bien, gracias, ask back, pause and say Hasta luego."],
+    "task": ["老师问你近况。放下手机，说自己很好，礼貌地问回去。等老师回答后道别。", "Your teacher asks how you are. Put your phone down, say you’re very well and ask back politely. Pause for a reply, then say goodbye."],
+    "model": "Muy bien, gracias. ¿Y usted? ¡Hasta luego!"
+  },
+  {
+    "title": ["换个人再打招呼", "Greet someone new"],
+    "line": ["Buenos días. ¿Cómo está usted?", "早上好，您好吗？", "Good morning. How are you? (formal)"],
+    "video": "https://www.youtube.com/watch?v=n2WjJ5SnlOw",
+    "watch": ["重看问候街访，找出正式问法。加了 usted 之后，动词还是 estás 吗？", "Watch the greeting interviews again. In the formal question with usted, does the verb stay estás?"],
+    "key": ["正式问法是 ¿Cómo está usted?，用 está。对熟人可以问 ¿Cómo estás?。", "The formal question is ¿Cómo está usted? with está. With a friend, you can ask ¿Cómo estás?"],
+    "drill": ["把左右手分别当作 tú 和 usted。举起左手就问 ¿Cómo estás?，举起右手就问 ¿Cómo está usted?。打乱顺序再来一次。", "Let your left hand stand for tú and your right for usted. Raise your left and ask ¿Cómo estás? Raise your right and ask ¿Cómo está usted? Mix up the order."],
+    "task": ["早晨去上课，先遇到朋友，又碰到一位新老师。不看稿，分别向两个人问好并询问近况。", "On your way to class you see a friend, then a new teacher. Without notes, greet each person and ask how they are."],
+    "model": "¡Hola! ¿Cómo estás? Buenos días, ¿cómo está usted?"
+  },
+  {
+    "title": ["第一次见面小测", "First meeting check"],
+    "line": ["Soy de Lima. ¿Y tú, de dónde eres?", "我来自利马。你呢，你来自哪里？", "I’m from Lima. What about you? Where are you from?"],
+    "video": "https://www.videoele.com/A1-Como-se-llama.html",
+    "watch": ["重看真人介绍，盯住 Aura 这个名字。她是哪国人，现在住在哪座城市？", "Watch the introductions again and listen for Aura. What’s her nationality and which city does she live in?"],
+    "key": ["Aura 是哥伦比亚人，住在巴塞罗那。注意 colombiana 和 Barcelona 分别回答了什么。", "Aura is Colombian and lives in Barcelona. Listen for colombiana and Barcelona and notice what each tells you."],
+    "drill": ["写下 Ana、Lima、Dallas 三个提示，依次用 Me llamo、Soy de、Vivo en 造句。把纸翻过去，换个顺序再说。", "Write Ana, Lima and Dallas. Use Me llamo, Soy de and Vivo en to make three statements. Turn the paper over and change the order."],
+    "task": ["不看稿录一条给新语伴的语音。打招呼，报名字和来处，补充现居地，最后问对方来自哪里。", "Record a message to a new language partner without notes. Say hello, give your name, origin and current city, then ask where they’re from."],
+    "model": "Hola, me llamo Ana. Soy de Lima y vivo en Dallas. ¿Y tú, de dónde eres?"
+  }
+]

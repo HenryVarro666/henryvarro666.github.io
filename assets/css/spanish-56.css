@@ -1,0 +1,174 @@
+/* The course keeps the site header and the reading palette of the homepage. */
+body:has(#es56) {
+  --measure: 68rem;
+  --measure-wide: 68rem;
+  color-scheme: light;
+  --paper: light-dark(#fcfbf8,#171c1a);
+  --band: var(--paper);
+  --ink: light-dark(#192f28,#f2f3ed);
+  --text: light-dark(#344940,#d0dbd4);
+  --muted: light-dark(#5d7068,#adc0b7);
+  --accent: light-dark(#255e49,#b4d9bf);
+  --accent-hover: var(--ink);
+  --rule: light-dark(#dce3dc,#35433d);
+  --wash: light-dark(#f0f3ee,#232e28);
+  --green: light-dark(#245940,#c1e5c9);
+  --cream: light-dark(#eff5ed,#24372d);
+  --card: light-dark(#fff,#1e2622);
+  --rust: light-dark(#9b452a,#ffb18f);
+  --coral: light-dark(#faeee5,#442f24);
+  --sel-bg: light-dark(#d6e9d8,#40634c);
+  --sel-fg: var(--ink);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body:has(#es56){color-scheme:dark}}
+:root[data-theme=dark] body:has(#es56){color-scheme:dark}
+body:has(#es56) .slot { display:none }
+body:has(#es56) .banner-inner { display:flex; justify-content:space-between; align-items:center; gap:.6rem; padding:1rem 0 }
+body:has(#es56) .mainnav { margin:0 }
+body:has(#es56) .name-row { gap:1.3rem; align-items:center }
+#es56 {
+  --top: 5.8rem;
+  line-height: 1.6;
+  padding: 1.25rem 0 2rem;
+}
+#es56 [hidden], #es56:not(.ready) .enhanced { display:none !important }
+#es56 :is(h1,h2,p) { margin:0 }
+#es56 :is(h1,h2,strong,b) { color:var(--ink) }
+#es56 :is(button,input) { font:inherit; color:inherit; margin:0 }
+#es56 button { cursor:pointer; background:none; border:0; padding:0; color:var(--accent); font-weight:600 }
+#es56 :is(button,a,summary):hover { text-decoration:underline; text-underline-offset:3px }
+#es56 :focus-visible { outline:2px solid var(--rust); outline-offset:3px }
+#es56 :is(.bar,.intro,.day-nav,.finish,.phrase,.links,.voices,.backup,.tracker-foot,.legend) {
+  display:flex; align-items:center; gap:.6rem 1rem; flex-wrap:wrap;
+}
+#es56 .bar, #es56 .intro, #es56 .tracker-foot { justify-content:space-between }
+#es56 .bar { font-size:.925rem }
+#es56 .lang-switch { font-weight:600; font-size:.9rem }
+#es56 .lang-switch [aria-current] { background:var(--wash); color:var(--ink) }
+#es56 .intro { margin:1rem 0 1.5rem; align-items:baseline }
+#es56 h1 { font-size:clamp(1.6rem,3.3vw,2.25rem); letter-spacing:-.025em; line-height:1.25 }
+#es56 .intro p { font-size:.94rem; color:var(--muted) }
+#es56 #es-warning { background:var(--coral); padding:.75rem 1rem; margin-bottom:.8rem; color:var(--rust) }
+#es56 .course-grid { display:grid; grid-template-columns:23.5rem minmax(0,1fr); gap:clamp(1.6rem,4vw,3.4rem) }
+#es56 aside, #es-lessons { min-width:0 }
+#es56 .tracker { position:sticky; top:var(--top); padding:1.15rem; border:1px solid var(--rule); background:var(--card); border-radius:14px }
+#es56 .overview { display:grid; grid-template-columns:1fr auto; align-items:center; gap:.35rem .5rem; font-size:.86rem }
+#es56 .overview strong { font-size:1.6rem; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+#es-today { color:var(--rust); font-weight:600 }
+#es-meter { width:100%; height:7px; grid-column:1/-1; accent-color:var(--green); appearance:none; background:var(--rule); border:none; border-radius:8px; overflow:hidden }
+#es-meter::-webkit-progress-bar { background:var(--rule) }
+#es-meter::-webkit-progress-value { background:var(--green) }
+#es-meter::-moz-progress-bar { background:var(--green) }
+#es56 #es-resume { text-align:left; min-height:36px; justify-self:start }
+#es56 #es-toggle { display:none }
+#es-weeks { border-top:1px solid var(--rule); padding-top:.65rem; margin-top:.55rem }
+#es56 .week { display:grid; grid-template-columns:5.1rem repeat(7,minmax(0,1fr)); gap:4px; align-items:center; font-size:.83rem; margin:.35rem 0 }
+#es56 .week.labels { font-size:.76rem; color:var(--muted); margin:0 0 .4rem }
+#es56 .week.labels span:not(:first-child) { text-align:center }
+#es56 .week a {
+  position:relative; display:grid; place-items:center; font-variant-numeric:tabular-nums;
+  min-height:2.15rem; background:var(--wash); color:var(--text); border-radius:6px; line-height:1.1;
+}
+#es56 .week a:hover { text-decoration:none; box-shadow:inset 0 0 0 1.5px var(--green) }
+#es56 .week [data-state=partial], #es56 .legend :nth-child(2)::before { background:var(--coral); color:var(--rust) }
+#es56 .week [data-state=partial]::after { content:""; position:absolute; bottom:3px; width:10px; border-bottom:2px solid }
+#es56 .week [data-state=done], #es56 .legend :last-child::before { background:var(--green); color:var(--card) }
+#es56 .week [aria-current], #es56 .legend :first-child::before { box-shadow:inset 0 0 0 2px var(--rust); font-weight:700 }
+#es56 .week [data-state=done][aria-current] { outline:2px solid var(--rust); outline-offset:1px; box-shadow:none }
+#es56 .week:has([aria-current]) strong { color:var(--rust) }
+#es56 .legend { color:var(--muted); font-size:.78rem; margin-top:.95rem; justify-content:center }
+#es56 .legend span::before { content:""; display:inline-block; width:.8rem; height:.8rem; vertical-align:-.1em; margin-right:.38rem; border-radius:3px }
+#es56 .legend :nth-child(2)::before { border-bottom:2px solid var(--rust) }
+#es56 .tracker-foot { border-top:1px solid var(--rule); margin-top:1rem; padding-top:.85rem; color:var(--muted); font-size:.84rem }
+#es56 .lesson, #es-record { scroll-margin-top:var(--top) }
+#es56 .lesson-head { background:var(--cream); border-radius:14px; padding:1.05rem 1.45rem 1.3rem }
+#es56 .day-nav { color:var(--muted); gap:.75rem; font-size:.895rem }
+#es56 .kicker { font:bold .9rem var(--font-mono); letter-spacing:.06em; color:var(--rust); border-right:1px solid var(--rule); padding-right:.8rem }
+#es56 .arrows { margin-left:auto; display:flex; gap:.35rem }
+#es56 .arrows a { background:var(--card); display:grid; place-items:center; width:2.15rem; height:2.15rem; font-size:1.14rem; border-radius:50% }
+#es56 .arrows a:hover { text-decoration:none; color:var(--card); background:var(--green) }
+#es56 h2 { margin:.45rem 0 1.2rem; line-height:1.3; font-size:clamp(1.35rem,2.4vw,1.75rem); letter-spacing:-.02em; outline:none }
+#es56 .phrase { flex-wrap:nowrap; justify-content:space-between; border-top:1px solid color-mix(in srgb,var(--green) 17%,transparent); padding-top:.85rem }
+#es56 .phrase p, #es56 .quiz b, #es56 .step details p[lang=es] { font: bold 1.32rem/1.35 Georgia,serif; color:var(--green) }
+#es56 .phrase p { font-size:1.5rem; margin-bottom:.24rem }
+#es56 .phrase span, #es56 .step small { font-size:.9rem; color:var(--muted) }
+#es56 .voices { gap:.35rem; flex-shrink:0 }
+#es56 .speak, #es56 .quiz button, #es56 .backup button { font-size:.875rem; padding:.45rem .75rem; background:var(--card); border:1px solid var(--rule); border-radius:8px; min-height:38px }
+#es56 .speak:not(.slow)::before { content:"▶"; font-size:.77em; margin-right:.45em }
+#es56 .voice-note { font-size:.85rem; color:var(--rust) }
+#es56 .step { padding:1.25rem .2rem 1.25rem 2.25rem; border-bottom:1px solid var(--rule) }
+#es56 .step label { margin-left:-2.05rem; display:flex; align-items:center; gap:.74rem; cursor:pointer; font-size:1.1rem }
+#es56 .step small { margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums }
+#es56 .step input[type=checkbox] { width:1.3rem; height:1.3rem; accent-color:var(--green); cursor:pointer; flex-shrink:0 }
+#es56 .step label:has(:checked) strong { color:var(--green) }
+#es56 .step p { margin-top:.5rem; line-height:1.7 }
+#es56 .video, #es56 .quiz { margin-top:.85rem; padding:.8rem 1rem; background:var(--card); border:1px solid var(--rule); border-radius:10px }
+#es56 .video-title { display:flex; align-items:center; gap:.65rem; font-weight:650; color:var(--ink) }
+#es56 .play { font-size:.72rem; color:var(--rust); background:var(--coral); display:grid; place-items:center; width:1.85rem; height:1.85rem; border-radius:50%; flex-shrink:0; padding-left:.1rem }
+#es56 .links { font-size:.86rem; color:var(--muted); gap:.35rem 1rem }
+#es56 .links a, #es56 .extra { text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--green) 45%,transparent) }
+#es56 .video .links { margin:.18rem 0 0 2.5rem }
+#es56 summary { color:var(--green); cursor:pointer; font-size:.91rem; font-weight:600 }
+#es56 .step details { margin-top:.72rem }
+#es56 details[open] { background:var(--wash); padding:.7rem 1rem; border-radius:8px }
+#es56 .step details p[lang=es] { font-size:1.1rem; margin-bottom:.7rem }
+#es56 .step .quiz p { margin:0; font-size:.9rem }
+#es56 .quiz-line { margin:.3rem 0 .65rem }
+#es56 .quiz b { font-size:1.15rem; font-weight:normal; color:var(--ink) }
+#es56 form { display:flex; gap:.45rem; align-items:center; flex-wrap:wrap }
+#es56 form input { min-width:5.5rem; flex:1; padding:.43rem .65rem; background:var(--paper); border:1px solid var(--rule); border-radius:7px; max-width:19rem }
+#es56 .quiz button[type=submit], #es56 .finish .done { color:var(--card); background:var(--green); border:0 }
+#es56 .quiz [role=status]:not(:empty) { margin-top:.58rem; font-weight:600; font-size:.925rem; color:var(--green) }
+#es56 .extra { font-size:.9rem; display:inline-block; margin-top:.65rem }
+#es56 .finish { padding:1.2rem 0; font-size:.95rem }
+#es56 .finish .done { padding:.7rem 1rem; border-radius:9px; margin-left:auto }
+#es56 .completed .finish .done { color:var(--rust); background:var(--coral) }
+#es56 .stamp { font-size:.92rem; color:var(--muted) }
+#es56 .completed .stamp { color:var(--green); font-weight:650 }
+#es56 .study-footer { border-top:1px solid var(--rule); margin-top:1rem; padding:1rem 0; color:var(--muted); font-size:.9rem }
+#es56 .study-footer p { margin:.8rem 0 }
+#es56 #es-log { margin-top:1rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.5rem; font-size:.85rem }
+#es56 #es-log a { display:block }
+@media (max-height:740px) { #es56 .tracker { position:static } }
+@media (max-width:62rem) {
+  #es56 { max-width:42rem; margin:auto }
+  #es56 .course-grid { grid-template-columns:minmax(0,1fr); gap:1.1rem }
+  #es56 .tracker { position:static; padding:.75rem 1rem }
+  #es56.ready #es-weeks:not(.expanded) { display:none }
+  #es56 #es-toggle { display:block; min-height:36px }
+  #es56 #es-toggle[aria-expanded=true] span { display:inline-block; transform:rotate(180deg) }
+  #es56 .tracker-foot { padding-top:.55rem; margin-top:.22rem }
+  #es56 .overview strong { font-size:1.25rem }
+  #es56 .week { grid-template-columns:5rem repeat(7,minmax(0,1fr)) }
+  #es56 .week a { min-height:2.45rem }
+}
+@media (max-width:40rem) {
+  body:has(#es56) .banner-inner { display:block; padding:.65rem 0; }
+  body:has(#es56) .mainnav { margin-top:.4rem }
+  #es56 { --top:7.2rem; padding-top:.75rem }
+  #es56 .intro { gap:.4rem; margin:.7rem 0 1rem }
+  #es56 .intro p { font-size:.88rem }
+  #es56 .tracker { padding:.55rem .7rem }
+  #es56 .week { column-gap:3px; grid-template-columns:4.3rem repeat(7,minmax(0,1fr)); font-size:.77rem }
+  #es56 .lesson-head { padding:.7rem .9rem 1rem }
+  #es56 .day-nav { gap:.55rem; font-size:.8rem }
+  #es56 .arrows { gap:.2rem }
+  #es56 .kicker { font-size:.78rem; padding-right:.55rem }
+  #es56 .phrase { flex-wrap:wrap; padding-top:.65rem }
+  #es56 .phrase p { font-size:1.32rem }
+  #es56 .step { padding:1rem 0 }
+  #es56 .step label { margin-left:0; font-size:1rem; gap:.6rem }
+  #es56 .step small { font-size:.82rem }
+  #es56 .step p { font-size:.965rem }
+  #es56 .video, #es56 .quiz { padding:.7rem }
+  #es56 .video .links { margin:.48rem 0 0; font-size:.8rem }
+  #es56 .quiz button { padding:.4rem .57rem }
+  #es56 .finish { gap:.7rem }
+  #es56 .stamp { width:100% }
+  #es56 .finish .done { margin:0 auto 0 0 }
+}
+@media (max-width:23rem) {
+  #es56 .week { grid-template-columns:3.6rem repeat(7,minmax(0,1fr)); gap:2px }
+  #es56 .week strong { font-size:.7rem }
+  #es56 .arrows a { width:1.9rem; height:1.9rem }
+}

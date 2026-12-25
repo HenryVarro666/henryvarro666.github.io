@@ -1,0 +1,72 @@
+[
+  {
+    "title": ["把约会改到另一天", "Change the day"],
+    "line": ["El sábado no puedo. ¿Qué tal el domingo?", "周六我不行，周日怎么样？", "I can’t make Saturday. How about Sunday?"],
+    "video": "https://www.videoele.com/A2-La-proxima-semana.html",
+    "watch": ["只听开头去 Bilbao 的计划。说话人周几出发，周几回来？在日历上划掉这两天。", "Listen to the opening about Bilbao. On which days does the speaker leave and return? Cross both off your calendar."],
+    "key": ["martes 出发，miércoles 回来，也就是周二去、周三回。", "The speaker leaves Tuesday (martes) and returns Wednesday (miércoles)."],
+    "drill": ["把昨天的约定说一遍，再用 Lo siento 拒绝原日期。轮流把 sábado 换成 martes、miércoles，给出另一天。", "Repeat yesterday’s plan and use Lo siento to decline the original day. Replace sábado with martes and miércoles in turn, offering another day each time."],
+    "task": ["给昨天约咖啡的朋友留语音。先道歉，说明周六不行，改约周日，并问时间是否照旧。", "Leave your coffee partner a message. Apologize, rule out Saturday, offer Sunday and ask whether the time stays the same."],
+    "model": "Lo siento, el sábado no puedo. ¿Nos vemos el domingo a la misma hora?"
+  },
+  {
+    "title": ["提前还是推迟", "Earlier or later?"],
+    "line": ["¿Podemos vernos media hora más tarde?", "能晚半小时见吗？", "Can we meet half an hour later?"],
+    "video": "https://www.videoele.com/A2-A-que-hora.html",
+    "watch": ["只听机场接朋友的开头。实际到达时间是几点？比预计早了还是晚了？算出原定时间。", "Listen only to the airport pickup at the start. When did the plane arrive? Was it early or late? Work out the scheduled time."],
+    "key": ["10:15 到达，提前了一刻钟，所以原定 10:30。注意 antes。", "It arrived at 10:15, fifteen minutes early. It was due at 10:30. Listen for antes."],
+    "drill": ["以三点为起点，分别往前和往后挪半小时。边拨钟边说 media hora antes 和 media hora más tarde，再各报一次新时间。", "Start at three. Move the clock half an hour each way. Say media hora antes and media hora más tarde and give both new times."],
+    "task": ["把原定下午三点的见面推迟半小时。先说要推迟多久，再明确说出新时间。", "Move a 3 p.m. meeting back half an hour. Give both the delay and the new time."],
+    "model": "¿Podemos vernos media hora más tarde? ¿Te va bien a las tres y media?"
+  },
+  {
+    "title": ["下雨就换地方", "Move indoors"],
+    "line": ["Está lloviendo. ¿Vamos a la cafetería?", "在下雨。我们去咖啡店好吗？", "It’s raining. Shall we go to the café?"],
+    "video": "https://www.videoele.com/A2-Como-esta-el-clima.html",
+    "watch": ["找到 otoño（秋天）那段。雨下起来后，人们拿着什么？地上出现了什么？", "Find otoño (fall). Once the rain starts, what are people carrying? What appears on the ground?"],
+    "key": ["人们拿着 paraguas（雨伞），地面有 charcos（水洼）。", "People carry umbrellas (paraguas). Puddles (charcos) form on the ground."],
+    "drill": ["把 en el parque 的户外约会改到 en la cafetería，再改成 en la biblioteca。每次都说出一个完整的新地点。", "Move a meeting from en el parque to en la cafetería and then en la biblioteca. Say the full location each time."],
+    "task": ["给朋友发两句话。说明下雨，原本四点在公园的碰面改在图书馆，时间不变。", "Send two sentences. It’s raining, so move the four o’clock park meeting to the library and keep the time."],
+    "model": "Está lloviendo. ¿Nos vemos a las cuatro en la biblioteca en vez de en el parque?"
+  },
+  {
+    "title": ["赶不上就报时间", "Give an arrival time"],
+    "line": ["Voy a llegar diez minutos tarde.", "我要迟到十分钟。", "I’m going to be ten minutes late."],
+    "video": "https://www.videoele.com/A2-En-la-estacion-de-tren-latino.html",
+    "watch": ["找车票 billete 的画面，分别记下 sale（出发）和 llega（到达）的时间。只听这两个数字。", "Find the ticket (billete). Focus on the departure (sale) and arrival (llega) times, nothing more."],
+    "key": ["12:35 出发，13:20 到达。片中说的 la una y veinte 是下午一点二十。", "Departure is 12:35 and arrival is 1:20 p.m. (la una y veinte)."],
+    "drill": ["从到站时间 13:20 往后加 5、10、15 分钟。每次都用 Llego a la una y… 报出结果。", "Add 5, 10 and 15 minutes to 1:20 p.m. Give each new time with Llego a la una y…"],
+    "task": ["假设朋友在站口等你，列车晚点十分钟。用两句话道歉，报出新的到站时间。", "Imagine a ten-minute train delay. Apologize to the friend waiting for you and give the new arrival time."],
+    "model": "Perdón, el tren llega diez minutos tarde. Llego a la una y media."
+  },
+  {
+    "title": ["遇到关门换方案", "Find a backup plan"],
+    "line": ["Está cerrado. ¿Buscamos otro lugar?", "这里关门了。我们换个地方吗？", "It’s closed. Shall we find another place?"],
+    "video": "https://www.videoele.com/A1-Ahora-esta-cerrado.html",
+    "watch": ["听后半段的 biblioteca（图书馆）和 librería（书店）。按片中时间，周六上午十一点可以去哪一家？", "Listen for biblioteca and librería in the second half. According to the clip, which could you visit on Saturday at 11 a.m.?"],
+    "key": ["可以去书店。片中图书馆只报了周一至周五的时间，书店周六十点开门。", "The bookstore. The clip lists weekdays for the library and a Saturday opening time of ten for the bookstore."],
+    "drill": ["指着两家店造句。先说 La biblioteca está cerrada，再说 El museo está cerrado。换成 abierta 和 abierto 练相反的意思。", "Say La biblioteca está cerrada and El museo está cerrado. Switch to abierta and abierto for the opposite meaning."],
+    "task": ["假设周六图书馆关门。说明原因，提议十一点改在书店门口见，并请对方确认。", "Imagine the library is closed on Saturday. Explain the change and ask if meeting outside the bookstore at eleven works."],
+    "model": "La biblioteca está cerrada. ¿Te parece bien si nos vemos a las once en la entrada de la librería?"
+  },
+  {
+    "title": ["只记最后的安排", "Keep the final plan"],
+    "line": ["Entonces, ¿el domingo a las cuatro y media?", "所以是周日四点半，对吗？", "So, Sunday at four thirty?"],
+    "video": "https://www.videoele.com/A2-La-proxima-semana.html",
+    "watch": ["重听开头。这次忽略去回的星期，专门记航班几点起飞。她确定会准点吗？", "Replay the start. Ignore the weekdays this time. When does the flight leave? Is the speaker sure it will be on time?"],
+    "key": ["8:50 起飞。她还不知道会不会准点，留意 no sé。", "Departure is 8:50. She does not know if it will be on time. Listen for no sé."],
+    "drill": ["把“周六三点、公园咖啡店”写下来。听自己读 El sábado no puedo. Mejor el domingo a las cuatro y media. 只划掉变动的部分。", "Write down Saturday, three, park café. Read El sábado no puedo. Mejor el domingo a las cuatro y media. Cross out only what changed."],
+    "task": ["关掉提示，给对方回一条确认短信。保留原地点，只写最新的日期和时间。", "Hide the prompt. Text back the final day, time and unchanged location. Leave out the old arrangement."],
+    "model": "Perfecto, nos vemos el domingo a las cuatro y media en la cafetería del parque."
+  },
+  {
+    "title": ["从认识到改约", "Bring it all together"],
+    "line": ["De acuerdo. ¡Nos vemos allí!", "说好了，到时候在那里见！", "Agreed. See you there!"],
+    "video": "https://www.videoele.com/A2-En-la-estacion-de-tren-latino.html",
+    "watch": ["重看车站开头。朋友想打车来接你，出租车站在什么位置？再听听洗手间在哪一边。", "Replay the station entrance. A friend wants to meet you by the taxi stand. Where is it? On which side are the restrooms in the directions?"],
+    "key": ["出租车站在主入口（entrada principal），洗手间在左边（a la izquierda）。", "Taxis are at the main entrance (entrada principal). The restrooms are on the left (a la izquierda)."],
+    "drill": ["用五个手指分别提示自己完成问候、说住处、邀请、改时间、确认地点。再从第一周抽一题，试着比第一次多追问一句。", "Use five fingers to cue a greeting, where you live, an invitation, a time change and a meeting place. Revisit a week-one question and add a follow-up."],
+    "task": ["脱稿录一段双人对话。认识新朋友，说住处，约周六喝咖啡。对方只能周日来。最后复述周日四点半、车站咖啡店。回听时按上面的五项逐一核对。", "Record both sides without notes. Meet someone, give your city and invite them for coffee Saturday. They can only do Sunday. Confirm Sunday at 4:30 at the station café. Check all five steps."],
+    "model": "Hola, me llamo Ana. Vivo en Dallas. ¿Tomamos un café el sábado? — El sábado no puedo. ¿Qué tal el domingo a las cuatro y media? — Perfecto, el domingo a las cuatro y media en la cafetería de la estación."
+  }
+]
