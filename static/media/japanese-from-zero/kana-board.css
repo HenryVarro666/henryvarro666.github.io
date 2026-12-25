@@ -1,0 +1,70 @@
+#kana-board {
+  --tone: var(--green, #007164);
+  --border: var(--line, var(--rule));
+  --font-jp: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
+  width: 100%;
+  max-width: 40rem;
+  margin: .75rem auto 1.25rem;
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--ink);
+  container-type: inline-size;
+}
+html[data-theme="dark"] #kana-board { --tone: #85dfce; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #kana-board { --tone: #85dfce; }
+}
+#kana-board button, #kana-board select {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  min-height: 44px;
+}
+#kana-board :focus-visible { outline: 3px solid var(--tone); outline-offset: 1px; z-index: 1; position: relative; }
+#kana-board .kana-tools, #kana-board label { display: flex; align-items: center; gap: .45rem; }
+#kana-board .kana-tools { justify-content: space-between; }
+#kana-board select { flex: 1; max-width: 15rem; min-width: 0; font-size: 1rem; padding: .4rem; }
+#kana-board label { min-height: 44px; font-size: .91rem; cursor: pointer; }
+#kana-board input { margin: 0; width: 1.08rem; height: 1.08rem; accent-color: var(--tone); }
+#kana-board .kana-instructions, #kana-board .kana-note, #kana-board .kana-credit {
+  margin: .64rem 0;
+  color: color-mix(in srgb, var(--ink) 36%, var(--muted));
+  font-size: .88rem;
+}
+#kana-board .kana-credit { font-size: .78rem; }
+#kana-board a { color: var(--tone); text-decoration: underline; text-underline-offset: .18em; }
+#chart {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  line-height: 1.3;
+}
+#chart tr > :is(td,th) { padding: .15rem; border: none; vertical-align: middle; background: none; }
+#chart tr > th { width: 2.8rem; padding-left: 0; }
+#chart tr > td:last-child { padding-right: 0; }
+#chart button { display: block; width: 100%; padding: .42rem 0; white-space: nowrap; }
+#chart th button { color: var(--tone); border-color: transparent; background: transparent; }
+#chart svg { width: 1.22rem; height: 1.22rem; display: block; margin: auto; }
+#chart span { font: 500 clamp(1rem, 4.9cqi, 1.5rem)/1.25 var(--font-jp); }
+#chart span + span { margin-left: .18em; color: var(--tone); }
+#chart small { display: block; margin-top: .15rem; color: color-mix(in srgb, var(--ink) 36%, var(--muted)); font: 500 .82rem/1.25 ui-monospace, monospace; }
+.kana-hide #chart small { display: none; }
+#chart button:hover, #chart button:focus-visible { border-color: var(--tone); }
+#chart button.sounding, #chart button[aria-pressed=true], #chart button:active {
+  color: var(--paper);
+  border-color: var(--tone);
+  background-color: var(--tone);
+}
+#chart button.sounding *, #chart button:active * { color: inherit; }
+@container (max-width: 335px) {
+  #chart tr > :is(td,th) { padding: .08rem; }
+  #chart tr > th { width: 2.55rem; }
+  #chart span + span { margin-left: .04em; }
+}
