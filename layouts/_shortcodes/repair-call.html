@@ -1,0 +1,19 @@
+{{- $number := int (.Get 0) -}}
+{{- /* Share the recordings and transcripts with the listening drills. */ -}}
+{{- $garage := hugo.Sites.Default.GetPage "/notes/garage" -}}
+{{- $calls := $garage.Resources.Get "dialogs.json" | transform.Unmarshal -}}
+{{- $pair := index $calls.clips (sub $number 1) -}}
+{{- $drill := index $calls.drills (sub $number 1) -}}
+{{- $advisor := index $pair 0 -}}
+{{- $driver := index $pair 1 -}}
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+<figure class="repair-call" style="margin:0 0 1em;padding:1em;border:1px solid var(--rule);border-radius:10px">
+  <figcaption><strong>{{ if $zh }}听服务顾问提问{{ else }}Listen to the service advisor{{ end }}</strong></figcaption>
+  <audio controls preload="none" aria-label="{{ if $zh }}第 {{ $number }} 题 · 服务顾问{{ else }}Call {{ $number }} · Service advisor{{ end }}" src="{{ $advisor.url }}" style="display:block;width:100%;margin:0.5em 0 0.75em"></audio>
+  <details style="margin:0">
+    <summary>{{ if $zh }}展开中英对照，听车主示范{{ else }}Show the bilingual transcript and hear a sample response{{ end }}</summary>
+    <p lang="en"><strong>Advisor</strong> &nbsp;{{ $advisor.line }}<br><span lang="zh-CN">{{ index $drill 3 }}</span></p>
+    <p lang="en"><strong>Driver</strong> &nbsp;{{ $driver.line }}<br><span lang="zh-CN">{{ index $drill 4 }}</span></p>
+    <audio controls preload="none" aria-label="{{ if $zh }}第 {{ $number }} 题 · 车主{{ else }}Call {{ $number }} · Driver{{ end }}" src="{{ $driver.url }}" style="display:block;width:100%"></audio>
+  </details>
+</figure>
