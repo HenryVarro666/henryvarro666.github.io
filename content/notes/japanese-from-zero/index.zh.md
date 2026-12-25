@@ -11,7 +11,7 @@ homeNote: true
 
 如果你刚开始学，想在旅行时听懂别人、用日语聊天，我会拿日本国际交流基金会的 **[《IRODORI 生活中的日语》入门](https://www2.jpfbj.cn/irodori/starter/pdf.php)** 当主教材。它有免费的简体中文说明、逐条录音和答案。第一周用手机、耳机和一张纸就够了。
 
-[第 1 课原声](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [五十音点读表](/media/japanese-from-zero/kana.html?mode=chart) · [听音选假名](/media/japanese-from-zero/kana.html?mode=listen) · [看字选读音](/media/japanese-from-zero/kana.html?mode=read) · [两页学习单与五十音表 PDF](/media/japanese-from-zero/first-steps.pdf) · [按需要选资料](#resources)
+[第 1 课原声](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [五十音点读表](/media/japanese-from-zero/kana.html?mode=chart) · [听音选假名](/media/japanese-from-zero/kana.html?mode=listen) · [单词发音对比](/media/japanese-from-zero/kana.html?mode=words&group=long) · [看字选读音](/media/japanese-from-zero/kana.html?mode=read) · [两页学习单与五十音表 PDF](/media/japanese-from-zero/first-steps.pdf) · [按需要选资料](#resources)
 
 ## 今天的 30 分钟 {#today}
 
@@ -78,9 +78,17 @@ homeNote: true
 | 听什么 | 对比着读 | 留意哪里 |
 | --- | --- | --- |
 | 长音 | お・ば・さ・ん（阿姨）和 お・ば・あ・さ・ん（奶奶） | 多出来的「あ」占一拍 |
-| 促音 | き・て（来）和 き・っ・て（邮票） | 第二个词在 t 前停住一拍，小「っ」不读成「つ」 |
-| 拨音 | こ・ん・に・ち・は（你好） | 「ん」要单独留一拍，再发「に」 |
+| 促音 | お・と（声音）和 お・っ・と（丈夫） | 第二个词在 t 前停住一拍，小「っ」不读成「つ」 |
+| 拨音 | か・じ（火灾）和 か・ん・じ（汉字） | 给「ん」单独留一拍，再发「じ」 |
 | 拗音 | びょ・う・い・ん（医院）和 び・よ・う・い・ん（美容院） | 小「ょ」和前音合一拍，大「よ」自己占一拍 |
+
+**听听多出来的一拍。** 点单词听发音，点左侧喇叭连听一对。第一遍闭眼听，第二遍跟着录音轻敲桌面，看看多出的那一拍落在哪里。
+
+[打开单词对比表](/media/japanese-from-zero/kana.html?mode=words&group=long) · [练长音](/media/japanese-from-zero/kana.html?mode=listen&group=long) · [练促音](/media/japanese-from-zero/kana.html?mode=listen&group=sokuon) · [练拨音](/media/japanese-from-zero/kana.html?mode=listen&group=nasal) · [三类混合练习](/media/japanese-from-zero/kana.html?mode=listen&group=words)
+
+{{< word-board >}}
+
+**再听三个容易混的词。** 促音和拨音表的最后一行，都从「衣装」开始。先读「い・しょ・う」（戏服），再听「い・っ・しょ・う」（一辈子）和「い・ん・しょ・う」（印象）。后两个词都是四拍，区别在第二拍。前者把 *sh* 的摩擦声拉长，后者多了一拍鼻音。
 
 先听[第 1 课最后两轨](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) 01-34 和 01-35，再做 [JP 教室的中文听辨题](https://www.jp-lab.com/zh/special-moras-practice1)。第 1、2、3 组分别练长音、促音、拨音。错在哪组就回去听那一组。[东京外国语大学的中文发音课](https://www.coelang.tufs.ac.jp/ja/zh/pmod/practical/01-10-01.php)可查拗音、节拍和重音。
 

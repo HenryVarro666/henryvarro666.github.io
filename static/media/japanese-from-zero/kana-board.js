@@ -9,7 +9,7 @@ document.body.append(player);
 let serial = 0, activeLine, activeCell, delay;
 let english = document.documentElement.lang.startsWith("en");
 const t = (zh, en) => english ? en : zh;
-const icon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>';
+export const icon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>';
 board.insertAdjacentHTML("beforeend",
   '<div class="kana-groups" role="group"></div>' +
   '<div class="kana-tools"><select id="chartScript"><option value="2"></option><option value="0"></option><option value="1"></option></select>' +
@@ -57,6 +57,7 @@ export function stop() {
   clearTimeout(delay);
   player.onplaying = player.onended = player.onerror = null;
   player.pause();
+  document.querySelectorAll("#play[data-playing], .replay[data-playing]").forEach(el => el.removeAttribute("data-playing"));
   if (activeCell) activeCell.classList.remove("sounding");
   if (activeLine) activeLine.setAttribute("aria-pressed", "false");
   activeLine = activeCell = null;
@@ -81,10 +82,11 @@ export function play(sound, {onStart, onEnd, onError} = {}) {
   player.src = source;
   player.play().catch(fail);
 }
-function pronounce(items, rowButton) {
+export function pronounce(items, rowButton, cells = buttons, message = status) {
   const halt = rowButton && activeLine === rowButton;
   stop();
-  updateStatus();
+  if (message === status) updateStatus();
+  else message.textContent = "";
   if (halt) return;
   if (rowButton) {
     activeLine = rowButton;
@@ -92,7 +94,7 @@ function pronounce(items, rowButton) {
   }
   function next(i) {
     const item = items[i];
-    const button = buttons.get(item);
+    const button = cells.get(item);
     activeCell = button;
     button.classList.add("sounding");
     play(item.clip, {
@@ -102,7 +104,7 @@ function pronounce(items, rowButton) {
         else stop();
       },
       onError() {
-        status.textContent = t("这段发音暂时无法播放，请再点一次。", "Couldn’t play this clip. Tap again to retry.");
+        message.textContent = t("这段发音暂时无法播放，请再点一次。", "Couldn’t play this clip. Tap again to retry.");
       }
     });
   }
