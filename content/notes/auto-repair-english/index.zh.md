@@ -10,7 +10,7 @@ toc: true
 
 用美规 2021 款奥迪 RS 7 练习一次从预约到取车的电话。每天留 15 分钟，先练[说清异响](#call-03)、[限定诊断费](#call-06)和[核对刹车报价](#call-08)。十组对话均为模拟场景，配有合成语音。里程、读数和价格只用来练口语。
 
-[汽修英语视频、博客与书单](#resources) · [60 种零件实物图与英文点读](/zh/notes/auto-parts/) · [下载中英对照手册（PDF）](/media/auto-repair-english/guide.pdf) · [听十组完整对话（MP3）](/media/auto-repair-english/ten-calls.mp3) · [跳到十组对话](#calls) · [逐题盲听](/notes/garage/#english)
+**[28 天学习计划与打卡](/zh/notes/auto-english-plan/)** · [汽修英语视频、博客与书单](#resources) · [60 种零件实物图与英文点读](/zh/notes/auto-parts/) · [下载中英对照手册（PDF）](/media/auto-repair-english/guide.pdf) · [听十组完整对话（MP3）](/media/auto-repair-english/ten-calls.mp3) · [跳到十组对话](#calls) · [逐题盲听](/notes/garage/#english)
 
 ## 第一次打电话 {#book}
 
@@ -91,6 +91,8 @@ toc: true
 把两处空白填成刚谈妥的**项目和含税费总额**。如果还没同意开工，就改说 “I’m just requesting an estimate for now.”
 
 ## 两周练习办法 {#practice}
+
+想把零件、例句和电话一起练，可以从[28 天打卡课表](/zh/notes/auto-english-plan/)开始。每天约 25 分钟。下面的两周安排适合只练十组电话。
 
 - **每天 15 分钟。** 3 分钟指着实物或图认三个零件，4 分钟盲听顾问的问题并记下数字，4 分钟按短句跟读车主示范，4 分钟遮住答案，换地点、速度或金额重说。第一次用 1 倍速，听不全时降到 0.8，最后回到原速。
 - **第 1–7 天。** 第 01–05 题练预约和描述。每次只换一个条件。例如 *right front → left rear*，*over bumps → on smooth roads*，*only when braking → even when coasting*。第 7 天用 30 秒说清一个新症状，接两句追问。

@@ -1,0 +1,1262 @@
+{
+  "weeks": [
+    {
+      "zh": "认件与预约",
+      "en": "Parts & booking"
+    },
+    {
+      "zh": "异响与测量",
+      "en": "Noise & measurements"
+    },
+    {
+      "zh": "诊断与证据",
+      "en": "Tests & evidence"
+    },
+    {
+      "zh": "报价与授权",
+      "en": "Costs & consent"
+    }
+  ],
+  "resources": {
+    "rachelYT": {
+      "url": "https://www.youtube.com/watch?v=BbJX4DgbkAc",
+      "zh": "Rachel’s English · 认车外部件",
+      "en": "Rachel’s English · Car parts"
+    },
+    "rachel": {
+      "url": "https://rachelsenglish.com/english-vocabulary-cars/",
+      "zh": "Rachel 配套图文",
+      "en": "Rachel’s lesson notes"
+    },
+    "eslnote": {
+      "url": "https://www.eslnote.com/conversation/scheduling-a-car-repair.html",
+      "zh": "ESL Note · 预约对话",
+      "en": "ESL Note · Booking"
+    },
+    "daily": {
+      "url": "https://www.dailyesl.com/community/automechanic/",
+      "zh": "Daily ESL · Auto Mechanic",
+      "en": "Daily ESL · Auto Mechanic"
+    },
+    "voice": {
+      "url": "https://thomasclassroom.com/listening/a2/a-call-from-the-car-repair-shop/",
+      "zh": "Thomas’s Classroom · 50 秒留言",
+      "en": "Thomas’s Classroom · Voicemail"
+    },
+    "randall": {
+      "url": "https://www.esl-lab.com/difficult/car-repairs/",
+      "zh": "Randall’s ESL Lab · Car Repairs",
+      "en": "Randall’s ESL Lab · Car Repairs"
+    },
+    "script": {
+      "url": "https://www.esl-lab.com/difficult/car-repairs-script/",
+      "zh": "对话原文",
+      "en": "Dialogue script"
+    },
+    "adamYT": {
+      "url": "https://www.youtube.com/watch?v=GnH3VisXHz8",
+      "zh": "engVid · 保养词汇",
+      "en": "engVid · Car care"
+    },
+    "engvid": {
+      "url": "https://www.engvid.com/real-english-vocabulary-taking-care-of-your-car/",
+      "zh": "保养词汇测验",
+      "en": "Vocabulary quiz"
+    },
+    "ericYT": {
+      "url": "https://www.youtube.com/watch?v=cynlwkhVa58",
+      "zh": "ETCG1 · 怎样跟技师说",
+      "en": "ETCG1 · How to Talk to a Mechanic"
+    },
+    "noiseYT": {
+      "url": "https://www.youtube.com/watch?v=ZrWfYh_9TZo",
+      "zh": "1A Auto · 异响模仿",
+      "en": "1A Auto · Noises"
+    },
+    "audiYT": {
+      "url": "https://www.youtube.com/watch?v=Wuvikwmjktg",
+      "zh": "Audi · 诊断流程",
+      "en": "Audi · Diagnosis"
+    },
+    "fluidYT": {
+      "url": "https://www.youtube.com/watch?v=-bsCTbCSiAE",
+      "zh": "Audi · 两种保养",
+      "en": "Audi · Minor vs. standard"
+    },
+    "mkYT": {
+      "url": "https://www.youtube.com/watch?v=zoSbJVeqdnQ&t=947s",
+      "zh": "ShopDAP · 15:47 起",
+      "en": "ShopDAP · From 15:47"
+    },
+    "roleYT": {
+      "url": "https://www.youtube.com/watch?v=t3cgw0Mbc2Y",
+      "zh": "THA 159 · 角色演练",
+      "en": "THA 159 · Role-play"
+    },
+    "role": {
+      "url": "https://remarkableresults.biz/town-hall-academy/a159/",
+      "zh": "三段提纲",
+      "en": "Scenario outline"
+    },
+    "thai": {
+      "url": "https://remarkableresults.biz/remarkable-results-radio-podcast/a366/",
+      "zh": "THA 366 · 顾客问答",
+      "en": "THA 366 · Advisor calls"
+    },
+    "pod": {
+      "url": "https://share.transistor.fm/s/ff011c43",
+      "zh": "The Jaded Mechanic · 工时",
+      "en": "The Jaded Mechanic · Labor"
+    },
+    "hillside": {
+      "url": "https://www.hillsideautorepair.com/digital-vehicle-inspections.html",
+      "zh": "Hillside · 验车样单",
+      "en": "Hillside · Sample inspection"
+    },
+    "bct": {
+      "url": "https://pressbooks.bccampus.ca/tradeliteracy/chapter/mini-lesson-document-use-in-automotive-trades/",
+      "zh": "BCcampus · 轮胎工单",
+      "en": "BCcampus · Work order"
+    },
+    "brake": {
+      "url": "https://www.howacarworks.com/basics/how-the-braking-system-works",
+      "zh": "How a Car Works · 制动图",
+      "en": "How a Car Works · Brakes"
+    },
+    "aaa": {
+      "url": "https://www.aaa.com/AAA/common/AAR/files/AAA-Guide-to-Auto-Repair-2016.pdf#page=6",
+      "zh": "AAA · PDF 第 6 页",
+      "en": "AAA · PDF page 6"
+    },
+    "ftc": {
+      "url": "https://consumer.ftc.gov/articles/0211-auto-repair-basics",
+      "zh": "FTC · 维修单据",
+      "en": "FTC · Repair paperwork"
+    },
+    "dap": {
+      "url": "https://www.shopdap.com/blogs/articles/service-schedule-for-c8-audi-rs7-2020-present",
+      "zh": "ShopDAP · C8 RS 7 保养",
+      "en": "ShopDAP · C8 RS 7 service"
+    },
+    "audi": {
+      "url": "https://maintenance.audiusa.com/",
+      "zh": "Audi USA · 保养查询",
+      "en": "Audi USA · Maintenance"
+    },
+    "fcp": {
+      "url": "https://help.fcpeuro.com/hc/en-us/articles/25365726451725-How-do-I-identify-the-correct-front-control-arms-for-my-Audi",
+      "zh": "FCP Euro · 控制臂",
+      "en": "FCP Euro · Control arms"
+    },
+    "mechanics": {
+      "url": "https://www.expresspublishing.co.uk/en/mechanics",
+      "zh": "选读 · Career Paths: Mechanics",
+      "en": "Optional · Career Paths: Mechanics"
+    },
+    "dk": {
+      "url": "https://dk.com/en-us/products/9780744076561-auto-repair-maintenance-for-beginners",
+      "zh": "选读 · DK 初学者图解",
+      "en": "Optional · DK illustrated guide"
+    },
+    "wiley": {
+      "url": "https://catalogimages.wiley.com/images/db/pdf/9781394408207.toc.pdf",
+      "zh": "选读 · For Dummies 目录",
+      "en": "Optional · For Dummies contents"
+    },
+    "dallas": {
+      "url": "https://www.dallaslibrary.org/research/online-learning",
+      "zh": "选查 · Dallas 图书馆",
+      "en": "Optional · Dallas library"
+    },
+    "guide": {
+      "url": "/notes/auto-repair-english/#estimate",
+      "zh": "讲义 · 报价回电",
+      "en": "Guide · Estimates"
+    },
+    "calls": {
+      "url": "/notes/auto-repair-english/#calls",
+      "zh": "讲义 · 十组电话",
+      "en": "Guide · Ten calls"
+    },
+    "drive": {
+      "url": "/notes/garage/#service/drive",
+      "zh": "后桥与变速箱",
+      "en": "Driveline guide (中文)"
+    },
+    "cards": {
+      "url": "/notes/auto-parts/",
+      "zh": "图鉴 · 看图自测",
+      "en": "Photo guide · Quiz"
+    },
+    "1": {
+      "url": "/notes/garage/#videos/01",
+      "zh": "修车 01 · 机舱",
+      "en": "Lesson 01 · Under the hood"
+    },
+    "2": {
+      "url": "/notes/garage/#videos/02",
+      "zh": "修车 02 · 四冲程",
+      "en": "Lesson 02 · Four strokes"
+    },
+    "3": {
+      "url": "/notes/garage/#videos/03",
+      "zh": "修车 03 · RS 仪表",
+      "en": "Lesson 03 · RS display"
+    },
+    "4": {
+      "url": "/notes/garage/#videos/04",
+      "zh": "修车 04 · 仪表布局",
+      "en": "Lesson 04 · Cluster"
+    },
+    "5": {
+      "url": "/notes/garage/#videos/05",
+      "zh": "修车 05 · 胎纹",
+      "en": "Lesson 05 · Tire tread"
+    },
+    "6": {
+      "url": "/notes/garage/#videos/06",
+      "zh": "修车 06 · 胎压传感器",
+      "en": "Lesson 06 · TPMS"
+    },
+    "7": {
+      "url": "/notes/garage/#videos/07",
+      "zh": "修车 07 · 空调滤芯",
+      "en": "Lesson 07 · Cabin filter"
+    },
+    "8": {
+      "url": "/notes/garage/#videos/08",
+      "zh": "修车 08 · 电子油尺",
+      "en": "Lesson 08 · Oil level"
+    },
+    "9": {
+      "url": "/notes/garage/#videos/09",
+      "zh": "修车 09 · 扫描",
+      "en": "Lesson 09 · Scan"
+    },
+    "10": {
+      "url": "/notes/garage/#videos/10",
+      "zh": "修车 10 · 刹车",
+      "en": "Lesson 10 · Brakes"
+    },
+    "11": {
+      "url": "/notes/garage/#videos/11",
+      "zh": "修车 11 · 扭矩扳手",
+      "en": "Lesson 11 · Torque wrench"
+    },
+    "12": {
+      "url": "/notes/garage/#videos/12",
+      "zh": "修车 12 · 举升观摩",
+      "en": "Lesson 12 · Lift demo"
+    },
+    "13": {
+      "url": "/notes/garage/#videos/13",
+      "zh": "修车 13 · 机滤",
+      "en": "Lesson 13 · Oil filter"
+    },
+    "14": {
+      "url": "/notes/garage/#videos/14",
+      "zh": "修车 14 · 抽油观察",
+      "en": "Lesson 14 · Oil extraction"
+    },
+    "15": {
+      "url": "/notes/garage/#videos/15",
+      "zh": "修车 15 · 悬架",
+      "en": "Lesson 15 · Suspension"
+    },
+    "16": {
+      "url": "/notes/garage/#videos/16",
+      "zh": "修车 16 · DRC 个案",
+      "en": "Lesson 16 · DRC case"
+    },
+    "17": {
+      "url": "/notes/garage/#videos/17",
+      "zh": "修车 17 · 传动轴",
+      "en": "Lesson 17 · Driveshaft"
+    },
+    "18": {
+      "url": "/notes/garage/#videos/18",
+      "zh": "修车 18 · 48 V 个案",
+      "en": "Lesson 18 · 48 V case"
+    }
+  },
+  "days": [
+    {
+      "title": {
+        "zh": "报车型，约时间",
+        "en": "Book a visit"
+      },
+      "parts": [
+        "side-mirror",
+        "wiper-blade",
+        "headlight"
+      ],
+      "review": false,
+      "refs": [
+        "rachelYT",
+        "rachel"
+      ],
+      "read": {
+        "zh": "看 Rachel 的视频前 4 分钟，再在讲义搜 mirror。对着停好的车或下方照片指出外后视镜、雨刷和前灯，手指向左边说 driver’s side。",
+        "en": "Watch the first four minutes, then find “mirror” in the notes. On the photos or a parked car, point to a side mirror, a wiper and a headlight. Say “driver’s side” for the left on a U.S. car."
+      },
+      "calls": [
+        1
+      ],
+      "listen": {
+        "zh": "每张卡先听名称，再点例句跟读两次。盲听顾问，辨认 driving 和 mileage。听车主示范后写下年款和里程。",
+        "en": "Play each name, then repeat each example twice. Catch “driving” and “mileage” in the question. Write the year and mileage after hearing the reply."
+      },
+      "speak": {
+        "zh": "以一辆 2021 RS 7 为例，里程改为 67,500。用 20 秒报车、说雨刷刮不干净、约最早的时间。",
+        "en": "Imagine a 2021 RS 7 with 67,500 miles. In 20 seconds, give the details, describe streaky wipers and ask for the earliest visit."
+      },
+      "model": "I have a 2021 Audi RS 7 with about sixty-seven thousand five hundred miles. The wipers leave streaks. When could I bring it in?"
+    },
+    {
+      "title": {
+        "zh": "区分尾灯和刹车灯",
+        "en": "Describe a light problem"
+      },
+      "parts": [
+        "taillight",
+        "fuse",
+        "relay"
+      ],
+      "review": false,
+      "refs": [
+        "eslnote",
+        "4"
+      ],
+      "read": {
+        "zh": "读预约对话开头到 inspection fee，再看第 04 课仪表。区分仪表上的 warning light 和车外的 taillight。",
+        "en": "Read the dialogue through “inspection fee” and watch lesson 04. Distinguish a warning light on the dash from a taillight outside."
+      },
+      "calls": [
+        1
+      ],
+      "listen": {
+        "zh": "先回忆上一课的「前灯」怎么说。每句跟读一遍，重读 left 和 still works。听 01，听到里程问题立刻作答。",
+        "en": "Recall the English word for 前灯. Echo each line once, stressing “left” and “still works.” Answer call 01 as soon as you hear the mileage question."
+      },
+      "speak": {
+        "zh": "遮住 Jason 的回答，改说左尾灯不亮但刹车灯正常。再问检查费能否抵扣。说清两种灯就过关。",
+        "en": "Cover Jason’s lines. Explain that the left taillight is out but the brake light works. Ask whether the fee goes toward repairs. Name both lights."
+      },
+      "model": "The left taillight is out, but the brake light still works. If you fix it here, does the inspection fee go toward the repair?"
+    },
+    {
+      "title": {
+        "zh": "指出轮胎磨在哪里",
+        "en": "Locate tire wear"
+      },
+      "parts": [
+        "tire",
+        "wheel",
+        "valve-stem"
+      ],
+      "review": false,
+      "refs": [
+        "5",
+        "6",
+        "bct"
+      ],
+      "read": {
+        "zh": "看第 05 课和第 06 课 00:45 以后。打开工单 Document 1，找到 7/32″，读 seven thirty-seconds of an inch。",
+        "en": "Watch lesson 05 and lesson 06 from 00:45. Find 7/32″ in Document 1 and say “seven thirty-seconds of an inch.”"
+      },
+      "calls": [
+        9
+      ],
+      "listen": {
+        "zh": "点读三句，给 inner、center、outer 配手势。听 09 两遍，第一遍记哪两个轮胎，第二遍记店里建议的项目。",
+        "en": "Gesture for inner, center and outer while repeating the three lines. Play 09 twice. Identify which tires, then the proposed service."
+      },
+      "speak": {
+        "zh": "询问每条轮胎三个位置的胎纹深度，单独要定位报价。最后说明看过数据再决定。",
+        "en": "Ask for three readings per tire and a separate alignment quote. Say you will review them first."
+      },
+      "model": "Could you send the inner, center and outer tread depths for each tire and quote the alignment separately? I’ll review those first."
+    },
+    {
+      "title": {
+        "zh": "分清三种滤芯",
+        "en": "Tell three filters apart"
+      },
+      "parts": [
+        "oil-filter",
+        "engine-air-filter",
+        "cabin-air-filter"
+      ],
+      "review": false,
+      "refs": [
+        "7",
+        "13",
+        "8"
+      ],
+      "read": {
+        "zh": "看 07 的空调滤芯、13 的机滤和 08 的油位显示。把三个 filter 分别连到车内空气、发动机进气、机油。",
+        "en": "Watch lessons 07, 13 and 08. Match the three filters to cabin air, engine intake and oil. Spot the oil level display."
+      },
+      "calls": [
+        2
+      ],
+      "listen": {
+        "zh": "点读卡片，每句先慢后快。只听 02 的顾问，抓住 records 和 last done，再听车主怎样说找不到发票。",
+        "en": "Repeat each card slowly and then at normal speed. Listen for “records” and “last done” in 02. How does the owner explain a missing invoice?"
+      },
+      "speak": {
+        "zh": "假设店里只说 air filter，追问哪一种。再问换油是否含机滤和密封圈。",
+        "en": "The shop says “air filter.” Ask which one, then check whether an oil change includes a filter and seal."
+      },
+      "model": "Do you mean the engine air filter or the cabin air filter? Does the oil change include the oil filter and a new O-ring?"
+    },
+    {
+      "title": {
+        "zh": "核对保养记录",
+        "en": "Check service history"
+      },
+      "parts": [
+        "spark-plug",
+        "ignition-coil",
+        "serpentine-belt"
+      ],
+      "review": false,
+      "refs": [
+        "fluidYT",
+        "dap",
+        "audi"
+      ],
+      "read": {
+        "zh": "看 03:10 的保养短片。对照 ShopDAP 和 Audi USA 找 spark plugs。把查到的建议与已有发票分两栏，缺记录就标待确认。",
+        "en": "Watch the 3:10 service video. Find spark plugs in ShopDAP and compare with Audi USA. Separate recommendations from receipts. Mark missing history as unknown."
+      },
+      "calls": [
+        2
+      ],
+      "listen": {
+        "zh": "跟读三句。听 02，试着不看文本复述 spark plugs、invoice 和 separately。把上一课的三种滤芯说一遍。",
+        "en": "Echo all three questions. Repeat “spark plugs,” “invoice” and “separately” from call 02 without the text. Recall the three filters."
+      },
+      "speak": {
+        "zh": "说不确定上次何时换火花塞，请店里查记录。问报价是否包含全部火花塞和工时。",
+        "en": "Say you’re unsure when the plugs were changed. Ask the shop to check the history and confirm all plugs and labor."
+      },
+      "model": "I’m not sure when the plugs were last changed. Could you check the records? Is that for all the plugs, including labor?"
+    },
+    {
+      "title": {
+        "zh": "复习 · 只听关键词",
+        "en": "Review · Key words"
+      },
+      "parts": [
+        "side-mirror",
+        "wiper-blade",
+        "headlight",
+        "taillight",
+        "fuse",
+        "relay",
+        "tire",
+        "wheel",
+        "valve-stem",
+        "oil-filter",
+        "engine-air-filter",
+        "cabin-air-filter",
+        "spark-plug",
+        "ignition-coil",
+        "serpentine-belt"
+      ],
+      "review": true,
+      "refs": [
+        "eslnote",
+        "mechanics"
+      ],
+      "read": {
+        "zh": "重读预约对话后半段，圈出可约时间和接送安排。有教材可加读一个保养单元。用本周卡片自测 15 个名称，错词再点读。",
+        "en": "Read the second half of the booking dialogue. Mark appointment times and rides. Optionally use a maintenance unit from Mechanics. Name all 15 pictures and replay your misses."
+      },
+      "calls": [
+        1,
+        2
+      ],
+      "listen": {
+        "zh": "遮住答案，各听一次。把顾问要的信息分成车型、里程、记录三栏。再听两段车主示范，补漏掉的词。",
+        "en": "Keep answers closed. Listen once per question. Make columns for vehicle, mileage and history. Use the two replies to fill gaps."
+      },
+      "speak": {
+        "zh": "连续回答两题，再问有没有接送。目标是 15 个图认出 12 个，能脱稿接住两次提问。",
+        "en": "Answer both calls and ask about a ride. Aim for 12 of 15 photos and two replies without a script."
+      },
+      "model": "It’s a 2021 RS 7 with about 64,000 miles. I don’t have the service invoice. Could you check your records? Do you offer a shuttle?"
+    },
+    {
+      "title": {
+        "zh": "周测 · 预约到取车",
+        "en": "Check · Booking to pickup"
+      },
+      "parts": [
+        "wiper-blade",
+        "spark-plug",
+        "valve-stem"
+      ],
+      "review": true,
+      "refs": [
+        "calls"
+      ],
+      "read": {
+        "zh": "只看第 01、02、10 题的场景。写三个英文提示词，合上讲义。按预约、补记录、取车排列。",
+        "en": "Read only the setup for 01, 02 and 10. Write one cue per scene, close the guide and order the cues from booking to pickup."
+      },
+      "calls": [
+        1,
+        2,
+        10
+      ],
+      "listen": {
+        "zh": "每段先听顾问再口答，最后才开示范。10 里 shooting for four 是预计时间，听清还要做哪件事。",
+        "en": "Answer each advisor before opening the model. In 10, four is a target. Listen for the remaining task."
+      },
+      "speak": {
+        "zh": "模拟三通电话，合计 45 秒。给出车型和里程、说明记录缺口、要求完工短信和发票。三项都说到再打卡。",
+        "en": "Make three short calls totaling 45 seconds. Include the vehicle and mileage, the gap in the records, and a text plus invoice at pickup."
+      },
+      "model": "It’s a 2021 Audi RS 7 with 64,000 miles. Could you check when the plugs were last done? Please text me after the road test when it’s ready and send me the invoice."
+    },
+    {
+      "title": {
+        "zh": "听清刹车片厚度",
+        "en": "Catch brake measurements"
+      },
+      "parts": [
+        "brake-pad",
+        "brake-rotor",
+        "brake-caliper"
+      ],
+      "review": false,
+      "refs": [
+        "10",
+        "brake"
+      ],
+      "read": {
+        "zh": "看 10 的盘、片、卡钳，再对照制动图找 disc。指着三个位置说英文，补一句美国店里常用的 rotor。",
+        "en": "Watch 10. Match the three photos to the brake diagram. Find “disc” and give the common U.S. term “rotor.”"
+      },
+      "calls": [
+        7
+      ],
+      "listen": {
+        "zh": "慢读每条例句。只听 07 一次，分别写前、后读数和单位。重听时确认 down to 后面的数字。",
+        "en": "Echo all three examples slowly. Play 07 once and write the front and rear readings with units. Check the number after “down to.”"
+      },
+      "speak": {
+        "zh": "复述前 3 毫米、后 6 毫米。追问 3 是不是最小值，内外片各剩多少。前后和单位都要准确。",
+        "en": "Repeat 3 mm front and 6 mm rear. Ask if 3 is the minimum and request both pad readings. Get axle and units right."
+      },
+      "model": "So that’s three millimeters in front and six in back. Is three the lowest? Could I see the inner and outer measurements?"
+    },
+    {
+      "title": {
+        "zh": "刹车报价包含什么",
+        "en": "Clarify a brake quote"
+      },
+      "parts": [
+        "brake-hose",
+        "master-cylinder",
+        "brake-booster"
+      ],
+      "review": false,
+      "refs": [
+        "voice",
+        "guide"
+      ],
+      "read": {
+        "zh": "先盲听 Thomas 的 50 秒留言，记三笔钱和两个时间。对照原文后看讲义里怎样暂缓开工。",
+        "en": "Listen to the 50-second message without text. Note three amounts and two times, check the transcript and find how to put a job on hold."
+      },
+      "calls": [
+        8
+      ],
+      "listen": {
+        "zh": "点读今天三句，留意 test。再听 08 的报价，写下范围和税。两份报价是不同练习，别混在一起。",
+        "en": "Echo the three lines, listening for “test.” Write the scope and tax treatment from 08 on a separate line from the voicemail."
+      },
+      "speak": {
+        "zh": "第一通回电确认 240 美元和具体换件。另起一通复述 1,850 美元另加税，问是否含两侧工时，先不授权。",
+        "en": "Confirm the 240-dollar voicemail and ask which parts. Start a new call for 1,850 plus tax. Check labor for both sides and hold off."
+      },
+      "model": "Which parts are included in the two forty? / On the other estimate, is that eighteen fifty plus tax for both sides, including labor? Please hold off."
+    },
+    {
+      "title": {
+        "zh": "方向盘还是座椅在抖",
+        "en": "Pinpoint a vibration"
+      },
+      "parts": [
+        "wheel-bolt",
+        "wheel-bearing",
+        "tie-rod-end"
+      ],
+      "review": false,
+      "refs": [
+        "11",
+        "12",
+        "aaa"
+      ],
+      "read": {
+        "zh": "读 AAA 第 6 页的感觉和出现条件。看 11 的 00:38–03:11 和 12 的 00:35–01:15，只观察工具和支撑位置。",
+        "en": "Read the symptom prompts on AAA page 6. Watch 00:38–03:11 in 11 and 00:35–01:15 in 12. Observe the tools and supports on screen only."
+      },
+      "calls": [
+        4
+      ],
+      "listen": {
+        "zh": "复述前一周的 tire 和 wheel。点读三张卡后听 04，分辨 through the steering wheel 和 through the seat。",
+        "en": "Recall tire and wheel. Repeat the cards, then contrast “through the steering wheel” with “through the seat” in 04."
+      },
+      "speak": {
+        "zh": "把场景改为 55 英里时座椅抖，松开刹车仍抖。补问报价是轴承还是轮毂总成。",
+        "en": "Change the case to a seat vibration at 55 mph, still there off the brakes. Ask if the quote covers the bearing or hub."
+      },
+      "model": "I feel it in the seat at around fifty-five miles an hour, even off the brakes. Is that quote for the bearing or the whole hub?"
+    },
+    {
+      "title": {
+        "zh": "说清一次闷响",
+        "en": "Describe a single clunk"
+      },
+      "parts": [
+        "control-arm",
+        "bushing",
+        "ball-joint"
+      ],
+      "review": false,
+      "refs": [
+        "ericYT",
+        "fcp"
+      ],
+      "read": {
+        "zh": "看 ETCG1 前 5 分钟，列三个描述症状要点。再读 FCP 的件号段落，找 production date。",
+        "en": "Watch the first five minutes of ETCG1 and list three details for a symptom report. Find “production date” in FCP’s fitment example."
+      },
+      "calls": [
+        3
+      ],
+      "listen": {
+        "zh": "点读三句，特意重复 play 和 separately。先听顾问，用手指敲一下或多下表示听到的两种声音，再听车主选了哪种。",
+        "en": "Echo the three lines, stressing “play” and “separately.” Tap once or several times to contrast the two sounds in 03. Check which one the owner reports."
+      },
+      "speak": {
+        "zh": "20 秒内说出右前方、低速过坎、单次闷响。问对方能否指给你看哪根控制臂松旷。",
+        "en": "In 20 seconds include right front, low speed, a bump and one clunk. Ask to see which control arm has play."
+      },
+      "model": "There’s one dull clunk at the right front when I go over a bump slowly. Can you show me which arm has play?"
+    },
+    {
+      "title": {
+        "zh": "让技师复现异响",
+        "en": "Make a noise reproducible"
+      },
+      "parts": [
+        "shock-absorber",
+        "coil-spring",
+        "sway-bar-link"
+      ],
+      "review": false,
+      "refs": [
+        "noiseYT",
+        "mkYT"
+      ],
+      "read": {
+        "zh": "听 1A Auto 前 3 分钟的拟声，再从 15:47 看二手车检查约 4 分钟。记一个声音和一个可指认的悬挂部位。",
+        "en": "Sample the first three minutes of 1A Auto, then four minutes of the VW inspection from 15:47. Note a sound and a suspension location."
+      },
+      "calls": [
+        3
+      ],
+      "listen": {
+        "zh": "听三条例句，区分单件和总成。再听 03，把 one solid clunk 改成 a constant rattle，自己念两遍。",
+        "en": "Repeat the three examples. Distinguish a part from an assembly. In 03 replace “one solid clunk” with “a constant rattle” twice."
+      },
+      "speak": {
+        "zh": "改说左前方连续响，提出一起路试。只说如何复现，别预先断定要换减震器。",
+        "en": "Describe a repeating noise at the left front and request a ride-along. Give reproduction details and leave the cause open."
+      },
+      "model": "It rattles at the left front on rough roads. Could we go for a short ride together so I can point it out?"
+    },
+    {
+      "title": {
+        "zh": "复习 · 从声音到读数",
+        "en": "Review · Sound to evidence"
+      },
+      "parts": [
+        "brake-pad",
+        "brake-rotor",
+        "brake-caliper",
+        "brake-hose",
+        "master-cylinder",
+        "brake-booster",
+        "wheel-bolt",
+        "wheel-bearing",
+        "tie-rod-end",
+        "control-arm",
+        "bushing",
+        "ball-joint",
+        "shock-absorber",
+        "coil-spring",
+        "sway-bar-link"
+      ],
+      "review": true,
+      "refs": [
+        "aaa",
+        "wiley"
+      ],
+      "read": {
+        "zh": "读 AAA 第 6 页，用位置、速度、触发条件写 3 个提示词。有第 3 版 For Dummies 可选读第 21 章。自测本周 15 张图。",
+        "en": "Use AAA page 6 to jot down location, speed and trigger. Optionally read chapter 21 of For Dummies, third edition. Quiz yourself on the 15 photos."
+      },
+      "calls": [
+        3,
+        4,
+        7
+      ],
+      "listen": {
+        "zh": "依次盲听，写下每题的二选一或前后对比。回放不确定的卡片例句，重点听 inner、outer 和 lowest。",
+        "en": "Listen without text. Note the contrast in each question, then replay the harder card examples for “inner,” “outer” and “lowest.”"
+      },
+      "speak": {
+        "zh": "分别答三题，一题一句。过坎的响声、高速抖动和刹车厚度各问一个细节，至少答对两题再补练。",
+        "en": "Reply to all three. Ask one follow-up about the bump, the vibration and the pad readings. Aim for two correct on the first try, then retry the rest."
+      },
+      "model": "It clunks once. Can I show you where? / I feel it through the wheel. Could we road-test it? / Is three the lowest pad reading?"
+    },
+    {
+      "title": {
+        "zh": "周测 · 听完再决定",
+        "en": "Check · Hear the whole offer"
+      },
+      "parts": [
+        "brake-rotor",
+        "brake-caliper",
+        "tie-rod-end"
+      ],
+      "review": true,
+      "refs": [
+        "voice",
+        "bct"
+      ],
+      "read": {
+        "zh": "不看原文重听留言，写明最晚回电和预计取车时间。再打开轮胎工单，用英语读胎纹分数。",
+        "en": "Replay the voicemail blind. Separate the callback deadline from pickup. Read the tread fraction in the tire work order aloud."
+      },
+      "calls": [
+        7,
+        8,
+        9
+      ],
+      "listen": {
+        "zh": "三题连续听，每题只放顾问。把读数、报价、另提的定位项目写成三行。自己答完才听示范。",
+        "en": "Play only the advisors. Write the readings, quote and alignment offer on separate lines. Wait until you have answered to check the replies."
+      },
+      "speak": {
+        "zh": "用 45 秒总结并要求分项报价。核对前后厚度、税前价格、定位另报和暂缓开工四点，漏一项就重说一遍。",
+        "en": "Give a 45-second recap. Include both thicknesses, the pretax quote, a separate alignment price and a hold. Repeat if you miss a point."
+      },
+      "model": "Three millimeters in front and six in back, right? I heard eighteen fifty before tax for front pads and rotors. Please quote the alignment separately and wait for my approval."
+    },
+    {
+      "title": {
+        "zh": "分清历史和当前警报",
+        "en": "Separate history from warnings"
+      },
+      "parts": [
+        "battery",
+        "alternator",
+        "starter-motor"
+      ],
+      "review": false,
+      "refs": [
+        "1",
+        "18",
+        "daily"
+      ],
+      "read": {
+        "zh": "看 01 的 02:00–05:07，选看 18 从 01:26 起 1 分钟的 A6 个案。听 Daily ESL，写下 new 和 rebuilt 两个选择。",
+        "en": "Watch 02:00–05:07 of 01. Optionally sample one minute of the A6 case in 18 from 01:26. Listen to Daily ESL for the new and rebuilt options."
+      },
+      "calls": [
+        5
+      ],
+      "listen": {
+        "zh": "点读卡片，对比 12 V 和 48 V。听顾问两遍，第一次圈 history，第二次抓 right now。再跟读车主的澄清句。",
+        "en": "Contrast 12 and 48 volts in the cards. Listen to the advisor for “history,” then “right now.” Repeat the owner’s clarification."
+      },
+      "speak": {
+        "zh": "说清现在没亮灯，问历史记录里的 alternator 指什么，索取件号或发票。不要把 A6 个案套到自己的车。",
+        "en": "Say there’s no current light, clarify “alternator” in the record and ask for a part number or invoice. Keep the A6 case separate."
+      },
+      "model": "There’s no light on right now. Did that entry refer to the 48-volt starter generator? Could you send the invoice or part number?"
+    },
+    {
+      "title": {
+        "zh": "追问冷却液漏点",
+        "en": "Ask where coolant is leaking"
+      },
+      "parts": [
+        "water-pump",
+        "thermostat",
+        "radiator"
+      ],
+      "review": false,
+      "refs": [
+        "adamYT",
+        "engvid"
+      ],
+      "read": {
+        "zh": "看 Adam 前 5 分钟，做配套测验的油液题。把 top off、replace 和 leak test 写成三个不同动作。",
+        "en": "Watch the first five minutes of Adam’s lesson. Try the fluid questions in the quiz. Distinguish topping off, replacement and a leak test."
+      },
+      "calls": [
+        6
+      ],
+      "listen": {
+        "zh": "慢读 pump、housing、connection 所在的句子。听 06，先只记时间和费用，再听顾问最后一句到底要你决定什么。",
+        "en": "Repeat the lines containing pump, housing and connection. In 06 note time and cost, then listen for the decision the advisor wants."
+      },
+      "speak": {
+        "zh": "假设冷却液液面下降。问是水泵、壳体还是管接头有证据，要求先说明检测范围再报价。",
+        "en": "Suppose the coolant level is dropping. Ask where there is evidence of a leak and what testing the price covers."
+      },
+      "model": "The coolant level keeps dropping. Have you traced it to the pump, the housing or a hose connection? What does the diagnostic fee cover?"
+    },
+    {
+      "title": {
+        "zh": "描述空调何时变热",
+        "en": "Describe intermittent A/C"
+      },
+      "parts": [
+        "coolant-reservoir",
+        "cooling-fan",
+        "ac-compressor"
+      ],
+      "review": false,
+      "refs": [
+        "3",
+        "audiYT"
+      ],
+      "read": {
+        "zh": "看 03 的 03:30–06:48，记一个仪表信息。再看 Audi 诊断流程前 3 分钟，分清现象、检测和维修。",
+        "en": "Watch 03 at 03:30–06:48 and note one display reading. Watch the first three minutes of Audi’s diagnostic overview. Separate symptom, test and repair."
+      },
+      "calls": [
+        6
+      ],
+      "listen": {
+        "zh": "点读三句，重读 high-side 和 low-side。听 06 原速版，用完整数字复述 two twenty，说清只授权哪一步。",
+        "en": "Echo the three questions, stressing “high-side” and “low-side.” Play 06 at full speed. Expand “two twenty” and name the one step authorized."
+      },
+      "speak": {
+        "zh": "描述停车怠速不凉、开起来变凉。只同意本题 220 美元以内的检查，后续维修先来电。",
+        "en": "Describe warm air at idle and cooler air in motion. Cap the exercise at 220 dollars for testing and request a call before repairs."
+      },
+      "model": "The A/C blows warm at idle but cools down when I’m moving. Go ahead with testing up to two hundred twenty dollars. Call before any repairs."
+    },
+    {
+      "title": {
+        "zh": "从油迹问到证据",
+        "en": "Trace a reported seep"
+      },
+      "parts": [
+        "valve-cover",
+        "oil-pan",
+        "timing-chain"
+      ],
+      "review": false,
+      "refs": [
+        "hillside",
+        "14"
+      ],
+      "read": {
+        "zh": "读 Hillside 样单 Fluid Leaks 的观察与建议，再看 14 的 08:37–10:22。区分看到油的位置和已确认的漏点。",
+        "en": "Compare the finding and recommendation under Fluid Leaks in Hillside’s sample. Watch 14 at 08:37–10:22. Separate visible oil from a verified source."
+      },
+      "calls": [
+        6
+      ],
+      "listen": {
+        "zh": "点读三句，留意 gasket、whole cover 和 included。听 06 的车主如何用 only 限定范围，再换成 leak diagnosis。",
+        "en": "Listen for gasket, whole cover and included. Echo the owner’s use of “only” in 06, then narrow it to leak diagnosis."
+      },
+      "speak": {
+        "zh": "假设报告只拍到气门室盖附近的油迹。追问是否确认来源、能否只修密封垫，并要求保留照片。",
+        "en": "The report shows oil near the valve cover. Ask if the source is confirmed, whether the gasket alone is an option and for a photo."
+      },
+      "model": "Have you confirmed where the oil is coming from? Could you send a photo? If it’s the gasket, can you quote that separately?"
+    },
+    {
+      "title": {
+        "zh": "分清轴、油封和缸列",
+        "en": "Ask about engine internals"
+      },
+      "parts": [
+        "piston",
+        "crankshaft",
+        "camshaft"
+      ],
+      "review": false,
+      "refs": [
+        "2",
+        "dk"
+      ],
+      "read": {
+        "zh": "看 02 的 00:14–02:35，暂停指认活塞和曲轴，再对照第三张卡找凸轮轴。可选读 DK 图解的点火部分。",
+        "en": "Watch 02 at 00:14–02:35. Point out the piston and crankshaft. Compare them with the camshaft card. Optionally read about ignition in the DK guide."
+      },
+      "calls": [
+        5
+      ],
+      "listen": {
+        "zh": "读三句，把 itself、seal 和 bank 读重。复听 05，借用 do you mean 追问历史记录里缩写的含义。",
+        "en": "Stress “itself,” “seal” and “bank” on the cards. Replay 05 and borrow “do you mean” to clarify a short entry in a record."
+      },
+      "speak": {
+        "zh": "自己扮演车主。先确认说的是曲轴本体还是油封，再为另一张活塞检查单索取影像。两次都问具体证据。",
+        "en": "Clarify whether a note means the crankshaft or its seal, then request images for a separate piston inspection. Ask for evidence both times."
+      },
+      "model": "Do you mean the crankshaft itself or the seal? Could you show me the leak? / Could I see the borescope images of that piston?"
+    },
+    {
+      "title": {
+        "zh": "复习 · 读懂检测结果",
+        "en": "Review · Read test results"
+      },
+      "parts": [
+        "battery",
+        "alternator",
+        "starter-motor",
+        "water-pump",
+        "thermostat",
+        "radiator",
+        "coolant-reservoir",
+        "cooling-fan",
+        "ac-compressor",
+        "valve-cover",
+        "oil-pan",
+        "timing-chain",
+        "piston",
+        "crankshaft",
+        "camshaft"
+      ],
+      "review": true,
+      "refs": [
+        "9",
+        "hillside",
+        "dallas"
+      ],
+      "read": {
+        "zh": "从 02:22 看第 09 课扫描结果。对照 Hillside 的 Brake Fluid，分出读数和建议。有借书证可选查 Chilton。看图说出本周 15 个名称。",
+        "en": "Watch lesson 09 from 02:22. Compare a reading and a recommendation in Hillside’s Brake Fluid section. Optionally look up Chilton. Name the 15 photos."
+      },
+      "calls": [
+        5,
+        6
+      ],
+      "listen": {
+        "zh": "先写下 05 的时间线和 06 的金额上限，再听车主。把本周答错的三条例句用 0.8 倍速各跟读两遍。",
+        "en": "Write the timeline in 05 and the limit in 06 before playing the replies. Shadow three missed lines twice at 0.8×."
+      },
+      "speak": {
+        "zh": "读出两句英文，一句说明目前状态，一句说明你只批准检测。追加一个索取结果的问题。",
+        "en": "Give the present status in one sentence and limit consent to testing in another. Add one request for the test results."
+      },
+      "model": "There’s no warning light today. I’m approving diagnosis only, up to two hundred twenty dollars. Can you send the scan report?"
+    },
+    {
+      "title": {
+        "zh": "周测 · 拒绝含糊加项",
+        "en": "Check · Clarify extra work"
+      },
+      "parts": [
+        "water-pump",
+        "ac-compressor",
+        "camshaft"
+      ],
+      "review": true,
+      "refs": [
+        "thai"
+      ],
+      "read": {
+        "zh": "听 THA 366 的 09:44–11:37 和 17:50–21:48。各记一个顾客问法，标出谁更关注技术细节。",
+        "en": "Play THA 366 at 09:44–11:37 and 17:50–21:48. Write down one question from each role-play. Who wants the technical detail?"
+      },
+      "calls": [
+        2,
+        5,
+        6
+      ],
+      "listen": {
+        "zh": "依次听 02、05、06。用三个标签记下缺记录、当前状态、授权范围。每段答完再核对录音。",
+        "en": "Play 02, 05 and 06. Label your notes “missing records,” “current status” and “consent.” Answer before checking each recording."
+      },
+      "speak": {
+        "zh": "把三次回答串成 60 秒回电。说清无发票、无当前警报、检查费上限、追加前来电四点，不看提示重试。",
+        "en": "Give a 60-second callback. Include a missing receipt, no current warning, a diagnostic cap and a call before extra work. Retry without prompts."
+      },
+      "model": "I don’t have that invoice. Could you check the history? No warning light is on now. I can approve up to two hundred twenty dollars for testing. Please call before doing anything else."
+    },
+    {
+      "title": {
+        "zh": "区分症状和猜测",
+        "en": "Distinguish symptoms from guesses"
+      },
+      "parts": [
+        "mass-airflow-sensor",
+        "throttle-body",
+        "intake-manifold"
+      ],
+      "review": false,
+      "refs": [
+        "randall",
+        "script"
+      ],
+      "read": {
+        "zh": "先完整听 02:18 的双人对话，再对照原文。把车主能观察到的现象和修理工猜测的原因各写一项。",
+        "en": "Play the 2:18 dialogue once, then check the script. List one observable symptom and one possible explanation offered by the mechanic."
+      },
+      "calls": [
+        6
+      ],
+      "listen": {
+        "zh": "点读三句，用 readings、cleaning 和 cracked 各提一个问题。原速听 06，在播放车主前先问已排除什么。",
+        "en": "Echo the cards. Turn readings, cleaning and cracked into follow-up questions. Play 06 at normal speed and ask what has been ruled out before the reply."
+      },
+      "speak": {
+        "zh": "用两句复述车况，追问进气泄漏是否排除、清洗或更换的依据。不能确认原因时用 could。",
+        "en": "Describe the symptoms briefly. Ask about intake leaks and the reason for cleaning or replacement. Use “could” for uncertainty."
+      },
+      "model": "It runs rough and sometimes stalls. Could it be an intake leak? What did the airflow readings show, and why are you recommending a replacement?"
+    },
+    {
+      "title": {
+        "zh": "听懂大件更换建议",
+        "en": "Question a major replacement"
+      },
+      "parts": [
+        "turbocharger",
+        "intercooler",
+        "fuel-injector"
+      ],
+      "review": false,
+      "refs": [
+        "role",
+        "roleYT"
+      ],
+      "read": {
+        "zh": "先看 THA 159 提纲的第三段，再从视频对应的故障灯来电场景听 4 分钟。记下顾问怎么提出收费检查。找不到片段可直接读提纲。",
+        "en": "Read scenario 3 of THA 159. Listen to four minutes of the check engine light role-play and note how testing is offered. The outline also works on its own."
+      },
+      "calls": [
+        6
+      ],
+      "listen": {
+        "zh": "先跟读三句，再只听 06 顾问。把 two twenty 说全，自己答两次，第一次要求解释，第二次限定预算。",
+        "en": "Echo each card, then listen only to the advisor in 06. Expand “two twenty.” Ask for clarification once and set a limit on the second pass."
+      },
+      "speak": {
+        "zh": "模拟店里建议换涡轮。追问有没有做增压泄漏测试、结果指向哪里。明确本次是否授权换件。",
+        "en": "A shop proposes a turbo. Ask whether it tested for a boost leak and where the result points. State whether replacement is authorized."
+      },
+      "model": "Did you check for a boost leak? Was it at the intercooler or a hose? I’m only approving diagnosis for now, not a new turbo."
+    },
+    {
+      "title": {
+        "zh": "把报价拆成工时与零件",
+        "en": "Separate labor and parts"
+      },
+      "parts": [
+        "oxygen-sensor",
+        "catalytic-converter",
+        "muffler"
+      ],
+      "review": false,
+      "refs": [
+        "pod",
+        "aaa"
+      ],
+      "read": {
+        "zh": "听访谈 32:25–33:29，再读 AAA 第 8–9 页。把工时表的 2.6 小时和估计的 3 小时换算成分钟，说明差额。",
+        "en": "Play 32:25–33:29 of the interview. Read AAA pages 8–9. Convert book time of 2.6 hours and an estimate of 3 hours into minutes and explain the gap."
+      },
+      "calls": [
+        8
+      ],
+      "listen": {
+        "zh": "点读三句，抓 upstream 和 downstream。听 08，复述税前报价。访谈和本题分别记账，练习复述数字。",
+        "en": "Listen for upstream and downstream. Repeat the pretax quote in 08. Keep the interview’s labor example separate from the brake estimate."
+      },
+      "speak": {
+        "zh": "假设收到排气系统报价，先问哪个传感器，再确认 24 分钟差额是否已计入工时。要求零件和工时分列。",
+        "en": "For an imaginary exhaust estimate ask which sensor and whether the extra 24 minutes are included. Ask for parts and labor separately."
+      },
+      "model": "Which bank and which sensor? Does the three-hour estimate include the extra time for those rusty bolts? Please list parts and labor separately."
+    },
+    {
+      "title": {
+        "zh": "区分单件和总成",
+        "en": "Part or assembly?"
+      },
+      "parts": [
+        "air-spring",
+        "cv-boot",
+        "cv-joint"
+      ],
+      "review": false,
+      "refs": [
+        "15",
+        "16",
+        "fcp"
+      ],
+      "read": {
+        "zh": "看 15 区分空悬和 DRC。仅在研究 DRC 时选看 16 开头 2 分钟。重读 FCP 的件号段，对照气囊、球笼防尘套和万向节照片。",
+        "en": "Use 15 to distinguish air suspension from DRC. Optionally watch the first two minutes of 16 for DRC only. Review part numbers in FCP and compare the three photos."
+      },
+      "calls": [
+        3,
+        9
+      ],
+      "listen": {
+        "zh": "盲听 03 的触发条件和 09 的建议。读今天三句，分别说出 fitting、boot 和 whole axle 代表的范围。",
+        "en": "Catch the trigger in 03 and the offer in 09. Echo the three cards. Explain fitting, boot and whole axle."
+      },
+      "speak": {
+        "zh": "分别处理两个场景。问空悬是气囊还是接头漏气，再问驱动轴是套破还是接头本身磨损，要求分开报价。",
+        "en": "Handle two separate cases. Ask whether an air spring or fitting leaks, then whether a boot is torn or the joint itself worn. Request separate prices."
+      },
+      "model": "Is it the air spring or the fitting that leaks? / Is the CV joint worn, or is the boot torn? Can I get separate estimates?"
+    },
+    {
+      "title": {
+        "zh": "确认传动系统服务范围",
+        "en": "Specify driveline work"
+      },
+      "parts": [
+        "automatic-transmission",
+        "differential",
+        "driveshaft"
+      ],
+      "review": false,
+      "refs": [
+        "17",
+        "drive"
+      ],
+      "read": {
+        "zh": "看 17 的 03:30 全片，指出纵向传动轴。读「后桥运动差速器」，对照下面的 differential 卡，准备问前桥还是后桥。",
+        "en": "Watch all 3:30 of lesson 17. Point to the lengthwise shaft. Match the rear differential in the garage guide to the card below. Prepare to ask which axle."
+      },
+      "calls": [
+        4,
+        10
+      ],
+      "listen": {
+        "zh": "听三句，记 filter、fluid 和 pan gasket。复听 04 和 10，先说清哪里抖，再确认路试之后如何通知。",
+        "en": "Listen for filter, fluid and pan gasket. In 04 and 10 identify where the vibration is felt and arrange notification after the road test."
+      },
+      "speak": {
+        "zh": "用 45 秒问报价含哪些耗材、哪一个差速器，再要求试车结束后发短信。不要把抖动直接诊断成传动轴问题。",
+        "en": "In 45 seconds ask which materials are included and which differential. Request a text after testing. Leave the cause of the vibration open."
+      },
+      "model": "Does the transmission service include the filter and pan gasket? Which differential is that for? Please text me once the road test is done."
+    },
+    {
+      "title": {
+        "zh": "复习 · 追加项先等确认",
+        "en": "Review · Hold extra work"
+      },
+      "parts": [
+        "mass-airflow-sensor",
+        "throttle-body",
+        "intake-manifold",
+        "turbocharger",
+        "intercooler",
+        "fuel-injector",
+        "oxygen-sensor",
+        "catalytic-converter",
+        "muffler",
+        "air-spring",
+        "cv-boot",
+        "cv-joint",
+        "automatic-transmission",
+        "differential",
+        "driveshaft"
+      ],
+      "review": true,
+      "refs": [
+        "ftc",
+        "role",
+        "roleYT"
+      ],
+      "read": {
+        "zh": "在 FTC 的维修指南找书面估价和完工单。读 THA 159 第二段换油加项，选听对话 3 分钟。自测最后 15 张图。",
+        "en": "Find the estimate and completed repair order in the FTC guide. Read the oil-change upsell in scenario 2 of THA 159 and sample three minutes. Quiz yourself on the last 15 photos."
+      },
+      "calls": [
+        6,
+        8,
+        10
+      ],
+      "listen": {
+        "zh": "每次只放一遍顾问，限 5 秒开口。写下费用上限、另加税和预计时间。错的句子切到慢速，再恢复原速。",
+        "en": "Play each advisor once and begin within five seconds. Write the cap, tax treatment and tentative time. Replay misses slowly, then at full speed."
+      },
+      "speak": {
+        "zh": "分三通电话回答。先限定检测费，随后暂缓换件并索要分项报价，最后确认路试后再取车。三步不混淆才过关。",
+        "en": "Make three responses. Cap testing, put the repair on hold pending an itemized estimate, then confirm pickup after the road test. Keep all three decisions distinct."
+      },
+      "model": "Testing only, up to two hundred twenty dollars. / Please hold off and text me the itemized estimate. / Could you text me when the road test is done and it’s ready?"
+    },
+    {
+      "title": {
+        "zh": "结课 · 完整模拟通话",
+        "en": "Final · Run a service call"
+      },
+      "parts": [
+        "headlight",
+        "tire",
+        "spark-plug",
+        "brake-pad",
+        "wheel-bearing",
+        "shock-absorber",
+        "alternator",
+        "thermostat",
+        "valve-cover",
+        "throttle-body",
+        "catalytic-converter",
+        "differential"
+      ],
+      "review": true,
+      "refs": [
+        "cards",
+        "calls"
+      ],
+      "read": {
+        "zh": "先做下方看图自测，每周各抽 3 张，目标认出 10/12。可用图鉴加练。再扫一遍十题标题，把最难的一题记下，稍后重练。",
+        "en": "Use the 12 photos below, three from each week. Aim for 10 correct. Scan the ten scenario titles and pick your weakest one for a second try."
+      },
+      "calls": [
+        1,
+        3,
+        6,
+        7,
+        8,
+        10
+      ],
+      "listen": {
+        "zh": "顺序播放六段顾问录音，每段留 5 秒开口。第一轮全程不看答案，第二轮只重听没接住的句子。",
+        "en": "Play the six advisor clips in order. Begin each reply within five seconds. Keep the answers closed on round one, then replay only what you missed."
+      },
+      "speak": {
+        "zh": "录一段 90 秒模拟回电。核对六点：车型里程、异响条件、诊断上限、前后读数、税前报价与是否开工、取车通知。至少答出五点，金额和授权一定准确，漏项重练后打卡。",
+        "en": "Record a 90-second simulation. Check vehicle and mileage, trigger, diagnostic cap, front and rear readings, pretax price and consent, and pickup. Aim for five of six, with money and consent exact. Retry misses."
+      },
+      "model": "It’s a 2021 Audi RS 7 with about 64,000 miles. It clunks at the right front over bumps. I’ll approve up to two hundred twenty dollars for testing only. Did you say three millimeters up front and six in back? Is it eighteen fifty plus tax for both front pads and rotors? Please wait for my approval. Text me when it’s ready for pickup."
+    }
+  ]
+}
