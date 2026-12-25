@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="description" content="用 Camry 练习轮胎检查和基础保养，查阅 2021 美规奥迪 RS 7 的手册要点，练读故障码和十组美国汽修店英语对话。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>从零学修车 · 从 Camry 到 RS 7 | Chao Cao</title>
+{{- $style := .Resources.Get "style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+</head>
+<body>
+<header>
+ <div class="top wrap"><a href="/" class="back"><span>‹</span> Chao Cao</a><span class="mono">GARAGE &nbsp; / &nbsp; 01</span><a href="/notes/">全部笔记 ↗</a></div>
+ <div class="cover wrap">
+  <div><div class="eyebrow mono"><b></b> OWNER'S FIELD GUIDE</div>
+   <h1>从零学修车</h1>
+   <p>用 Camry 练基本功，学会检查和养护 RS 7。</p>
+  </div>
+  <figure><img class="car" alt="四门运动型溜背车侧视图" width="720" height="240" src="car.svg"><figcaption class="mono">RS 7 SPORTBACK &nbsp; / &nbsp; C8 &nbsp; · &nbsp; US 2021</figcaption></figure>
+ </div>
+</header>
+<nav aria-label="学习内容"><div class="wrap">
+ <a href="#start"><span>入门</span>路线</a><a href="#checks">随车自检</a><a href="#scan">诊断练习</a><a href="#english">汽修英语</a><a href="#library">课程资料</a>
+</div></nav>
+<main class="wrap">
+<section id="start">
+ <div class="title"><div><div class="cap">01 &nbsp;/&nbsp; WORKSHOP</div><h2>四个周末练基本功</h2></div><div class="counter"><span id="count" aria-live="polite"></span><progress max="4" value="0" aria-label="实操进度"></progress></div></div>
+ <div class="grid"><div>
+  <div id="route" class="sheet"><details class="task"><summary><em>01</em>四轮检查</summary><div class="body"><p>准备胎压表、胎纹深度尺、手电和手机。车停至少 3 小时后，逐轮对照驾驶侧门框标签，记胎压和能安全够到的胎纹深度。</p><p class="test"><strong>复查　</strong>按前后轮各自的冷胎压标准检查，不能拿胎侧最大值当目标。偏低及时处理，明显漏气不等下次复测。隔一周在相近气温下复查同一条胎。<a href="https://www.nhtsa.gov/vehicle-safety/tires" rel="noopener noreferrer" target="_blank">NHTSA 轮胎指南</a></p><label><input type="checkbox" aria-label="已练习四轮检查">这项练过了</label></div></details><details class="task"><summary><em>02</em>小件拆装</summary><div class="body"><p>查 Camry 对应年款的空调滤芯说明，拍下盖板、卡扣和安装方向。分清 UP（朝上）与 AIR FLOW（气流方向），按需更换。</p><p class="test"><strong>复查　</strong>装回后检查盖板、手套箱开合和各挡送风。遇到不匹配的卡扣先查图，不硬撬。</p><label><input type="checkbox" aria-label="已练习小件拆装">这项练过了</label></div></details><details class="task"><summary><em>03</em>读报告</summary><div class="body"><p>从<a href="#scan">大众扫描样本</a>中找出故障出现时的里程、时间、模块和状态。</p><p class="test"><strong>复查　</strong>能区分记录事实、可能原因和还需做的测试，不凭一个代码买件。</p><label><input type="checkbox" aria-label="已练习读报告">这项练过了</label></div></details><details class="task"><summary><em>04</em>有人带着换油</summary><div class="body"><p>在实操课或由技师带领，练习确认支撑点、查油品和用量、核对密封件及紧固扭矩、使用扭矩扳手。 <a href="#library">查实操课日期 →</a></p><p class="test"><strong>复查　</strong>能按对应车型规定复查油位、确认无渗漏、记录里程和用料。缺少安全场地、正确资料或工具时先停。</p><label><input type="checkbox" aria-label="已练习有人带着换油">这项练过了</label></div></details></div>
+  <details class="sheet text"><summary>实操记录模板</summary><div class="body"><div id="log"><p>每次复制一份，没测到的项目留空。轮胎读数按左前、右前、左后、右后固定顺序填，注明单位。</p>
+<pre><code class="language-text">日期 ____-__-__　车辆 ______　里程 ____ mi
+现象及出现条件（气温、停车时长等） ______
+依据（手册页码或门框标牌） ______
+冷胎压目标（psi） 前 ____ 后 ____
+实测（psi） 左前 ____ 右前 ____ 左后 ____ 右后 ____
+胎纹（/32 in） 左前 ____ 右前 ____ 左后 ____ 右后 ____
+操作前证据（照片或原始扫描） ______
+实际操作、用料及工单 ______
+同条件复测结果 ______
+还需复查或交给技师的问题 ______
+</code></pre>
+</div><button id="copy" class="plain">复制空白模板</button><small id="copynote" role="status"></small></div></details>
+  <p class="sub" id="storage">练习进度仅保存在当前浏览器，可取消勾选。</p>
+ </div><aside>
+  <div class="note"><div class="mini">动手之前</div><h3>先拍照，再拆件</h3><p>查清车型年款、拆装顺序和复查方法。卡扣对不上或需要强行拆卸时，先停下来查图。</p><a href="#checks">看 RS 7 操作要点 →</a></div>
+  <div class="sheet box"><div class="mini">随手查</div><a class="jump" href="#library">Allen 实操课与免费教材</a><a class="jump" href="#scan">读懂一份全车扫描</a><a class="jump" href="#english">听 10 组汽修店对话</a></div>
+ </aside></div>
+</section>
+<section id="checks" hidden>
+ <div class="title"><div><div class="cap">02 &nbsp;/&nbsp; OWNER'S MANUAL</div><h2>RS 7 随车自检</h2></div></div>
+ <div class="grid"><div>
+  <div class="sheet box text"><h3>四项手册速查</h3><p class="sub">2021 美规 A7 / RS 7 · 4K8012721BG。按本车 VIN 查手册，其他年款和配置另核。</p><p>先在静止车辆上认位置和菜单。页码均为印刷页，轮胎门柱标签见第 283 页。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>2021 美规手册要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="任务">雨刷 · 第 61 页</td>
+<td data-title="2021 美规手册要点">机盖关好、雨刷关闭，在 VEHICLE → Settings &amp; Service → Wiper change position 进入更换位置才抬臂。抬臂期间不动车、不拨雨刷杆。新片卡牢，雨刷臂放回玻璃后再退出，湿润玻璃试刮。</td>
+</tr>
+<tr>
+<td data-title="任务">机油 · 第 263 页</td>
+<td data-title="2021 美规手册要点">平地暖机后熄火，只接通点火开关，等约两分钟，在 VEHICLE → Settings &amp; Service → Oil level 读取并记录。</td>
+</tr>
+<tr>
+<td data-title="任务">冷却液 · 第 266–267 页</td>
+<td data-title="2021 美规手册要点">平地冷车隔壶看液位，拍下刻度。热车不开盖，看到蒸汽或冷却液喷出时不掀机盖，手远离可能自行启动的风扇。见第 259 页警示。</td>
+</tr>
+<tr>
+<td data-title="任务">空悬与换轮 · 第 307–309 页</td>
+<td data-title="2021 美规手册要点">认识 Air suspension: wheel change 菜单。停车后车高仍可能变化，换轮模式不能代替机械支撑。第一次举升请技师指导，绝不钻到只靠千斤顶撑起的车下。<a href="https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm" rel="noopener noreferrer" target="_blank">举升安全</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+  <div class="sheet box text"><h3>交车时要留哪些记录</h3><p>把独立购前检查、清码前的全车扫描和原工单放一起，逐项对照 <a href="https://maintenance.audiusa.com/" rel="noopener noreferrer" target="_blank">Audi 美国保养表</a>。先练读懂维修记录，把每次报修原因、实测值、替换件和完工测试分开。缺证据的保留待核，不能直接推断 48V 同一故障复发。</p>
+</div>
+ </div><aside><div class="warn text"><div class="mini">安全边界</div><p><strong>没有可靠支撑，绝不进入车底</strong></p>
+<p>空悬换轮模式不能支撑车身。</p>
+<p>先把 48V 系统交给专修。48V 电池、起动发电机和线路有<a href="https://www.audi.com/en/publications/more/audi-a7-hatchback-2018-2025-5d-gd-en-2115/download#page=2" rel="noopener noreferrer" target="_blank">电弧风险</a>，断开 12V 也不能据此认定 48V 已隔离。空悬拆装、制动、转向和安全气囊也先由技师处理。可请技师展示测量结果及完工检查方法。</p>
+</div>
+ <div class="sheet box"><a class="jump" target="_blank" rel="noopener noreferrer" href="https://ownersmanual.audi.com/home/en_US">Audi 北美车主手册</a><a class="jump" target="_blank" rel="noopener noreferrer" href="https://maintenance.audiusa.com/">按 VIN 查保养表</a><a class="jump" href="#library">查原厂拆装与扭矩资料</a></div></aside></div>
+</section>
+<section id="scan" hidden>
+ <div class="title"><div><div class="cap">03 &nbsp;/&nbsp; DIAGNOSTICS</div><h2>两个模块同时报错</h2></div></div>
+ <div class="grid"><div>
+  <div class="sheet box text"><h3>先找两条记录的共同点</h3>
+  <p>下表整理自 Ross-Tech 的大众车样本。它只用于练习读码，不对应任何 RS 7 的实车诊断。</p>
+  <div class="trace"><div class="mono">2022-06-10 &nbsp; / &nbsp; 162 KM</div><div><time>15:04:03</time><span>01　发动机</span><b>U1054</b></div><div><time>15:04:05</time><span>19　网关</span><b>U1054</b></div></div>
+  <p>现在能得出什么结论？</p>
+  <div id="quiz"><button data-q="0">发动机和网关都坏了，需要更换。</button><button data-q="1">先核对同一时段的其他记录和工单。</button><button data-q="2">是间歇性故障，直接清码即可。</button></div>
+  <div role="status" id="feedback"></div>
+  <details class="readmore"><summary>看解读与原始样本</summary><p>打开 <a href="https://www.ross-tech.com/vcds/tour/autoscan.php" rel="noopener noreferrer" target="_blank">Ross-Tech Auto-Scan</a> 页面 Results 下的示例报告，搜索 <code>162 km</code>，对比 <code>Address 01</code> 和 <code>Address 19</code>。</p>
+<p>2022-06-10 的 15:04:03 和 15:04:05，发动机与网关分别记下 U1054，均指向与信息电子控制单元通信中断。两处均标为间歇性，发动机记录为未确认，网关记录为已确认。先找同一时段还有哪些记录，问当时是否做过维修或断电，再看故障是否重现。相同时间和里程只能提示关联，无法据此判定某个模块损坏。</p>
+</details>
+  </div>
+ </div>
+ <aside><div class="note text"><div class="mini">第一次接诊断仪</div><p>手机可了解 <a href="https://support.obdeleven.com/en/articles/5627117-how-to-diagnose-faults-with-obdeleven" rel="noopener noreferrer" target="_blank">OBDeleven 诊断</a>，有兼容 Windows 电脑可看 <a href="https://www.ross-tech.com/vcds/tour/autoscan.php" rel="noopener noreferrer" target="_blank">VCDS Auto-Scan</a>。买前核实年款和模块覆盖。先只读取和保存原报告与冻结帧（故障发生时的运行数据，如有），不清码、不编码、不做执行器测试。</p>
+</div>
+ <div class="sheet box"><a class="jump" href="#english/05">用英语追问电气工单</a><a class="jump" href="#english/06">确认诊断费用上限</a></div>
+ </aside></div>
+</section>
+<section id="english" hidden>
+ <div class="title"><div><div class="cap">04 &nbsp;/&nbsp; SERVICE DESK</div><h2>汽修店听说练习</h2></div><div class="counter"><span id="spoken" aria-live="polite"></span><progress max="10" value="0" aria-label="口语练习进度"></progress></div></div>
+ <div class="grid speaking"><div>
+ <div class="sheet box practice">
+   <div class="line"><label for="scene">选择情景</label><select id="scene"></select></div>
+   <div class="practicehead"><h3 id="scenario"></h3><p id="cue"></p></div>
+   <div class="waves"><div id="wave" aria-hidden="true"></div><div class="line"><span id="speaker">服务顾问</span><select aria-label="语速" id="speed"><option value="0.8">0.8 ×</option><option value="1" selected>1.0 ×</option><option value="1.2">1.2 ×</option></select></div></div>
+   <div class="players"><button id="ask" class="primary">▶ 听顾问提问</button><button id="reply" class="plain">▶ 听车主示范</button></div>
+   <small id="audioNote" role="status">听完问题先自己答，再对照示范。</small>
+   <details class="readmore" id="reveal"><summary>中英对照与听辨提示</summary>
+     <div class="pair"><b lang="en" id="qEn"></b><p id="qCn"></p><b lang="en" id="aEn"></b><p id="aCn"></p></div><p id="tip"></p>
+   </details>
+   <details class="readmore" id="change"><summary>换个条件再说一遍</summary><p id="challenge"></p><details><summary>查看参考句</summary><p lang="en" id="extra"></p></details></details>
+   <div class="moves"><button id="prev">← 上一题</button><label><input type="checkbox" id="practiced"> 练过了</label><button id="next">下一题 →</button></div>
+ </div>
+ <p class="sub">合成语音 · 症状、金额与读数为模拟情景。练习进度仅保存在当前浏览器。</p>
+ </div><aside><div class="note"><div class="mini">第一次练习</div><h3>从三通电话开始</h3>
+ <a class="jump" href="#english/03">03　说清低速异响</a><a class="jump" href="#english/06">06　约定诊断费用</a><a class="jump" href="#english/08">08　复述刹车报价</a>
+ </div><div class="sheet box"><div class="mini">接电话前</div><p>确认车型、里程和现象。问清检查范围、总费用及追加作业如何批准。</p><a href="#phrases">查看电话短稿与词汇 ↓</a></div></aside></div>
+ <div id="phrases" class="phrases"><h3>电话短稿与系统词汇</h3><details class="sheet text"><summary>第一次打电话</summary><div class="body"><p><strong>接电话的服务顾问叫 service advisor，做检查的技师叫 technician，口语常说 tech。</strong> 先把车型、表显里程、最近一次保养发票和要问的事放在手边。接通后分三次说，每说一句给对方留出提问的时间。</p>
+<ol>
+<li><strong>问经验。</strong> “Hi, do you work on the C8 Audi RS 7? Mine’s a 2021 with about 64,000 miles.” 先确认是否接这一代车。C8 读 <em>C eight</em>，RS 7 读 <em>R S seven</em>，表显按当时数字说。</li>
+<li><strong>说目的。</strong> “I’m trying to figure out what’s still due for the 60,000-mile service. Can I send you the records?” 想核对六万英里保养还有什么没做。没有发票就说 “I don’t have a receipt for that.” 可以把手上项目和 <a href="https://maintenance.audiusa.com/" rel="noopener noreferrer" target="_blank">Audi 保养表</a>逐项对照，区分有记录、尚未确认和店方建议。</li>
+<li><strong>问流程。</strong> “What’s the earliest I could drop it off? Would you need it overnight? Is there a fee to look it over?” 几时能送车、是否留过夜、检查是否收费。需要代步车再问 “Do you have a loaner available?”</li>
+</ol>
+<p>还在看车时换用 “I’m looking at a used 2021 RS 7. Do you offer pre-purchase inspections? What does the inspection cover?” PPI 是购前检查。没有买下就用 <em>I’m looking at</em>。</p>
+<h3>电话里没听清时</h3>
+<ul>
+<li><strong>漏听一句</strong>　“Sorry, I missed that last part. Could you say it again a little more slowly?” 最后那句没听清，能慢一点再说一遍吗？</li>
+<li><strong>没听懂零件名</strong>　“Could you spell that for me and tell me what it does?” 能拼一下这个词，再讲讲它的作用吗？</li>
+<li><strong>还没决定</strong>　“Thanks for explaining. Please send me the estimate first. I haven’t approved any repairs yet.” 谢谢解释。先发报价，暂时还没批准维修。</li>
+</ul>
+</div></details><details class="sheet text"><summary>学会让技师复现现象</summary><div class="body"><p>记四件事，<strong>哪里、什么感觉、什么时候、是否每次发生</strong>。能补上何时开始、是否有警告灯更好。位置拿不准就说 <em>It sounds like it’s coming from…</em>。描述已经发生的情况，不用为了给店里演示去重现危险现象。</p>
+<blockquote>
+<p><strong>Advisor</strong>　Can you make it happen every time? Does it change once the car warms up?</p>
+<p><strong>You</strong>　It comes and goes. I hear a clunk from the right front when I go over speed bumps. It’s more noticeable when the car’s cold.</p>
+<p>能每次复现吗？热车后有变化吗？——时有时无。过减速带时右前方咚一声，冷车更明显。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>想说什么</th>
+<th>可以直接用的词组</th>
+<th>换个条件怎么说</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="想说什么">一声闷响、连续松动声</td>
+<td data-title="可以直接用的词组">a clunk / a rattle</td>
+<td data-title="换个条件怎么说">I hear a rattle over rough pavement. 颠簸路面哒哒响。</td>
+</tr>
+<tr>
+<td data-title="想说什么">尖叫、摩擦声、吱嘎声</td>
+<td data-title="可以直接用的词组">a squeal / a grinding noise / a creak</td>
+<td data-title="换个条件怎么说">It squeals when I brake lightly. 轻踩刹车时有尖叫声。</td>
+</tr>
+<tr>
+<td data-title="想说什么">高速嗡声、胎噪、风噪</td>
+<td data-title="可以直接用的词组">a hum / tire noise / wind noise</td>
+<td data-title="换个条件怎么说">The hum gets louder as I speed up. 车速越快嗡声越明显。</td>
+</tr>
+<tr>
+<td data-title="想说什么">音响共振、破音</td>
+<td data-title="可以直接用的词组">a buzz / crackling</td>
+<td data-title="换个条件怎么说">The passenger door buzzes when the bass kicks in. 低音一出来副驾门就嗡嗡响。</td>
+</tr>
+<tr>
+<td data-title="想说什么">抖动、跑偏、方向盘不正</td>
+<td data-title="可以直接用的词组">vibration / pulls to one side / off-center</td>
+<td data-title="换个条件怎么说">It tracks straight, but the steering wheel’s off-center. 车走直线时方向盘偏着。</td>
+</tr>
+<tr>
+<td data-title="想说什么">怠速不稳、加速迟滞</td>
+<td data-title="可以直接用的词组">rough idle / hesitation</td>
+<td data-title="换个条件怎么说">It idles rough on cold starts. 冷启动时怠速不稳。</td>
+</tr>
+<tr>
+<td data-title="想说什么">渗漏、滴液、液位下降</td>
+<td data-title="可以直接用的词组">seepage / a drip / the level keeps dropping</td>
+<td data-title="换个条件怎么说">The coolant level keeps dropping. 冷却液液位一直下降。</td>
+</tr>
+<tr>
+<td data-title="想说什么">偶发、未复现</td>
+<td data-title="可以直接用的词组">intermittent / couldn’t duplicate it</td>
+<td data-title="换个条件怎么说">What conditions did you test it under? 你们在什么条件下测的？</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最值得练的一对句子</strong>　“I only feel it <strong>when I brake</strong>.” 和 “I feel it <strong>even when I’m not braking</strong>.” 前一句只有刹车时抖，后一句不踩也抖。说完再加范围 <em>between sixty and seventy miles an hour</em>。没听懂追问，直接说 “Sorry, I missed the last part. Are you asking when it happens or where I feel it?”</p>
+</div></details><details class="sheet text"><summary>每懂一个系统，就学会问一个问题</summary><div class="body"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>车主要懂的关系</th>
+<th>拿什么问店里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="系统">定保</td>
+<td data-title="车主要懂的关系">oil and filter 机油机滤，engine air filter 发动机空滤，cabin air filter 座舱滤，spark plugs 火花塞，brake fluid 刹车油。due 是到期，overdue 是逾期，recommended 要问建议依据。</td>
+<td data-title="拿什么问店里">Which items are on Audi’s schedule, and which are you recommending based on the inspection? 哪些按原厂周期做，哪些是检查后建议的？</td>
+</tr>
+<tr>
+<td data-title="系统">刹车</td>
+<td data-title="车主要懂的关系">卡钳 caliper 让刹车片 pads 夹住刹车盘 rotor。片和盘分别测。钢盘可问实测厚度与下限。</td>
+<td data-title="拿什么问店里">How many millimeters are left on the inner and outer pads? What did the rotors measure, and what’s the minimum for these rotors? 内外片各剩多少，盘厚和下限各是多少？</td>
+</tr>
+<tr>
+<td data-title="系统">轮胎与轮圈</td>
+<td data-title="车主要懂的关系">tread depth 胎纹深度，inner shoulder 胎肩内侧，uneven wear 偏磨，bent wheel 轮圈弯曲。balancing 调整旋转总成的质量分布，alignment 调整车轮角度。</td>
+<td data-title="拿什么问店里">Could you check the inside edges on all four tires? If we do an alignment, can I get the before-and-after printout? 看四轮内侧，做定位的话要前后数据。</td>
+</tr>
+<tr>
+<td data-title="系统">空悬与转向</td>
+<td data-title="车主要懂的关系">air suspension 空悬，ride height 车高，rear-wheel steering 后轮转向，control arm 控制臂，bushing 衬套。先确认实际配置。</td>
+<td data-title="拿什么问店里">The right rear sits lower after the car’s been parked overnight. Could you measure all four corners? 假设停一夜右后偏低，请测四角高度。</td>
+</tr>
+<tr>
+<td data-title="系统">48V 电气</td>
+<td data-title="车主要懂的关系">alternator 发电机，belt starter generator（BSG）皮带式起动发电机，fault code 故障码，repair order（RO）维修工单。先分清历史记录和当前告警。</td>
+<td data-title="拿什么问店里">Can you check the original repair order? Was it inspected or replaced? What was the part number? 能查原工单、作业内容和件号吗？</td>
+</tr>
+<tr>
+<td data-title="系统">冷却系统</td>
+<td data-title="车主要懂的关系">coolant 冷却液，water pump 水泵，pressure test 压力测试。液位变化、测试结果、漏点分开问。</td>
+<td data-title="拿什么问店里">Did the system hold pressure? Can you show me where it’s leaking? 系统能保压吗？能指出漏点吗？</td>
+</tr>
+</tbody>
+</table>
+<p><strong>把英语和实物连起来。</strong> 在<a href="#start">用 Camry 学基本功</a>时，拿一条轮胎练 <em>inside / center / outside</em>。看 <a href="https://www.youtube.com/watch?v=OjrY7G8o99U" rel="noopener noreferrer" target="_blank">Engineering Explained 的盘刹讲解</a>时，每次只听一小段，指认盘、片、卡钳，再合上字幕说 “The caliper squeezes the pads against the rotor.” 轮胎术语可对照 <a href="https://www.nhtsa.gov/vehicle-safety/tires" rel="noopener noreferrer" target="_blank">NHTSA 的 Balance and Alignment</a>。刹车原理可查 <a href="https://www.firestonecompleteautocare.com/repair/brakes/types/" rel="noopener noreferrer" target="_blank">Firestone 盘刹说明</a>。</p>
+<p><strong>核对车史。</strong> 摘要里的发电机条目要核原单，不能据条目数断言同一部件反复损坏。可向 Audi 问 “Could you check the VIN for any open campaigns and confirm what was done under 27BQ, if anything?” <a href="https://static.nhtsa.gov/odi/tsbs/2024/MC-11009985-0001.pdf#page=1" rel="noopener noreferrer" target="_blank">Audi 27BQ 文件</a>列出了部分适用年款，单车适用性、作业内容和费用覆盖要分开确认。</p>
+</div></details><details class="sheet text"><summary>接到报价回电</summary><div class="body"><p><strong>先听动词，再记数字。</strong> <em>We found…</em> 是发现了什么，<em>we recommend…</em> 是建议，<em>want us to go ahead?</em> 是问是否开工。对方说 <em>we couldn’t duplicate it</em> 时，记录为本次没能复现，继续问检查过什么。</p>
+<table>
+<thead>
+<tr>
+<th>听到的说法</th>
+<th>怎样接话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="听到的说法"><em>The fronts are down to three. The rears are at six.</em></td>
+<td data-title="怎样接话">“Are we talking about brake pads in millimeters or tire tread in thirty-seconds of an inch?” 前后指什么、用什么单位？<em>down to</em> 是剩下，<em>down by</em> 是减少。胎纹 5/32 英寸读 <em>five thirty-seconds of an inch</em>。</td>
+</tr>
+<tr>
+<td data-title="听到的说法"><em>We’d start with an hour of diag.</em></td>
+<td data-title="怎样接话">“What’s the total for that first hour, including fees? Does it go toward the repair?” 诊断第一小时含费多少钱，后续维修能否抵扣？问清后才授权。</td>
+</tr>
+<tr>
+<td data-title="听到的说法"><em>You’re looking at eighteen fifty plus tax.</em></td>
+<td data-title="怎样接话">“Just to confirm, that’s one thousand eight hundred fifty dollars before tax for both front wheels, including parts and labor?” 完整复述，核两侧合计、配件和工时。再问 “What’s the total with tax and shop fees?”</td>
+</tr>
+<tr>
+<td data-title="听到的说法"><em>We can take care of that while it’s here.</em></td>
+<td data-title="怎样接话">“Please hold off for now. Could you text me an itemized estimate?” 先不做，发分项报价。只批准诊断时说 “I’m approving diagnosis only, up to $220 total. Please get my approval before any additional charges or repairs.”</td>
+</tr>
+<tr>
+<td data-title="听到的说法"><em>We’re shooting for four.</em></td>
+<td data-title="怎样接话">“Please text me when it’s ready for pickup. Could I get the final invoice and the warranty terms for parts and labor?” 四点是预计时间，等可取车通知，索要最终账单和零件、工时保修条款。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>大项先问依据。</strong> “What needs attention right away, and what can wait? What’s the risk of waiting? If we monitor it, when should I have it checked again?” 有行驶安全疑问，报告仪表原文和实际情况，遵循对应手册的警告指示，向店方或道路救援询问 “Should I have it towed?” 不凭本练习里的描述或数字决定继续驾驶。</p>
+<p>报价 <em>estimate</em>、批准范围 <em>authorization</em>、完工账单 <em>invoice</em> 分开核对。请店方把同意的检查范围、费用上限和追加工项需另行同意写在工单上。可参考 <a href="https://consumer.ftc.gov/articles/0211-auto-repair-basics" rel="noopener noreferrer" target="_blank">FTC 修车指南</a> 和 <a href="https://www.texasattorneygeneral.gov/consumer-protection/automotive-scams/car-repair-tips" rel="noopener noreferrer" target="_blank">德州总检察长办公室的维修建议</a>。</p>
+<h3>挂电话前的最后一句</h3>
+<p>“Let me make sure I’ve got this right. You’ll do ___ for a total of ___, including tax and fees. You’ll call me for approval before doing anything else. When should I expect an update?”</p>
+<p>把两处空白填成刚谈妥的<strong>项目和含税费总额</strong>。如果还没同意开工，就改说 “I’m just requesting an estimate for now.”</p>
+</div></details><details class="sheet text"><summary>两周练习办法</summary><div class="body"><ul>
+<li><strong>每天 15 分钟。</strong> 3 分钟指着实物或图认三个零件，4 分钟盲听顾问的问题并记下数字，4 分钟按短句跟读车主示范，4 分钟遮住答案，换地点、速度或金额重说。第一次用 1 倍速，听不全时降到 0.8，最后回到原速。</li>
+<li><strong>第 1–7 天。</strong> 第 01–05 题练预约和描述。每次只换一个条件。例如 <em>right front → left rear</em>，<em>over bumps → on smooth roads</em>，<em>only when braking → even when coasting</em>。第 7 天用 30 秒说清一个新症状，接两句追问。</li>
+<li><strong>第 8–14 天。</strong> 第 06–10 题练诊断、报价和取车。拿一份去掉个人信息的旧工单，圈出 <em>complaint</em>（车主描述）、<em>cause</em>（查明原因）、<em>correction</em>（处理措施）。有一项没写，就练习怎么开口问。第 14 天随机挑三题，听不清先澄清，最后复述项目、金额、已批范围和下一步。</li>
+<li><strong>选练 · 第 3–4 周。</strong> 第 3 周用一份旧工单练 48V 电气、冷却系统和故障码。第 4 周把情景串起来，从预约讲到取车，复述一项批准的工作和一项暂缓的工作。每次只记一个说不顺的句子，下次先重练它。</li>
+<li><strong>陪练提示词。</strong> “Act as a service advisor at an independent Audi shop in Texas. Ask me one question at a time and wait for my reply. Start with an intermittent noise, ask two follow-up questions, then give me an itemized estimate and ask for authorization. Change the amounts each time. Let me finish the call. Then explain in Chinese what I missed, give me two natural English corrections, and replay the hardest exchange.”</li>
+</ul>
+<h3>脱稿自测</h3>
+<p>试着在 30 秒内说清位置、现象和触发条件。请陪练变换一次金额或单位，确认自己能听出来，再用一句话复述总费用和授权范围。</p>
+</div></details></div>
+</section>
+<section id="library" hidden>
+ <div class="title"><div><div class="cap">05 &nbsp;/&nbsp; RESOURCES</div><h2>课程与原厂资料</h2></div></div>
+ <div class="grid"><div class="sheet box text"><h3>入门工具和课程</h3><ul>
+<li><strong>按任务添工具。</strong> 先在老师或技师指导下练举升和扭矩扳手，确定自己能安全完成哪一步，再添置相应工具。练读报告时用公开样本即可。</li>
+<li><a href="https://crawfordsautoservice.com/automotive-education/beginners-auto-guide-online/" rel="noopener noreferrer" target="_blank">Crawford’s 免费入门课</a>先看第 1–6 课，按工具安全、日常维护、仪表灯、轮胎、润滑和冷却的顺序学习。</li>
+<li><a href="https://www.collin.edu/ce/classes/auto" rel="noopener noreferrer" target="_blank">Collin College 汽车实验室</a>位于 <a href="https://www.collin.edu/campuses/technical/" rel="noopener noreferrer" target="_blank">Allen Technical Campus</a> D 楼 D100，无先修要求。先学 AUTZ 1001 保养，再按兴趣上 AUTZ 1002 电路。课程要求防滑鞋、不戴首饰。</li>
+</ul>
+<p><strong>DFW 实操课</strong>　2026-12-25 查阅时下列两班均有余位。每门课含两个周六的面授，08:30–12:00，共 7 小时，每门 $159。报名前重查排期、余位和费用，是否能带自己的车、是否使用 Audi 教学尚未确认。</p>
+<table>
+<thead>
+<tr>
+<th>班次与报名</th>
+<th>上课日期</th>
+<th>练习内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="班次与报名"><a href="https://mylearning.collin.edu/search/publicCourseSearchDetails.do?courseId=21977910&amp;method=load" rel="noopener noreferrer" target="_blank">AUTZ 1001-501CE</a></td>
+<td data-title="上课日期">2027-01-16、2027-01-23</td>
+<td data-title="练习内容">车辆检查、机油及滤芯更换、轮胎保养</td>
+</tr>
+<tr>
+<td data-title="班次与报名"><a href="https://mylearning.collin.edu/search/publicCourseSearchDetails.do?courseId=21978688&amp;method=load" rel="noopener noreferrer" target="_blank">AUTZ 1002-501CE</a></td>
+<td data-title="上课日期">2027-01-30、2027-02-06</td>
+<td data-title="练习内容">万用表、读电路图、线路排查</td>
+</tr>
+</tbody>
+</table>
+</div>
+ <aside><div class="note text"><div class="mini">维修资料</div><p>查拆装步骤、扭矩及一次性紧固件，先按年款和车型搜 <a href="https://audi-us.erwin-store.com/erwin/showSearch.do" rel="noopener noreferrer" target="_blank">Audi 美国 erWin 资料目录</a>，确认有目标文件再考虑付费。<a href="https://audi-us.erwin-store.com/erwin/showOrderFlatrate.do" rel="noopener noreferrer" target="_blank">订阅页</a>于 2026-12-25 列单日 $35、三日 $60，均不可退款，仅含维修资料，不含 ODIS。视频用来认位置，具体工艺以实车对应文件为准。</p>
+</div>
+ <div class="sheet box"><h3>练习顺序</h3><p>先在教室学支撑和扭矩，再在实车旁跟做。能独立说清拆装步骤、停手条件和验收方法后，再考虑自己操作。</p><a href="#start">回到四周计划 →</a></div></aside></div>
+</section>
+</main>
+<footer class="wrap"><a href="/notes/">‹ 返回笔记</a><span>资料核对　2026-12-25</span></footer>
+
+<script type="application/json" id="audioData">{{ (.Resources.Get "dialogs.json").Content | safeJS }}</script>
+{{- $script := .Resources.Get "reader.js" | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+</body>
+</html>

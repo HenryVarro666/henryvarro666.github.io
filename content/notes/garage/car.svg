@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" fill="none" stroke="#c7e7e6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="四门运动型溜背车侧视线稿">
+  <defs>
+    <linearGradient id="gr-body" x2="0" y2="1">
+      <stop stop-color="#6a9398"/><stop offset=".16" stop-color="#416871"/>
+      <stop offset=".42" stop-color="#31565e"/><stop offset=".52" stop-color="#51737b"/>
+      <stop offset=".57" stop-color="#31535c"/><stop offset=".91" stop-color="#193942"/>
+      <stop offset="1" stop-color="#34535c"/>
+    </linearGradient>
+    <linearGradient id="gr-glass" x2="0.25" y2="1">
+      <stop stop-color="#31535c"/><stop offset=".45" stop-color="#1b3d45"/><stop offset="1" stop-color="#0b2027"/>
+    </linearGradient>
+    <linearGradient id="gr-rim" x2=".05" y2="1">
+      <stop stop-color="#e1f4ee"/><stop offset=".48" stop-color="#7ca2a5"/><stop offset="1" stop-color="#bedcda"/>
+    </linearGradient>
+    <path id="gr-spoke" d="M-4-9 -6-27 -15-35 -10-37 -2-29 0-23 4-29 11-37 15-35 8-26 4-8 0-6Z"/>
+    <g id="gr-wheel">
+      <circle r="50" fill="#0a1e25" stroke="#b4d1d2" stroke-width="1.6"/>
+      <circle r="46.3" stroke="#53757a" stroke-width=".8"/>
+      <circle r="43.8" stroke="#72959a" stroke-width=".8" stroke-dasharray="1 5"/>
+      <circle r="40" stroke="url(#gr-rim)" stroke-width="2.8"/>
+      <circle r="37.5" stroke="#739398"/>
+      <circle r="29" fill="#3a5961" stroke="#7a999d"/>
+      <circle r="26.5" stroke="#102c32" stroke-width="2" stroke-dasharray=".6 4.6"/>
+      <circle r="23.5" stroke="#102c32" stroke-width="1.7" stroke-dasharray=".3 4.9"/>
+      <circle r="17" fill="#192f38" stroke="#7a999d" stroke-width=".8"/>
+      <path d="M22-17 28-15Q36-2 30 12L23 16 19 12 19-11Z" fill="#ff8756" stroke="#ffb593"/>
+      <g fill="url(#gr-rim)" stroke="#d5e7e6" stroke-width=".85">
+        <use href="#gr-spoke"/><use href="#gr-spoke" transform="rotate(72)"/>
+        <use href="#gr-spoke" transform="rotate(144)"/><use href="#gr-spoke" transform="rotate(216)"/>
+        <use href="#gr-spoke" transform="rotate(288)"/>
+      </g>
+      <circle r="11.5" stroke="#d3eeec" fill="#42646c"/>
+      <circle r="8.6" stroke="#0f2a33" stroke-dasharray=".45 10.36" stroke-width="3"/>
+      <circle r="5.2" stroke="#b4d2d2" stroke-width="1.3" fill="#102c32"/>
+    </g>
+  </defs>
+  <ellipse cx="359" cy="216" rx="333" ry="6" fill="#061c22" stroke="none" opacity=".64"/>
+  <path fill="#091e25" stroke="none" d="M60 174 113 110H605L662 164 603 192 510 191 200 195 101 192Z"/>
+  <use href="#gr-wheel" transform="translate(154 168)"/>
+  <use href="#gr-wheel" transform="translate(556 168) scale(-1 1)"/>
+  <!-- Roof, front clip, haunch and sill -->
+  <path fill="url(#gr-body)" stroke-width="2.4" d="M13 189 20 177 18 170 19 144 30 127 27 121 35 111Q53 103 92 96C129 89 181 87 219 83L286 48Q310 34 343 30C383 24 432 26 465 30 510 35 575 59 631 78L678 83 683 87 677 92 681 103 680 119Q705 131 704 143L702 159 694 164 687 176 652 186 610 190 610 166C610 137 587 112 556 112 526 112 501 136 501 167L501 194 208 195 208 167C208 136 184 112 154 112 123 112 99 136 99 168L99 194 46 193 13 191Z"/>
+  <g stroke="#91b7bb" stroke-width="1.2">
+    <path d="M93 178V166C93 132 120 106 154 106 192 106 213 134 214 166L215 180"/>
+    <path d="M495 181V166C495 132 522 106 556 106 590 106 616 132 616 166L617 177"/>
+    <path d="M38 111Q134 94 226 94L417 92 596 87 657 89"/>
+    <path d="M79 103 131 96 201 91M220 84 232 84M258 68 291 49Q322 33 366 31M407 30Q469 30 500 41L605 76"/>
+  </g>
+  <!-- Glazing, pillars and mirror -->
+  <path d="M227 89 292 52Q314 40 344 37C383 32 424 32 461 37Q497 43 523 54L586 82Q590 84 581 85L227 91Z" stroke-width="2.2" fill="#102730"/>
+  <path d="M247 86 304 53Q319 45 345 42L398 39 377 85Z" fill="url(#gr-glass)" stroke="#91b4b9"/>
+  <path d="M397 85 412 39Q445 39 467 44L505 83Z" fill="url(#gr-glass)" stroke="#91b4b9"/>
+  <path d="M517 82 481 47Q514 56 565 81Z" fill="url(#gr-glass)" stroke="#91b4b9"/>
+  <path d="M293 84 350 42 368 41 314 84ZM423 41 450 42 401 83H399Z" fill="#c6eaed" opacity=".07" stroke="none"/>
+  <path d="M389 84 406 39M511 81 473 46" stroke="#527279"/>
+  <path d="M265 90 269 84 258 79 253 84 254 90Z" fill="#102730"/>
+  <path d="M253 80L253 71Q254 66 269 66L280 70 284 78 280 82Q266 86 253 80Z" fill="#49727a" stroke-width="1.7"/>
+  <path d="M254 76Q273 78 283 75L283 79 276 82 258 82Z" stroke="#8db0b3" fill="#102c32"/>
+  <path d="M255 77 270 78" stroke="#d2efea" stroke-width="2"/>
+  <!-- Doors, pressed edges and handles -->
+  <path d="M247 88 231 99Q225 111 226 138L232 173Q233 180 242 180L464 179Q472 179 476 167L483 143Q487 126 504 113L520 101 523 88M389 90 385 104 382 155 384 179" stroke="#0c2730" stroke-width="2"/>
+  <path d="M249 91 233 100Q228 112 229 137L235 173 240 177M387 106 384 154 386 177M478 169 485 143Q489 126 507 113" stroke="#769ba1" stroke-width="1"/>
+  <path d="M99 118Q150 91 201 119L442 116Q469 116 489 111 536 96 574 100L628 107" stroke="#b9d6d6" stroke-width="1.5"/>
+  <path d="M205 122 291 125 455 121 479 117 441 130 318 133Z" fill="#18353e" stroke="none" opacity=".58"/>
+  <path d="M215 179 262 173 476 155 459 174 243 181Z" fill="#345963" stroke="none"/>
+  <path d="M247 175 463 158M456 173 473 165" stroke="#7698a0"/>
+  <path d="M210 186 448 183 498 171 500 193 210 194Z" fill="#0e2931" stroke="#a4c6c6" stroke-width="1.4"/>
+  <path d="M214 191 468 189 493 180" stroke="#557981" stroke-width="1.6"/>
+  <path d="M346 107H366L363 111H346Q341 109 346 107ZM468 104H487L484 108H468Q463 106 468 104Z" fill="#12333c" stroke="#c3e1e0" stroke-width="1.4"/>
+  <path d="M210 130H221L219 135H213Z" fill="#0a2028" stroke="#8aabb1"/>
+  <!-- Headlamp, intakes and splitter -->
+  <path d="M30 119 52 114 105 110 92 122Q77 126 44 128L32 125Z" fill="#0c2730" stroke-width="1.6"/>
+  <path d="M33 120 46 119 52 123 78 120 91 114 100 113" stroke="#edffff" stroke-width="2.5"/>
+  <path d="M56 116 59 119M63 115 66 118M70 114 73 117M77 114 80 116" stroke="#ceeae9" stroke-width="1.8"/>
+  <path d="M88 121 95 119" stroke="#ff8756" stroke-width="2.5"/>
+  <path d="M31 129 19 147 19 167 25 174 40 140ZM41 149 84 141 73 170 84 180 41 177 33 169Z" fill="#092229" stroke="#a2c5c8" stroke-width="1.4"/>
+  <path d="M40 158 76 152M38 164 74 159M36 170 71 166" stroke="#456870" stroke-width="2"/>
+  <path d="M47 148 86 141 77 168 89 182 54 179" stroke="#c8e6e5" stroke-width="1.7"/>
+  <path d="M16 186 51 185 93 189 97 194 13 191Z" fill="#0c232b" stroke="#b5d5d7"/>
+  <!-- Tail lamps, bumper and diffuser -->
+  <path d="M593 83 620 78 668 83 681 85 676 90 619 89Z" fill="#173840" stroke="#aacacc"/>
+  <path d="M613 100 679 98 681 110 669 116 631 112Z" fill="#122c35" stroke="#b4d3d2" stroke-width="1.3"/>
+  <path d="M621 103 635 108 676 108M639 103H677" stroke="#ff8756" stroke-width="2.6"/>
+  <path d="M642 103 647 108M652 103 657 108M662 103 667 108" stroke="#ff8756" stroke-width="2"/>
+  <path d="M681 119 650 128 618 128M611 135 662 134 698 128M619 153 659 151" stroke="#93b5b9"/>
+  <path d="M675 140 699 137 695 156 685 164 657 165Z" fill="#0c242c" stroke="#94b5b6"/>
+  <path d="M674 142 693 140" stroke="#ff8756" stroke-width="2.5"/>
+  <path d="M610 182 643 173 688 168 685 176 651 186 611 190Z" fill="#0e252e" stroke="#b1ced0"/>
+  <path d="M663 176 687 170 683 177 654 183Z" fill="#092128" stroke-width="1.6"/>
+</svg>
