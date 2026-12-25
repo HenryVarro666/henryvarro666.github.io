@@ -9,6 +9,7 @@
   container-type: inline-size;
 }
 #word-board { max-width: 40rem; width: 100%; margin: .75rem auto 1.25rem; }
+figure#word-board { scroll-margin-top: 9rem; }
 html[data-theme="dark"] .word-box { --tone: #85dfce; }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) .word-box { --tone: #85dfce; }
@@ -27,9 +28,10 @@ html[data-theme="dark"] .word-box { --tone: #85dfce; }
 }
 .word-box :focus-visible { outline: 3px solid var(--tone); outline-offset: 1px; }
 .word-box button:hover, #word-board .word-actions a:hover { border-color: var(--tone); }
-.word-box .word-groups { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .38rem; }
+.word-box .word-groups { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr 1fr; gap: .38rem; }
+.word-box:lang(zh) .word-groups { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.42fr; }
 .word-box .word-groups button { font-size: .98rem; font-weight: 600; }
-.word-box .word-row { display: grid; grid-template-columns: 2.65rem repeat(2, minmax(0,1fr)); gap: .35rem; align-items: stretch; }
+.word-box .word-row, .word-box .particle-head { display: grid; grid-template-columns: 2.65rem repeat(2, minmax(0,1fr)); gap: .35rem; align-items: stretch; }
 .word-box .word-list { display: grid; gap: .4rem; }
 .word-box .word-row .compare { background: transparent; color: var(--tone); border-color: transparent; align-self: center; }
 .word-box .compare:hover { border-color: var(--tone); }
@@ -82,12 +84,41 @@ html[data-theme="dark"] .word-box { --tone: #85dfce; }
 }
 #word-board .pitch-key p { font: inherit; margin: .45rem 0; }
 #word-board .pitch-key div { color: var(--tone); font-weight: 550; }
-@container (max-width: 435px) {
-  .word-box .word-groups { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .word-box:lang(zh) .word-groups { grid-template-columns: 1fr 1fr 1fr 1.5fr; }
+.pitch-diagram.three { width: 4.8rem; max-width: 100%; }
+#word-board .open-ga { padding: .35rem .65rem; margin-top: .65rem; color: var(--tone); }
+#word-board .particle-actions { grid-template-columns: 1fr 1fr 1.32fr; }
+#word-board .particle-block { display: grid; gap: .35rem; }
+#word-board .particle-head { margin-top: .4rem; }
+#word-board .particle-head strong { font: 600 1rem var(--jp-word); align-self: center; text-align: center; }
+#word-board .play-column {
+  display: flex; align-items: center; justify-content: center; gap: .35rem;
+  font-size: .89rem; font-weight: 600; color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 8%, var(--paper)); border-color: transparent;
+}
+#word-board .play-column svg { width: 1.1rem; height: 1.1rem; }
+#word-board .play-column[aria-pressed=true] { background: var(--tone); color: var(--paper); }
+#word-board .play-column:hover { border-color: var(--tone); }
+.word-box .word-row.triple { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.word-box .triple .compare { grid-column: 1 / -1; justify-self: center; padding: .2rem .9rem; font-size: .9rem; }
+.word-box .triple .compare svg { display: inline-block; vertical-align: middle; margin-right: .35rem; }
+@container (max-width: 485px) {
+  .word-box:lang(en) .word-groups { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .word-box:lang(en) .word-groups button { grid-column: span 2; font-size: .84rem; }
+  .word-box:lang(en) .word-groups button:nth-last-child(-n+2) { grid-column: span 3; }
+  .word-box:lang(zh) .word-groups { gap: .25rem; }
+  #word-board .particle-actions a { font-size: .84rem; }
+  #word-board:lang(en) .particle-actions { grid-template-columns: 1fr 1fr 1fr; }
+  .word-box .triple [data-pattern] .word-kana { font-size: 1.12rem; }
+  .word-box .triple [data-pattern] .word-beat { width: 1.28rem; }
+  .word-box .triple .pitch-diagram { width: 2.56rem; }
+  .word-box .triple .pitch-diagram.three { width: 3.84rem; }
+  .word-box .triple .pitch-caption { font-size: .77rem; }
+  .word-box:lang(en) .pitch-caption { font-size: .76rem; overflow-wrap: anywhere; }
+  .word-box:lang(en) .triple .pitch-caption[data-compact] { font-size: 0; }
+  .word-box .triple .pitch-caption[data-compact]::after { content: attr(data-compact); font-size: .78rem; }
 }
 @container (max-width: 330px) {
-  .word-box .word-row { grid-template-columns: 2.35rem repeat(2, minmax(0,1fr)); gap: .2rem; }
+  .word-box .word-row, .word-box .particle-head { grid-template-columns: 2.35rem repeat(2, minmax(0,1fr)); gap: .2rem; }
   .word-box .word-kana { gap: .02em; font-size: 1.03rem; }
   .word-box .word-meaning { font-size: .78rem; }
   .word-box .word-groups button { font-size: .85rem; }

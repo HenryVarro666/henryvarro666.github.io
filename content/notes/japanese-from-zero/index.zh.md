@@ -11,7 +11,7 @@ homeNote: true
 
 如果你刚开始学，想在旅行时听懂别人、用日语聊天，我会拿日本国际交流基金会的 **[《IRODORI 生活中的日语》入门](https://www2.jpfbj.cn/irodori/starter/pdf.php)** 当主教材。它有免费的简体中文说明、逐条录音和答案。第一周用手机、耳机和一张纸就够了。
 
-[第 1 课原声](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [五十音点读表](/media/japanese-from-zero/kana.html?mode=chart) · [听音选假名](/media/japanese-from-zero/kana.html?mode=listen) · [单词发音对比](/media/japanese-from-zero/kana.html?mode=words&group=long) · [高低音调](#pitch) · [看字选读音](/media/japanese-from-zero/kana.html?mode=read) · [两页学习单与五十音表 PDF](/media/japanese-from-zero/first-steps.pdf) · [按需要选资料](#resources)
+[第 1 课原声](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [五十音点读表](/media/japanese-from-zero/kana.html?mode=chart) · [听音选假名](/media/japanese-from-zero/kana.html?mode=listen) · [单词发音对比](/media/japanese-from-zero/kana.html?mode=words&group=long) · [高低音调](#pitch) · [加「が」](#ga) · [看字选读音](/media/japanese-from-zero/kana.html?mode=read) · [两页学习单与五十音表 PDF](/media/japanese-from-zero/first-steps.pdf) · [按需要选资料](#resources)
 
 ## 今天的 30 分钟 {#today}
 
@@ -92,11 +92,25 @@ homeNote: true
 
 ### 雨还是糖？听哪一拍更高 {#pitch}
 
-选「高低音调」，听完一对，试着闭上嘴哼出那两拍。按[东京式音调](https://www2.kobe-u.ac.jp/~kawatsu/nihongo/arenani/accent1.html)，[「雨」和「飴」](https://accent.u-biq.org/a.html)的假名都是「あめ」。**あ 更高的是雨，め 更高的是糖。** 换成[「はし」](https://accent.u-biq.org/ha.html)再试一次。は 更高的是「箸」（筷子），し 更高的是「橋」（桥）。
+选「高低音调」，听完一对，试着闭上嘴哼出那两拍。按[东京式音调](https://www2.kobe-u.ac.jp/~kawatsu/nihongo/arenani/accent1.html)，[「雨」和「飴」](https://accent.u-biq.org/a.html)的假名都是「あめ」。**あ 更高的是雨，め 更高的是糖。** 换成[「はし」](https://accent.u-biq.org/ha.html)再试一次。在「箸」（筷子）和「橋」（桥）这一对里，前者的 は 更高，后者的 し 更高。
 
 图上每个点代表一拍，只看两个点的相对高低。录音里是 8 对单独朗读的词。换个地区，音调可能会变。先判断哪一拍高，再试着选词义。
 
 [高低音调点读表](/media/japanese-from-zero/kana.html?mode=words&group=pitch) · [听音判高低](/media/japanese-from-zero/kana.html?mode=listen&group=contour) · [听音选词义](/media/japanese-from-zero/kana.html?mode=listen&group=pitch)
+
+### 箸、橋、端，加上「が」怎么读？ {#ga}
+
+打开「加が」这一栏，先连听三个「はし」。单读「橋」和「端」都是低高，光听这两拍分不出来。再连听三个「はしが」，留意声音从哪一拍开始降。按[日本国立国语研究所的示例](https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-204/)，东京式音调有以下区别。
+
+| 名词 | 单读 · はし | 加「が」 · はしが |
+| --- | --- | --- |
+| 箸① 筷子 | 高 → 低 | 高 → 低 → 低 |
+| 橋② 桥 | 低 → 高 | 低 → 高 → 低 |
+| 端⓪ 边缘 | 低 → 高 | 低 → 高 → 高 |
+
+① 在第一拍后降，② 在第二拍后降，⓪ 没有固定的下降点。再试试[「花」和「鼻」](https://www.coelang.tufs.ac.jp/ja/zh/pmod/practical/01-08-01.php)。两者单读都是「はな」，接上「が」后，「花が」降下来，「鼻が」保持高音。单读用真人录音，带「が」的三拍用合成语音示范。
+
+[单读与加が对比](/media/japanese-from-zero/kana.html?mode=words&group=ga) · [只练「はしが」](/media/japanese-from-zero/kana.html?mode=listen&group=ga&focus=hashi) · [单读选词](/media/japanese-from-zero/kana.html?mode=listen&group=bare) · [加が选词](/media/japanese-from-zero/kana.html?mode=listen&group=ga) · [听三拍判高低](/media/japanese-from-zero/kana.html?mode=listen&group=ga-contour)
 
 {{< word-board >}}
 
