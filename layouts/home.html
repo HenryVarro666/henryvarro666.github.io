@@ -41,4 +41,15 @@
   {{- end }}
   </div>
 </section>
+{{- with where (where site.RegularPages "Section" "notes") "Params.homeNote" true }}
+<section class="home-work" aria-labelledby="home-notes-title">
+  <div class="home-section-heading">
+    <h2 id="home-notes-title">Notes</h2>
+    <a href="{{ relref $ "/notes" }}">All notes <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="stream">
+  {{- range . }}{{ partial "item.html" . }}{{ end }}
+  </div>
+</section>
+{{- end }}
 {{ end }}

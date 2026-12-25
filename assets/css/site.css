@@ -603,6 +603,7 @@ main { flex: 1; padding-block: 0.6rem 2.5rem; }
   cursor: zoom-in;
 }
 .note-fig-zoom:hover .fig-svg { box-shadow: 0 0 0 1px var(--fig-line); }
+.note-fig-zoom:has(.media-flow) { min-width: 0; }
 .note-fig-zoom img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .note-fig figcaption {
   margin-top: 0.55rem;

@@ -1,0 +1,13 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    user: "${JELLYFIN_UID:?Set JELLYFIN_UID}:${JELLYFIN_GID:?Set JELLYFIN_GID}"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8096:8096/tcp"
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./media/movies:/media/movies:ro
+      - ./media/shows:/media/shows:ro
+      - ./media/music:/media/music:ro
