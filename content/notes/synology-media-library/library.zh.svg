@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 292" class="fig-svg media-flow" role="img" aria-label="从群晖通过 Tailscale 连接到手机上的视频、音乐和照片应用">
+  <rect width="440" height="292" rx="9" class="f-bg"/>
+  <g class="f-t" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="111" y="30">Synology NAS</text>
+    <text x="333" y="30">iPhone · Tailscale</text>
+  </g>
+  <g stroke-width="1.25" class="f-node">
+    <rect x="16" y="46" width="190" height="49" rx="7"/>
+    <rect x="244" y="46" width="180" height="70" rx="7"/>
+    <rect x="244" y="128" width="180" height="70" rx="7"/>
+    <rect x="16" y="222" width="190" height="52" rx="7"/>
+    <rect x="244" y="222" width="180" height="52" rx="7"/>
+  </g>
+  <rect x="16" y="125" width="190" height="73" rx="7" class="f-hl" stroke-width="1.5"/>
+  <g class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+    <path d="M111 100v19m-5-6 5 6 5-6"/>
+    <path d="M207 146h13q5 0 5-6V87q0-6 6-6h7m-6-5 6 5-6 5"/>
+    <path d="M207 163h31m-6-5 6 5-6 5"/>
+    <path d="M261 69l15 10-15 10z"/>
+    <path d="M265 170v-18l13-3v18m-13 3a4 3 0 1 1-8 0 4 3 0 1 1 8 0m13-3a4 3 0 1 1-8 0 4 3 0 1 1 8 0"/>
+  </g>
+  <path d="M16 210h408" class="f-lnrule" stroke-dasharray="5 4"/>
+  <path d="M207 248h31m-6-5 6 5-6 5" class="f-ln" stroke-linejoin="round" stroke-width="1.6"/>
+  <g text-anchor="middle" font-size="15">
+    <text x="111" y="76" class="f-t">电影 · 剧集 · 音乐</text>
+    <text x="111" y="155" class="f-h" font-weight="650" font-size="20">Jellyfin</text>
+    <text x="111" y="181" class="f-t">只读访问媒体文件</text>
+    <text x="345" y="76" class="f-t" font-size="18" font-weight="600">Infuse</text>
+    <text x="345" y="99" class="f-t">视频 · 续播</text>
+    <text x="345" y="157" class="f-t" font-size="18" font-weight="600">Finamp</text>
+    <text x="345" y="181" class="f-t">音乐 · 离线</text>
+    <text x="111" y="253" class="f-t">照片（可选）</text>
+    <text x="334" y="253" class="f-t" font-weight="600">Synology Photos</text>
+  </g>
+</svg>

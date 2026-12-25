@@ -62,7 +62,14 @@
 <main class="column">
 {{ block "main" . }}{{ end }}
 </main>
+{{- if .Params.minimalFooter }}
+<footer class="site-footer column">
+  {{ with hugo.Sites.Default.GetPage "/notes" }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+  {{ with hugo.Sites.Default.GetPage "/topics" }}<a href="{{ .RelPermalink }}">Topics</a>{{ end }}
+</footer>
+{{- else }}
 {{ partial "footer.html" . }}
+{{- end }}
 <dialog id="zoom" class="zoom" aria-label="Enlarged figure"><div class="zoom-body"></div><p class="zoom-cap"></p></dialog>
 <script>
   (function () {
