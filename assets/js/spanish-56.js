@@ -119,6 +119,7 @@
   select('#es-history').onclick = historyPanel
   select('.result').onclick = historyPanel
   const language = select('.lang-switch a')
+  const backToDay = select('#back-to-day')
   function display(i, move) {
     if (i < 0 || i >= total) return
     stopSpeaking()
@@ -128,7 +129,9 @@
       if (j === i) links[j].setAttribute('aria-current', 'step')
       else links[j].removeAttribute('aria-current')
     })
-    language.hash = lessons[i].id
+    language.hash = location.hash === '#books' ? 'books' : lessons[i].id
+    backToDay.setAttribute('href', '#' + lessons[i].id)
+    backToDay.textContent = t('回到第 ' + (i+1) + ' 天 ↑', 'Back to day ' + (i+1) + ' ↑')
     expand(false)
     render()
     if (move) {
@@ -137,6 +140,10 @@
     }
   }
   function fromURL(move) {
+    if (move && location.hash === '#books') {
+      language.hash = 'books'
+      return
+    }
     const i = lessons.findIndex(el => '#' + el.id === location.hash)
     display(i !== -1 ? i : Math.max(remaining(),0), move)
   }

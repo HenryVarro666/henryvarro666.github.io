@@ -1,0 +1,32 @@
+{
+  "workbook": {
+    "url": "/notes/spanish-56-days/workbook-zh.pdf",
+    "name": ["56 天中西对照练习册", "56-day Chinese–Spanish workbook"],
+    "pages": 42,
+    "note": ["每天一栏，点书名看教材，扫二维码回到当天。每周末有小测、听力答案和口语示例。", "Each day links to its reading and online lesson. Weekly tests, listening keys and sample replies are included."]
+  },
+  "curso": {
+    "url": "https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf",
+    "name": ["西班牙语起步课 A1.1-a", "Curso inicial de español A1.1-a"],
+    "pages": 109,
+    "note": ["上海塞万提斯学院 · Curso inicial de español。用图片和中文提示练发音、介绍自己和日常交流。", "Instituto Cervantes Shanghai. Illustrated introductions, pronunciation and everyday exchanges with Chinese prompts."]
+  },
+  "viaje": {
+    "url": "https://shanghai.cervantes.es/imagenes/File/Biblioteca/buen_viaje.pdf",
+    "name": ["A1 西班牙语轻松学", "¡Buen viaje! A1"],
+    "pages": 48,
+    "note": ["上海塞万提斯学院 · ¡Buen viaje! 选读餐馆、商店和出行情景。两本书的在线课程需另行注册。", "Instituto Cervantes Shanghai. Café, shop and travel scenes. Both Cervantes courses require separate registration for the online extras."]
+  },
+  "cocc": {
+    "url": "https://cocc.edu/departments/community-ed/cossi/files/beginning_low.pdf",
+    "name": ["Español Intensivo 初级练习", "Español Intensivo · Beginning Low"],
+    "pages": 40,
+    "note": ["Central Oregon Community College · 英西对照。核对题号时，用 PDF 页码减 4 就是书角页码。", "Central Oregon Community College. Spanish exercises with English prompts. Subtract four from the PDF page for the printed page number."]
+  },
+  "key": {
+    "url": "https://cocc.edu/departments/community-ed/cossi/files/workbooksolutionsgroupa.pdf",
+    "name": ["Español Intensivo 配套答案", "Español Intensivo · Answer key"],
+    "pages": 8,
+    "note": ["使用 Group A（Beginning Low）部分。开放题有时只列句首，自己改写的部分没有标准答案。", "Use the Group A (Beginning Low) section. Some open questions have sentence starters only. Your own variations will differ."]
+  }
+}

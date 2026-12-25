@@ -13,7 +13,7 @@ Set aside **25 minutes** today. Start with [a recording of students meeting](htt
 
 **[Start the 56-day course](/notes/spanish-56-days/)** · [Practice a conversation](#practice) · [Eight-week plan](#weeks) · [Find a resource](#resources) · [Four-page workbook in Chinese and Spanish (PDF)](/notes/spanish-from-zero/workbook.pdf)
 
-For daily videos and check-ins, start with [day one](/notes/spanish-56-days/#day-1). The audio and workbook exercises below cover the same goals. Pick one route.
+Start with [day one](/notes/spanish-56-days/#day-1) for a reading, a video and a short exercise. Each lesson links to the assigned page. [Browse all the books](/notes/spanish-56-days/#books) or [download the fillable 56-day Chinese–Spanish workbook (42-page PDF)](/notes/spanish-56-days/workbook-zh.pdf). The audio exercises below are optional.
 
 ## Your first 25 minutes {#today}
 
@@ -59,7 +59,7 @@ If you’ll use Spanish in the US, pick one speaker from Mexico or elsewhere in 
 
 Five 25-minute sessions a week add up to **16 hours and 40 minutes** in eight weeks. Add the weekly 10-minute review and 15-minute test for **20 hours** in total. Aim to handle everyday exchanges when the other person can slow down and repeat things. Start each week with the matching [practice scene](#practice), then choose one resource. Podcast numbers refer to [Coffee Break Spanish, Season 1](https://coffeebreaklanguages.com/tag/cbs-season-1/). Pick by topic or skip the English explanations.
 
-**Select a week number** to open its first lesson. On a new lesson day, watch and check your listening for 7 minutes, practice substitutions and fill the gap for 8, then spend 10 minutes speaking or writing from memory. At the end of the week, change the menu, map or meeting time.
+**Select a week number** to open its first lesson. On a new lesson day, spend 7 minutes on the assigned reading and video, practice substitutions and fill the gap for 8, then spend 10 minutes speaking or writing from memory. At the end of the week, change the menu, map or meeting time.
 
 | Week | Material and phrases | End-of-week task |
 | --- | --- | --- |

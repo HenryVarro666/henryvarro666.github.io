@@ -43,6 +43,8 @@ body:has(#es56) .name-row { gap:1.3rem; align-items:center }
 }
 #es56 .bar, #es56 .intro, #es56 .tracker-foot { justify-content:space-between }
 #es56 .bar { font-size:.925rem }
+#es56 .course-links { display:flex; gap:.55rem 1.2rem; flex-wrap:wrap }
+#es56 .course-links a:last-child { font-weight:600 }
 #es56 .lang-switch { font-weight:600; font-size:.9rem }
 #es56 .lang-switch [aria-current] { background:var(--wash); color:var(--ink) }
 #es56 .intro { margin:1rem 0 1.5rem; align-items:baseline }
@@ -80,7 +82,7 @@ body:has(#es56) .name-row { gap:1.3rem; align-items:center }
 #es56 .legend span::before { content:""; display:inline-block; width:.8rem; height:.8rem; vertical-align:-.1em; margin-right:.38rem; border-radius:3px }
 #es56 .legend :nth-child(2)::before { border-bottom:2px solid var(--rust) }
 #es56 .tracker-foot { border-top:1px solid var(--rule); margin-top:1rem; padding-top:.85rem; color:var(--muted); font-size:.84rem }
-#es56 .lesson, #es-record { scroll-margin-top:var(--top) }
+#es56 .lesson, #es-record, #es56 #books { scroll-margin-top:var(--top) }
 #es56 .lesson-head { background:var(--cream); border-radius:14px; padding:1.05rem 1.45rem 1.3rem }
 #es56 .day-nav { color:var(--muted); gap:.75rem; font-size:.895rem }
 #es56 .kicker { font:bold .9rem var(--font-mono); letter-spacing:.06em; color:var(--rust); border-right:1px solid var(--rule); padding-right:.8rem }
@@ -102,6 +104,14 @@ body:has(#es56) .name-row { gap:1.3rem; align-items:center }
 #es56 .step input[type=checkbox] { width:1.3rem; height:1.3rem; accent-color:var(--green); cursor:pointer; flex-shrink:0 }
 #es56 .step label:has(:checked) strong { color:var(--green) }
 #es56 .step p { margin-top:.5rem; line-height:1.7 }
+#es56 .reading { margin:.8rem 0 1rem; padding:.8rem 1rem; background:var(--wash); border-radius:10px }
+#es56 .reading-title { display:flex; gap:.6rem; align-items:baseline; font-weight:650 }
+#es56 .pdf-mark { font:bold .78rem var(--font-mono); color:var(--rust); letter-spacing:.025em }
+#es56 .reading p { font-size:.95rem; margin-top:.35rem }
+#es56 .read-check { display:inline-block; margin-top:.4rem; font-size:.87rem; text-decoration:underline }
+#es56 .paper-copy { color:var(--muted); font-size:.85rem; margin-top:.7rem }
+#es56 .paper-copy .links { font-size:.91rem; margin-bottom:.22rem; gap:.25rem 1rem }
+#es56 .sheet { font-weight:600 }
 #es56 .video, #es56 .quiz { margin-top:.85rem; padding:.8rem 1rem; background:var(--card); border:1px solid var(--rule); border-radius:10px }
 #es56 .video-title { display:flex; align-items:center; gap:.65rem; font-weight:650; color:var(--ink) }
 #es56 .play { font-size:.72rem; color:var(--rust); background:var(--coral); display:grid; place-items:center; width:1.85rem; height:1.85rem; border-radius:50%; flex-shrink:0; padding-left:.1rem }
@@ -125,6 +135,19 @@ body:has(#es56) .name-row { gap:1.3rem; align-items:center }
 #es56 .completed .finish .done { color:var(--rust); background:var(--coral) }
 #es56 .stamp { font-size:.92rem; color:var(--muted) }
 #es56 .completed .stamp { color:var(--green); font-weight:650 }
+#es56 #books { border-top:1px solid var(--rule); margin-top:1rem; padding:1.6rem 0 .6rem }
+#es56 .shelf-heading { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; justify-content:space-between }
+#es56 #books h2 { margin:0; font-size:1.45rem }
+#es56 #back-to-day { font-size:.9rem; font-weight:600 }
+#es56 #books p { font-size:.9rem; margin:.45rem 0 0; color:var(--muted) }
+#es56 .book-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 2rem; margin:1.25rem 0 }
+#es56 .book-item { padding-top:1rem; border-top:1px solid var(--rule) }
+#es56 .book-item:first-child { grid-column:1/-1; border:0; border-radius:12px; padding:1.1rem 1.3rem; background:var(--cream) }
+#es56 .book-item > div { display:flex; flex-wrap:wrap; gap:.2rem 1rem; align-items:baseline; justify-content:space-between }
+#es56 .book-item a { font-weight:650 }
+#es56 .book-item span { color:var(--muted); font-size:.85rem; white-space:nowrap }
+#es56 .book-item .download-book { display:inline-block; background:var(--green); color:var(--card); border-radius:8px; font-size:.9rem; margin-top:.9rem; padding:.6rem .9rem }
+#es56 #books .links { margin-top:.65rem; gap:.3rem .9rem }
 #es56 .study-footer { border-top:1px solid var(--rule); margin-top:1rem; padding:1rem 0; color:var(--muted); font-size:.9rem }
 #es56 .study-footer p { margin:.8rem 0 }
 #es56 #es-log { margin-top:1rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.5rem; font-size:.85rem }
@@ -132,6 +155,7 @@ body:has(#es56) .name-row { gap:1.3rem; align-items:center }
 @media (max-height:740px) { #es56 .tracker { position:static } }
 @media (max-width:62rem) {
   #es56 { max-width:42rem; margin:auto }
+  #es56 .book-list { grid-template-columns:1fr }
   #es56 .course-grid { grid-template-columns:minmax(0,1fr); gap:1.1rem }
   #es56 .tracker { position:static; padding:.75rem 1rem }
   #es56.ready #es-weeks:not(.expanded) { display:none }
@@ -148,6 +172,12 @@ body:has(#es56) .name-row { gap:1.3rem; align-items:center }
   #es56 { --top:7.2rem; padding-top:.75rem }
   #es56 .intro { gap:.4rem; margin:.7rem 0 1rem }
   #es56 .intro p { font-size:.88rem }
+  #es56 .course-links { gap:.55rem .8rem; font-size:.86rem }
+  #es56 .bar { gap:.45rem }
+  #es56 .lang-switch { margin-left:auto; font-size:.82rem }
+  #es56 .reading { padding:.7rem }
+  #es56 .reading-title { font-size:.94rem; gap:.45rem }
+  #es56 .book-item:first-child { padding:1rem }
   #es56 .tracker { padding:.55rem .7rem }
   #es56 .week { column-gap:3px; grid-template-columns:4.3rem repeat(7,minmax(0,1fr)); font-size:.77rem }
   #es56 .lesson-head { padding:.7rem .9rem 1rem }
