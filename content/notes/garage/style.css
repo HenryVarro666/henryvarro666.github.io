@@ -83,3 +83,35 @@ footer.wrap{padding:18px 0 28px;margin-top:40px;border-top:1px solid var(--edge)
 @media(max-width:520px){.svitem{grid-template-columns:minmax(0,1fr) 101px;gap:4px 8px;font-size:14px;line-height:1.6}.svquote{grid-column:1/2}.svitem label{grid-column:2;grid-row:1/3}.svitem small{font-size:12px;margin-top:2px}.svitem label small{font-size:12px}.svtop h3{font-size:17px}.svtop select{font-size:13px;padding:7px}.svitem strong{font-size:16px}.svitem select{min-height:42px}.svbill dl>div,.svbill dd{font-size:14px}.svbook .text td{overflow-wrap:anywhere}.svbook .text td:last-child:not(:first-child):before{content:attr(data-title) "　";font-weight:600}}
 @media(max-width:365px){.svform{padding-inline:12px}.svitem{grid-template-columns:minmax(0,1fr) 94px}.svbill{padding-inline:13px}.svlinks{gap:0 10px}.svlinks a{font-size:13px}.svbill dd{font-size:13px}.svtop{flex-wrap:wrap}.svitem select{font-size:13px}nav div.wrap a{min-width:32px;font-size:13px}}
 .svpreview{display:none}@media(max-width:980px){.svpreview{display:flex;align-items:center;justify-content:space-between;gap:3px 8px;flex-wrap:wrap;background:var(--soft);color:var(--tone);font-size:13px;padding:9px 12px;margin-top:12px;border-radius:7px}.svpreview b{font:650 15px var(--mono)}.svlist{margin-top:9px}}
+
+/* Symptom guide */
+nav div.wrap{gap:0;justify-content:space-between}
+.fxsafe.warn{font-size:15px;padding:16px 22px;margin-bottom:20px;color:var(--warm)}
+.fxsafe.warn p,.fxlog .sub,.fxprice .sub{margin:0}
+.fxlog.sheet{padding:18px 22px 8px}
+.fxlog h3,.fxprice h3{margin:0 0 6px}
+.fxbands,.fxbar,.fxfind,.fxgo{display:flex;gap:10px;align-items:center}
+.fxbands{margin:15px 0 10px}
+.fxbands button{flex:1;font-size:15px;padding:9px 2px;font-weight:600;min-height:44px;border-radius:9px}
+.fxbands [aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:var(--paper)}
+.fxmile{border-radius:10px;background:var(--soft);padding:15px 17px;font-size:15px}
+.fxgo{margin-top:12px;flex-wrap:wrap;font-size:14px;font-weight:600;gap:6px 18px}
+.fxgo a,.fxperma{text-decoration:none}
+.fxall summary{font-size:14px;color:var(--tone);min-height:45px}
+.fxall th:first-child{width:17%}
+.fxall th:nth-child(2){width:42%}
+.fxfind{margin:22px 0 10px;justify-content:space-between}
+.fxfind label{font-weight:680;font-size:19px}
+#fxcount{font:600 14px var(--mono);color:var(--muted)}
+.fxbar{margin-bottom:16px}
+.fxbar input{flex:1;min-width:0;border-radius:10px;padding:9px 13px;border:1px solid var(--edge);background:var(--paper);font-size:16px}
+.fxbar input::placeholder{color:var(--muted)}
+.fxbar button{min-height:46px;padding:7px 14px;border-radius:10px}
+.fxcard.sheet+.fxcard.sheet{margin-top:10px}
+.fxcard small{display:block;font-weight:450;line-height:1.55;margin-top:4px}
+.fxperma{display:inline-block;font-size:14px;font-weight:600;border-top:1px solid var(--edge);margin-top:15px;padding-top:9px}
+.fxcard .body strong,#fx-visit strong{color:var(--tone)}
+#fx-visit{margin-top:20px}
+@media(max-width:730px){nav a span{display:none}}
+@media(max-width:620px){.fxsafe.warn{font-size:14px;padding:13px 16px;margin-bottom:14px}.fxlog.sheet{padding:14px 15px 4px}.fxlog .sub{font-size:13px}.fxbands{gap:6px;margin:12px 0 6px}.fxbands button{font-size:14px;padding-inline:1px}.fxmile{padding:12px}.fxcard small{font-size:13px}.fxcard.sheet>summary{padding:14px 15px}.fxfind{margin:17px 0 8px}.fxfind label{font-size:17px}.fxbar{gap:7px;margin-bottom:12px}.fxbar input{width:0;padding:8px 10px}.fxbar button{min-height:44px;padding:6px 10px}.fxall th{width:auto}}
+@media(max-width:365px){.fxbands{gap:4px}.fxbands button{font-size:13px}.fxbar input::placeholder{font-size:14px}}

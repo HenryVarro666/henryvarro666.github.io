@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta name="description" content="按顺序看 18 节 YouTube 修车课，按阶段选工具，查保养周期和自己动手的费用，用 Camry 练习轮胎检查和基础保养，查阅 2021 美规奥迪 RS 7 的手册要点，练读故障码和十组美国汽修店英语对话。">
+<meta name="description" content="按顺序看 18 节 YouTube 修车课，按阶段选工具，查保养周期和自己动手的费用，用 Camry 练习轮胎检查和基础保养，查阅 2021 美规奥迪 RS 7 的常见故障、维修费和手册要点，练读故障码和十组美国汽修店英语对话。">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
@@ -24,7 +24,7 @@
  </div>
 </header>
 <nav aria-label="学习内容"><div class="wrap">
- <a href="#start"><span>入门</span>路线</a><a href="#videos">视频<span>课</span></a><a href="#tools">工具<span>清单</span></a><a href="#service">保养<span>费用</span></a><a href="#checks"><span>随车</span>自检</a><a href="#scan">诊断<span>练习</span></a><a href="#english"><span>汽修</span>英语</a><a href="#library"><span>课程</span>资料</a>
+ <a href="#start"><span>入门</span>路线</a><a href="#videos">视频<span>课</span></a><a href="#tools">工具<span>清单</span></a><a href="#service">保养<span>费用</span></a><a href="#faults">故障<span>排查</span></a><a href="#checks"><span>随车</span>自检</a><a href="#scan">诊断<span>练习</span></a><a href="#english"><span>汽修</span>英语</a><a href="#library"><span>课程</span>资料</a>
 </div></nav>
 <main class="wrap">
 <section id="start">
@@ -47,7 +47,7 @@
   <p class="sub" id="storage">练习进度仅保存在当前浏览器，可取消勾选。</p>
  </div><aside>
   <div class="note"><div class="mini">动手之前</div><h3>先拍照，再拆件</h3><p>查清车型年款、拆装顺序和复查方法。卡扣对不上或需要强行拆卸时，先停下来查图。</p><a href="#checks">看 RS 7 操作要点 →</a></div>
-  <div class="sheet box"><div class="mini">随手查</div><a class="jump" href="/zh/notes/auto-english-plan/">28 天汽修英语学习打卡</a><a class="jump" href="#videos">按顺序看 18 节 YouTube 修车课</a><a class="jump" href="#tools">分阶段买工具，查美国价格</a><a class="jump" href="#service">RS 7 保养周期、配件和费用</a><a class="jump" href="#library">Allen 实操课与免费教材</a><a class="jump" href="#scan">读懂一份全车扫描</a><a class="jump" href="#english">听 10 组汽修店对话</a></div>
+  <div class="sheet box"><div class="mini">随手查</div><a class="jump" href="/zh/notes/auto-english-plan/">28 天汽修英语学习打卡</a><a class="jump" href="#videos">按顺序看 18 节 YouTube 修车课</a><a class="jump" href="#tools">分阶段买工具，查美国价格</a><a class="jump" href="#service">RS 7 保养周期、配件和费用</a><a class="jump" href="#faults">按里程、症状或故障码查维修费</a><a class="jump" href="#library">Allen 实操课与免费教材</a><a class="jump" href="#scan">读懂一份全车扫描</a><a class="jump" href="#english">听 10 组汽修店对话</a></div>
  </aside></div>
 </section>
 <section id="videos" hidden>
@@ -688,8 +688,156 @@
 </div></details></div>
  <div class="svlinks"><a href="#service">回到估算 ↑</a><a href="#checks">随车自检</a><a href="#videos/14">换油视频</a><a href="#english/06">店内询价练习</a></div>
 </section>
+<section id="faults" hidden>
+ <div class="title"><div><div class="cap">05 &nbsp;/&nbsp; FAULT FINDER</div><h2>C8 RS 7 常见故障与排查</h2></div></div>
+ <div class="fxsafe warn text"><p><strong>安全靠边，按仪表原文处理。</strong> 红色停车提示、转向或制动异常、明显失去动力、持续剧烈抖动或故障灯闪烁，都应停止试车并求援。红色机油压力报警要安全停车并熄火。高温时按屏幕具体指令处理，热车不开冷却液盖。禁止只靠千斤顶钻车底。<a href="https://ownersmanual.audi.com/home/en_US" rel="noopener noreferrer" target="_blank">北美车主手册</a> · <a href="https://static.nhtsa.gov/odi/tsbs/2022/MC-10222114-0001.pdf#page=3" rel="noopener noreferrer" target="_blank">48V 失电风险</a> · <a href="https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm" rel="noopener noreferrer" target="_blank">支撑安全</a></p>
+</div>
+ <div class="grid fxgrid">
+  <div>
+   <div class="sheet box fxlog"><h3>按里程翻工单</h3>
+    <p class="sub">2021 美规 RS 7 · 单位为英里。点选里程看案例和检查建议。工单记录的是施工里程，无法推算故障高峰。</p>
+    <div class="fxbands" role="group" aria-label="查看哪个里程段的记录"><button type="button" data-band="0" aria-controls="band-0" aria-pressed="false">0–2 万</button><button type="button" data-band="1" aria-controls="band-1" aria-pressed="false">2–4 万</button><button type="button" data-band="2" aria-controls="band-2" aria-pressed="false">4–6 万</button><button type="button" data-band="3" aria-controls="band-3" aria-pressed="false">6 万+</button></div><div class="fxmile text" id="band-0" hidden><p><strong>0–2 万英里</strong>　任何里程都先查 VIN。发票写 alternator 时，问清行动编号、零件号及当时有无报警。</p><p class="sub"><a href="https://carsandbids.com/auctions/Kme0jvam/2021-audi-rs7" rel="noopener noreferrer" target="_blank">13,000 发电机和起动机、17,889 油位召回</a> · <a href="https://carsandbids.com/auctions/3Bzg5Lab/2021-audi-rs7" rel="noopener noreferrer" target="_blank">19,592 发电机</a></p><div class="fxgo"><a href="#faults/power">48V 供电 →</a><a href="#faults/recalls">查召回 →</a></div></div><div class="fxmile text" id="band-1" hidden><p><strong>2–4 万英里</strong>　看有无按日期写明根因、复修和保修的工单。冷车记录液位，查漏点和更换后是否再补液。</p><p class="sub"><a href="https://carsandbids.com/auctions/9e7l0ovj/2021-audi-rs7" rel="noopener noreferrer" target="_blank">20,975 和 35,170 两笔发电机记录</a> · <a href="https://carsandbids.com/auctions/3Bzg5Lab/2021-audi-rs7" rel="noopener noreferrer" target="_blank">23,900 水泵和密封垫</a> · <a href="https://carsandbids.com/auctions/98B0dyXv/2021-audi-rs7" rel="noopener noreferrer" target="_blank">27,896 电压转换器与油位传感器</a> · <a href="https://carsandbids.com/auctions/307lXmWR/2021-audi-rs7" rel="noopener noreferrer" target="_blank">34,297 水泵和节温器、38,188 再记水泵、38,369 机油冷却器管路</a></p><div class="fxgo"><a href="#faults/power">48V 供电 →</a><a href="#faults/pump">冷却系统 →</a><a href="#faults/leak">查油迹 →</a></div></div><div class="fxmile text" id="band-2" hidden><p><strong>4–6 万英里</strong>　要轮胎内侧照片、制动厚度、举升查漏结果和供电检测单。不能用一次换泵排除软管漏液。</p><p class="sub"><a href="https://carsandbids.com/auctions/Kdb2vvwv/2021-audi-rs7" rel="noopener noreferrer" target="_blank">43,193 水泵和垫、43,312 后刹车及差速器输出轴油封</a> · <a href="https://carsandbids.com/auctions/3qqQAkxa/2021-audi-rs7" rel="noopener noreferrer" target="_blank">49,022 冷却软管、55,688 前后刹车片</a> · <a href="https://carsandbids.com/auctions/KmVvw7zl/2021-audi-rs7" rel="noopener noreferrer" target="_blank">53,187 倒车影像软件、56,774 电池及发电机</a></p><div class="fxgo"><a href="#faults/brakes">轮胎和刹车 →</a><a href="#faults/pump">冷却系统 →</a><a href="#faults/leak">查油迹 →</a><a href="#faults/power">48V 供电 →</a></div></div><div class="fxmile text" id="band-3" hidden><p><strong>6 万以上英里</strong>　先补齐既往记录，逐项复测。这个区间样本少，不能据此推定空悬、涡轮或变速箱到期必坏。</p><p class="sub"><a href="https://carsandbids.com/auctions/KmVvw7zl/2021-audi-rs7" rel="noopener noreferrer" target="_blank">62,731 前刹车片、传感器和轮胎记录</a></p><div class="fxgo"><a href="#faults/brakes">轮胎和刹车 →</a><a href="#faults/power">48V 供电 →</a><a href="#faults/pump">冷却系统 →</a></div></div>
+    <details class="fxall text" id="fx-history"><summary>查看全部记录与取样说明</summary><p>以下是不同 <strong>2021 美规 RS 7</strong> 的公开维修摘要，数字表示进店或施工里程。召回、主动更换和故障维修会混在一起。同一辆车可能有多笔记录。没有完整车队样本，无法据此计算发生率、高发里程或剩余寿命。里程段下限计入、上限归下一档。1 万英里约 1.61 万公里。</p>
+<table>
+<thead>
+<tr>
+<th>英里</th>
+<th>原记录里做过什么</th>
+<th>看车或保养时怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="英里">0–2 万</td>
+<td data-title="原记录里做过什么"><a href="https://carsandbids.com/auctions/Kme0jvam/2021-audi-rs7" rel="noopener noreferrer" target="_blank">13,000 发电机和起动机、17,889 油位召回</a> · <a href="https://carsandbids.com/auctions/3Bzg5Lab/2021-audi-rs7" rel="noopener noreferrer" target="_blank">19,592 发电机</a></td>
+<td data-title="看车或保养时怎么用">任何里程都先查 VIN。发票写 alternator 时，问清行动编号、零件号及当时有无报警。</td>
+</tr>
+<tr>
+<td data-title="英里">2–4 万</td>
+<td data-title="原记录里做过什么"><a href="https://carsandbids.com/auctions/9e7l0ovj/2021-audi-rs7" rel="noopener noreferrer" target="_blank">20,975 和 35,170 两笔发电机记录</a> · <a href="https://carsandbids.com/auctions/3Bzg5Lab/2021-audi-rs7" rel="noopener noreferrer" target="_blank">23,900 水泵和密封垫</a> · <a href="https://carsandbids.com/auctions/98B0dyXv/2021-audi-rs7" rel="noopener noreferrer" target="_blank">27,896 电压转换器与油位传感器</a> · <a href="https://carsandbids.com/auctions/307lXmWR/2021-audi-rs7" rel="noopener noreferrer" target="_blank">34,297 水泵和节温器、38,188 再记水泵、38,369 机油冷却器管路</a></td>
+<td data-title="看车或保养时怎么用">看有无按日期写明根因、复修和保修的工单。冷车记录液位，查漏点和更换后是否再补液。</td>
+</tr>
+<tr>
+<td data-title="英里">4–6 万</td>
+<td data-title="原记录里做过什么"><a href="https://carsandbids.com/auctions/Kdb2vvwv/2021-audi-rs7" rel="noopener noreferrer" target="_blank">43,193 水泵和垫、43,312 后刹车及差速器输出轴油封</a> · <a href="https://carsandbids.com/auctions/3qqQAkxa/2021-audi-rs7" rel="noopener noreferrer" target="_blank">49,022 冷却软管、55,688 前后刹车片</a> · <a href="https://carsandbids.com/auctions/KmVvw7zl/2021-audi-rs7" rel="noopener noreferrer" target="_blank">53,187 倒车影像软件、56,774 电池及发电机</a></td>
+<td data-title="看车或保养时怎么用">要轮胎内侧照片、制动厚度、举升查漏结果和供电检测单。不能用一次换泵排除软管漏液。</td>
+</tr>
+<tr>
+<td data-title="英里">6 万以上</td>
+<td data-title="原记录里做过什么"><a href="https://carsandbids.com/auctions/KmVvw7zl/2021-audi-rs7" rel="noopener noreferrer" target="_blank">62,731 前刹车片、传感器和轮胎记录</a></td>
+<td data-title="看车或保养时怎么用">先补齐既往记录，逐项复测。这个区间样本少，不能据此推定空悬、涡轮或变速箱到期必坏。</td>
+</tr>
+</tbody>
+</table>
+</details>
+   </div>
+   <div class="fxfind"><label for="fxquery">按症状或故障码查</label><span role="status" id="fxcount"></span></div>
+   <div class="fxbar"><input type="search" id="fxquery" placeholder="试试 水泵、48V、B200FF0" autocomplete="off" spellcheck="false"><button type="button" id="fxclear">重置</button></div>
+   <div id="fxresults"><details id="fx-recalls" class="sheet text fxcard" data-terms="黑屏 后排进水 油表不准 网关 摄像头 定位"><summary><span>不分里程先查召回<small>任何里程 · 先按 VIN 查免费处理范围</small></span></summary><div class="body"><p>在 <a href="https://www.audiusa.com/en/recalls/" rel="noopener noreferrer" target="_blank">Audi USA</a> 与 <a href="https://www.nhtsa.gov/recalls" rel="noopener noreferrer" target="_blank">NHTSA</a> 分别查 VIN，再请授权店打印开放项目和已完工记录。只看未完成列表无法还原历史。<strong>适用且未完成的安全召回由授权店免费处理</strong>，相关损失、其他故障和自购零件另核。以下选列部分项目，年款重叠也要逐车查。</p>
+<table>
+<thead>
+<tr>
+<th>表现或风险</th>
+<th>对应项目与适用范围</th>
+<th>自查和处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="表现或风险">方向跑偏、后胎内侧异常磨损</td>
+<td data-title="对应项目与适用范围">部分 2021 <a href="https://static.nhtsa.gov/odi/rcl/2021/RCRIT-21V295-4001.pdf" rel="noopener noreferrer" target="_blank">42L1 后桥锁紧螺母</a> 与 <a href="https://static.nhtsa.gov/odi/rcl/2022/RCAK-22V034-2777.pdf" rel="noopener noreferrer" target="_blank">42L5 后桥定位复查</a></td>
+<td data-title="自查和处理">两项分开问。先留照片、胎纹与工单，授权店查紧固件、定位及是否符合免费换胎条件。转向异常或轮胎破损时拖车。</td>
+</tr>
+<tr>
+<td data-title="表现或风险">明明还有油却熄火、油表长时间不动</td>
+<td data-title="对应项目与适用范围">部分 2021–22 <a href="https://static.nhtsa.gov/odi/rcl/2022/RCAK-22V155-1272.pdf" rel="noopener noreferrer" target="_blank">20DN 油位传感器</a></td>
+<td data-title="自查和处理">核加油收据及里程。2021 年款可再对照 <a href="https://static.nhtsa.gov/odi/tsbs/2022/MC-10214456-0001.pdf" rel="noopener noreferrer" target="_blank">P046100 等报码与浮子干涉</a>。显示异常时不要开到见底测试，安排救援，授权店按召回换传感器。</td>
+</tr>
+<tr>
+<td data-title="表现或风险">后排洒水后多灯齐亮或动力下降</td>
+<td data-title="对应项目与适用范围">部分 2021–22 <a href="https://static.nhtsa.gov/odi/rcl/2022/RCAK-22V861-1398.pdf" rel="noopener noreferrer" target="_blank">90V2 网关防护</a></td>
+<td data-title="自查和处理">后排饮料用带盖杯。进液后不拆座、不反复通电。召回措施是加防护罩，已受损模块另诊断。</td>
+</tr>
+<tr>
+<td data-title="表现或风险">仪表黑屏、倒车画面不出现</td>
+<td data-title="对应项目与适用范围">部分 2021 <a href="https://static.nhtsa.gov/odi/rcl/2025/RCAK-25V201-1743.pdf" rel="noopener noreferrer" target="_blank">90VC 仪表</a> 与部分 2021–26 <a href="https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V900-4483.pdf" rel="noopener noreferrer" target="_blank">90TV 倒车影像</a></td>
+<td data-title="自查和处理">停稳后记录出现条件，视野不清就停止倒车。让店分别核软件版本和召回，不急着买摄像头。</td>
+</tr>
+<tr>
+<td data-title="表现或风险">极少数发动机缸体铸造问题</td>
+<td data-title="对应项目与适用范围"><a href="https://static.nhtsa.gov/odi/rcl/2021/RCRIT-21V339-6573.pdf" rel="noopener noreferrer" target="_blank">10G9 文件第 1 页</a>列出美国 2021 RS 7 仅 4 辆</td>
+<td data-title="自查和处理">按 VIN 查发动机更换记录。不能凭 6 缸失火或补过机油就判断命中。</td>
+</tr>
+</tbody>
+</table>
+<a class="fxperma" href="#faults/recalls">本条链接</a></div></details><details id="fx-power" class="sheet text fxcard" data-terms="发电机 电瓶 没电 打不着火 电力 故障灯全亮"><summary><span>电气系统报警、48V 失电或无法再启动<small>1.3 万英里工单示例 · 授权店先查 27BQ</small></span></summary><div class="body"><p><strong>表现与记录</strong>　出现 Electrical system malfunction、多系统接连报警或启停后无法重启。<a href="https://carsandbids.com/auctions/Kme0jvam/2021-audi-rs7" rel="noopener noreferrer" target="_blank">13,000 mi</a>、<a href="https://carsandbids.com/auctions/Kdb2vvwv/2021-audi-rs7" rel="noopener noreferrer" target="_blank">25,507 mi</a> 和 <a href="https://carsandbids.com/auctions/KmVvw7zl/2021-audi-rs7" rel="noopener noreferrer" target="_blank">56,774 mi</a> 都有发电机相关工单，摘要没有证明三次都因 48V 皮带起动发电机（BSG）损坏。</p>
+<p><strong>自己能做</strong>　安全停车后拍下完整提示、时间和里程。不要靠继续行驶给电池充电。查上次更换的件号及 <a href="https://static.nhtsa.gov/odi/tsbs/2025/MC-11012542-0001.pdf" rel="noopener noreferrer" target="_blank">27BQ 排放服务行动</a>状态。不要断开 48V、搭接该回路或自行拆机。<a href="https://www.audi.com/en/publications/more/audi-a7-hatchback-2018-2025-5d-gd-en-2115/download#page=2" rel="noopener noreferrer" target="_blank">Audi 48V 安全资料</a></p>
+<p><strong>交店排查</strong>　分别测 12V 电池、48V 电池、BSG 和电压转换器，保留欠压发生顺序。<a href="https://static.nhtsa.gov/odi/tsbs/2023/MC-10233488-0001.pdf" rel="noopener noreferrer" target="_blank">P0CA700 / U046900</a> 需结合其他模块及测试结果。若有启动尖叫、启停困难和 <a href="https://static.nhtsa.gov/odi/tsbs/2025/MC-11013708-0001.pdf" rel="noopener noreferrer" target="_blank">P2BA300</a>，部分 2021–22 车若症状码为 34766，通报要求查皮带及张紧器减振机构，不应按此症状直接更换 BSG。<a href="https://www.fcpeuro.com/products/audi-drive-belt-tensioner-assembly-genuine-audi-0p2260938c" rel="noopener noreferrer" target="_blank">原厂附件皮带张紧器 0P2260938C</a> $185.99，先核驱动回路和实际受损件。预防上优先完成开放行动，处理早期异响与低压告警。</p>
+<p><strong>先查保障</strong>　27BQ 涉及部分 2021–24 美规车，按开放状态和版本检查，符合条件的行动内作业免费。另有<a href="https://angeion-public.s3.amazonaws.com/www.bsgsettlement.com/docs/2024-06-04_Audi%20Long%20Form%20Notice_Final.pdf" rel="noopener noreferrer" target="_blank">美国 BSG 和解通知第 2–3 页</a>，部分 2021–23 车辆从首次投入使用起 10 年内，符合条件的 BSG 故障可获保障，关联电池另有条件和比例。让授权店按 VIN 写明承保范围再批准拆修。</p>
+<p><strong>自费参考</strong>　<a href="https://www.audipartsgiant.com/parts-list/2021-audi-rs7_sportback/charging-starting/alternator" rel="noopener noreferrer" target="_blank">Audi 原厂发电机目录</a>里 4N1 903 028 B → E 与 4N0 903 028 R → S 分列 $624.75 和 $777.33，两种分支不可随意互换。<a href="https://www.getaudiparts.com/oem-parts/audi-drive-motor-battery-pack-4n0915105f" rel="noopener noreferrer" target="_blank">48V 电池示例 4N0915105F</a> $1,684.75。<a href="https://www.interstatebatteries.com/products/sch6/2021-audi-rs7-sportback-v840l" rel="noopener noreferrer" target="_blank">Interstate 12V AGM SCH6</a> 建议零售价 $374.95，须核实原车容量、尺寸及匹配要求。三类零件各自独立。<a href="https://repairpal.com/estimator/audi/rs7-sportback/alternator-replacement-cost" rel="noopener noreferrer" target="_blank">RepairPal 的 RS7 Sportback 发电机项目</a> $1,477–1,802 含料工，未说明是否含美规 48V BSG 全部作业。暂缺可靠的本车 BSG 自费安装总价，要求分列工时、冷却液、匹配及旧件押金。</p>
+<a class="fxperma" href="#faults/power">本条链接</a></div></details><details id="fx-pump" class="sheet text fxcard" data-terms="漏水 高温 开锅 冷却液泄漏 水泵 水温过高 缺水 防冻液"><summary><span>冷却液下降、甜味或水温高<small>2.39 万英里工单示例 · 自查液位，店内检漏</small></span></summary><div class="body"><p><strong>表现与记录</strong>　冷车液面持续下降、停车后有甜味、车下新鲜液迹或高温警告。公开记录包括 <a href="https://carsandbids.com/auctions/3Bzg5Lab/2021-audi-rs7" rel="noopener noreferrer" target="_blank">23,900 mi 水泵和垫</a>、<a href="https://carsandbids.com/auctions/307lXmWR/2021-audi-rs7" rel="noopener noreferrer" target="_blank">34,297 与 38,188 mi 同车两笔水泵记录</a>、<a href="https://carsandbids.com/auctions/Kdb2vvwv/2021-audi-rs7" rel="noopener noreferrer" target="_blank">43,193 mi 水泵</a> 和 <a href="https://carsandbids.com/auctions/3qqQAkxa/2021-audi-rs7" rel="noopener noreferrer" target="_blank">49,022 mi 软管</a>。复修原因待原发票确认。</p>
+<p><strong>自己能做</strong>　车停平地，完全冷却后从外面看储液罐刻度，同角度拍照记录日期及里程。每月和长途前对照，重复下降就查漏。热车不开盖，不使用堵漏剂，不靠反复补液维持行驶。</p>
+<p><strong>交店排查</strong>　要求冷却系统压力测试，区分泵体、接头、软管和节温器壳体。按 <a href="https://static.nhtsa.gov/odi/tsbs/2026/MC-11032141-0001.pdf" rel="noopener noreferrer" target="_blank">Audi 2074303/12 第 3–5 页</a> 查机械泵与 N649 阀之间的真空管路，确认是否真的有冷却液进入。泵周围只有旧干痕、未见新鲜泄漏时，不能据此换泵。真空管内只有薄薄的棕红痕迹也不足以证明进液。若有进液，要求报价列出阀、泵和相关管路，并验收排气、保压与复测结果。<a href="https://static.nhtsa.gov/odi/tsbs/2021/MC-10203589-0001.pdf" rel="noopener noreferrer" target="_blank">更换泵后的控制管路说明</a></p>
+<p><strong>配件与费用</strong>　<a href="https://www.fcpeuro.com/products/audi-engine-water-pump-genuine-audi-0p2121014h" rel="noopener noreferrer" target="_blank">FCP Euro 原厂水泵 0P2121014M</a> $468.99，链接旧尾号 H，商品标题已更新。核对密封件。<a href="https://www.shopdap.com/products/g12e0501grtu-vw-audi" rel="noopener noreferrer" target="_blank">G12evo 预混液</a> $25.26/美制加仑，先核手册规格和现有液体。<a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=water-pump---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">KBB 更换水泵</a> <strong>$965–1,073 含料工</strong>。阀、真空管路、节温器或其他漏点另报，不再往这个总价叠加泵价。</p>
+<a class="fxperma" href="#faults/pump">本条链接</a></div></details><details id="fx-leak" class="sheet text fxcard" data-terms="渗油 车底漏油"><summary><span>发动机舱或后桥有油迹<small>3.84 万、4.33 万英里个案 · 举升查漏</small></span></summary><div class="body"><p><strong>表现与记录</strong>　<a href="https://carsandbids.com/auctions/307lXmWR/2021-audi-rs7" rel="noopener noreferrer" target="_blank">38,369 mi 修机油冷却器管路</a> 和 <a href="https://carsandbids.com/auctions/Kdb2vvwv/2021-audi-rs7" rel="noopener noreferrer" target="_blank">43,312 mi 换差速器左输出轴油封</a> 属于不同车辆和不同油路。各一例，只作验车线索。留意停车位新油滴、焦味和护板积油。</p>
+<p><strong>自己能做</strong>　记录冷车停车位置、液迹和仪表液位，保养时索取拆护板后的照片。不要钻到车底判断漏点。红色油压灯、明显漏油或烟雾应立即安全停车、熄火求援。</p>
+<p><strong>交店排查与预防</strong>　让店辨认介质，清洁后定位最高的新鲜漏点，分别查管接头、密封、壳体和轴端。维修后核对相应油液规格、液位及复查结果。换油时顺带检查，避免把残油、机脚表面油迹都当成发动机漏油。</p>
+<p><strong>配件与费用</strong>　如确认是机油，可按手册核对 <a href="https://www.fcpeuro.com/products/0w-40-m-synthetic-engine-oil-1-qt-castrol-edge-1621cd" rel="noopener noreferrer" target="_blank">Castrol EDGE Euro 0W-40 M</a> $11.39/qt，不能用作差速器油。先让店在 <a href="https://parts.audiusa.com/" rel="noopener noreferrer" target="_blank">Audi 美国零件目录</a> 按 VIN 和后桥代码给出管路、油封、一次性紧固件号。<a href="https://repairpal.com/estimator/audi/rs7-sportback/axle-shaft-seal-replacement-cost" rel="noopener noreferrer" target="_blank">RepairPal 半轴油封</a> $458–595 含料工，未注明哪一侧及差速器版本。机油冷却管路缺可靠含工价格，先约定查漏费上限，再按确诊部位报价。</p>
+<a class="fxperma" href="#faults/leak">本条链接</a></div></details><details id="fx-brakes" class="sheet text fxcard" data-terms="偏磨 轮胎内侧 刹车异响 刹车片 制动盘 发抖"><summary><span>后胎吃内侧、刹车抖动或磨损灯亮<small>4.33 万至 6.27 万英里有工单 · 量胎纹和片厚</small></span></summary><div class="body"><p><strong>表现与记录</strong>　<a href="https://carsandbids.com/auctions/Kdb2vvwv/2021-audi-rs7" rel="noopener noreferrer" target="_blank">43,312 mi 后片、盘及传感器</a>、<a href="https://carsandbids.com/auctions/3qqQAkxa/2021-audi-rs7" rel="noopener noreferrer" target="_blank">55,688 mi 前后片</a>、<a href="https://carsandbids.com/auctions/KmVvw7zl/2021-audi-rs7" rel="noopener noreferrer" target="_blank">62,731 mi 前片和传感器</a>。磨耗与驾驶方式、制动配置和使用环境相关。高速抖动与踩刹车才抖要分开记录。</p>
+<p><strong>自己能做</strong>　每月按门柱标签检查冷胎压，测能安全够到的内、中、外三处胎纹。每次保养索取轮胎内侧照片。方向跑偏先查 42L1、42L5。鼓包、露帘线、刹车踏板明显异常或制动力下降就停驶。<a href="https://www.nhtsa.gov/vehicle-safety/tires" rel="noopener noreferrer" target="_blank">NHTSA 轮胎检查</a></p>
+<p><strong>交店排查</strong>　记录定位前后数据，检查轮辋和悬架间隙。让店量各轮内外片、盘厚与跳动，核对磨损传感器。碳陶盘按专用方法评估。新手不拆制动、轮毂或电子驻车机构。</p>
+<p><strong>配件与费用</strong>　只作匹配的非碳陶前轴示例，<a href="https://www.fcpeuro.com/products/audi-disc-brake-pad-set-pagid-t4618n" rel="noopener noreferrer" target="_blank">Pagid T4618N</a> $321.99/套，<a href="https://www.ecstuning.com/b-genuine-volkswagen-audi-parts/brk-lining/4m8698151d/" rel="noopener noreferrer" target="_blank">原厂 4M8698151D</a> $1,296.98/套，按 PR 配置码选其一。<a href="https://repairpal.com/estimator/audi/rs7-sportback/brake-pad-replacement-cost" rel="noopener noreferrer" target="_blank">RepairPal 换片</a> $1,822–1,879，页面未确认本车轴位及盘型，先看报价是否含传感器、刹车盘和紧固件。<a href="https://repairpal.com/estimator/audi/rs7-sportback/wheel-alignment-cost" rel="noopener noreferrer" target="_blank">定位</a> $146–215，复杂校准另询。<a href="https://www.tirerack.com/tires/tires.jsp?tireMake=Michelin&amp;tireModel=Pilot+Sport+4S&amp;partnum=83YR2PS4SXL" rel="noopener noreferrer" target="_blank">Michelin PS4S 285/30ZR22 XL</a> 夏胎示例 $599.99/条，须核车轮和载重规格，另计安装。</p>
+<a class="fxperma" href="#faults/brakes">本条链接</a></div></details><details id="fx-pcv" class="sheet text fxcard" data-terms="PCV 口哨声 漏气"><summary><span>哨声、漏气与发动机故障灯<small>按症状 · 先分清哪一侧漏气</small></span></summary><div class="body"><p><strong>表现</strong>　发动机舱持续啸叫或吸气声，伴随故障灯，有时也记失火码。部分 2021–23 车辆可对照 <a href="https://static.nhtsa.gov/odi/tsbs/2023/MC-10242909-0001.pdf" rel="noopener noreferrer" target="_blank">P227900 · Bank 1</a> 和 <a href="https://static.nhtsa.gov/odi/tsbs/2024/MC-11009925-0001.pdf" rel="noopener noreferrer" target="_blank">P2ADF00 · Bank 2</a> 两份曲轴箱通风通报。没有可靠的高发里程数据。</p>
+<p><strong>自己能做</strong>　安全停稳后记录冷热车、出现转速及报码。拍下有无改装进气、近期拆过哪些管路。手和衣物远离皮带、风扇及热端。保养后检查可见接头是否复位，不在运转中拔管试漏。</p>
+<p><strong>交店排查</strong>　按气缸列做漏气测试，检查全负荷通气管以及接口。确认对应通报和生产批次后再定换件范围。尤其是 Bank 2，不能只凭哨声就同意更换两边油气分离器。</p>
+<p><strong>配件与费用</strong>　通风管目录示例 <a href="https://www.fcpeuro.com/products/audi-pcv-valve-hose-genuine-audi-0p2103211f" rel="noopener noreferrer" target="_blank">0P2103211F</a> $94.49、<a href="https://www.fcpeuro.com/products/audi-engine-crankcase-vent-valve-hose-genuine-audi-0p2103283c" rel="noopener noreferrer" target="_blank">0P2103283C</a> $75.99。两条链接不能与两个报码直接配对，需核管路图、缸列和最新件号。<a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=engine-diagnostics---check-engine-light&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">KBB 故障灯初诊</a> $219–295，测试漏点与拆装另报。</p>
+<a class="fxperma" href="#faults/pcv">本条链接</a></div></details><details id="fx-oil" class="sheet text fxcard" data-terms="烧机油 机油消耗过大"><summary><span>经常补机油、油位提示过低<small>按症状 · 先辨别液位和油压</small></span></summary><div class="body"><p><strong>表现</strong>　短时间又提示补油，可能同时见外部油迹或排气冒烟。<strong>先区分液位和压力</strong>。红色压力报警需停车熄火，不能靠补油后继续试开。</p>
+<p><strong>自己能做</strong>　按<a href="https://ownersmanual.audi.com/home/en_US" rel="noopener noreferrer" target="_blank">北美手册</a>要求在一致条件下读取 MMI 液位。记录日期、里程、补入的准确容量和用油规格，拍照留底。不要加过量。每次保养记录初始液位，异常加快就送检。</p>
+<p><strong>交店排查</strong>　先查外漏及曲轴箱通风，再请店按 <a href="https://static.nhtsa.gov/odi/tsbs/2024/MC-11009320-0001.pdf" rel="noopener noreferrer" target="_blank">2021–23 Audi 2071114/4</a> 做 ODIS 标准机油消耗测试并交付前后两段记录。达到通报条件后才评估活塞及活塞环。10G9 召回需要另外查 VIN。</p>
+<p><strong>配件与费用</strong>　<a href="https://www.fcpeuro.com/products/0w-40-m-synthetic-engine-oil-1-qt-castrol-edge-1621cd" rel="noopener noreferrer" target="_blank">Castrol 0W-40 M</a> $11.39/美制夸脱，2021 美规车以 <a href="https://static.nhtsa.gov/odi/tsbs/2021/MC-10199712-0001.pdf#page=5" rel="noopener noreferrer" target="_blank">VW 511 00 认证</a> 为准。补油费用只按实际用量计。消耗测试、拆检、缸内修复分别索价，先让授权店核保修。没有足够依据给发动机大修报统一总价。</p>
+<a class="fxperma" href="#faults/oil">本条链接</a></div></details><details id="fx-misfire" class="sheet text fxcard" data-terms="缺缸 冷车 断火 气门"><summary><span>冷启动失火、发动机抖动或动力下降<small>按症状 · 有无明显抖动会改变排查顺序</small></span></summary><div class="body"><p><strong>表现</strong>　P030000 为失火，P030100 指 1 缸，P030600 指 6 缸。出现故障灯闪烁、持续抖动或动力骤降时停止行驶，联系救援。不要拉转速来复现。</p>
+<p><strong>自己能做</strong>　留冷启动视频和冻结帧，核火花塞上次更换的日期与里程。按期保养并保留发票。不要先清码或整套更换线圈。</p>
+<p><strong>交店排查</strong>　对于部分 2021–23 车辆，若无明显动力变化且低转速、低负荷、低油温等冻结帧条件符合 <a href="https://static.nhtsa.gov/odi/tsbs/2024/MC-11002113-0001.pdf" rel="noopener noreferrer" target="_blank">2071263/5</a>，先核发动机控制软件。有真实运转不稳时按缸查点火、喷油、压缩及泄漏。部分 2021–22 生产批次还需依 <a href="https://static.nhtsa.gov/odi/tsbs/2023/MC-10241219-0001.pdf" rel="noopener noreferrer" target="_blank">2065684/5</a> 排查排气门弹簧，须满足车辆与检测条件。没有证据支持所有车预防性拆缸盖。</p>
+<p><strong>配件与费用</strong>　<a href="https://www.ecstuning.com/b-genuine-volkswagen-audi-parts/spark-plug-set-of-eight/0p2905601kt/" rel="noopener noreferrer" target="_blank">原厂火花塞 8 支</a> $139.45，<a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=spark-plugs---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">KBB 换火花塞</a> $366–468 含料工。<a href="https://repairpal.com/estimator/audi/rs7-sportback/ignition-coil-replacement-cost" rel="noopener noreferrer" target="_blank">RepairPal 换点火线圈</a> $245–356，先核报价数量，不能当作 8 支全换。<a href="https://www.fcpeuro.com/products/audi-ignition-coil-kit-genuine-audi-vw-06l905110hkt9" rel="noopener noreferrer" target="_blank">FCP 原厂线圈 8 支套件</a> $815.92，仅用于对比件价。软件、压缩测试和机械维修分开报价。</p>
+<a class="fxperma" href="#faults/misfire">本条链接</a></div></details><details id="fx-mount" class="sheet text fxcard" data-terms="发动机支架 机脚胶 震动 振动"><summary><span>怠速共振、机脚有油迹<small>按症状 · 先排除失火</small></span></summary><div class="body"><p><strong>表现与自查</strong>　怠速时座椅或方向盘共振，有时伴异响。记下冷车、热车和空调开关的区别，说明有没有失火灯。请店保养时留同角度照片，不要自己托举发动机或带挡加油测试。</p>
+<p><strong>交店排查与预防</strong>　先排除失火和其他部件接触，再看机脚是否塌陷、功能异常。按 <a href="https://static.nhtsa.gov/odi/tsbs/2026/MC-11027439-0001.pdf" rel="noopener noreferrer" target="_blank">Audi 2080494/1</a>，2021–26 RS 7 在无相关症状、仅少量表面油迹时无需因此维修。按症状复测即可。</p>
+<p><strong>配件与费用</strong>　原厂<a href="https://www.fcpeuro.com/products/audi-engine-mount-genuine-audi-4m0199371fk" rel="noopener noreferrer" target="_blank">左机脚 4M0199371GN</a> $231.99、<a href="https://www.fcpeuro.com/products/audi-engine-mount-genuine-audi-4m0199372gn" rel="noopener noreferrer" target="_blank">右机脚 4M0199372GN</a> $283.99。<a href="https://repairpal.com/estimator/audi/rs7-sportback/engine-mount-replacement-cost" rel="noopener noreferrer" target="_blank">RepairPal 机脚更换</a> $878–1,140。先核左右、数量和一次性紧固件，不能当作同时换两侧的保证价。</p>
+<a class="fxperma" href="#faults/mount">本条链接</a></div></details><details id="fx-level" class="sheet text fxcard" data-terms="趴窝 空气悬挂 漏气 减震器 避震 车身歪 后轮转向"><summary><span>单侧车身下沉、空悬或后轮转向报警<small>按症状 · 先看报码模块</small></span></summary><div class="body"><p><strong>表现与自查</strong>　车停平地、同一模式和载重下，隔夜对照四角车高与照片，记录压缩机是否频繁启动。不要反复升降或钻车底。明显歪斜、轮胎干涉、转向异常或红色停车提示应叫拖车。先判断是空气悬架还是 DRC，不混用两者的零件。</p>
+<p><strong>交店排查</strong>　同一个 <strong>B200FF0</strong> 要先看模块地址。以下项目都需要具备原厂诊断与校准能力的店。</p>
+<ul>
+<li><strong>0074 · J775 悬架</strong>　<a href="https://static.nhtsa.gov/odi/tsbs/2024/MC-11005890-0001.pdf" rel="noopener noreferrer" target="_blank">2067531/4</a> 涵盖部分 2021–25 车辆。核静态报码和引导测试。单角下降还要分别对气囊、阀块、管路做保压测试，检查高度传感器。不能凭代码判压缩机坏。</li>
+<li><strong>00CB · J1019 后轮转向</strong>　<a href="https://static.nhtsa.gov/odi/tsbs/2023/MC-10244478-0001.pdf" rel="noopener noreferrer" target="_blank">2066318/5</a> 涵盖部分 2021–24 车辆。核 B200FF0 的症状码 251 或 129、C12A329 的 224，再判断基本设定与软件更新。</li>
+<li><strong>配备 DRC 的车辆（PR 2MC）</strong>　按 <a href="https://static.nhtsa.gov/odi/tsbs/2022/MC-10210565-0001.pdf" rel="noopener noreferrer" target="_blank">2059842/3</a> 区分表面油膜与明显滴漏。DRC 液压系统交给有相应设备的店处理。预防上发现单侧下降或异响就查，不自行开管、改车高或清码掩盖。</li>
+</ul>
+<p><strong>配件与费用</strong>　<a href="https://www.audiusaparts.com/v/2021/audi/rs7-sportback/suspension--ride-control" rel="noopener noreferrer" target="_blank">2021 RS 7 原厂悬架目录</a> 要按配置代码和生产日期筛选。例如 <a href="https://www.fcpeuro.com/products/audi-shock-absorber-genuine-audi-4k0616039p" rel="noopener noreferrer" target="_blank">4K0616039P 前减振器</a> 单件 $2,521.99，须核气悬版本及左右适配。<a href="https://repairpal.com/estimator/audi/rs7-sportback/active-suspension-air-spring-replacement-cost" rel="noopener noreferrer" target="_blank">RepairPal 空气弹簧更换</a> $3,264–3,561，先确认轴位和数量。此价格不能套给软件、漏气接头、后轮转向或 DRC。</p>
+<a class="fxperma" href="#faults/level">本条链接</a></div></details><details id="fx-noise" class="sheet text fxcard" data-terms="底盘异响 咯噔 脚底响"><summary><span>低速转弯或制动时脚下咯吱响<small>按症状 · 先查转向和制动安全</small></span></summary><div class="body"><p><strong>自己能做</strong>　记下声源在脚窝、座位下还是轮边，以及路面、温度和刹车有无变化。无需刻意急刹或大角度转向复现。出现制动或转向异常优先停驶。</p>
+<p><strong>交店排查与预防</strong>　先查转向、轮胎、制动和悬架连接是否安全。若声源定位在脚窝到座椅下，2021 车可再查 <a href="https://static.nhtsa.gov/odi/tsbs/2023/MC-10238165-0001.pdf" rel="noopener noreferrer" target="_blank">Audi 2061672/4</a> 车身加强件接触。举升保养时复查防尘套和衬套，未确认间隙或损坏前先别买控制臂。</p>
+<p><strong>配件与费用</strong>　只有确认左前下方前向控制臂损坏时才参考 <a href="https://www.fcpeuro.com/products/audi-suspension-control-arm-genuine-audi-4m0407151r" rel="noopener noreferrer" target="_blank">Audi 4M0407151R</a> $335.99/件，拆装及<a href="https://repairpal.com/estimator/audi/rs7-sportback/wheel-alignment-cost" rel="noopener noreferrer" target="_blank">定位</a>另计。车身接触异响按定位与修整工时报价，不能用控制臂价推算。</p>
+<a class="fxperma" href="#faults/noise">本条链接</a></div></details><details id="fx-ac" class="sheet text fxcard" data-terms="空调不冷 冷媒 制冷无力 压缩机"><summary><span>空调风小、不制冷或开机异响<small>按症状 · 只有滤芯适合新手更换</small></span></summary><div class="body"><p><strong>自己能做</strong>　先分清风量小和风量正常但不冷。记下室外温度、两侧出风差异和开关 A/C 前后的声音。风小、滤芯堵塞且无其他异常时，可按手册换座舱滤芯，拍下气流方向，复装检查各挡风量。按期换滤芯有助保持风量，不能修复制冷剂泄漏。</p>
+<p><strong>交店排查</strong>　风量正常但不冷、补过制冷剂又不冷或压缩机异响时，要求检漏、记录回收量及压力。按 <a href="https://static.nhtsa.gov/odi/tsbs/2022/MC-10217636-0001.pdf" rel="noopener noreferrer" target="_blank">密封圈漏点通报</a> 核查接头，按 <a href="https://static.nhtsa.gov/odi/tsbs/2023/MC-10247498-0001.pdf" rel="noopener noreferrer" target="_blank">2021–24 制冷和噪声通报</a> 测调节阀与压缩机。不要自行放气、加堵漏剂或拆高压接头。</p>
+<p><strong>配件与费用</strong>　<a href="https://www.fcpeuro.com/products/audi-cabin-filter-corteco-49363447" rel="noopener noreferrer" target="_blank">Micronair 49363447</a> 自换 $24.45，<a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=cabin-air-filter---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">换滤芯到店</a> $107–178。<a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=air-conditioning---recharge&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">KBB 回收加注项目</a> $244–442，漏点维修另计。<a href="https://www.audiusaparts.com/v/2021/audi/rs7-sportback/hvac--condenser-compressor-and-lines" rel="noopener noreferrer" target="_blank">原厂冷凝器、压缩机与管路</a> 按车选件，<a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=air-conditioning---replace-compressor&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">KBB 换压缩机</a> $1,987–2,314。请店写清是否已含制冷剂，避免重复相加。</p>
+<a class="fxperma" href="#faults/ac">本条链接</a></div></details></div>
+   <p id="fxempty" class="note" hidden>没有匹配的条目。可试较短的症状词或故障码。涉及安全的警告请按仪表和手册处理。</p>
+  </div>
+  <aside>
+   <div class="note"><div class="mini">送修前</div><h3>先查能否免费处理</h3><a class="jump" href="#faults/recalls">召回与处理办法</a><a class="jump" href="#faults/power">48V 行动与延保</a><a class="jump" href="#faults/pump">水泵与真空管路</a><a class="jump" href="#faults/level">同码不同模块</a></div>
+   <div class="sheet box text fxprice"><h3>价格怎么读</h3><p class="sub">2026-12-25 查阅，美国美元。KBB 采用 2021 RS 7、Atlanta 30301 网页区间。RepairPal 为 RS7 Sportback 车型估算，未必区分年份、左右、数量及选配。到店估价一般含料工，不再叠加商品价。单件样价不含运费、税费和安装。以上均非达拉斯–沃思堡实时报价。技术通报用于指导诊断，不代表一定故障或免费维修。下单前按 VIN、生产日期、PR 配置码、旧件号及最新替代号复核。</p>
+</div>
+   <div class="sheet box"><a class="jump" href="#service">查定期保养费</a><a class="jump" href="#scan">读懂全车扫描</a><a class="jump" href="#english/06">用英语约定诊断费用</a></div>
+  </aside>
+ </div>
+ <details class="sheet text" id="fx-visit"><summary>到店前的记录、询价与交车清单</summary><div class="body"><ol>
+<li><strong>先留证据。</strong> 填日期、英里数、冷车或热车、天气、发生条件、仪表原文和最近一次维修。停车安全后拍照。能安全读取时保存<a href="https://www.ross-tech.com/vcds/tour/autoscan.php" rel="noopener noreferrer" target="_blank">完整 Auto-Scan</a>，包括模块地址、报码、状态、时间和冻结帧（如有）。不清码、不编码。</li>
+<li><strong>买二手车时。</strong> 独立验车要求冷启动、全车扫描、举升看冷却液及油迹、内侧胎纹和制动厚度。核对 BSG 行动、召回完工凭证与重复维修的零件号。把保养项目、待确诊故障、已确诊维修分开算。</li>
+<li><strong>询价时。</strong> 先问诊断上限和是否抵扣维修，再要件号、数量、工时、油液、软件或校准、税费和保修。可直接说 “Please check open campaigns and warranty coverage first. Please call me with the test results and an itemized estimate before replacing any parts.”</li>
+<li><strong>交车时。</strong> 索取修前修后扫描、查漏或测量结果及工单，确认原现象消失并约定复查条件。出现同一报警先查上次维修保修，不先买下一件。</li>
+</ol>
+<p><strong>价格怎么读</strong>　2026-12-25 查阅，美国美元。KBB 采用 2021 RS 7、Atlanta 30301 网页区间。RepairPal 为 RS7 Sportback 车型估算，未必区分年份、左右、数量及选配。到店估价一般含料工，不再叠加商品价。单件样价不含运费、税费和安装。以上均非达拉斯–沃思堡实时报价。技术通报用于指导诊断，不代表一定故障或免费维修。下单前按 VIN、生产日期、PR 配置码、旧件号及最新替代号复核。</p>
+</div></details>
+ <div class="svlinks"><a href="#faults">回到里程索引 ↑</a><a href="#checks">随车自检</a><a href="#english/05">追问电气工单</a></div>
+</section>
 <section id="checks" hidden>
- <div class="title"><div><div class="cap">05 &nbsp;/&nbsp; OWNER'S MANUAL</div><h2>RS 7 随车自检</h2></div></div>
+ <div class="title"><div><div class="cap">06 &nbsp;/&nbsp; OWNER'S MANUAL</div><h2>RS 7 随车自检</h2></div></div>
  <div class="grid"><div>
   <div class="sheet box text"><h3>四项手册速查</h3><p class="sub">2021 美规 A7 / RS 7 · 4K8012721BG。按本车 VIN 查手册，其他年款和配置另核。</p><p>先在静止车辆上认位置和菜单。页码均为印刷页，轮胎门柱标签见第 283 页。</p>
 <table>
@@ -728,7 +876,7 @@
  <div class="sheet box"><a class="jump" target="_blank" rel="noopener noreferrer" href="https://ownersmanual.audi.com/home/en_US">Audi 北美车主手册</a><a class="jump" target="_blank" rel="noopener noreferrer" href="https://maintenance.audiusa.com/">按 VIN 查保养表</a><a class="jump" href="#library">查原厂拆装与扭矩资料</a></div></aside></div>
 </section>
 <section id="scan" hidden>
- <div class="title"><div><div class="cap">06 &nbsp;/&nbsp; DIAGNOSTICS</div><h2>两个模块同时报错</h2></div></div>
+ <div class="title"><div><div class="cap">07 &nbsp;/&nbsp; DIAGNOSTICS</div><h2>两个模块同时报错</h2></div></div>
  <div class="grid"><div>
   <div class="sheet box text"><h3>先找两条记录的共同点</h3>
   <p>下表整理自 Ross-Tech 的大众车样本。它只用于练习读码，不对应任何 RS 7 的实车诊断。</p>
@@ -743,11 +891,11 @@
  </div>
  <aside><div class="note text"><div class="mini">第一次接诊断仪</div><a class="jump" href="#tools/3">比较两种读码工具</a><p>手机可了解 <a href="https://support.obdeleven.com/en/articles/5627117-how-to-diagnose-faults-with-obdeleven" rel="noopener noreferrer" target="_blank">OBDeleven 诊断</a>，有兼容 Windows 电脑可看 <a href="https://www.ross-tech.com/vcds/tour/autoscan.php" rel="noopener noreferrer" target="_blank">VCDS Auto-Scan</a>。买前核实年款和模块覆盖。先只读取和保存原报告与冻结帧（故障发生时的运行数据，如有），不清码、不编码、不做执行器测试。</p>
 </div>
- <div class="sheet box"><a class="jump" href="#english/05">用英语追问电气工单</a><a class="jump" href="#english/06">确认诊断费用上限</a></div>
+ <div class="sheet box"><a class="jump" href="#faults/level">同一个故障码，怎样看模块</a><a class="jump" href="#english/05">用英语追问电气工单</a><a class="jump" href="#english/06">确认诊断费用上限</a></div>
  </aside></div>
 </section>
 <section id="english" hidden>
- <div class="title"><div><div class="cap">07 &nbsp;/&nbsp; SERVICE DESK</div><h2>汽修店听说练习</h2></div><div class="counter"><span id="spoken" aria-live="polite"></span><progress max="10" value="0" aria-label="口语练习进度"></progress></div></div>
+ <div class="title"><div><div class="cap">08 &nbsp;/&nbsp; SERVICE DESK</div><h2>汽修店听说练习</h2></div><div class="counter"><span id="spoken" aria-live="polite"></span><progress max="10" value="0" aria-label="口语练习进度"></progress></div></div>
  <div class="grid speaking"><div>
  <div class="sheet box practice">
    <div class="line"><label for="scene">选择情景</label><select id="scene"></select></div>
@@ -931,7 +1079,7 @@
 </div></details></div>
 </section>
 <section id="library" hidden>
- <div class="title"><div><div class="cap">08 &nbsp;/&nbsp; RESOURCES</div><h2>课程与原厂资料</h2></div></div>
+ <div class="title"><div><div class="cap">09 &nbsp;/&nbsp; RESOURCES</div><h2>课程与原厂资料</h2></div></div>
  <div class="grid"><div class="sheet box text"><h3>入门工具和课程</h3><ul>
 <li><strong>按任务添工具。</strong> 先在老师或技师指导下练举升和扭矩扳手，确定自己能安全完成哪一步，再添置相应工具。练读报告时用公开样本即可。</li>
 <li><a href="https://crawfordsautoservice.com/automotive-education/beginners-auto-guide-online/" rel="noopener noreferrer" target="_blank">Crawford’s 免费入门课</a>先看第 1–6 课，按工具安全、日常维护、仪表灯、轮胎、润滑和冷却的顺序学习。</li>

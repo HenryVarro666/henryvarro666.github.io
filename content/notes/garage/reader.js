@@ -228,9 +228,40 @@ serviceMiles.onchange=chooseService;
 serviceMiles.value="6";
 chooseService();
 
+// Mileage narrows the illustration only. All symptoms remain searchable at any mileage.
+const faultInput=$("fxquery"),faultCards=all(".fxcard"),bands=all("[data-band]");
+function normalizeTerm(v){return v.toLowerCase().replace(/[\s,，-]+/g,"")}
+const faultIndex=faultCards.map(card=>normalizeTerm(card.textContent+" "+card.dataset.terms));
+function filterFaults(){
+ const q=normalizeTerm(faultInput.value);
+ let visible=0;
+ faultCards.forEach((card,i)=>{
+   card.hidden=!!q&&!faultIndex[i].includes(q);
+   if(!card.hidden)visible++;
+ });
+ $("fxcount").textContent=visible+" / "+faultCards.length+" 项";
+ $("fxempty").hidden=visible!==0;
+}
+function resetFaults(){
+ faultInput.value="";
+ faultCards.forEach(card=>card.open=false);
+ filterFaults();
+}
+function pickBand(band){
+ bands.forEach(btn=>{
+   const picked=btn.dataset.band===band;
+   btn.setAttribute("aria-pressed",String(picked));
+   $(btn.getAttribute("aria-controls")).hidden=!picked;
+ });
+}
+bands.forEach(btn=>btn.onclick=()=>pickBand(btn.getAttribute("aria-pressed")==="true"?null:btn.dataset.band));
+faultInput.oninput=filterFaults;
+$("fxclear").onclick=()=>{resetFaults();faultInput.focus()};
+filterFaults();
+
 function show(first=false){
  const [hash,question]=location.hash.slice(1).replace(/^handbook$/, "phrases").split("/");
- const id=hash==="phrases"?"english":(["start","videos","tools","service","scan","checks","english","library"].includes(hash)?hash:"start");
+ const id=hash==="phrases"?"english":(["start","videos","tools","service","faults","scan","checks","english","library"].includes(hash)?hash:"start");
  if(id!=="english")stop();
  all("main>section").forEach(el=>el.hidden=el.id!==id);
  all("nav a").forEach(el=>{if(el.hash==="#"+id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
@@ -238,7 +269,11 @@ function show(first=false){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
  }
- if(id==="service"&&question&&$("sv-"+question)){
+ if(id==="faults"&&question&&$("fx-"+question)?.tagName==="DETAILS"){
+   const guide=$("fx-"+question);
+   resetFaults();
+   guide.open=true;guide.scrollIntoView({block:"start"});
+ }else if(id==="service"&&question&&$("sv-"+question)){
    const guide=$("sv-"+question);
    guide.open=true;guide.scrollIntoView({block:"start"});
  }else if(id==="tools"){
