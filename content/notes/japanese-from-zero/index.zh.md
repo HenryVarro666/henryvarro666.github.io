@@ -1,7 +1,7 @@
 ---
 title: "从零学日语，先听懂一句，再接上一句"
 date: 2026-12-25
-description: "给中文母语者的 12 周自学指南。用免费教材和原声从打招呼练到点餐，附真人五十音点读表、听音选假名和可打印的学习单。"
+description: "给中文母语者的 12 周自学指南。用免费教材和原声从打招呼练到点餐，附真人五十音点读表、节拍和高低音调听辨练习、可打印的学习单。"
 topics: [languages]
 toc: true
 homeNote: true
@@ -11,7 +11,7 @@ homeNote: true
 
 如果你刚开始学，想在旅行时听懂别人、用日语聊天，我会拿日本国际交流基金会的 **[《IRODORI 生活中的日语》入门](https://www2.jpfbj.cn/irodori/starter/pdf.php)** 当主教材。它有免费的简体中文说明、逐条录音和答案。第一周用手机、耳机和一张纸就够了。
 
-[第 1 课原声](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [五十音点读表](/media/japanese-from-zero/kana.html?mode=chart) · [听音选假名](/media/japanese-from-zero/kana.html?mode=listen) · [单词发音对比](/media/japanese-from-zero/kana.html?mode=words&group=long) · [看字选读音](/media/japanese-from-zero/kana.html?mode=read) · [两页学习单与五十音表 PDF](/media/japanese-from-zero/first-steps.pdf) · [按需要选资料](#resources)
+[第 1 课原声](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [五十音点读表](/media/japanese-from-zero/kana.html?mode=chart) · [听音选假名](/media/japanese-from-zero/kana.html?mode=listen) · [单词发音对比](/media/japanese-from-zero/kana.html?mode=words&group=long) · [高低音调](#pitch) · [看字选读音](/media/japanese-from-zero/kana.html?mode=read) · [两页学习单与五十音表 PDF](/media/japanese-from-zero/first-steps.pdf) · [按需要选资料](#resources)
 
 ## 今天的 30 分钟 {#today}
 
@@ -86,11 +86,19 @@ homeNote: true
 
 [打开单词对比表](/media/japanese-from-zero/kana.html?mode=words&group=long) · [练长音](/media/japanese-from-zero/kana.html?mode=listen&group=long) · [练促音](/media/japanese-from-zero/kana.html?mode=listen&group=sokuon) · [练拨音](/media/japanese-from-zero/kana.html?mode=listen&group=nasal) · [三类混合练习](/media/japanese-from-zero/kana.html?mode=listen&group=words)
 
-{{< word-board >}}
-
 **再听三个容易混的词。** 促音和拨音表的最后一行，都从「衣装」开始。先读「い・しょ・う」（戏服），再听「い・っ・しょ・う」（一辈子）和「い・ん・しょ・う」（印象）。后两个词都是四拍，区别在第二拍。前者把 *sh* 的摩擦声拉长，后者多了一拍鼻音。
 
 先听[第 1 课最后两轨](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) 01-34 和 01-35，再做 [JP 教室的中文听辨题](https://www.jp-lab.com/zh/special-moras-practice1)。第 1、2、3 组分别练长音、促音、拨音。错在哪组就回去听那一组。[东京外国语大学的中文发音课](https://www.coelang.tufs.ac.jp/ja/zh/pmod/practical/01-10-01.php)可查拗音、节拍和重音。
+
+### 雨还是糖？听哪一拍更高 {#pitch}
+
+选「高低音调」，听完一对，试着闭上嘴哼出那两拍。按[东京式音调](https://www2.kobe-u.ac.jp/~kawatsu/nihongo/arenani/accent1.html)，[「雨」和「飴」](https://accent.u-biq.org/a.html)的假名都是「あめ」。**あ 更高的是雨，め 更高的是糖。** 换成[「はし」](https://accent.u-biq.org/ha.html)再试一次。は 更高的是「箸」（筷子），し 更高的是「橋」（桥）。
+
+图上每个点代表一拍，只看两个点的相对高低。录音里是 8 对单独朗读的词。换个地区，音调可能会变。先判断哪一拍高，再试着选词义。
+
+[高低音调点读表](/media/japanese-from-zero/kana.html?mode=words&group=pitch) · [听音判高低](/media/japanese-from-zero/kana.html?mode=listen&group=contour) · [听音选词义](/media/japanese-from-zero/kana.html?mode=listen&group=pitch)
+
+{{< word-board >}}
 
 **遇到熟悉的汉字也要核对词义。** 比如日语的[手紙（てがみ）](https://takoboto.jp/?w=1327720)指一封信。把「手紙を書く（てがみを かく）」和“写信”一起记。隔天看到中文提示，先说出读音，再写汉字。
 

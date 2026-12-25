@@ -6,6 +6,15 @@ function word(id, beats, written, zh, en) {
   const kana = morae.join("");
   return {id, clip: "words/" + id, kana, written, morae, accent, zh, en};
 }
+// Tokyo citation forms with two morae. 0 and 2 both sound low–high in isolation.
+// The number is the position of the pitch drop, not a pitch in hertz.
+function pitch(id, kana, written, zh, en, nucleus) {
+  return {
+    ...word(id, [...kana].join(" "), written, zh, en),
+    nucleus, pattern: nucleus === 1 ? "HL" : "LH"
+  };
+}
+export const rhythmGroups = ["long", "sokuon", "nasal"];
 const costume = word("ishou", "い しょ う", "衣装", "戏服", "costume");
 export const pairs = {
   long: [
@@ -37,11 +46,23 @@ export const pairs = {
     [word("teki", "て き", "敵", "敌人", "enemy"), word("tenki", "て +ん き", "天気", "天气", "weather")],
     [word("kiri", "き り", "霧", "雾", "fog"), word("kirin", "キ リ +ン", "", "长颈鹿", "giraffe")],
     [costume, word("inshou", "い +ん しょ う", "印象", "印象", "impression")]
+  ],
+  pitch: [
+    [pitch("rain", "あめ", "雨", "雨水", "rain", 1), pitch("candy", "あめ", "飴", "糖果", "candy", 0)],
+    [pitch("chopsticks", "はし", "箸", "筷子", "chopsticks", 1), pitch("bridge", "はし", "橋", "桥", "bridge", 2)],
+    [pitch("now", "いま", "今", "现在", "now", 1), pitch("living-room", "いま", "居間", "客厅", "living room", 2)],
+    [pitch("morning", "あさ", "朝", "早晨", "morning", 1), pitch("hemp", "あさ", "麻", "麻纤维", "hemp", 2)],
+    [pitch("doctor", "いし", "医師", "医生", "doctor", 1), pitch("stone", "いし", "石", "石头", "stone", 2)],
+    [pitch("white", "しろ", "白", "白色", "white", 1), pitch("castle", "しろ", "城", "城堡", "castle", 0)],
+    [pitch("autumn", "あき", "秋", "秋天", "autumn", 1), pitch("vacant", "あき", "空き", "空位", "vacancy", 0)],
+    [pitch("cut", "きる", "切る", "切开", "cut", 1), pitch("wear", "きる", "着る", "穿上", "put on", 0)]
   ]
 };
 export const groupLabels = {
   long: ["长音", "Long vowels"],
   sokuon: ["促音", "Small っ"],
   nasal: ["拨音", "Nasal ん"],
-  words: ["三类混合", "Mixed words"]
+  words: ["节拍混合", "Mixed rhythm"],
+  pitch: ["高低音调", "Pitch"],
+  contour: ["判断高低", "Pitch pattern"]
 };
