@@ -10,7 +10,7 @@ toc: true
 
 用美规 2021 款奥迪 RS 7 练习一次从预约到取车的电话。每天留 15 分钟，先练[说清异响](#call-03)、[限定诊断费](#call-06)和[核对刹车报价](#call-08)。十组对话均为模拟场景，配有合成语音。里程、读数和价格只用来练口语。
 
-[60 种零件实物图与英文点读](/zh/notes/auto-parts/) · [下载中英对照手册（PDF）](/media/auto-repair-english/guide.pdf) · [听十组完整对话（MP3）](/media/auto-repair-english/ten-calls.mp3) · [跳到十组对话](#calls) · [逐题盲听](/notes/garage/#english)
+[汽修英语视频、博客与书单](#resources) · [60 种零件实物图与英文点读](/zh/notes/auto-parts/) · [下载中英对照手册（PDF）](/media/auto-repair-english/guide.pdf) · [听十组完整对话（MP3）](/media/auto-repair-english/ten-calls.mp3) · [跳到十组对话](#calls) · [逐题盲听](/notes/garage/#english)
 
 ## 第一次打电话 {#book}
 
@@ -245,3 +245,74 @@ Could I get the inner, center and outer tread depths for each tire, in thirty-se
 {{< details summary="查看加练参考句" >}}
 Could you list what you fixed and what I should keep an eye on?
 {{< /details >}}
+
+## 汽修英语学习资源 {#resources}
+
+**第一课，用 15 分钟练习给汽修店回电话。** 打开 [Thomas’s Classroom 的修车店留言](https://thomasclassroom.com/listening/a2/a-call-from-the-car-repair-shop/)（A2，约 50 秒）。先别展开原文。想象你正在上班，店里留了言，你要决定回电时问什么。
+
+1. **盲听 3 分钟。** 听两遍，记下哪儿出了问题、配件费、工时费和总价。再记两个时间，分别写上「回电」和「取车」。
+2. **跟读 5 分钟。** 用 *Play sentence* 逐句回放，数字听不清就选 *Slower*。价格用正常速度复述一遍。
+3. **回电 4 分钟。** 合上原文，录一段 20 秒的语音。复述价格，追问具体换哪些件，最后说明先等你确认。
+4. **换场景 3 分钟。** 点读[刹车片例句](/zh/notes/auto-parts/#brake-pad)，按「慢速跟读」练一遍。再听[第 08 题的另一份刹车报价](#call-08)，换成新数字回电。
+
+{{< details summary="听完再看答案和回电示范" >}}
+异响来自前刹车。留言没有说清是刹车片、刹车盘，还是两者都换。配件 90 美元，工时 150 美元，共 240 美元。今天下午 3 点前要回电。你同意开工后，店里预计明天 11 点可以取车。
+
+“I got your message about the front brakes. Is that two forty for parts and labor? Which parts would you replace? Please wait for my approval before you start.”
+
+这里的 *two forty* 指 240 美元。如果担心听错，可以把数字说全，*two hundred and forty dollars*。金额只用于这段听力练习。
+{{< /details >}}
+
+**接下来按最卡的地方选一项。** [叫不出零件名或说不清异响](#shop-videos) · [跟不上电话语速](#shop-listening) · [看不懂验车报告或保养单](#shop-reading) · [想系统读一本书](#shop-books)
+
+### YouTube 选课 {#shop-videos}
+
+**能说出零件名，描述车怎么了**
+
+1. **认位置，练发音。** [Rachel’s English · 汽车词汇](https://www.youtube.com/watch?v=BbJX4DgbkAc)（22:49）和[配套讲义](https://rachelsenglish.com/english-vocabulary-cars/)。在停好的车里，指着外后视镜、内后视镜和雨刷说 *side mirror*、*rearview mirror*、*windshield wiper*。再说是哪一侧出了问题。
+2. **问清油液项目。** [Adam · Taking Care of Your Car](https://www.youtube.com/watch?v=GnH3VisXHz8)（14:23）配[课后测验](https://www.engvid.com/real-english-vocabulary-taking-care-of-your-car/)。听到 *coolant* 时，试着问 “Are you topping it off or replacing it?” 是补一点，还是换掉？
+3. **优先看这一条。** [ETCG1 · How to Talk to a Mechanic](https://www.youtube.com/watch?v=cynlwkhVa58)（12:14）和[技师的说明](https://www.ericthecarguy.com/how-to-talk-to-a-mechanic-etcg1/)。练习用 20 秒说出位置、声音和触发条件。“I hear a clunk up front when I go over speed bumps at low speed.”
+4. **把声音说出来。** [1A Auto · Common Car and Truck Problem Noises](https://www.youtube.com/watch?v=ZrWfYh_9TZo)（18:02）。主持人用嘴模仿异响。把 *clunk*（咯噔一下）、*squeal*（尖叫声）和 *rattle*（连续哒哒声）分别放进[第 03 题](#call-03)，先说现象，留给技师确认原因。
+
+**跟着服务顾问听检查、报价和加项**
+
+5. **诊断要做什么？** [Audi Kitchener-Waterloo · Service Diagnosis Process](https://www.youtube.com/watch?v=Wuvikwmjktg)（05:05）。听加拿大奥迪经销商讲诊断流程，练问 “What does the initial diagnostic fee cover?” 在美国预约时单独确认该店收费。
+6. **这项为什么现在做？** [Fluid MotorUnion · Audi Minor and Standard Service](https://www.youtube.com/watch?v=-bsCTbCSiAE)（03:10）。把按时间或里程到期的项目和检查后提出的项目分开。“Is that on the maintenance schedule, or did you spot something during the inspection?”
+7. **听懂购前检查。** [Deutsche Auto Parts · 二手车检查，从 15:47 开始](https://www.youtube.com/watch?v=zoSbJVeqdnQ&t=947s)（看到 22:56）。看车轮、悬挂和刹车，听到一个部位就暂停，尝试对着[控制臂实物图](/zh/notes/auto-parts/#control-arm)追问 “Can you show me where there’s play?” 这里的 *play* 指松旷。示范车是大众 MK7，只借用表达。
+8. **听懂店里怎么推介服务。** [Town Hall Academy 159 · 顾问角色演练](https://www.youtube.com/watch?v=t3cgw0Mbc2Y)（43:12）配[三段场景提纲](https://remarkableresults.biz/town-hall-academy/a159/)。挑第二段换油时建议加项，或第三段发动机故障灯电话咨询。对方提出检查时暂停，用[第 06 题](#call-06)的说法限定诊断费用。节目是销售培训，角色由业内人士扮演。
+
+这 8 条侧重汽修店沟通。想继续学机械原理和实车操作，可以接着看[原有的 18 节修车课](/notes/garage/#videos)。
+
+### 听力与角色扮演 {#shop-listening}
+
+- **入门，练预约。** [ESL Note · Scheduling a Car Repair](https://www.eslnote.com/conversation/scheduling-a-car-repair.html) 是文字对话。遮住车主 Jason 的台词，只读 Melissa 的问题，自己答。问一句 “If I have the work done here, will the inspection fee go toward the repair?” 确认检查费能否抵扣。
+- **初级，听车主讲经历。** [Daily ESL · Auto Mechanic](https://www.dailyesl.com/community/automechanic/) 有录音、原文和小测。听懂 *turn over*（起动机带着发动机转，也常说 *crank*）和 *die*（熄火），再复述店里给了哪些换件选择、保修多久。
+- **进阶，听两人快速来回。** [Randall’s ESL Lab · Car Repairs](https://www.esl-lab.com/difficult/car-repairs/)（02:18，网站标为 Difficult）。先找出车主说的症状，再看[原文](https://www.esl-lab.com/difficult/car-repairs-script/)圈出修理工的推测。试问 “What have you ruled out so far?” 对话带幽默夸张成分。
+- **进阶，比较两种问法。** [Remarkable Results Radio · THA 366](https://remarkableresults.biz/remarkable-results-radio-podcast/a366/) 的播客时间轴可点选。先听 09:44–11:37 直奔主题的顾客，再听 17:50–21:48 追问技术细节的顾客。用一句话分别问优先级和依据。“Which item would you take care of first?” “What did you measure?”
+- **挑战，听技师谈工时。** [The Jaded Mechanic · 技师和顾问如何沟通](https://share.transistor.fm/s/ff011c43) 有带时间的原文，听 32:25–33:29。为什么同一个项目出现了 2.6 和 3 两个数字？试着用一句话问清多出的时间。
+
+{{< details summary="核对 2.6 和 3 的区别" >}}
+访谈里 *book time* 是工时表上的 2.6 小时。技师举例说螺栓锈蚀，拆卸会更费时，因此估了 3 小时。两个数相差 24 分钟。可以问 “Does the three-hour estimate already include the extra time for the rusty bolts?” 这段举例没有给出你的车应收多少工时。
+{{< /details >}}
+
+### 博客、图解与工单 {#shop-reading}
+
+1. **读一份模拟验车报告。** 打开 [Hillside Auto Repair](https://www.hillsideautorepair.com/digital-vehicle-inspections.html) 的 *2018 Sample Vehicle*，展开 *Fluid Leaks* 和 *Brake Fluid*。前者有渗油迹象，漏点仍待确认。后者归在时间或里程建议下，细读还能看到含水量检测的示例结果。先分栏记下「看到什么、下一步查什么、建议做什么」，再问 “Have you confirmed the source of the leak?” 页面明确标注了模拟内容和合成图片。
+2. **读一张维修工单。** [BCcampus 免费职业读写课](https://pressbooks.bccampus.ca/tradeliteracy/chapter/mini-lesson-document-use-in-automotive-trades/)的 Document 1 是轮胎换位工单。找车主诉求、技师完成的工作和剩余胎纹深度。把示例的 7/32 英寸念成 *seven thirty-seconds of an inch*，再做[第 09 题](#call-09)。
+3. **读懂 RS 7 保养用词。** 对照 [ShopDAP 的 C8 RS 7 保养博客](https://www.shopdap.com/blogs/articles/service-schedule-for-c8-audi-rs7-2020-present)和 [Audi USA 保养查询](https://maintenance.audiusa.com/)。先找 *cabin filter / pollen filter*（[空调滤芯](/zh/notes/auto-parts/#cabin-air-filter)）和 *spark plugs*（火花塞）。注意商家的建议与其标注的厂家要求。具体车辆按年款、里程和保养记录核对。
+4. **看懂刹车图。** 在 [How a Car Works 的制动系统图解](https://www.howacarworks.com/basics/how-the-braking-system-works)上找 *pad*、*caliper* 和 *disc*。美国店里常把刹车盘叫 *rotor*。盖住标注后问 “Does that price include both pads and rotors?”
+5. **练电话前的症状记录。** [AAA 免费修车指南](https://www.aaa.com/AAA/common/AAR/files/AAA-Guide-to-Auto-Repair-2016.pdf#page=6) 的 PDF 第 6 页提示你记录看到、听到、闻到或感觉到的现象和出现条件。第 8–9 页看工时和零件用词。2016 年版适合练英语，价格另询。
+6. **核对开工前后两份单据。** 读 [FTC · Auto Repair Basics](https://consumer.ftc.gov/articles/0211-auto-repair-basics)，找出 *written estimate*（书面预估）、*approval*（同意开工）和 *completed repair order*（完工单）分别在什么时候用。练说 “Please call me before doing any additional work.”
+7. **确认是哪一根控制臂。** [FCP Euro 的奥迪配件问答](https://help.fcpeuro.com/hc/en-us/articles/25365726451725-How-do-I-identify-the-correct-front-control-arms-for-my-Audi)用前控制臂解释为什么有时只报车型还不够。读完试问 “Which side is it on? Upper or lower? Could you confirm the part number?” 适配信息还要结合生产日期和实车件号。
+
+### 选书与借阅 {#shop-books}
+
+**先用免费材料试一周。** 再看自己最缺哪一种练习。下面三本是付费出版物，ISBN 对应所列版本，可以先按书号查馆藏。
+
+- **缺对话教材。** Jim D. Dearholt 的 [Career Paths: Mechanics](https://www.expresspublishing.co.uk/en/mechanics)，A1–B1，ISBN 9781471562808。适合按单元听读和轮流扮演车主、技师。在[出版社资源页](https://www.expresspublishing.co.uk/en/resources/1)查 *Mechanics Class Audio CDs*，音频访问可能要求登录。选书时留意随书数字资源权限。
+- **缺零件图解。** Dave Stribling 的 [Auto Repair & Maintenance for Beginners](https://dk.com/en-us/products/9780744076561-auto-repair-maintenance-for-beginners)，DK，2023，ISBN 9780744076561。先在[书目预览](https://books.google.com/books/about/Auto_Repair_Maintenance_for_Beginners.html?id=O2_FEAAAQBAJ)找 *Finding a Good Mechanic*，再读滤芯、火花塞和冷却系统。每次只选一个部件，回到图鉴练问法。
+- **缺按症状查词的参考书。** Desiree White 和 Deanna Sclar 的 [Auto Repair For Dummies，第 3 版](https://www.barnesandnoble.com/w/auto-repair-for-dummies-desiree-white/1149729590?ean=9781394408207)，ISBN 9781394408207。按[出版社目录](https://catalogimages.wiley.com/images/db/pdf/9781394408207.toc.pdf)从第 21 章（第 393 页，渗漏、异响和异常感觉）跳到第 23 章（第 409 页，挑选修理店）。选一个症状，写下预约时的第一句话。
+
+有 Dallas Public Library 借书证时，可在[在线学习目录](https://www.dallaslibrary.org/research/online-learning)找 *Chilton Library*，按年款、品牌和车型查维修资料。需图书馆账号，具体年份的 RS 7 是否收录需登录后确认。
+
+资料查阅于 2026-12-25。选课依据是公开的课程页、视频简介、章节和可用讲稿，未逐部完整观看。部分英文字幕为自动生成，读数和件号请对照画面或原文。学习顺序和练习问句由本讲义编排。

@@ -10,7 +10,7 @@ toc: true
 
 Practice a service call from booking to pickup using a U.S. 2021 Audi RS 7. For a 15-minute session, start with [a noise over bumps](#call-03), [a limit on diagnostic fees](#call-06) and [a brake estimate](#call-08). The ten scenarios use synthetic speech. All mileage, measurements and prices are examples for practice.
 
-[60 parts in photos with pronunciation](/notes/auto-parts/) · [Download the Chinese guide with English dialogues (PDF)](/media/auto-repair-english/guide.pdf) · [Play all ten calls (MP3)](/media/auto-repair-english/ten-calls.mp3) · [Jump to practice](#calls) · [Listening drills in Chinese](/notes/garage/#english)
+[Videos, articles and books](#resources) · [60 parts in photos with pronunciation](/notes/auto-parts/) · [Download the Chinese guide with English dialogues (PDF)](/media/auto-repair-english/guide.pdf) · [Play all ten calls (MP3)](/media/auto-repair-english/ten-calls.mp3) · [Jump to practice](#calls) · [Listening drills in Chinese](/notes/garage/#english)
 
 ## Booking your first visit {#book}
 
@@ -245,3 +245,74 @@ Could I get the inner, center and outer tread depths for each tire, in thirty-se
 {{< details summary="Show a sample reply" >}}
 Could you list what you fixed and what I should keep an eye on?
 {{< /details >}}
+
+## Repair shop English resources {#resources}
+
+**First lesson, a callback in 15 minutes.** Open [the repair shop voicemail at Thomas’s Classroom](https://thomasclassroom.com/listening/a2/a-call-from-the-car-repair-shop/) (A2, about 50 seconds). Keep the transcript closed. Imagine you got this message at work. What will you ask when you call back?
+
+1. **Listen for 3 minutes.** Play the message twice. Write down the problem, the parts cost, labor and the total. Label the two times “call back” and “pick up.”
+2. **Repeat for 5 minutes.** Use *Play sentence* and switch to *Slower* for the numbers. Say the price back at normal speed.
+3. **Call back for 4 minutes.** Put the text away and record a 20-second reply. Confirm the price, ask exactly which parts the shop plans to replace and tell them to wait for your approval.
+4. **Try a different quote for 3 minutes.** Use slow repeat on the [brake pad example](/notes/auto-parts/#brake-pad). Listen to [a different brake estimate in call 08](#call-08) and leave a new message with those figures.
+
+{{< details summary="Check the figures and read a sample reply" >}}
+The noise is coming from the front brakes. The message leaves open whether the shop means pads, rotors or both. Parts cost 90 dollars and labor costs 150, for a total of 240. Call back before 3 p.m. today. If you approve the job, the shop expects the car to be ready at eleven tomorrow.
+
+“I got your message about the front brakes. Is that two forty for parts and labor? Which parts would you replace? Please wait for my approval before you start.”
+
+Here *two forty* means 240 dollars. If you’re unsure, say the whole amount, *two hundred and forty dollars*. These prices belong to the exercise.
+{{< /details >}}
+
+**Pick the skill you need next.** [Name parts and describe sounds](#shop-videos) · [Keep up on the phone](#shop-listening) · [Read an inspection or service schedule](#shop-reading) · [Choose a book](#shop-books)
+
+### YouTube lessons {#shop-videos}
+
+**Name parts and describe symptoms**
+
+1. **Point and pronounce.** Watch [Rachel’s English on car vocabulary](https://www.youtube.com/watch?v=BbJX4DgbkAc) (22:49) with the [lesson notes](https://rachelsenglish.com/english-vocabulary-cars/). Sit in a parked car, point to the *side mirror*, *rearview mirror* and *windshield wiper*, then explain which side has a problem.
+2. **Ask about fluids.** Watch [Adam’s Taking Care of Your Car](https://www.youtube.com/watch?v=GnH3VisXHz8) (14:23) and try the [quiz](https://www.engvid.com/real-english-vocabulary-taking-care-of-your-car/). When you hear *coolant*, ask “Are you topping it off or replacing it?”
+3. **Start here for a service call.** Watch [ETCG1’s How to Talk to a Mechanic](https://www.youtube.com/watch?v=cynlwkhVa58) (12:14) and read [the mechanic’s notes](https://www.ericthecarguy.com/how-to-talk-to-a-mechanic-etcg1/). Give yourself 20 seconds to name a location, a sound and a trigger. “I hear a clunk up front when I go over speed bumps at low speed.”
+4. **Put a sound into words.** In [1A Auto’s Common Car and Truck Problem Noises](https://www.youtube.com/watch?v=ZrWfYh_9TZo) (18:02), the presenter imitates noises with his voice. Try *clunk*, *squeal* and *rattle* in [call 03](#call-03). Describe what you hear and leave the cause for the technician to check.
+
+**Follow an advisor through an inspection, an estimate and add-ons**
+
+5. **What will they test?** [Audi Kitchener-Waterloo’s Service Diagnosis Process](https://www.youtube.com/watch?v=Wuvikwmjktg) (05:05) walks through a Canadian dealer’s process. Practice “What does the initial diagnostic fee cover?” Confirm the fee with the U.S. shop you call.
+6. **Why is this due now?** Watch [Fluid MotorUnion on Audi Minor and Standard Service](https://www.youtube.com/watch?v=-bsCTbCSiAE) (03:10). Separate scheduled work from inspection findings. “Is that on the maintenance schedule, or did you spot something during the inspection?”
+7. **Follow a pre-purchase inspection.** Play [Deutsche Auto Parts’ used car inspection from 15:47](https://www.youtube.com/watch?v=zoSbJVeqdnQ&t=947s) to 22:56 for the wheels, suspension and brakes. Pause at a part, pull up the [control arm photo](/notes/auto-parts/#control-arm) and ask “Can you show me where there’s play?” *Play* means unwanted movement here. Use the VW MK7 example for vocabulary only.
+8. **Listen to how shops present services.** Use [the scenario outline](https://remarkableresults.biz/town-hall-academy/a159/) for [Town Hall Academy 159](https://www.youtube.com/watch?v=t3cgw0Mbc2Y) (43:12). Pick the second role-play about extra work during an oil change, or the third about a check engine light. Pause when the advisor offers testing. Set a fee limit as in [call 06](#call-06). These are industry professionals acting out sales training scenarios.
+
+These eight videos focus on the conversation. For mechanical principles and demonstrations, see the [18 workshop lessons in the garage](/notes/garage/#videos).
+
+### Listening and role-play {#shop-listening}
+
+- **Beginner, book an appointment.** In [ESL Note’s Scheduling a Car Repair](https://www.eslnote.com/conversation/scheduling-a-car-repair.html), cover the customer Jason’s lines and answer Melissa yourself. Try “If I have the work done here, will the inspection fee go toward the repair?”
+- **Elementary, follow one speaker.** [Daily ESL’s Auto Mechanic](https://www.dailyesl.com/community/automechanic/) has audio, a transcript and a quiz. Listen for *turn over* (also called *crank*) and *die*. Retell the story, including the choice of replacement parts and the warranty length.
+- **Intermediate, keep up with two speakers.** [Randall’s Car Repairs](https://www.esl-lab.com/difficult/car-repairs/) (02:18, rated Difficult by the site) is a comedy sketch. Listen for symptoms, then use [the script](https://www.esl-lab.com/difficult/car-repairs-script/) to mark the mechanic’s guesses. Ask “What have you ruled out so far?”
+- **Intermediate, compare customers.** Use the clickable podcast timestamps in [Remarkable Results Radio, THA 366](https://remarkableresults.biz/remarkable-results-radio-podcast/a366/). Compare a direct customer at 09:44–11:37 with one who wants technical detail at 17:50–21:48. Try both “Which item would you take care of first?” and “What did you measure?”
+- **Advanced, follow a discussion of labor.** [The Jaded Mechanic on communication between technicians and advisors](https://share.transistor.fm/s/ff011c43) has a timed transcript. Play 32:25–33:29. Why do you hear both 2.6 and 3 for the same job? Ask about the extra time.
+
+{{< details summary="Check the difference between 2.6 and 3" >}}
+In this example the labor guide allows 2.6 hours, the *book time*. A technician anticipates extra work to get rusty bolts out and estimates 3 hours. That’s a difference of 24 minutes. Try “Does the three-hour estimate already include the extra time for the rusty bolts?” The example illustrates how to ask about a quote.
+{{< /details >}}
+
+### Blogs, diagrams and repair orders {#shop-reading}
+
+1. **Read a sample digital inspection.** Open the *2018 Sample Vehicle* at [Hillside Auto Repair](https://www.hillsideautorepair.com/digital-vehicle-inspections.html). Compare *Fluid Leaks* with *Brake Fluid*. The source of a seep still needs checking. The time or mileage recommendation also mentions a sample moisture test. Separate what the technician observed, what needs checking and what the shop recommends. Ask “Have you confirmed the source of the leak?” The sample and images are illustrative.
+2. **Read a repair order.** Find the tire rotation in Document 1 of [BCcampus’s free automotive literacy lesson](https://pressbooks.bccampus.ca/tradeliteracy/chapter/mini-lesson-document-use-in-automotive-trades/). Identify the customer’s request, the technician’s work and the remaining tread depth. Say 7/32 inch as *seven thirty-seconds of an inch*, then try [call 09](#call-09).
+3. **Read an RS 7 service schedule.** Compare [ShopDAP’s C8 RS 7 article](https://www.shopdap.com/blogs/articles/service-schedule-for-c8-audi-rs7-2020-present) with the [Audi USA maintenance lookup](https://maintenance.audiusa.com/). Find the [cabin filter](/notes/auto-parts/#cabin-air-filter), also called a *pollen filter*, and the *spark plugs*. Distinguish shop recommendations from what the article labels as Audi requirements. Check the year, mileage and records for the car in question.
+4. **Read a brake diagram.** Locate the *pad*, *caliper* and *disc* in [How a Car Works](https://www.howacarworks.com/basics/how-the-braking-system-works). U.S. shops often call the disc a *rotor*. Cover the labels and ask “Does that price include both pads and rotors?”
+5. **Make notes before calling.** Page 6 of [AAA’s free repair guide](https://www.aaa.com/AAA/common/AAR/files/AAA-Guide-to-Auto-Repair-2016.pdf#page=6) prompts you to record what you saw, heard, smelled or felt, and when it happened. Use pages 8–9 for labor and parts vocabulary. Get fresh quotes for prices since the guide dates from 2016.
+6. **Compare the paperwork before and after.** Read [the FTC’s Auto Repair Basics](https://consumer.ftc.gov/articles/0211-auto-repair-basics). Identify when a *written estimate*, your *approval* and a *completed repair order* come into play. Practice “Please call me before doing any additional work.”
+7. **Identify the right control arm.** [FCP Euro’s Audi parts article](https://help.fcpeuro.com/hc/en-us/articles/25365726451725-How-do-I-identify-the-correct-front-control-arms-for-my-Audi) explains why the model alone may leave more than one option for a front control arm. Ask “Which side is it on? Upper or lower? Could you confirm the part number?” Check the production date and the part number on the vehicle.
+
+### Books and library access {#shop-books}
+
+**Try the free material for a week first.** Then choose a book for the skill you still want to practice. These are paid editions. Search a library catalog by ISBN before buying.
+
+- **For dialogue practice.** Jim D. Dearholt’s [Career Paths: Mechanics](https://www.expresspublishing.co.uk/en/mechanics), A1–B1, ISBN 9781471562808. Work through one unit at a time, taking turns as the owner and mechanic. Look for *Mechanics Class Audio CDs* on the [publisher’s resources page](https://www.expresspublishing.co.uk/en/resources/1). Audio may require sign-in. Check which digital resources come with your copy.
+- **For illustrated explanations.** Dave Stribling’s [Auto Repair & Maintenance for Beginners](https://dk.com/en-us/products/9780744076561-auto-repair-maintenance-for-beginners), DK, 2023, ISBN 9780744076561. Look for *Finding a Good Mechanic* in the [book preview](https://books.google.com/books/about/Auto_Repair_Maintenance_for_Beginners.html?id=O2_FEAAAQBAJ), then move to filters, spark plugs and cooling. Pick one part per session and practice a question with the photo guide.
+- **For looking up symptoms.** Desiree White and Deanna Sclar’s [Auto Repair For Dummies, 3rd edition](https://www.barnesandnoble.com/w/auto-repair-for-dummies-desiree-white/1149729590?ean=9781394408207), ISBN 9781394408207. Use the [publisher’s contents](https://catalogimages.wiley.com/images/db/pdf/9781394408207.toc.pdf) to jump to chapter 21 on leaks, noises and sensations (p. 393), then chapter 23 on choosing a mechanic (p. 409). Pick one symptom and write your opening line for an appointment.
+
+Dallas Public Library cardholders can find *Chilton Library* in the [online learning directory](https://www.dallaslibrary.org/research/online-learning). Sign in to search by year, make and model. Check coverage for your particular RS 7 year after signing in.
+
+Checked on 2026-12-25 using public lesson pages, video descriptions, chapter markers and available transcripts. The videos were not all watched in full. Some English captions are automatic. Double-check measurements and part numbers against the image or written source. The practice sequence and sample questions are original to this guide.
