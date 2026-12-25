@@ -321,17 +321,120 @@ $("ppreset").onclick=()=>{
 ppiSummary(false);ppiPrice();
 
 
+// Five years, 60,000 to 110,000 miles. No personal inputs are stored.
+const oconfig={"base":{"price":64000,"sale":30000,"insurance":5790,"gas":3.66,"mpg":17,"repairs":8000,"tires":2,"set":2527.96,"front":2400,"rear":2700,"oil":330,"filters":304,"plugs":417,"fluid":260,"check":150,"other":100,"bay":100,"tools":173.59,"oilkit":135.65,"kits":52.27,"fees":500,"ppi":400,"renew":100,"tax":6.25,"interest":0,"catchup":0,"oilDIY":1},"options":[{"sale":38000,"insurance":4000,"gas":3.4,"mpg":20,"repairs":3000,"tires":1,"front":2400,"rear":0},{},{"sale":25000,"insurance":8000,"gas":4.5,"mpg":15,"repairs":16000,"tires":3,"front":4000,"rear":4000}]};
+function ownership(c){
+ const fuel=50000/c.mpg*c.gas;
+ const extra=c.price*c.tax/100+c.fees+c.ppi+4*c.renew+c.interest;
+ const depreciation=c.price-c.sale;
+ const tires=[[],[3],[1,4],[1,3,5]][c.tires];
+ const work=diy=>{
+   const oil=diy&&c.oilDIY?c.oilkit+c.bay:c.oil;
+   const filters=diy?c.kits:c.filters;
+   const catchup=c.catchup*(oil+filters+c.fluid+c.plugs+c.check);
+   const years=[1,2,3,4,5].map(year=>{
+     const upkeep=oil+c.other+(year%2===0?filters+c.fluid+c.check:0)+(year===3?c.plugs:0)+(year===1?(diy?c.tools:0)+catchup:0);
+     const wear=(tires.includes(year)?c.set:0)+(year===2?c.rear:year===3?c.front:0);
+     const cash=upkeep+wear+c.insurance+fuel/5+c.repairs/5;
+     return {upkeep,wear,cash};
+   });
+   const upkeep=years.reduce((v,r)=>v+r.upkeep,0);
+   const cash=years.reduce((v,r)=>v+r.cash,0);
+   const total=cash+depreciation;
+   return {years,upkeep,cash,total,full:total+extra,catchup}
+ };
+ const diy=work(true), shop=work(false);
+ return {fuel,depreciation,extra,diy,shop,save:shop.total-diy.total};
+}
+const ocontrols=all("[data-own]"), opresets=all("[data-ocase]");
+const odollar=v=>v<0?"−"+usPrice(Math.round(-v*100)):usPrice(Math.round(v*100));
+function redrawCost(preset){
+ const cfg={}, invalid=ocontrols.find(e=>!e.validity.valid);
+ for(const e of ocontrols){
+   e.setAttribute("aria-invalid",String(!e.validity.valid));
+   cfg[e.dataset.own]=Number(e.value);
+ }
+ opresets.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ocase===preset)));
+ $("oname").textContent=(["顺利情景","基准情景","压力情景"][preset]||"自定义情景");
+ $("cost").classList.toggle("oinvalid",!!invalid);
+ if(invalid){
+   $("otopd").textContent=$("otops").textContent="—";
+   $("omond").textContent=$("omons").textContent="";
+   $("osave").textContent=$("oquick").textContent="请检查「"+invalid.labels[0].querySelector("span").textContent+"」的输入，使用有效数字并保留不超过两位小数。";
+   return;
+ }
+ const a=ownership(cfg);
+ const pair=(key,x,y=x)=>{$("od-"+key).textContent=odollar(x);$("os-"+key).textContent=odollar(y)};
+ pair("ins",cfg.insurance*5);pair("gas",a.fuel);pair("repair",cfg.repairs);pair("tire",cfg.set*cfg.tires);pair("brake",cfg.front+cfg.rear);pair("depr",a.depreciation);pair("add",a.extra);
+ for(const k of ["upkeep","cash","total","full"])pair(k,a.diy[k],a.shop[k]);
+ pair("eachyear",a.diy.total/5,a.shop.total/5);pair("eachmonth",a.diy.total/60,a.shop.total/60);
+ pair("cashmonth",a.diy.cash/60,a.shop.cash/60);pair("mile",a.diy.total/50000,a.shop.total/50000);
+ for(const k of ["d","s"]){
+   const val=k==="d"?a.diy:a.shop;
+   $("otop"+k).textContent=odollar(val.total);
+   $("omon"+k).textContent=odollar(val.total/60)+" / 月";
+   val.years.forEach((year,i)=>{$("o"+k+"y"+i).textContent=odollar(year.cash)});
+ }
+ const win=a.save>=0?"少花":"多花";
+ $("osave").textContent=(cfg.oilDIY?"自换机油和双滤":"只自换双滤")+"，五年"+win+" "+odollar(Math.abs(a.save))+"，平均每月"+win+" "+odollar(Math.abs(a.save)/60);
+ $("oquick").textContent="每月仅养车 · DIY "+odollar(a.diy.cash/60)+"，全送店 "+odollar(a.shop.cash/60);
+ const orders=[[],[3],[1,4],[1,3,5]][cfg.tires];
+ a.diy.years.forEach((_,i)=>{
+   const y=i+1, jobs=[];
+   if(y===1&&cfg.tools)jobs.push("DIY 工具");
+   if(y===1&&cfg.catchup)jobs.push("补 60K");
+   if(y%2===0)jobs.push("双滤、制动液、标准检查");
+   if(y===3)jobs.push("火花塞");
+   if(orders.includes(y))jobs.push("轮胎");
+   if(y===2&&cfg.rear)jobs.push("后刹");
+   if(y===3&&cfg.front)jobs.push("前刹");
+   $("oj"+i).textContent=jobs.join("、")||"仅年度常规项";
+ });
+ const pieces=[["折旧",a.depreciation],["保险",5*cfg.insurance],["油费",a.fuel],["维修预留",cfg.repairs],["轮胎",cfg.set*cfg.tires],["刹车",cfg.front+cfg.rear],["保养",a.shop.upkeep]];
+ $("obarbox").hidden=a.depreciation<0||a.shop.total<=0;
+ $("obar").replaceChildren();$("olegend").replaceChildren();
+ pieces.forEach(([label,value],i)=>{
+    if(!value||$("obarbox").hidden)return;
+    const part=document.createElement("i"),entry=document.createElement("span");
+    part.className=entry.className="opart"+i;
+    part.style.width=(100*value/a.shop.total)+"%";
+    entry.textContent=label+" "+(100*value/a.shop.total).toFixed(1)+"%";
+    $("obar").appendChild(part);$("olegend").appendChild(entry);
+ });
+}
+function chooseCost(preset){
+ const settings={...oconfig.base,...oconfig.options[Number(preset)]};
+ ocontrols.forEach(e=>e.value=String(settings[e.dataset.own]));
+ redrawCost(preset);
+}
+for(const e of ocontrols)e.addEventListener("input",()=>{
+ if(e.dataset.own==="oilDIY")$("own-tools").value=e.value==="1"?String(oconfig.base.tools):"103.92";
+ redrawCost("");
+});
+opresets.forEach(b=>b.onclick=()=>chooseCost(b.dataset.ocase));
+$("oreset").onclick=()=>chooseCost("1");
+chooseCost("1");
+
 function show(first=false){
  const [hash,question]=location.hash.slice(1).replace(/^handbook$/, "phrases").split("/");
- const id=hash==="phrases"?"english":(["start","videos","tools","service","faults","ppi","scan","checks","english","library"].includes(hash)?hash:"start");
+ const id=hash==="phrases"?"english":(["start","videos","tools","service","faults","ppi","cost","scan","checks","english","library"].includes(hash)?hash:"start");
  if(id!=="english")stop();
  all("main>section").forEach(el=>el.hidden=el.id!==id);
  all("nav a").forEach(el=>{if(el.hash==="#"+id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
+ const activeTab=document.querySelector("nav [aria-current]");
+ if(activeTab){
+   const list=activeTab.parentElement;
+   if(list.scrollWidth>list.clientWidth)list.scrollLeft+=activeTab.getBoundingClientRect().left-list.getBoundingClientRect().left+activeTab.offsetWidth/2-list.clientWidth/2;
+ }
  if(id==="english"){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
  }
- if(id==="ppi"&&question&&$("ppi-"+question)){
+ if(id==="cost"&&question&&$("cost-"+question)){
+   const guide=$("cost-"+question);
+   if(guide.tagName==="DETAILS")guide.open=true;
+   guide.scrollIntoView({block:"start"});
+ }else if(id==="ppi"&&question&&$("ppi-"+question)){
    const guide=$("ppi-"+question);
    if(guide.tagName==="DETAILS")guide.open=true;
    guide.scrollIntoView({block:"start"});
