@@ -1,0 +1,88 @@
+{
+  "areas": {
+    "ml": [["Machine learning & AI","机器学习与 AI"],["Model evaluation, MLOps and agents","模型评估、MLOps、智能体"]],
+    "data": [["Data & experiments","数据工程与实验"],["Pipelines, A/B tests and causality","数据管道、A/B 测试、因果推断"]],
+    "languages": [["Language learning","语言学习"],["Japanese, Spanish and spoken English","日语、西班牙语、英语口语"]],
+    "auto": [["Automotive","汽车与维修"],["RS 7 maintenance, parts and shop calls","RS 7 保养、零件图鉴、维修沟通"]],
+    "money": [["Personal finance","个人财务"],["Salary comparison and options","跨州薪资换算、期权案例"]],
+    "devices": [["Devices & home network","设备与家庭网络"],["Synology NAS, Embody and PS5","群晖 NAS、座椅、手柄"]]
+  },
+  "kinds": {
+    "guide":["Guide","教程"], "lab":["Lab","实验"], "course":["Course","课程"], "reference":["Reference","速查"], "concept":["Concept","原理"], "tool":["Tool","工具"], "case":["Case study","案例"]
+  },
+  "notes": {
+    "ml-ai-interview-prep":["ml","guide","ML & AI interview study guide","机器学习与 AI 面试准备","手写面试题 系统设计 机器学习 面试题库 刷题 Transformer NumPy"],
+    "precision-vs-recall":["ml","concept","Precision, recall and the confusion matrix","混淆矩阵、精确率与召回率","precision recall 精准率 查全率 查准率 敏感性 specificity"],
+    "roc-auc-vs-pr-auc":["ml","concept","ROC-AUC versus PR-AUC","ROC-AUC 与 PR-AUC","模型评估 不平衡 分类指标 曲线下面积 average precision"],
+    "mlops-learning-guide":["ml","lab","MLOps from training to rollback","MLOps 从训练到回滚","模型部署 漂移 监控 持续集成 生产 ML ops"],
+    "langchain-langgraph-guide":["ml","lab","Build a help desk with LangChain and LangGraph","用 LangChain 与 LangGraph 搭建工单助手","智能体 agent 客服 检索增强 知识库 rag"],
+    "ab-testing":["data","lab","A/B testing and rollout decisions","A/B 测试与上线决策","ABTest 实验设计 假设检验 转化率 sample size"],
+    "causal-inference":["data","lab","Causal inference with checkout data","从反事实到因果推断","因果图 干预 加权 双重稳健"],
+    "spark-pyspark":["data","lab","Spark and PySpark batch jobs","Spark 与 PySpark 批处理","分布式计算 结账 转化率 大数据 spark sql"],
+    "airflow":["data","lab","Rerunnable data pipelines with Airflow","Airflow 工作流调度","DAG 定时 调度器 幂等"],
+    "dbt-learning-guide":["data","lab","Build an orders report with dbt","用 dbt 搭建订单报表","DuckDB SQL 数据建模"],
+    "databricks-guide":["data","lab","Payment pipelines on Databricks","Databricks 支付流水线","Delta Lake 支付 MLflow lakehouse"],
+    "snowflake-learning-guide":["data","lab","Snowflake from SQL to an orders pipeline","Snowflake 从 SQL 到订单管道","数仓 warehouse SQL"],
+    "japanese-from-zero":["languages","course","Japanese from zero in 12 weeks","从零学日语 · 12 周听说计划","平假名 片假名 假名 五十音 日语 日文 日本語 kana hiragana katakana 口语 听力"],
+    "spanish-from-zero":["languages","guide","Conversational Spanish in eight weeks","从零学西班牙语 · 8 周日常对话","西语 Español 口语 西文 教材 拉美 西班牙文"],
+    "spanish-56-days":["languages","course","56 days of Spanish practice","西班牙语 56 天打卡","西语打卡 Español 口语 视频 课表 56天 每日练习 8周 西班牙文"],
+    "auto-english-plan":["languages","course","28 days of repair shop English","28 天汽修英语打卡计划","口语 打卡 每日 英语 听力 修车 汽修 课程 维修店 英文","auto"],
+    "garage":["auto","guide","From a Camry to an Audi RS 7 · 中文","从零学修车 · 从凯美瑞到奥迪 RS 7","奥迪 RS7 Toyota Camry Audi 养车 汽车 故障码 费用"],
+    "auto-parts":["auto","reference","Auto parts in English and Chinese","汽车零件中英图鉴","部件 单词 汽车配件 汽修英语 发音 看图 自测 词典 词汇","languages"],
+    "auto-repair-english":["auto","guide","Calling a U.S. repair shop","给美国修理厂打电话 · 汽修英语","听力 汽修英语 对话 维修店 口语 RS7 情景对话","languages"],
+    "texas-california-salary":["money","tool","Compare pay across U.S. cities","美国城市等价薪资换算","工资 西雅图 纽约 加州 得州 德州 薪水 税后 收入 年薪 offer rent 租房"],
+    "spx-butterfly":["money","case","An SPX call butterfly before expiration","SPX 蝶式期权到期前的盈亏","期权 options 蝴蝶 交易"],
+    "synology-media-library":["devices","guide","Stream from a Synology NAS","群晖 NAS 远程媒体库","影音 网络 远程 服务器 Infuse Jellyfin Finamp"],
+    "herman-miller-embody":["devices","reference","Adjust a Herman Miller Embody chair","Herman Miller Embody 座椅调节","椅子 办公椅 人体工学 坐垫"],
+    "dualsense-edge-guide":["devices","reference","PS5 DualSense Edge controller","PS5 DualSense Edge 手柄指南","索尼 游戏 手柄 controller"]
+  },
+  "quick": {
+    "ml": [
+      ["ml-ai-interview-prep","ml-coding-from-numpy-to-a-transformer","Coding practice","面试手写题"],
+      ["mlops-learning-guide","threshold-exercise","Set a threshold","阈值练习"],
+      ["langchain-langgraph-guide","rag","RAG lab","RAG 实验"]
+    ],
+    "data": [
+      ["ab-testing","power","Sample size","估算样本量"],
+      ["spark-pyspark","join","Join datasets","关联数据"],
+      ["airflow","recovery","Backfills","补数与重试"]
+    ],
+    "languages": [
+      ["japanese-from-zero","kana","Kana chart","五十音点读"],
+      ["spanish-from-zero","practice","Spanish drills","西语对话"],
+      ["spanish-56-days","","Daily Spanish","西语打卡"],
+      ["spanish-56-days","books","Spanish textbooks","西语教材"],
+      ["auto-english-plan","","Daily English","汽修英语打卡"]
+    ],
+    "auto": [
+      ["garage","ppi","Inspection","验车清单"],
+      ["garage","service","Maintenance costs","保养费用"],
+      ["garage","faults","Faults","故障排查"],
+      ["garage","cost/inputs","Ownership costs","养车成本"],
+      ["garage","insurance/compare","Compare insurance","车险比价"],
+      ["auto-repair-english","estimate","Shop estimate","询问报价"]
+    ],
+    "money": [
+      ["texas-california-salary","calculator","Salary calculator","薪资计算器"],
+      ["texas-california-salary","offers","Compare offers","比较奖金"],
+      ["spx-butterfly","what-the-curve-looks-like-before-expiration","Before expiration","期权到期前盈亏"]
+    ],
+    "devices": [
+      ["synology-media-library","network","Remote access","NAS 远程连接"],
+      ["herman-miller-embody","seat-depth","Seat depth","调整座深"],
+      ["dualsense-edge-guide","profiles","PS5 profiles","PS5 手柄配置"]
+    ]
+  },
+  "related": [
+    ["ml-ai-interview-prep","precision-vs-recall","roc-auc-vs-pr-auc"],
+    ["mlops-learning-guide","langchain-langgraph-guide","ml-ai-interview-prep"],
+    ["airflow","dbt-learning-guide","snowflake-learning-guide"],
+    ["causal-inference","ab-testing","spark-pyspark"],
+    ["databricks-guide","mlops-learning-guide","spark-pyspark"],
+    ["garage","auto-parts","auto-repair-english","auto-english-plan"],
+    ["spanish-from-zero","spanish-56-days"],
+    ["japanese-from-zero","spanish-from-zero","auto-english-plan","spanish-56-days"],
+    ["texas-california-salary","spx-butterfly"],
+    ["dualsense-edge-guide","herman-miller-embody","synology-media-library"]
+  ]
+}

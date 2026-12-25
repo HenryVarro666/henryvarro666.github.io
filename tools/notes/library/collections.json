@@ -1,0 +1,86 @@
+[
+  {
+    "id": "evaluation",
+    "area": "ml",
+    "name": ["From evaluation to deployment", "从模型评估到上线"],
+    "goal": ["Choose a threshold, plan a rollback and decide what to monitor.", "解释为什么选这个阈值，确定上线后要监控什么、何时回滚。"],
+    "mode": "path",
+    "steps": [
+      {"id": "precision-vs-recall", "h": "one-table-read-three-ways", "t": ["Read the confusion matrix", "从混淆矩阵看误报和漏报"]},
+      {"id": "roc-auc-vs-pr-auc", "h": "same-roc-auc-different-models", "t": ["Compare two models with the same ROC-AUC", "比较 ROC-AUC 相同的两个模型"]},
+      {"id": "mlops-learning-guide", "h": "threshold-exercise", "t": ["Choose a threshold by cost", "根据代价选择阈值"]},
+      {"id": "mlops-learning-guide", "h": "release", "t": ["Set release and rollback criteria", "定下发布和回滚条件"]},
+      {"id": "mlops-learning-guide", "h": "monitoring", "t": ["Pick production metrics", "选择线上监控指标"]}
+    ]
+  },
+  {
+    "id": "checkout",
+    "area": "data",
+    "name": ["A checkout A/B test", "结账提醒 A/B 测试"],
+    "goal": ["Measure 24-hour conversion and decide whether to roll out a reminder.", "算出 24 小时转化率，判断是否该向更多用户推出结账提醒。"],
+    "mode": "path",
+    "steps": [
+      {"id": "ab-testing", "h": "design", "t": ["Define the experiment groups", "确定分组和比较指标"]},
+      {"id": "ab-testing", "h": "power", "t": ["Estimate sample size and duration", "估算样本量和实验时长"]},
+      {"id": "spark-pyspark", "h": "lab", "t": ["Calculate conversion in PySpark", "用 PySpark 计算转化率"]},
+      {"id": "airflow", "h": "time", "t": ["Schedule the report after the observation window", "等观察窗口结束再生成日报"]},
+      {"id": "ab-testing", "h": "readout", "t": ["Check the guardrail and decide", "核对退订率，做上线决策"]}
+    ]
+  },
+  {
+    "id": "pipelines",
+    "area": "data",
+    "name": ["Rerunnable data pipelines", "可重跑的数据管道"],
+    "goal": ["Check that a batch replay leaves order and payment totals unchanged.", "重跑同一批数据，检查订单和支付总额是否保持不变。"],
+    "mode": "path",
+    "steps": [
+      {"id": "dbt-learning-guide", "h": "grain", "t": ["Define what each row represents", "确认每行代表订单还是支付记录"]},
+      {"id": "snowflake-learning-guide", "h": "orders-lab", "t": ["Deduplicate orders in Snowflake", "用 Snowflake 给订单去重"]},
+      {"id": "dbt-learning-guide", "h": "incremental", "t": ["Handle late corrections in dbt", "用 dbt 处理迟到的更正记录"]},
+      {"id": "databricks-guide", "h": "lab-merge", "t": ["Replay a payment batch in Databricks", "在 Databricks 重放支付批次"]},
+      {"id": "airflow", "h": "recovery", "t": ["Choose between a retry and a backfill", "判断该重试还是补数"]}
+    ]
+  },
+  {
+    "id": "agents",
+    "area": "ml",
+    "name": ["A help desk agent", "客服智能体"],
+    "goal": ["Route a ticket, pause for approval and verify the sources behind an answer.", "让工单在需要审批时暂停，并核对知识库回答引用的原文。"],
+    "mode": "path",
+    "steps": [
+      {"id": "langchain-langgraph-guide", "h": "setup", "t": ["Set up the Python labs", "准备 Python 环境和练习代码"]},
+      {"id": "langchain-langgraph-guide", "h": "graph", "t": ["Route a ticket with LangGraph", "用 LangGraph 分派工单"]},
+      {"id": "langchain-langgraph-guide", "h": "persistence", "t": ["Resume the ticket after approval", "审批后继续处理同一张工单"]},
+      {"id": "langchain-langgraph-guide", "h": "rag", "t": ["Test answers against the source documents", "用原文核对检索结果和回答"]},
+      {"id": "mlops-learning-guide", "h": "llmops", "t": ["Track versions of prompts and indexes", "记录提示词和索引的版本"]}
+    ]
+  },
+  {
+    "id": "language-practice",
+    "area": "languages",
+    "name": ["Conversation practice", "日常对话随时练"],
+    "goal": ["Pick a language, listen once and try replying without the transcript.", "选一门语言，先听一遍，再试着不看原文接下一句。"],
+    "mode": "menu",
+    "steps": [
+      {"id": "japanese-from-zero", "h": "today", "t": ["Japanese · Reply to a greeting", "日语 · 听懂并回应问候"]},
+      {"id": "japanese-from-zero", "h": "kana", "t": ["Japanese · Hear the kana and pick the sound", "日语 · 五十音点读与听辨"]},
+      {"id": "spanish-from-zero", "h": "practice", "t": ["Spanish · Try 24 short exchanges", "西班牙语 · 跟练 24 组问答"]},
+      {"id": "spanish-56-days", "h": "day-1", "t": ["Spanish · Day 1 of 56, introduce yourself", "西班牙语 · 56 天打卡，从自我介绍开始"]},
+      {"id": "auto-repair-english", "h": "calls", "t": ["English · Take a repair shop call", "英语 · 接听修理厂来电"]}
+    ]
+  },
+  {
+    "id": "brake-quote",
+    "area": "auto",
+    "name": ["A brake quote in English", "用英语核对刹车报价"],
+    "goal": ["Repeat the measurements and ask whether the quote covers labor and tax.", "复述刹车片厚度，问清报价是否包含工时和税费。"],
+    "mode": "path",
+    "steps": [
+      {"id": "auto-parts", "h": "brake-pad", "t": ["Identify a brake pad", "看图认刹车片"]},
+      {"id": "auto-parts", "h": "brake-rotor", "t": ["Find the rotor and hear its name", "找到刹车盘，听英文发音"]},
+      {"id": "auto-repair-english", "h": "call-07", "t": ["Listen for front and rear measurements", "听清前后刹车片的剩余厚度"]},
+      {"id": "auto-repair-english", "h": "call-08", "t": ["Confirm what the estimate includes", "确认报价包含哪些项目"]},
+      {"id": "auto-english-plan", "h": "day-9", "t": ["Day 9 · Call back without a script", "第 9 天 · 脱稿练习回电"]}
+    ]
+  }
+]

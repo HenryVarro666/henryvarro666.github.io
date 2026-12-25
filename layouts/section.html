@@ -1,4 +1,9 @@
 {{ define "main" }}
+{{- $library := and (eq .Section "notes") (not site.Params.preview) }}
+{{- if $library }}
+  {{ partial "notes-directory.html" . }}
+  <div id="notes-original">
+{{- end }}
 {{- if .Pages }}
   {{- /* Toolbar: the topics that occur inside this section, alphabetical. */ -}}
   {{- $topics := dict }}
@@ -16,4 +21,5 @@
 {{- else }}
   <div class="prose">{{ .Content }}</div>
 {{- end }}
+{{- if $library }}</div>{{ end }}
 {{ end }}
