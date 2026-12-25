@@ -10,7 +10,7 @@ toc: true
 
 用美规 2021 款奥迪 RS 7 练习一次从预约到取车的电话。每天留 15 分钟，先练[说清异响](#call-03)、[限定诊断费](#call-06)和[核对刹车报价](#call-08)。十组对话均为模拟场景，配有合成语音。里程、读数和价格只用来练口语。
 
-[下载中英对照手册（PDF）](/media/auto-repair-english/guide.pdf) · [听十组完整对话（MP3）](/media/auto-repair-english/ten-calls.mp3) · [跳到十组对话](#calls) · [逐题盲听](/notes/garage/#english)
+[60 种零件实物图与英文点读](/zh/notes/auto-parts/) · [下载中英对照手册（PDF）](/media/auto-repair-english/guide.pdf) · [听十组完整对话（MP3）](/media/auto-repair-english/ten-calls.mp3) · [跳到十组对话](#calls) · [逐题盲听](/notes/garage/#english)
 
 ## 第一次打电话 {#book}
 
@@ -52,6 +52,8 @@ toc: true
 **最值得练的一对句子**　“I only feel it **when I brake**.” 和 “I feel it **even when I’m not braking**.” 前一句只有刹车时抖，后一句不踩也抖。说完再加范围 *between sixty and seventy miles an hour*。没听懂追问，直接说 “Sorry, I missed the last part. Are you asking when it happens or where I feel it?”
 
 ## 每懂一个系统，就学会问一个问题 {#systems}
+
+**看图认零件**　[刹车片](/zh/notes/auto-parts/#brake-pad) · [控制臂](/zh/notes/auto-parts/#control-arm) · [发动机空滤](/zh/notes/auto-parts/#engine-air-filter) · [空调滤芯](/zh/notes/auto-parts/#cabin-air-filter) · [全部 60 张实物图，点击听发音](/zh/notes/auto-parts/)
 
 | 系统 | 车主要懂的关系 | 拿什么问店里 |
 | --- | --- | --- |

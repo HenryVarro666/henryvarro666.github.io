@@ -1,0 +1,111 @@
+{{ define "main" }}
+{{- $zh := eq .Language.Lang "zh" }}
+{{- $parts := hugo.Data.autoParts }}
+{{- $count := 0 }}
+{{- range $parts }}{{ $count = add $count (len .parts) }}{{ end }}
+{{- $style := resources.Get "css/auto-parts.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<article class="parts-book" id="parts-top" data-lang="{{ .Language.Lang }}">
+  <header class="post-head">
+    <div class="post-top">
+      <a class="back" href="{{ if $zh }}/zh{{ end }}/notes/auto-repair-english/">← {{ if $zh }}美国汽修英语讲义{{ else }}Repair shop English{{ end }}</a>
+      <nav class="lang-switch" aria-label="{{ T "language" }}">
+        {{- range .AllTranslations }}
+          {{ if eq .Language.Lang $.Language.Lang }}<span aria-current="true">{{ .Language.Label }}</span>{{ else }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>{{ end }}
+        {{- end }}
+      </nav>
+    </div>
+    <div class="parts-kicker">GARAGE &nbsp; / &nbsp; {{ $count }} PARTS &nbsp; · &nbsp; {{ len $parts }} SYSTEMS</div>
+    <h1>{{ .Title }}</h1>
+    {{ if $zh }}
+    <p>点<strong>英文名</strong>听美式发音，点<strong>照片</strong>放大。先试着分清刹车片、刹车盘和卡钳，再用卡片上的问句向店里确认。</p>
+    <p class="part-note">实物照片来自不同车型，含实物剖面。核对 RS 7 配置和件号时，请以具体车辆为准。<a href="#sources">资料与图片说明</a></p>
+    {{ else }}
+    <p>Tap a <strong>part name</strong> for American English audio or a <strong>photo</strong> for a closer look. Start with pads, rotors and calipers, then try asking the shop a question.</p>
+    <p class="part-note">Photos show various makes and real cutaways. Check the specific vehicle for RS 7 fitment. <a href="#sources">Sources and photo credits</a></p>
+    {{ end }}
+  </header>
+  <div class="parts-controls" id="parts-tools" hidden>
+    <div class="parts-filter">
+      <label class="part-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="parts-query" autocomplete="off" aria-label="{{ if $zh }}搜索零件{{ else }}Find a part{{ end }}" placeholder="{{ if $zh }}搜零件，如刹车盘、rotor、MAF{{ else }}Find a part, e.g. rotor, MAF{{ end }}">
+      </label>
+      <select id="parts-system" aria-label="{{ if $zh }}按系统筛选{{ else }}Filter by system{{ end }}">
+        <option value="">{{ if $zh }}全部系统{{ else }}All systems{{ end }} ({{ $count }})</option>
+        {{ range $parts }}<option value="{{ .id }}">{{ if $zh }}{{ .zh }}{{ else }}{{ .en }}{{ end }} ({{ len .parts }})</option>{{ end }}
+      </select>
+    </div>
+    <div class="parts-actions">
+      <button type="button" id="parts-play" aria-pressed="false">{{ if $zh }}连播本组{{ else }}Play results{{ end }}</button>
+      <button type="button" id="parts-slow" aria-pressed="false">{{ if $zh }}慢速{{ else }}Slow{{ end }} 0.8×</button>
+      <button type="button" id="parts-quiz" aria-pressed="false">{{ if $zh }}看图自测{{ else }}Photo quiz{{ end }}</button>
+      <span id="parts-count" role="status"></span>
+      <button type="button" id="parts-reset" hidden>{{ if $zh }}重置筛选{{ else }}Clear filters{{ end }}</button>
+    </div>
+    <p id="part-message" role="alert" hidden></p>
+  </div>
+  <p id="parts-empty" hidden>{{ if $zh }}没有匹配的零件。换个说法或清除筛选后再试。{{ else }}No matching parts. Try another name or clear the filters.{{ end }}</p>
+  {{ range $num, $group := $parts }}
+    <section class="parts-group" id="group-{{ .id }}">
+      <h2><span>{{ printf "%02d" (add $num 1) }}</span>{{ if $zh }}{{ .zh }} <small lang="en">{{ .en }}</small>{{ else }}{{ .en }} <small lang="zh-CN">{{ .zh }}</small>{{ end }}</h2>
+      <div class="parts-grid">
+        {{ range .parts }}
+          {{- $hint := cond $zh .photo.hint .photo.hintEn }}
+          {{- $label := printf "%s · %s" .name .zh }}
+          <article class="part" id="{{ .id }}">
+            <button type="button" class="part-photo" data-zoom data-caption="{{ $label }} · {{ $hint }}" aria-label="{{ if $zh }}放大照片{{ else }}Enlarge photo{{ end }} · {{ $label }}">
+              <img loading="lazy" decoding="async" src="/media/auto-parts/{{ .id }}.webp" alt="{{ $label }} · {{ $hint }}">
+            </button>
+            <button class="part-reveal" hidden type="button" aria-controls="details-{{ .id }}">{{ if $zh }}说出英文，再看答案{{ else }}Say it, then check{{ end }}</button>
+            <div class="part-info" id="details-{{ .id }}">
+              <h3>
+                <a class="part-speak" lang="en" href="/media/auto-parts/{{ .id }}.mp3" aria-label="{{ if $zh }}听发音{{ else }}Play pronunciation{{ end }} · {{ .name }}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14"/></svg><span>{{ .name }}</span>
+                </a>
+                <span lang="zh-CN">{{ .zh }}</span>
+              </h3>
+              <p class="part-terms"><span>{{ if $zh }}相关词{{ else }}Related{{ end }}</span> {{ .terms }}</p>
+              <p class="part-hint"><b>{{ if $zh }}看图{{ else }}Spot it{{ end }}</b>{{ $hint }}</p>
+              <p class="part-job">{{ if $zh }}{{ .job }}{{ else }}{{ .jobEn }}{{ end }}</p>
+              <div class="part-ask">
+                <p lang="en">{{ .ask }}</p>
+                <p lang="zh-CN">{{ .translation }}</p>
+              </div>
+              <div class="part-links">
+                <details>
+                  <summary>{{ if $zh }}图片出处{{ else }}Photo credit{{ end }}</summary>
+                  <p>{{ .photo.author }} · <a href="{{ .photo.licenseUrl }}">{{ .photo.license }}</a><br>
+                  <a href="{{ .photo.source }}">{{ .photo.title }}</a> · Wikimedia Commons<br>{{ if $zh }}按原许可缩放并转为 WebP。{{ else }}Resized and encoded as WebP under the original terms.{{ end }}</p>
+                </details>
+                <a href="#{{ .id }}" aria-label="{{ if $zh }}本词链接{{ else }}Link to{{ end }} {{ .name }}">#</a>
+              </div>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+  <footer id="sources">
+    <h2>{{ if $zh }}资料与图片说明{{ else }}Sources and photo credits{{ end }}</h2>
+    {{ if $zh }}
+    <p>点读音频为合成美式英语。卡片列出常见说法和相关词，有些词指相邻部件或总成。每张照片的作者、许可和原文件见卡片下方的「图片出处」。</p>
+    <p>以发电机为例，照片展示传统交流发电机。<a href="https://static.nhtsa.gov/odi/tsbs/2024/MC-11009985-0001.pdf#page=1">奥迪 27BQ 文件</a>在标题中写 starter-alternator，零件表中则简写为 alternator。涉及 RS 7 时，先核对车辆识别码、实际件号及维修记录。</p>
+    {{ else }}
+    <p>Pronunciations use synthetic American English speech. Related terms include shop shorthand and neighboring components. Open “Photo credit” on any card for the author, license and original file.</p>
+    <p>The alternator photo shows a conventional unit. The title of <a href="https://static.nhtsa.gov/odi/tsbs/2024/MC-11009985-0001.pdf#page=1">Audi’s 27BQ bulletin</a> says “starter-alternator” while its parts table uses “alternator.” For an RS 7, check the VIN, part number and service record.</p>
+    {{ end }}
+    <p><a href="https://www.firestonecompleteautocare.com/blog/brakes/parts-of-the-braking-system/">Firestone · {{ if $zh }}制动{{ else }}Brakes{{ end }}</a> ·
+    <a href="https://www.nhtsa.gov/vehicle-safety/tires">NHTSA · {{ if $zh }}轮胎{{ else }}Tires{{ end }}</a> ·
+    <a href="https://www.moogparts.com/en-eu/support/the-problem-solver/technical-support/educational-articles/front-end-assembly-check.html">MOOG · {{ if $zh }}悬挂{{ else }}Suspension{{ end }}</a> ·
+    <a href="https://www.densoautoparts.com/passenger-vehicle-products/">DENSO · {{ if $zh }}电气与点火{{ else }}Electrical & ignition{{ end }}</a> ·
+    <a href="https://www.garrettmotion.com/knowledge-center-category/turbo-replacement/intercoolers-how-do-they-work/">Garrett · {{ if $zh }}增压与中冷{{ else }}Charge air{{ end }}</a> ·
+    <a href="https://www.howacarworks.com/basics/how-an-engine-cooling-system-works">How a Car Works · {{ if $zh }}冷却{{ else }}Cooling{{ end }}</a> ·
+    <a href="https://www.walkerexhaust.com/support/exhaust-101/what-parts-make-up-the-exhaust-system.html">Walker · {{ if $zh }}排气{{ else }}Exhaust{{ end }}</a></p>
+    <a href="/notes/garage/#english">{{ if $zh }}用 10 组汽修店对话练听力{{ else }}Try ten repair shop conversations{{ end }} →</a>
+  </footer>
+  <a class="parts-up" href="#parts-top" hidden>{{ if $zh }}↑ 回到检索{{ else }}↑ Search{{ end }}</a>
+</article>
+{{- $js := resources.Get "js/auto-parts.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

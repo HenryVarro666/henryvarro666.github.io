@@ -1,0 +1,1219 @@
+[
+  {
+    "id": "brakes",
+    "zh": "制动系统",
+    "en": "Brakes",
+    "parts": [
+      {
+        "id": "brake-pad",
+        "name": "Brake pad",
+        "zh": "刹车片",
+        "terms": "brake pads · 制动片",
+        "job": "卡钳把刹车片压向刹车盘，摩擦使车轮减速。内外片可能磨得不一样。",
+        "jobEn": "The caliper presses the pads against the rotor to slow the wheel. The inner and outer pads can wear unevenly.",
+        "ask": "How many millimeters are left on the inner and outer pads?",
+        "translation": "内外两片各剩几毫米？",
+        "photo": {
+          "author": "Treemonster86",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Performance_Disk_Brake_Pads.jpg",
+          "hint": "红色片状件，摩擦面上有横槽。",
+          "title": "Performance Disk Brake Pads.jpg",
+          "hintEn": "Look for the red pads with grooves across their friction surfaces."
+        }
+      },
+      {
+        "id": "brake-rotor",
+        "name": "Brake rotor",
+        "zh": "刹车盘",
+        "terms": "brake disc · 制动盘",
+        "job": "和车轮一起转，提供摩擦面。店里说要换盘时，先问材质和适用的磨损标准。",
+        "jobEn": "The disc turns with the wheel and gives the pads a friction surface. Wear criteria depend on the disc material.",
+        "ask": "Are these steel or carbon-ceramic rotors? How did you check the wear?",
+        "translation": "这是钢盘还是碳陶盘？你们怎么检查磨损的？",
+        "photo": {
+          "author": "Luc106",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Upgraded-Disk-brake.JPG",
+          "hint": "左侧银色圆盘，外缘能看到两层盘面之间的通风道。",
+          "title": "Upgraded-Disk-brake.JPG",
+          "hintEn": "The silver disc on the left has cooling channels between its two faces. Look along the outer edge."
+        }
+      },
+      {
+        "id": "brake-caliper",
+        "name": "Brake caliper",
+        "zh": "刹车卡钳",
+        "terms": "caliper · 制动钳",
+        "job": "里面的活塞推动刹车片。听到 sticking，表示店方怀疑它未正常松开。",
+        "jobEn": "Pistons inside the caliper push on the pads. A sticking caliper may fail to release fully.",
+        "ask": "Which caliper is sticking? How did you confirm it?",
+        "translation": "哪个卡钳回位不畅？怎么确认的？",
+        "photo": {
+          "author": "Adri3011",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Bremssattel_Peugeot_106_S1.jpg",
+          "hint": "画面右下方，跨在刹车盘边缘的灰色壳体。",
+          "title": "Bremssattel Peugeot 106 S1.jpg",
+          "hintEn": "The gray housing at the lower right straddles the edge of the rotor."
+        }
+      },
+      {
+        "id": "brake-hose",
+        "name": "Brake hose",
+        "zh": "刹车软管",
+        "terms": "flex hose · 制动软管",
+        "job": "把液压传到车轮制动器，能随转向或悬挂活动弯曲。硬管常叫 hard line。",
+        "jobEn": "A flexible line carries hydraulic pressure to the wheel brake as the suspension moves. A hard line is rigid.",
+        "ask": "Is the leak in the flexible hose or the hard line?",
+        "translation": "漏的是软管还是硬管？",
+        "photo": {
+          "author": "Davidtlchow",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:EVO_10_Ti_side_view_low-res.png",
+          "hint": "弯成圈的黑色软管，两端带金属接头。",
+          "title": "EVO 10 Ti side view low-res.png",
+          "hintEn": "The black hoses loop around and have metal fittings at both ends."
+        }
+      },
+      {
+        "id": "master-cylinder",
+        "name": "Brake master cylinder",
+        "zh": "制动总泵",
+        "terms": "master cylinder · 刹车总泵",
+        "job": "把输入的推力转成制动液压力。上方的储液壶和泵体是两个部件。",
+        "jobEn": "The master cylinder converts force into hydraulic pressure. The reservoir above it holds fluid.",
+        "ask": "What did the pressure test tell you about the master cylinder?",
+        "translation": "压力测试说明总泵有什么问题？",
+        "photo": {
+          "author": "Ildar Sagdejev (Specious)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:2008-04-21_1990_Geo_Storm_GSi_master_cylinder.jpg",
+          "hint": "半透明储液壶下方，带多个油管接口的金属泵体。",
+          "title": "2008-04-21 1990 Geo Storm GSi master cylinder.jpg",
+          "hintEn": "The metal cylinder below the translucent reservoir has several ports for brake lines."
+        }
+      },
+      {
+        "id": "brake-booster",
+        "name": "Brake booster",
+        "zh": "刹车助力器",
+        "terms": "power brake booster · 制动助力器",
+        "job": "提供额外助力，减少踩踏板需要的力。真空和电动设计的检查方法有别。",
+        "jobEn": "The booster reduces the pedal effort needed to brake. Vacuum and electric designs use different checks.",
+        "ask": "Did you test the booster itself and its power source?",
+        "translation": "助力器本体和助力来源都测过了吗？",
+        "photo": {
+          "author": "Ildar Sagdejev (Specious)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:2008-05-05_1990_Geo_Storm_GSi_vacuum_servo.jpg",
+          "hint": "黑色大圆壳中央伸出推杆，这是常见的真空助力器。",
+          "title": "2008-05-05 1990 Geo Storm GSi vacuum servo.jpg",
+          "hintEn": "A pushrod sticks out of the center of the round black housing on this vacuum booster."
+        }
+      }
+    ]
+  },
+  {
+    "id": "wheels",
+    "zh": "轮胎与车轮",
+    "en": "Tires & wheels",
+    "parts": [
+      {
+        "id": "tire",
+        "name": "Tire",
+        "zh": "轮胎",
+        "terms": "tread · 胎面花纹",
+        "job": "橡胶轮胎与地面接触。看内、中、外三处胎纹深度，听到 thirty-seconds 时单位是 1/32 英寸。",
+        "jobEn": "The rubber tire grips the road. U.S. shops often report tread depth in thirty-seconds of an inch.",
+        "ask": "Could you give me the inner, center and outer tread depths for each tire?",
+        "translation": "能告诉我每条胎内、中、外三处的胎纹深度吗？",
+        "photo": {
+          "author": "Lombroso",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Studless_tire_2.jpg",
+          "hint": "黑色橡胶胎面上有沟槽和细密的割纹，图为冬季胎。",
+          "title": "Studless tire 2.jpg",
+          "hintEn": "Look for the deep grooves and fine zigzag cuts in the tread of this winter tire."
+        }
+      },
+      {
+        "id": "wheel",
+        "name": "Alloy wheel",
+        "zh": "合金轮圈",
+        "terms": "alloy rim · 轮毂 · 铝圈",
+        "job": "轮胎套在金属车轮上。店里说 bent wheel 是怀疑轮圈弯了，runout 是旋转时测到的跳动。",
+        "jobEn": "The metal wheel carries the tire. Runout measures how far a spinning surface deviates from true.",
+        "ask": "Did you measure the wheel runout or just balance the tire and wheel?",
+        "translation": "测过轮圈跳动，还是只做了动平衡？",
+        "photo": {
+          "author": "Bubba73 / Jud McCranie at English Wikipedia",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:AluminumWheel_spoke_design.jpg",
+          "hint": "拆掉轮胎后的金属轮圈，中央有辐条和螺栓孔。",
+          "title": "AluminumWheel spoke design.jpg",
+          "hintEn": "With the tire off, you can see the metal rim, spokes and bolt holes."
+        }
+      },
+      {
+        "id": "valve-stem",
+        "name": "Valve stem",
+        "zh": "轮胎气门嘴",
+        "terms": "tire valve · 气嘴",
+        "job": "轮胎充气的接口。气门芯、气嘴底部密封和轮圈边缘都可能是不同漏点。",
+        "jobEn": "This is where air enters the tire. The valve core, stem seal and tire bead are different possible leak points.",
+        "ask": "Is it leaking at the valve stem or where the tire meets the wheel?",
+        "translation": "漏点在气门嘴，还是轮胎和轮圈接合处？",
+        "photo": {
+          "author": "CZmarlin / Christopher Ziemnowicz",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Tire_valve_stem-cap_off.jpg",
+          "hint": "轮圈上伸出的小气嘴，防尘帽已取下。",
+          "title": "Tire valve stem-cap off.jpg",
+          "hintEn": "The small air valve sticks out of the rim. Its cap is off."
+        }
+      },
+      {
+        "id": "wheel-bolt",
+        "name": "Wheel bolt",
+        "zh": "车轮螺栓",
+        "terms": "lug bolt · 轮毂螺丝",
+        "job": "拧进轮毂固定车轮。另一种设计用螺柱配螺母，螺母叫 lug nut。",
+        "jobEn": "A lug bolt threads into the hub. A lug nut threads onto a stud that stays on the hub.",
+        "ask": "Do these wheels need a different bolt length or seat shape?",
+        "translation": "这套轮圈需要不同长度或座型的螺栓吗？",
+        "photo": {
+          "author": "© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Kugelbundschraube-92156.jpg",
+          "hint": "左端是六角头，中间为球面座，右端是外螺纹。",
+          "title": "Kugelbundschraube-92156.jpg",
+          "hintEn": "The hex head is on the left, the rounded seat in the middle and the threads on the right."
+        }
+      },
+      {
+        "id": "wheel-bearing",
+        "name": "Wheel bearing",
+        "zh": "轮毂轴承",
+        "terms": "hub bearing · 车轮轴承",
+        "job": "让车轮在承受载荷时顺畅旋转。有的轴承和轮毂做成一体，总成叫 hub assembly。",
+        "jobEn": "The bearing lets a loaded wheel turn smoothly. Some come integrated into a hub assembly.",
+        "ask": "Does the quote cover just the bearing or the whole hub assembly?",
+        "translation": "报价只含轴承，还是含整个轮毂总成？",
+        "photo": {
+          "author": "Cschirp",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Wheel_hub_assembly.jpg",
+          "hint": "图为轮毂轴承总成，轴承装在圆形法兰后方的壳体内。",
+          "title": "Wheel hub assembly.jpg",
+          "hintEn": "The bearing sits inside the housing behind the round flange of this hub assembly."
+        }
+      }
+    ]
+  },
+  {
+    "id": "suspension",
+    "zh": "悬挂与转向",
+    "en": "Suspension & steering",
+    "parts": [
+      {
+        "id": "control-arm",
+        "name": "Control arm",
+        "zh": "控制臂",
+        "terms": "suspension arm · 摆臂",
+        "job": "连接车身或副车架与车轮一侧的转向节，引导车轮上下运动。多连杆结构要问清哪一根。",
+        "jobEn": "It connects the chassis or subframe to the wheel carrier and guides wheel movement. A corner can have several arms.",
+        "ask": "Can you point out which arm has play and on which side?",
+        "translation": "能指一下哪一侧的哪根臂有旷量吗？",
+        "photo": {
+          "author": "Sigmund~commonswiki (attributed by Commons)",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Gm_epsilon_arm.jpg",
+          "hint": "银色叉形臂，左端是球头，右侧有两个带衬套的安装点。",
+          "title": "Gm epsilon arm.jpg",
+          "hintEn": "The forked silver arm has a ball joint on the left and two bushings on the right."
+        }
+      },
+      {
+        "id": "bushing",
+        "name": "Suspension bushing",
+        "zh": "悬挂衬套",
+        "terms": "control arm bushing · 胶套",
+        "job": "装在连接点，缓冲振动并允许有限形变。play 指间隙或松旷，和表面细纹是两件事。",
+        "jobEn": "A flexible mount isolates vibration while allowing limited movement. Surface cracks and excess play are different observations.",
+        "ask": "Is the rubber just cracked on the surface, or has it separated?",
+        "translation": "橡胶只有表面裂纹，还是已经脱开了？",
+        "photo": {
+          "author": "Cav",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Silentblock_500_1.jpg",
+          "hint": "圆筒形衬套，从右端可见中央安装孔和外围橡胶层。",
+          "title": "Silentblock 500 1.jpg",
+          "hintEn": "Look at the right end of the cylinder to see the center hole and the rubber around it."
+        }
+      },
+      {
+        "id": "ball-joint",
+        "name": "Ball joint",
+        "zh": "悬挂球头",
+        "terms": "ball and socket · 球铰",
+        "job": "球销能在球座内转动，让悬挂运动时连接角度随之改变。",
+        "jobEn": "A stud pivots in a socket, allowing the suspension joint to change angle as the wheel moves.",
+        "ask": "Is the ball joint sold separately or only with the control arm?",
+        "translation": "球头能单买，还是要连控制臂一起买？",
+        "photo": {
+          "author": "Silverxxx",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Ball_joint_cross_section_(from_English_Wikipedia_to_be_used_in_other_languages).jpg",
+          "hint": "左边是完整球头，右边剖开外壳，露出内部球面。",
+          "title": "Ball joint cross section (from English Wikipedia to be used in other languages).jpg",
+          "hintEn": "The joint on the left is intact. The cutaway on the right reveals the ball inside."
+        }
+      },
+      {
+        "id": "tie-rod-end",
+        "name": "Tie rod end",
+        "zh": "转向拉杆球头",
+        "terms": "outer tie rod · 外拉杆球头",
+        "job": "将转向拉杆的推拉动作传给转向节。听到 inner 或 outer 时先确认内外位置。",
+        "jobEn": "The outer joint transfers steering movement to the knuckle. Shops distinguish inner and outer tie rod ends.",
+        "ask": "Is it the inner or outer tie rod? Is an alignment included?",
+        "translation": "是内拉杆还是外拉杆？报价含定位吗？",
+        "photo": {
+          "author": "Craig Howell",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Tie_rod_end.jpeg",
+          "hint": "左下方连接转向拉杆的球头，上面有固定螺母。",
+          "title": "Tie rod end.jpeg",
+          "hintEn": "Look for the joint at the lower left with a nut on top. It connects to the tie rod."
+        }
+      },
+      {
+        "id": "shock-absorber",
+        "name": "Shock absorber",
+        "zh": "减振器",
+        "terms": "shock · damper · 避震器",
+        "job": "用阻尼抑制车身反复弹跳。支柱 strut 还承担结构作用，报价时要问清包含哪些件。",
+        "jobEn": "A damper controls bouncing after a bump. A strut also serves a structural role.",
+        "ask": "Are you quoting just the damper or the complete strut assembly?",
+        "translation": "报的是减振器本体，还是整套支柱？",
+        "photo": {
+          "author": "Just a Man",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Amortiguador_Corven_Renault_Clio_-_(3).jpg",
+          "hint": "图为悬架支柱中的减振器，黑色筒体上方伸出银色活塞杆。",
+          "title": "Amortiguador Corven Renault Clio - (3).jpg",
+          "hintEn": "On this strut, a silver piston rod extends from the top of the black cylinder."
+        }
+      },
+      {
+        "id": "coil-spring",
+        "name": "Coil spring",
+        "zh": "螺旋弹簧",
+        "terms": "suspension spring · 螺簧",
+        "job": "金属弹簧压缩和回弹，支撑车重。和负责控制回弹速度的减振器分工不同。",
+        "jobEn": "A steel coil supports weight and flexes over bumps. The damper controls the resulting motion.",
+        "ask": "Is a coil actually broken, or is that corner sitting low?",
+        "translation": "弹簧确实断了一圈，还是那一角车身偏低？",
+        "photo": {
+          "author": "Michael Robinson (unixxx)",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Jeep_Liberty_Springs_2005.jpg",
+          "hint": "一对拆下的后悬架螺旋弹簧。",
+          "title": "Jeep Liberty Springs 2005.jpg",
+          "hintEn": "These two steel coils came from the rear suspension."
+        }
+      },
+      {
+        "id": "air-spring",
+        "name": "Air spring",
+        "zh": "空气弹簧",
+        "terms": "air suspension bag · 空悬气囊",
+        "job": "靠压缩空气支撑车身。车身一角停放后变低时，要分开排查气囊、接头和管路。",
+        "jobEn": "Compressed air supports the car. A low corner can prompt checks of the spring, fittings and lines.",
+        "ask": "Did you find a leak in the air spring itself or at a fitting?",
+        "translation": "漏的是气囊本体还是接头？",
+        "photo": {
+          "author": "Rafaelsimao01",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Suspensao_a_ar_ford_f-75.jpg",
+          "hint": "车轮内侧，上下金属支座之间的黑色橡胶气囊。",
+          "title": "Suspensao a ar ford f-75.jpg",
+          "hintEn": "Just inside the wheel, look for the black rubber bellows between the metal mounts."
+        }
+      },
+      {
+        "id": "sway-bar-link",
+        "name": "Sway bar link",
+        "zh": "防倾杆连杆",
+        "terms": "end link · stabilizer link · 小吊杆",
+        "job": "把防倾杆与悬挂连起来。过小坎有咚声时，先请店里定位声音并展示间隙。",
+        "jobEn": "The link joins the anti-roll bar to the suspension. A clunk alone does not identify the worn joint.",
+        "ask": "Can you show me the play in the end link?",
+        "translation": "能让我看看这根连杆哪里松旷吗？",
+        "photo": {
+          "author": "Hans Haase",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Stabilisatorkoppelstange_mit_Kugelgelenken_BWCM_IMG_20160202_1602.jpg",
+          "hint": "红色标出的竖直连杆，下端连接黄色标出的防倾杆。",
+          "title": "Stabilisatorkoppelstange mit Kugelgelenken BWCM IMG 20160202 1602.jpg",
+          "hintEn": "The upright link in red connects at the bottom to the sway bar in yellow."
+        }
+      }
+    ]
+  },
+  {
+    "id": "service",
+    "zh": "保养与点火",
+    "en": "Service & ignition",
+    "parts": [
+      {
+        "id": "oil-filter",
+        "name": "Oil filter",
+        "zh": "机油滤清器",
+        "terms": "oil filter element · 机滤",
+        "job": "过滤机油中的颗粒。图中是需装入壳体的滤芯，旁边为密封圈。",
+        "jobEn": "It traps particles in engine oil. This cartridge goes inside a housing with a separate seal.",
+        "ask": "Does the oil change include the filter and a new O-ring?",
+        "translation": "换机油包括机滤和新密封圈吗？",
+        "photo": {
+          "author": "Voton.cz autodíly",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Olejov%C3%BD_filtr_s_t%C4%9Bsn%C4%9Bn%C3%ADm.jpg",
+          "hint": "右侧金黄色筒状件是滤芯，左边单独放着黑色密封圈。",
+          "title": "Olejový filtr s těsněním.jpg",
+          "hintEn": "The gold cylinder on the right is the filter cartridge. The black ring on the left is its seal."
+        }
+      },
+      {
+        "id": "engine-air-filter",
+        "name": "Engine air filter",
+        "zh": "发动机空气滤芯",
+        "terms": "engine filter · 空滤",
+        "job": "过滤进入发动机的空气。店方只说 air filter 时，先确认指的是哪一个。",
+        "jobEn": "It filters air going into the engine. Ask which filter the shop means if you just hear “air filter.”",
+        "ask": "Do you mean the engine air filter or the cabin air filter?",
+        "translation": "你指的是发动机空滤，还是空调滤芯？",
+        "photo": {
+          "author": "Ilya Plekhanov",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Air_filter_for_Toyota_1KR-FE.jpg",
+          "hint": "白色长方形滤芯带有一排隆起的褶皱，空气从滤材中穿过。",
+          "title": "Air filter for Toyota 1KR-FE.jpg",
+          "hintEn": "Look for the raised pleats in the white rectangular filter. Air passes through the pleated material."
+        }
+      },
+      {
+        "id": "cabin-air-filter",
+        "name": "Cabin air filter",
+        "zh": "空调滤芯",
+        "terms": "pollen filter · cabin filter · 座舱滤芯",
+        "job": "过滤通风系统送进车内的空气。有些报价会区分普通和活性炭滤芯。",
+        "jobEn": "It filters the air blown into the cabin. A shop may offer a standard or activated-carbon element.",
+        "ask": "Is that a standard cabin filter or a charcoal one?",
+        "translation": "这是普通空调滤芯，还是活性炭滤芯？",
+        "photo": {
+          "author": "Evitomotua",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "source": "https://commons.wikimedia.org/wiki/File:Kabinenluftfilter_Vergleich_neu_alt.JPG",
+          "hint": "左右对比新旧滤芯，右边的褶皱上已积了灰。",
+          "title": "Kabinenluftfilter Vergleich neu alt.JPG",
+          "hintEn": "Compare the clean filter on the left with the dusty pleats on the right."
+        }
+      },
+      {
+        "id": "spark-plug",
+        "name": "Spark plug",
+        "zh": "火花塞",
+        "terms": "plugs · spark plug gap 火花塞间隙",
+        "job": "通过电极间的火花点燃混合气。plugs 通常指火花塞，coils 指点火线圈。",
+        "jobEn": "A spark across the electrode gap ignites the mixture. Shops often shorten spark plugs to “plugs.”",
+        "ask": "Is that the price for all the spark plugs, including labor?",
+        "translation": "这是全套火花塞含工时的价格吗？",
+        "photo": {
+          "author": "Schumi4ever",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Buj%C3%ADa_Bosch_Yttrium_Super_Plus.JPG",
+          "hint": "左端是白色陶瓷绝缘体，右端螺纹尽头的小弯钩是侧电极。",
+          "title": "Bujía Bosch Yttrium Super Plus.JPG",
+          "hintEn": "The white ceramic insulator is on the left. The little hook at the end of the threads is the ground electrode."
+        }
+      },
+      {
+        "id": "ignition-coil",
+        "name": "Ignition coil",
+        "zh": "点火线圈",
+        "terms": "coil pack · coil · 高压包",
+        "job": "把低电压升高，让火花塞跳火。misfire 指失火，原因仍需测试。",
+        "jobEn": "The coil raises voltage so a spark can jump the plug gap. A misfire can have several causes.",
+        "ask": "Did the misfire move when you swapped the coils?",
+        "translation": "对调点火线圈以后，失火跟着换到另一缸了吗？",
+        "photo": {
+          "author": "Halpaugh at English Wikipedia",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Hondacoilpack.jpg",
+          "hint": "上端是插接头和固定孔，细长的胶套朝下，套在火花塞上。",
+          "title": "Hondacoilpack.jpg",
+          "hintEn": "The connector and mounting hole are at the top. The long rubber boot fits over the spark plug."
+        }
+      },
+      {
+        "id": "serpentine-belt",
+        "name": "Serpentine belt",
+        "zh": "附件皮带",
+        "terms": "drive belt · 多楔带 · 蛇形皮带",
+        "job": "通过带轮驱动发动机附件。正时链条负责配气同步，两者用途不同。",
+        "jobEn": "The belt runs engine accessories via pulleys. A timing chain keeps internal engine parts in sync.",
+        "ask": "Did you check the tensioner and pulleys along with the belt?",
+        "translation": "检查皮带时也看了张紧器和带轮吗？",
+        "photo": {
+          "author": "Riccardo Nicola",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Cinghia_puleggia_poliV.JPG",
+          "hint": "黑色长带绕过银色皮带轮，可以看到沿带身延伸的多道沟槽。",
+          "title": "Cinghia puleggia poliV.JPG",
+          "hintEn": "The black belt wraps around a silver pulley. Narrow grooves run the length of the belt."
+        }
+      }
+    ]
+  },
+  {
+    "id": "air",
+    "zh": "进气、增压与供油",
+    "en": "Air, boost & fuel",
+    "parts": [
+      {
+        "id": "mass-airflow-sensor",
+        "name": "Mass airflow sensor",
+        "zh": "空气流量计",
+        "terms": "MAF sensor · 空气质量流量传感器",
+        "job": "测量进入发动机的空气质量流量，供控制单元计算喷油等。漏气也可能影响读数判断。",
+        "jobEn": "It measures the mass of incoming air to help the computer meter fuel. An intake leak can complicate diagnosis.",
+        "ask": "What did the airflow readings show? Did you check for intake leaks?",
+        "translation": "流量读数说明了什么？查过进气漏气吗？",
+        "photo": {
+          "author": "Wapster",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:MAF_sensor_bosch.jpg",
+          "hint": "绿色密封圈旁的黑色长探头伸入进气管。",
+          "title": "MAF sensor bosch.jpg",
+          "hintEn": "The long black probe next to the green seal fits inside the air intake duct."
+        }
+      },
+      {
+        "id": "throttle-body",
+        "name": "Throttle body",
+        "zh": "节气门体",
+        "terms": "throttle plate 节气门阀板",
+        "job": "阀板开度改变，调节流入发动机的空气量。清洗和更换总成是不同工项。",
+        "jobEn": "A movable plate regulates airflow into the engine. Cleaning the bore and replacing the unit are separate jobs.",
+        "ask": "Are you recommending a cleaning or a replacement? Why?",
+        "translation": "建议清洗还是更换？依据是什么？",
+        "photo": {
+          "author": "KY Liberty",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "source": "https://commons.wikimedia.org/wiki/File:ChryslerPowerTechV6_ThrottleBody_Stock.jpg",
+          "hint": "圆形通道中央装有一片可转动的圆形阀板。",
+          "title": "ChryslerPowerTechV6 ThrottleBody Stock.jpg",
+          "hintEn": "Look inside the round opening for the circular plate that pivots to control airflow."
+        }
+      },
+      {
+        "id": "intake-manifold",
+        "name": "Intake manifold",
+        "zh": "进气歧管",
+        "terms": "intake runners · 进气支管",
+        "job": "把空气分配给不同气缸。runner 是支管，gasket 指接合面上的密封垫。",
+        "jobEn": "The manifold distributes air to the cylinders through runners. A gasket seals the joint.",
+        "ask": "Is the manifold cracked, or is the gasket leaking?",
+        "translation": "歧管本体开裂，还是密封垫漏气？",
+        "photo": {
+          "author": "Arsi Warrior (English Wikipedia)",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:EF7_Engine_intake_manifold.jpg",
+          "hint": "四根并排弯管在下方汇到同一个进气腔。",
+          "title": "EF7 Engine intake manifold.jpg",
+          "hintEn": "Four curved tubes meet at a shared air chamber at the bottom."
+        }
+      },
+      {
+        "id": "turbocharger",
+        "name": "Turbocharger",
+        "zh": "涡轮增压器",
+        "terms": "turbo 涡轮 · boost 增压",
+        "job": "排气带动涡轮，驱动压气机压缩进气。增压不足也要检查管路密封。",
+        "jobEn": "Exhaust spins a turbine that drives the intake compressor. A leak in the charge piping can also reduce boost.",
+        "ask": "Did you rule out a boost leak before recommending a new turbo?",
+        "translation": "建议换涡轮前，排除过增压管路漏气吗？",
+        "photo": {
+          "author": "Pippi",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Turbo_charger_1.jpg",
+          "hint": "银色蜗壳正面的圆孔里可以看到放射状的压气机叶片。",
+          "title": "Turbo charger 1.jpg",
+          "hintEn": "Look through the round opening in the silver housing to see the compressor blades."
+        }
+      },
+      {
+        "id": "intercooler",
+        "name": "Intercooler",
+        "zh": "中冷器",
+        "terms": "charge air cooler · 增压空气冷却器",
+        "job": "给压缩后的进气降温。外形可能像发动机散热器，辨认时先看管路输送的介质。",
+        "jobEn": "It cools compressed intake air. It may look like a radiator, so trace which system the connections serve.",
+        "ask": "Did the leak test point to the intercooler or one of the hoses?",
+        "translation": "测漏结果指向中冷器还是某一根软管？",
+        "photo": {
+          "author": "WikiPimpi at German Wikipedia",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Llk.jpg",
+          "hint": "两侧黑色端箱之间是密集的银色散热片，粗管口接增压空气管路。",
+          "title": "Llk.jpg",
+          "hintEn": "Silver fins fill the space between the black end tanks. The large openings connect to the charge pipes."
+        }
+      },
+      {
+        "id": "fuel-injector",
+        "name": "Fuel injector",
+        "zh": "喷油嘴",
+        "terms": "injector · 喷油器",
+        "job": "按控制信号向发动机喷入定量燃油。报价时区分单个喷油嘴和一整排。",
+        "jobEn": "The injector meters fuel into the engine. A quote may cover one injector or a whole bank.",
+        "ask": "Which injector failed the test? Is the estimate for just that one?",
+        "translation": "哪只喷油嘴没通过测试？报价只换那一只吗？",
+        "photo": {
+          "author": "Willdre",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Injetor_combust%C3%ADvel.JPG",
+          "hint": "橙色本体上斜伸出电插口，两端各有一圈黑色密封圈。",
+          "title": "Injetor combustível.JPG",
+          "hintEn": "The connector angles up from the orange body. A black seal sits at each end."
+        }
+      }
+    ]
+  },
+  {
+    "id": "engine",
+    "zh": "发动机内部与密封",
+    "en": "Engine & seals",
+    "parts": [
+      {
+        "id": "piston",
+        "name": "Piston",
+        "zh": "活塞",
+        "terms": "piston rings · 活塞环",
+        "job": "在气缸内往复运动，通过连杆把燃烧产生的力传到曲轴。环槽内装活塞环。",
+        "jobEn": "It moves up and down in a cylinder and transfers force to the crankshaft through a connecting rod. Rings sit in the grooves.",
+        "ask": "Could you show me the borescope images of that piston?",
+        "translation": "能给我看看这个活塞的内窥镜照片吗？",
+        "photo": {
+          "author": "© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:N%C3%BCral_piston_H268X_-3974.jpg",
+          "hint": "两个活塞都倒放着，靠下的几道环槽和右边的活塞销孔很明显。",
+          "title": "Nüral piston H268X -3974.jpg",
+          "hintEn": "Both pistons are upside down. Look for the ring grooves near the bottom and the pin hole on the right piston."
+        }
+      },
+      {
+        "id": "crankshaft",
+        "name": "Crankshaft",
+        "zh": "曲轴",
+        "terms": "crank · crankshaft seal · 曲轴油封",
+        "job": "把活塞的往复运动转成旋转。曲轴油封渗漏和曲轴本体损伤是不同问题。",
+        "jobEn": "It converts the pistons’ motion into rotation. A seal leak and shaft damage are separate findings.",
+        "ask": "Do you mean the crankshaft itself or the seal at the end of it?",
+        "translation": "你指的是曲轴本体，还是轴端的油封？",
+        "photo": {
+          "author": "160SX",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Crankshaft_for_VQ35DE_Z33_RS_CONCEPT_by_NISMO.jpg",
+          "hint": "展台中央横放的金属轴上，偏离中心线的轴颈与配重交替排列。",
+          "title": "Crankshaft for VQ35DE Z33 RS CONCEPT by NISMO.jpg",
+          "hintEn": "The metal shaft lies across the display. Look for the offset journals between the counterweights."
+        }
+      },
+      {
+        "id": "camshaft",
+        "name": "Camshaft",
+        "zh": "凸轮轴",
+        "terms": "cam · intake cam 进气凸轮轴 · exhaust cam 排气凸轮轴",
+        "job": "凸轮随轴旋转，控制气门开启的时机和行程。传感器与轴是不同零件。",
+        "jobEn": "The lobes control valve opening as the shaft turns. A camshaft position sensor is a separate part.",
+        "ask": "Is that the intake camshaft or the exhaust camshaft? Which bank?",
+        "translation": "是进气还是排气凸轮轴？哪一排气缸？",
+        "photo": {
+          "author": "Sonett72 at English Wikipedia",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Camshaft.jpg",
+          "hint": "细长轴上有多处轮廓偏心的凸轮，各个凸起朝向不同。",
+          "title": "Camshaft.jpg",
+          "hintEn": "The raised lobes along the slender shaft point in different directions."
+        }
+      },
+      {
+        "id": "timing-chain",
+        "name": "Timing chain",
+        "zh": "正时链条",
+        "terms": "timing set 正时套件 · chain tensioner 链条张紧器",
+        "job": "让曲轴和凸轮轴保持正确的相对位置。正时套件可能另含导轨和张紧器。",
+        "jobEn": "The chain synchronizes the crankshaft and camshafts. A timing kit may also include guides and tensioners.",
+        "ask": "What’s included in the timing job? Are the guides and tensioners in the quote?",
+        "translation": "正时维修包括什么？导轨和张紧器算进去了吗？",
+        "photo": {
+          "author": "L.Kenzel at Romanian Wikipedia",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Nockenwellenantrieb.jpg",
+          "hint": "沿两只链轮的外缘看，紧密相接的金属链节组成正时链条。",
+          "title": "Nockenwellenantrieb.jpg",
+          "hintEn": "Follow the metal links around the outer edges of the two sprockets."
+        }
+      },
+      {
+        "id": "valve-cover",
+        "name": "Valve cover",
+        "zh": "气门室盖",
+        "terms": "valve cover gasket · 气门室盖垫",
+        "job": "盖住缸盖上方的配气机构。密封垫沿盖边安装，漏油时要确认是哪一层。",
+        "jobEn": "It covers the valve gear at the top of the cylinder head. A gasket seals its edge.",
+        "ask": "Can you replace just the gasket, or does it need the whole cover?",
+        "translation": "能单换密封垫吗，还是得换整个盖？",
+        "photo": {
+          "author": "Kassander der Minoer",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Ventild-Pa03.jpg",
+          "hint": "左上角黑色机油加注盖下方的长条形金属盖就是气门室盖。",
+          "title": "Ventild-Pa03.jpg",
+          "hintEn": "The long metal cover sits under the black oil filler cap at the upper left."
+        }
+      },
+      {
+        "id": "oil-pan",
+        "name": "Oil pan",
+        "zh": "油底壳",
+        "terms": "oil sump · sump · 油底",
+        "job": "发动机底部用于收集机油的壳体。油从上方流下来也会让壳体外侧沾油。",
+        "jobEn": "The pan collects oil below the engine. Oil on its exterior can also be running down from higher up.",
+        "ask": "Is the oil coming from the pan seal, the drain plug or somewhere above it?",
+        "translation": "油是从油底壳密封处、放油螺塞，还是更上面漏下来的？",
+        "photo": {
+          "author": "Handtmann01",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:%C3%96lwanne_Handtmann-1.jpg",
+          "hint": "铸造金属壳体一端较深，边缘有一圈安装孔。",
+          "title": "Ölwanne Handtmann-1.jpg",
+          "hintEn": "The cast metal pan is deeper at one end and has mounting holes around the rim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cooling",
+    "zh": "冷却与空调",
+    "en": "Cooling & A/C",
+    "parts": [
+      {
+        "id": "water-pump",
+        "name": "Water pump",
+        "zh": "冷却液泵",
+        "terms": "coolant pump · 水泵",
+        "job": "推动冷却液流过回路。一辆车可能有多个泵，要请店方说清位置和回路。",
+        "jobEn": "It circulates coolant. A vehicle may have several pumps serving different circuits.",
+        "ask": "Which coolant pump do you mean? Could you send me the part number?",
+        "translation": "你说的是哪个冷却液泵？能发我件号吗？",
+        "photo": {
+          "author": "夢の散歩",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9D%E3%83%B3%E3%83%97%EF%BC%88%E3%83%9E%E3%83%84%E3%83%80%E3%82%AB%E3%83%9A%E3%83%A9%EF%BC%896105457.jpg",
+          "hint": "铝壳内有一圈弧形叶片，壳体边缘有安装孔。",
+          "title": "ウォーターポンプ（マツダカペラ）6105457.jpg",
+          "hintEn": "Look for the curved blades inside the aluminum housing and the mounting holes around its edge."
+        }
+      },
+      {
+        "id": "thermostat",
+        "name": "Thermostat",
+        "zh": "节温器",
+        "terms": "thermostat housing · 节温器壳体",
+        "job": "随温度调节通过散热器的冷却液流量。阀件卡滞和外壳渗漏要分开问。",
+        "jobEn": "It regulates coolant flow through the radiator as temperature changes. A sticking valve differs from a housing leak.",
+        "ask": "Is the thermostat sticking, or is the housing leaking?",
+        "translation": "是节温器卡滞，还是外壳漏液？",
+        "photo": {
+          "author": "Hoikka1",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Replacement_Thermostat.jpg",
+          "hint": "左右展示同类节温器的两面，右侧可见弹簧和圆形阀片。",
+          "title": "Replacement Thermostat.jpg",
+          "hintEn": "The two views show opposite sides of a thermostat. The spring and round valve plate are on the right."
+        }
+      },
+      {
+        "id": "radiator",
+        "name": "Radiator",
+        "zh": "散热器",
+        "terms": "engine radiator · 水箱",
+        "job": "让冷却液把热量传给流过散热片的空气。口语里的水箱也可能被用来指储液壶。",
+        "jobEn": "Air flowing past the fins carries heat away from the engine coolant. The reservoir stores coolant separately.",
+        "ask": "Is the leak in the radiator itself or at the hose connection?",
+        "translation": "渗漏在散热器本体还是软管接头？",
+        "photo": {
+          "author": "Bill Wrigley",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Automobile_radiator.jpg",
+          "hint": "扁平的矩形散热芯，两侧有粗大的管口。",
+          "title": "Automobile radiator.jpg",
+          "hintEn": "Look for the flat rectangular core with large hose connections on either side."
+        }
+      },
+      {
+        "id": "coolant-reservoir",
+        "name": "Coolant reservoir",
+        "zh": "冷却液储液壶",
+        "terms": "expansion tank · 膨胀壶 · 副水箱",
+        "job": "给受热膨胀的冷却液留出空间。不同系统的膨胀壶与溢流壶结构不同。",
+        "jobEn": "The tank accommodates changes in coolant volume. A pressurized expansion tank differs from an overflow bottle.",
+        "ask": "Did you test the cap as well as the tank?",
+        "translation": "除了壶体，壶盖也测试过了吗？",
+        "photo": {
+          "author": "Brian Snelson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Caterham_Roadsport_building_-_058_-_Coolant_expansion_tank,_oil_breather_catch_tank_and_radiator_-_Flickr_-_exfordy.jpg",
+          "hint": "上方中央带黑盖的半透明圆壶，位于银色散热器后方。",
+          "title": "Caterham Roadsport building - 058 - Coolant expansion tank, oil breather catch tank and radiator - Flickr - exfordy.jpg",
+          "hintEn": "The round translucent tank with a black cap sits behind the silver radiator at the top center."
+        }
+      },
+      {
+        "id": "cooling-fan",
+        "name": "Cooling fan",
+        "zh": "散热风扇",
+        "terms": "radiator fan · 电子扇",
+        "job": "增加通过散热器的气流，尤其在停车或低速时。别和车内送风的 blower motor 混淆。",
+        "jobEn": "It draws or pushes air through the radiator, especially at low speeds. The cabin blower moves air inside the car.",
+        "ask": "Did the fan run when you commanded it on with the scan tool?",
+        "translation": "用诊断仪下达启动指令时，风扇转了吗？",
+        "photo": {
+          "author": "simonov",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Radiator_fans_installed.jpg",
+          "hint": "左侧紧靠散热器的两只黑色圆形风扇。",
+          "title": "Radiator fans installed.jpg",
+          "hintEn": "Look for the two black fans right against the radiator on the left."
+        }
+      },
+      {
+        "id": "ac-compressor",
+        "name": "A/C compressor",
+        "zh": "空调压缩机",
+        "terms": "air conditioning compressor · AC compressor",
+        "job": "压缩制冷剂并使它在空调回路里循环。refrigerant 是空调制冷剂，coolant 是冷却液。",
+        "jobEn": "It compresses refrigerant and keeps it moving through the A/C circuit. Refrigerant and engine coolant are different fluids.",
+        "ask": "What were the high-side and low-side pressures when you tested the A/C?",
+        "translation": "测空调时，高压侧和低压侧的压力分别是多少？",
+        "photo": {
+          "author": "Cschirp",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Taumelscheibenverdichter-Schnitt.JPG",
+          "hint": "实物剖面左侧是皮带轮，右侧银色壳体内能看到压缩机构。",
+          "title": "Taumelscheibenverdichter-Schnitt.JPG",
+          "hintEn": "The pulley is on the left. The cutaway on the right shows the mechanism inside the silver housing."
+        }
+      }
+    ]
+  },
+  {
+    "id": "electric",
+    "zh": "启动与电气",
+    "en": "Starting & electrical",
+    "parts": [
+      {
+        "id": "battery",
+        "name": "12-volt battery",
+        "zh": "12 伏蓄电池",
+        "terms": "12V battery · 12-volt battery · 电瓶",
+        "job": "给低压车载用电设备供电。听到 battery 时，先问清讨论的是 12 伏还是 48 伏系统。",
+        "jobEn": "This battery supplies low-voltage equipment. On cars with two systems, confirm which battery was tested.",
+        "ask": "Was that the 12-volt battery or the 48-volt battery? Can I see the test report?",
+        "translation": "测的是 12 伏还是 48 伏电池？能看测试报告吗？",
+        "photo": {
+          "author": "Shaddack",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Photo-CarBattery.jpg",
+          "hint": "蓝色顶盖两侧各有一个金属接线柱，正面标有 12 V。",
+          "title": "Photo-CarBattery.jpg",
+          "hintEn": "The blue top has a metal terminal on each side. The front label reads 12 V."
+        }
+      },
+      {
+        "id": "alternator",
+        "name": "Alternator",
+        "zh": "交流发电机",
+        "terms": "charging system 充电系统 · BSG 皮带式起动发电机",
+        "job": "传统发电机把机械能转成电能。图为传统款。谈 RS 7 的 48 伏系统时，核对工单写的是哪种起动发电机。",
+        "jobEn": "A conventional alternator converts mechanical energy to electricity. For an RS 7, confirm the exact unit on the work order.",
+        "ask": "When you say alternator, do you mean the 48-volt belt starter generator?",
+        "translation": "你说的发电机，是指 48 伏皮带式起动发电机吗？",
+        "photo": {
+          "author": "Ton1~commonswiki",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:AlternoBMWV6.JPG",
+          "hint": "画面右上银色带通风槽的圆壳，前面连着黑色皮带轮。",
+          "title": "AlternoBMWV6.JPG",
+          "hintEn": "Look for the vented silver housing at the upper right with a black pulley on the front."
+        }
+      },
+      {
+        "id": "starter-motor",
+        "name": "Starter motor",
+        "zh": "起动机",
+        "terms": "starter · 启动马达",
+        "job": "传统起动机带动发动机转起来。won’t crank 是起动时发动机不转，cranks but won’t start 是会转却打不着。",
+        "jobEn": "A conventional starter turns the engine over. “Won’t crank” differs from “cranks but won’t start.”",
+        "ask": "It cranks but won’t start. What have you checked so far?",
+        "translation": "能听到发动机被带着转，但打不着。你们已经查过什么？",
+        "photo": {
+          "author": "Willdre",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Automobile_starter.JPG",
+          "hint": "大圆筒上方是电磁开关，右端露出小齿轮。",
+          "title": "Automobile starter.JPG",
+          "hintEn": "The solenoid sits above the large cylinder. A small gear is visible at the right end."
+        }
+      },
+      {
+        "id": "fuse",
+        "name": "Fuse",
+        "zh": "保险丝",
+        "terms": "blade fuse 插片式保险丝 · blown fuse 已熔断的保险丝",
+        "job": "电流过大时熔断，保护电路。blown fuse 说的是结果，还要追问过流原因。",
+        "jobEn": "A fuse opens a circuit when excessive current flows. The cause of that current still needs investigation.",
+        "ask": "Which circuit does that fuse protect? Did you find out why it blew?",
+        "translation": "这枚保险丝保护哪条电路？查明为什么熔断了吗？",
+        "photo": {
+          "author": "Dmitry G",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Blade_fuses_on_Citroen_Jumper.JPG",
+          "hint": "中间一排彩色小插片，每一枚都是一只保险丝。",
+          "title": "Blade fuses on Citroen Jumper.JPG",
+          "hintEn": "Each colored piece in the middle row is a blade fuse."
+        }
+      },
+      {
+        "id": "relay",
+        "name": "Relay",
+        "zh": "继电器",
+        "terms": "relay switch · 电控开关",
+        "job": "用控制信号接通或断开另一条电路。图示为常见插脚式继电器。",
+        "jobEn": "An electrical signal switches another circuit on or off. These are plug-in relays.",
+        "ask": "Did the relay get a signal? Was there power on the output side?",
+        "translation": "继电器收到控制信号了吗？输出端有电吗？",
+        "photo": {
+          "author": "Avar",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Avarrele.jpg",
+          "hint": "四个不同颜色的小方盒，印有电路图，底部伸出扁平金属插脚。",
+          "title": "Avarrele.jpg",
+          "hintEn": "Each small box has a circuit diagram on the side and flat metal pins on the bottom."
+        }
+      }
+    ]
+  },
+  {
+    "id": "exhaust",
+    "zh": "排气与排放",
+    "en": "Exhaust & emissions",
+    "parts": [
+      {
+        "id": "oxygen-sensor",
+        "name": "Oxygen sensor",
+        "zh": "氧传感器",
+        "terms": "O2 sensor · lambda sensor · 氧感应器",
+        "job": "检测废气中的氧含量。upstream 和 downstream 通常指催化器前后，bank 指气缸列。",
+        "jobEn": "It measures oxygen in exhaust gas. Upstream and downstream refer to position relative to the converter. Bank identifies a cylinder group.",
+        "ask": "Which bank and which sensor? Is it upstream or downstream of the converter?",
+        "translation": "哪一列、哪只传感器？在催化器前还是后？",
+        "photo": {
+          "author": "Martin Olsson (Mnemo)",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Lambda_sond_till_volvo240_etc.jpg",
+          "hint": "左侧的金属探头带六角螺母和螺纹，另一端连着导线。",
+          "title": "Lambda sond till volvo240 etc.jpg",
+          "hintEn": "The metal probe on the left has a hex fitting and threads. A wire runs to the right."
+        }
+      },
+      {
+        "id": "catalytic-converter",
+        "name": "Catalytic converter",
+        "zh": "催化转化器",
+        "terms": "cat · 三元催化器 · 三元催化",
+        "job": "让排气中的污染物发生化学反应，减少有害排放。效率故障码本身不能确认需要换件。",
+        "jobEn": "The catalyst helps convert exhaust pollutants into less harmful gases. An efficiency code alone does not identify a failed part.",
+        "ask": "What tests confirmed the converter is bad? Did you check for exhaust leaks?",
+        "translation": "哪些测试证实催化器损坏？查过排气泄漏吗？",
+        "photo": {
+          "author": "Stahlkocher",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Aufgeschnittener_Metall_Katalysator_f%C3%BCr_ein_Auto.jpg",
+          "hint": "排气管中段膨大的金属壳，剖开处可见蜂窝状载体。",
+          "title": "Aufgeschnittener Metall Katalysator für ein Auto.jpg",
+          "hintEn": "The exhaust pipe widens into a metal housing. The cutaway reveals the honeycomb inside."
+        }
+      },
+      {
+        "id": "muffler",
+        "name": "Muffler",
+        "zh": "消声器",
+        "terms": "rear muffler · 消音器 · 尾鼓",
+        "job": "利用内部通道或吸音材料减弱排气声。尾嘴 tip 则是排气管末端看得见的出口。",
+        "jobEn": "Internal passages or sound-absorbing material quiet the exhaust. The visible outlet is the exhaust tip.",
+        "ask": "Is the rattle coming from inside the muffler or from a loose heat shield?",
+        "translation": "异响来自消声器内部，还是松动的隔热板？",
+        "photo": {
+          "author": "CrowzRSA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:CRX_OEM_Muffler_c.JPG",
+          "hint": "中间的扁长金属罐，左端连着两根弯曲的尾管。",
+          "title": "CRX OEM Muffler c.JPG",
+          "hintEn": "The long, flat metal chamber in the middle has two curved tailpipes on the left."
+        }
+      }
+    ]
+  },
+  {
+    "id": "drive",
+    "zh": "变速箱与传动",
+    "en": "Transmission & driveline",
+    "parts": [
+      {
+        "id": "automatic-transmission",
+        "name": "Automatic transmission",
+        "zh": "自动变速箱",
+        "terms": "automatic gearbox · AT · 变速器",
+        "job": "自动选择传动比，把发动机的动力传向车轮。问清保养报价涉及的油液、滤芯和密封件。",
+        "jobEn": "It selects gear ratios automatically as power goes to the wheels. Ask what a quoted service includes.",
+        "ask": "Does the transmission service include the filter and pan gasket, or just the fluid?",
+        "translation": "变速箱保养含滤芯和油底壳垫，还是只换油？",
+        "photo": {
+          "author": "Silverxxx / Hatsukari715",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Automatic_transmission_cut.jpg",
+          "hint": "自动变速箱实物剖面，沿壳体可见成组的传动部件。",
+          "title": "Automatic transmission cut.jpg",
+          "hintEn": "This cutaway shows several sets of gears arranged along the transmission housing."
+        }
+      },
+      {
+        "id": "differential",
+        "name": "Differential",
+        "zh": "差速器",
+        "terms": "diff · rear diff 后差速器 · diff fluid 差速器油",
+        "job": "让两端输出可以不同转速旋转。说 diff service 时，确认是车上哪一套总成。",
+        "jobEn": "It allows its two outputs to rotate at different speeds. Confirm which unit a shop intends to service.",
+        "ask": "Is that for the front or rear differential? What fluid are you quoting?",
+        "translation": "说的是前差速器还是后差速器？报价用什么油？",
+        "photo": {
+          "author": "Aconcagua",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:BAUMA_2004_ZF_Differentialgetriebe.jpg",
+          "hint": "银灰色桥壳剖开后，中间可见相互啮合的齿轮组。",
+          "title": "BAUMA 2004 ZF Differentialgetriebe.jpg",
+          "hintEn": "Look for the gears that mesh inside the cutaway silver axle housing."
+        }
+      },
+      {
+        "id": "driveshaft",
+        "name": "Driveshaft",
+        "zh": "纵向传动轴",
+        "terms": "prop shaft · propeller shaft · 传动轴",
+        "job": "在本例中沿车身前后传递动力。门店有时也把半轴叫 drive shaft，最好问清方向。",
+        "jobEn": "Here the shaft carries torque along the vehicle. Some shops also use “drive shaft” for a shaft going out to a wheel.",
+        "ask": "Do you mean the long shaft running front to back or the axle going out to the wheel?",
+        "translation": "你指的是纵向长轴，还是通往车轮的半轴？",
+        "photo": {
+          "author": "Panoha",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Universal_joints_shaft.jpg",
+          "hint": "图中卡车底盘中央沿车身纵向延伸的黑色长轴。",
+          "title": "Universal joints shaft.jpg",
+          "hintEn": "The long black shaft runs down the center of the truck, from front to back."
+        }
+      },
+      {
+        "id": "cv-joint",
+        "name": "CV joint",
+        "zh": "等速万向节",
+        "terms": "constant velocity joint · 球笼",
+        "job": "在夹角变化时平稳传递扭矩。听到 CV axle 通常指带关节的半轴总成。",
+        "jobEn": "The joint transmits torque through changing angles. A CV axle usually includes the shaft and its joints.",
+        "ask": "Is the joint worn, or did you only find a torn boot?",
+        "translation": "关节有磨损，还是只看到了防尘套破裂？",
+        "photo": {
+          "author": "Nutzdatenbegleiter",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Gelenk-welle.jpg",
+          "hint": "轴端的圆形金属关节，防尘套拆下后露出内部钢球。",
+          "title": "Gelenk-welle.jpg",
+          "hintEn": "With the boot off, you can see steel balls inside the round joint at the end of the shaft."
+        }
+      },
+      {
+        "id": "cv-boot",
+        "name": "CV boot",
+        "zh": "球笼防尘套",
+        "terms": "CV axle boot · 半轴防尘套",
+        "job": "把润滑脂留在等速节里，挡住水和灰。破口位置和关节状态会影响维修范围。",
+        "jobEn": "The flexible cover keeps grease inside the joint and water and dirt outside. Its condition helps define the repair scope.",
+        "ask": "Can you quote the boot separately and explain why you’d replace the whole axle?",
+        "translation": "能单报防尘套的价格，再解释为什么建议换整根半轴吗？",
+        "photo": {
+          "author": "btr",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "source": "https://commons.wikimedia.org/wiki/File:Achsmanschette.jpg",
+          "hint": "中间黑色风琴形橡胶套，旁边是卡箍和润滑脂包。",
+          "title": "Achsmanschette.jpg",
+          "hintEn": "The ribbed black rubber cover sits between a packet of grease and two clamps."
+        }
+      }
+    ]
+  },
+  {
+    "id": "visibility",
+    "zh": "视野与照明",
+    "en": "Visibility & lighting",
+    "parts": [
+      {
+        "id": "wiper-blade",
+        "name": "Wiper blade",
+        "zh": "雨刮片",
+        "terms": "windshield wiper blade · 雨刷片",
+        "job": "刮片贴着玻璃扫水，雨刮臂负责支撑和带动。streaks 指刮完后留下的条纹。",
+        "jobEn": "The blade clears water from the glass. The wiper arm holds and moves it. Lines left behind are streaks.",
+        "ask": "The wipers leave streaks. Is that quote for both front blades?",
+        "translation": "雨刮刮完有水痕。报价包含前面两片吗？",
+        "photo": {
+          "author": "Ildar Sagdejev (Specious)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:2008-04-24_Windshield_wiper_parts.jpg",
+          "hint": "左下方是用来刮玻璃的细长刮片，右上方是支撑它的雨刮臂。",
+          "title": "2008-04-24 Windshield wiper parts.jpg",
+          "hintEn": "The thin blade at the lower left wipes the glass. The arm that holds it is at the upper right."
+        }
+      },
+      {
+        "id": "headlight",
+        "name": "Headlight",
+        "zh": "前大灯",
+        "terms": "headlamp · headlight assembly · 头灯",
+        "job": "为前方道路照明。问清是否要换整灯、控制单元，是否另收匹配或调光费。",
+        "jobEn": "The headlight lights the road ahead. The housing, light source and control module may be priced separately.",
+        "ask": "Is that for the entire headlight or just the module? Does it include aiming?",
+        "translation": "这是整个大灯还是只有模块？包含灯光照射角度调整吗？",
+        "photo": {
+          "author": "Kickaffe (Mario von Berg)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:2015_Audi_A4_B9_S_line_Tangorot_LED-Matrix-Scheinwerfer_Detail.jpg",
+          "hint": "红色奥迪 A4 的前灯总成，灯罩内有多个发光单元。",
+          "title": "2015 Audi A4 B9 S line Tangorot LED-Matrix-Scheinwerfer Detail.jpg",
+          "hintEn": "Several light units sit behind the clear lens on this red Audi A4."
+        }
+      },
+      {
+        "id": "taillight",
+        "name": "Taillight",
+        "zh": "尾灯",
+        "terms": "tail lamp · rear light · 后灯",
+        "job": "尾灯让后车看见本车位置。同一灯组里还可能有刹车灯和转向灯，报修时说明具体功能。",
+        "jobEn": "A taillight marks the rear of the car. A single assembly can also house the brake light and turn signal.",
+        "ask": "The left taillight is out, but the brake light still works. Can you check both functions?",
+        "translation": "左尾灯不亮，但刹车灯正常。能分别检查这两个功能吗？",
+        "photo": {
+          "author": "Damian B Oh",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_50_TDI_Quattro_Premium_C8_Daytona_Gray_Pearl_(30).jpg",
+          "hint": "奥迪 A6 车尾点亮的红色灯带和一列竖向灯条。",
+          "title": "Audi A6 50 TDI Quattro Premium C8 Daytona Gray Pearl (30).jpg",
+          "hintEn": "Look for the red strip and the row of upright lights at the rear of this Audi A6."
+        }
+      },
+      {
+        "id": "side-mirror",
+        "name": "Side mirror",
+        "zh": "外后视镜",
+        "terms": "side-view mirror · door mirror · 倒车镜",
+        "job": "帮助观察车后侧。镜片、外壳、折叠机构可能分别报价，有摄像头时再问校准。",
+        "jobEn": "The mirror shows the area beside and behind the car. Glass, housing and folding mechanism may be separate items.",
+        "ask": "Can you replace just the mirror glass, or do I need the whole assembly?",
+        "translation": "可以单换镜片，还是需要换总成？",
+        "photo": {
+          "author": "Petar Milošević",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Wing_mirror.jpg",
+          "hint": "车门外黑色边框中的镜片，镜中可见后方道路。",
+          "title": "Wing mirror.jpg",
+          "hintEn": "The mirror in the black housing outside the door reflects the road behind the car."
+        }
+      }
+    ]
+  }
+]

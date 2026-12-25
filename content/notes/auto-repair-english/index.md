@@ -10,7 +10,7 @@ toc: true
 
 Practice a service call from booking to pickup using a U.S. 2021 Audi RS 7. For a 15-minute session, start with [a noise over bumps](#call-03), [a limit on diagnostic fees](#call-06) and [a brake estimate](#call-08). The ten scenarios use synthetic speech. All mileage, measurements and prices are examples for practice.
 
-[Download the Chinese guide with English dialogues (PDF)](/media/auto-repair-english/guide.pdf) · [Play all ten calls (MP3)](/media/auto-repair-english/ten-calls.mp3) · [Jump to practice](#calls) · [Listening drills in Chinese](/notes/garage/#english)
+[60 parts in photos with pronunciation](/notes/auto-parts/) · [Download the Chinese guide with English dialogues (PDF)](/media/auto-repair-english/guide.pdf) · [Play all ten calls (MP3)](/media/auto-repair-english/ten-calls.mp3) · [Jump to practice](#calls) · [Listening drills in Chinese](/notes/garage/#english)
 
 ## Booking your first visit {#book}
 
@@ -52,6 +52,8 @@ Describe **where you notice it, what it feels or sounds like, when it happens an
 **Practice these two sentences together.** “I only feel it **when I brake**.” “I feel it **even when I’m not braking**.” The technician now knows whether braking is necessary to feel the vibration. Add a range such as *between sixty and seventy miles an hour*. If you missed the question, ask “Sorry, I missed the last part. Are you asking when it happens or where I feel it?”
 
 ## Six systems and the questions to ask {#systems}
+
+**See and hear the parts**　[Brake pad](/notes/auto-parts/#brake-pad) · [Control arm](/notes/auto-parts/#control-arm) · [Engine air filter](/notes/auto-parts/#engine-air-filter) · [Cabin air filter](/notes/auto-parts/#cabin-air-filter) · [All 60 parts](/notes/auto-parts/)
 
 | System | What to listen for | What to ask |
 | --- | --- | --- |
