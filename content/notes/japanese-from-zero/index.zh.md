@@ -1,7 +1,7 @@
 ---
 title: "从零学日语，先听懂一句，再接上一句"
 date: 2026-12-25
-description: "给中文母语者的 12 周自学指南。用免费教材和原声从打招呼练到点餐，附五十音练习、六道听力题和可打印的学习单。"
+description: "给中文母语者的 12 周自学指南。用免费教材和原声从打招呼练到点餐，附真人五十音点读表、听音选假名和可打印的学习单。"
 topics: [languages]
 toc: true
 homeNote: true
@@ -11,7 +11,7 @@ homeNote: true
 
 如果你刚开始学，想在旅行时听懂别人、用日语聊天，我会拿日本国际交流基金会的 **[《IRODORI 生活中的日语》入门](https://www2.jpfbj.cn/irodori/starter/pdf.php)** 当主教材。它有免费的简体中文说明、逐条录音和答案。第一周用手机、耳机和一张纸就够了。
 
-[第 1 课原声](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [五题假名练习](/media/japanese-from-zero/kana.html) · [两页学习单与五十音表 PDF](/media/japanese-from-zero/first-steps.pdf) · [按需要选资料](#resources)
+[第 1 课原声](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [五十音点读表](/media/japanese-from-zero/kana.html?mode=chart) · [听音选假名](/media/japanese-from-zero/kana.html?mode=listen) · [看字选读音](/media/japanese-from-zero/kana.html?mode=read) · [两页学习单与五十音表 PDF](/media/japanese-from-zero/first-steps.pdf) · [按需要选资料](#resources)
 
 ## 今天的 30 分钟 {#today}
 
@@ -27,7 +27,7 @@ homeNote: true
 1. **前 5 分钟**　听 01-01，指着表里的场景跟读。ō 提醒你把 o 拖长一拍。后两句末尾都写「は」，在这两句里读 *wa*。
 2. **第 5 到 15 分钟**　听 01-02 到 01-05，每段只记「早、昼、晚」。再听两个早晨的片段，哪一段更客气？先写下判断，再看下面的答案。
 3. **第 15 到 25 分钟**　听 01-06 到 01-09。第一遍听完整句，第二遍在对方问候后暂停，抢在录音里第二个人之前回应。最后关掉屏幕，按晚上、早晨、白天的顺序录三句。
-4. **最后 5 分钟**　点开[平假名表](https://a1.marugotoweb.jp/en/hiragana.php)，只点第一行「あ・い・う・え・お」。打乱顺序读「え、あ、お、い、う」，然后回到早安那句里找「お」和「う」。
+4. **最后 5 分钟**　点开[下方的点读表](#kana)，只点第一行「あ・い・う・え・お」。打乱顺序读「え、あ、お、い、う」，然后回到早安那句里找「お」和「う」。
 
 {{< details summary="听完再展开 · 四段分别是什么时间？" >}}
 01-02 是白天，01-03 是早上，01-04 是晚上，01-05 也是早上。01-03 多了「ございます」，更礼貌。明早试着在没有文字提示时，对老师和好友各说一次。[官方答案 PDF](https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_answer.pdf) 的第一页可以核对教材里的图片题。
@@ -53,9 +53,13 @@ homeNote: true
 
 中文说“喝水”，日语把动作放在后面，写作 **水を飲みます（みずを のみます）**。汉字「水」「飲」提示词义，平假名写出助词「を」和词尾「みます」，也能用来标读音。把水换成咖啡，就遇到了写外来词常用的片假名「コーヒー」。连起来读「コーヒーを のみます」。
 
-- **第 1–2 周练平假名。** 第一周认到「は」行，第二周补「ま、や、ら、わ」各行和「ん」。用 01-30 至 33 对照表听。注意「か」加两点变「が」（ka → ga），「は」加小圆圈变「ぱ」（ha → pa）。试着读「いえ」（家）、「あお」（蓝色）、「すし」（寿司）。乱序认不出时，回去只练容易混的一对，如「ぬ、め」。
+**先点一行，再听一轮。** 点左侧喇叭连听「あいうえお」，再关掉罗马字，试着找到「う」。[打开大表](/media/japanese-from-zero/kana.html?mode=chart) · [听音选假名](/media/japanese-from-zero/kana.html?mode=listen) · [看字选读音](/media/japanese-from-zero/kana.html?mode=read)
+
+{{< kana-board >}}
+
+- **第 1–2 周练平假名。** 第一周认到「は」行，第二周补「ま、や、ら、わ」各行和「ん」。用 01-30 至 33 对照[平假名笔顺表](https://a1.marugotoweb.jp/en/hiragana.php)听。注意「か」加两点变「が」（ka → ga），「は」加小圆圈变「ぱ」（ha → pa）。试着读「いえ」（家）、「あお」（蓝色）、「すし」（寿司）。乱序认不出时，回去只练容易混的一对，如「ぬ、め」。
 - **第 3–4 周练片假名。** 按相同顺序练[片假名表](https://a1.marugotoweb.jp/en/katakana.php)和[第 2 课音轨](https://www.irodori.jpf.go.jp/en/starter/audio/lesson02.html) 02-24 至 30。对比「シ、ツ」和「ソ、ン」的笔顺，再到菜单上找「パン」「カレー」「コーヒー」。
-- **每天双向自测。** [本站五题练习](/media/japanese-from-zero/kana.html)看字选读音，可以限定范围，答完只重练错题。换到 MARUGOTO+ 的[平假名听辨](https://a1.marugotoweb.jp/en/hiragana_drill.php)或[片假名听辨](https://a1.marugotoweb.jp/en/katakana_drill.php)，听声音选字。最后遮住罗马字，读出完整的词。
+- **每天双向自测。** 先[听音选假名](/media/japanese-from-zero/kana.html?mode=listen)，点播放后，从四个假名里选出听到的音。每轮五题，可以重听，做完只重练错题。再[看字选读音](/media/japanese-from-zero/kana.html?mode=read)，检验能否反过来认出同一组字。混合模式逐题切换两套字形，「お」和「を」不会出现在同一道听力题的选项里。
 
 ### 汉字看得懂，为什么听不出 {#sound}
 

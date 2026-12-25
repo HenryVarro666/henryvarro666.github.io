@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>假名认读</title>
+<title>日语五十音</title>
+<link rel="stylesheet" href="kana-board.css">
 <style>
   :root {
     --ground: #f6f5f0;
@@ -100,14 +101,38 @@
   td { border-top: 1px solid var(--line); padding: .38rem 0; }
   td:lang(ja) { font-size: 1.38rem; }
   #again { margin-top: .65rem; }
-  details { margin-top: .75rem; }
-  summary { padding: .75rem 0; color: var(--green); font-weight: 550; }
-  #chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; }
-  #chart div { text-align: center; font-size: .88rem; color: var(--muted); padding-block: .45rem; background: var(--paper); }
-  #chart span { display: block; font-size: 1.3rem; color: var(--ink); }
-  #tip { color: var(--muted); font-size: .9rem; margin-top: .8rem; }
+  .modes { display: grid; grid-template-columns: repeat(3,1fr); gap: .25rem; margin-bottom: 1rem; padding: .24rem; border-radius: .7rem; background: var(--line); }
+  .modes button { font-weight: 550; font-size: .94rem; padding: .2rem; background: transparent; border: none; min-width: 0; }
+  .modes button[aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 4px #16272116; color: var(--green); }
+  #play { background: var(--wash); color: var(--green); border-color: var(--green); display: flex; gap: .45rem; align-items: center; justify-content: center; margin: 1.65rem auto; padding: .65rem 1.2rem; border-radius: 5rem; font-size: 1rem; font-weight: 600; }
+  #play svg { width: 1.5em; height: 1.5em; }
+  #play[data-playing] { color: var(--paper); background: var(--green); }
+  .listening #play { height: 7.3rem; width: 7.3rem; flex-direction: column; margin-block: 1.3rem; font-size: 1.05rem; padding: .25rem; }
+  .listening #play svg { width: 2.5rem; height: 2.5rem; }
+  .listening #choices button { font: 500 2rem/1.3 var(--jp); }
+  #choices button:disabled:not(.good,.bad) { color: var(--muted); }
+  #feedback { overflow-wrap: anywhere; }
+  #quiz:not(.listening) #play { margin: -.45rem auto .85rem; min-height: 2.1rem; font-size: .875rem; padding: .3rem .85rem; }
+  #quiz:not(.listening) #play svg { width: 1.15rem; height: 1.15rem; }
+  #audioError, #resultError { font-size: .88rem; color: var(--red); }
+  #audioError:not(:empty) { margin-bottom: .8rem; }
+  .replay { color: var(--green); font-size: 1rem; border: none; padding: .35rem .5rem; background: var(--wash); }
+  .replay svg { vertical-align: middle; margin-left: .36rem; width: 1.05rem; height: 1.05rem; }
+  .replay[data-playing] { background: var(--green); color: var(--paper); }
+  .listening .foot { margin-top: .65rem; }
+  #results td { padding: .24rem 0; }
+  #results td[lang="ja"] { font-size: 1.2rem; }
+  #about { font-size: .83rem; line-height: 1.65; margin-top: 1rem; color: var(--muted); }
+  #about a { color: var(--green); }
+  @media (max-width: 365px), (max-height: 700px) {
+    .modes { margin-bottom: .6rem; }
+    .modes button { font-size: .84rem; min-height: 2.6rem; }
+    .listening #play { width: 5.65rem; height: 5.65rem; font-size: .88rem; margin-block: .9rem; }
+    .listening #play svg { width: 2rem; height: 2rem; }
+    .listening #choices button { font-size: 1.7rem; }
+  }
   @media (hover: hover) {
-    nav a:hover, nav button:hover, summary:hover { text-decoration: underline; }
+    nav a:hover, nav button:hover, .modes button:hover { text-decoration: underline; }
     #choices button:enabled:hover, .action:not(.primary):hover { background: var(--wash); color: var(--green); border-color: var(--green); }
     .primary:hover { filter: brightness(1.12); }
   }
@@ -119,12 +144,10 @@
     #letter { margin-block: .75rem; font-size: 4.6rem; }
     #feedback { margin-bottom: .6rem; }
     .foot { margin-top: .55rem; }
-    details { margin-top: .3rem; }
   }
   @media (max-width: 365px) {
     .settings { grid-template-columns: 1fr 1.3fr; gap: .4rem; }
     select { padding-inline: .2rem; }
-    #chart span { font-size: 1.1rem; }
     #feedback { font-size: .95rem; }
   }
 </style>
@@ -137,7 +160,13 @@
 <main>
   <header><h1 id="title">假名认读</h1><small id="round"></small></header>
   <noscript>请开启 JavaScript 以练习假名。 Enable JavaScript to practice kana.</noscript>
-  <div class="settings">
+  <div class="modes" role="group" id="modes">
+    <button type="button" data-mode="chart"></button>
+    <button type="button" data-mode="listen"></button>
+    <button type="button" data-mode="read"></button>
+  </div>
+  <div id="kana-board" hidden></div>
+  <div class="settings" id="settings">
     <label><span id="scriptLabel"></span>
       <select id="script"><option value="0"></option><option value="1"></option><option value="2"></option></select>
     </label>
@@ -145,11 +174,16 @@
       <select id="range"><option value="5"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="46"></option></select>
     </label>
   </div>
-  <article id="quiz">
+  <article id="quiz" hidden>
     <div class="status">
       <span id="position"></span><div class="marks" id="marks" aria-hidden="true"></div><span id="correct"></span>
     </div>
     <h2 id="letter" lang="ja" tabindex="-1"><span id="glyph"></span></h2>
+    <button id="play" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+      <span id="playText"></span>
+    </button>
+    <p id="audioError" role="alert"></p>
     <p id="feedback" role="status"></p>
     <div id="choices"></div>
     <div class="foot">
@@ -163,27 +197,22 @@
       <thead><tr><th id="kanaLabel"></th><th id="pickedLabel"></th><th id="answerLabel"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
+    <p id="resultError" role="alert"></p>
     <button class="action primary" id="retry"></button>
     <button class="action" id="again"></button>
   </article>
-  <details id="reference">
-    <summary id="referenceLabel"></summary>
-    <div id="chart"></div>
-    <p id="tip"></p>
-  </details>
+  <p id="about"></p>
 </main>
-<script>
-  "use strict";
+<script type="module">
+  import { kana, sounds, play, stop, setBoardLanguage } from "./kana-board.js";
   const $ = id => document.getElementById(id);
   const url = new URL(location.href);
   let english = url.searchParams.get("lang") === "en";
   const t = (zh, en) => english ? en : zh;
-  const kana = [
-    "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
-    "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン"
-  ];
-  const sounds = ("a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no " +
-    "ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n").split(" ");
+  let mode = ["listen", "chart"].includes(url.searchParams.get("mode")) ? url.searchParams.get("mode") : "read";
+  const listening = () => mode === "listen";
+  const bySound = sound => sound === "wo" ? "o" : sound;
+  const sessions = new Map();
   const script = () => Number($("script").value);
   const pool = () => sounds.slice(0, Number($("range").value));
   let questions, index, review;
@@ -198,6 +227,7 @@
   }
 
   function start(missed) {
+    silence();
     review = Boolean(missed);
     const available = pool();
     // In mixed rounds, include both scripts and test five distinct readings.
@@ -206,17 +236,70 @@
       answer, glyph: kana[script() === 2 ? scripts[i] : script()][sounds.indexOf(answer)]
     }));
     questions = cards.map(({answer, glyph}) => {
-      const others = shuffled(available.filter(s => s !== answer)).slice(0, 3);
-      return {answer, glyph, choices: shuffled([answer, ...others]), picked: null};
+      const choices = [answer];
+      // お / を and オ / ヲ can be pronounced identically. Never offer both.
+      for (const sound of shuffled(available)) {
+        if (!choices.some(c => listening() ? bySound(c) === bySound(sound) : c === sound)) choices.push(sound);
+        if (choices.length === 4) break;
+      }
+      const glyphs = kana.find(row => row.includes(glyph));
+      const options = shuffled(choices).map(sound => listening() ? glyphs[sounds.indexOf(sound)] : sound);
+      return {answer, glyph, options, key: listening() ? glyph : answer, picked: null, heard: false};
     });
     index = 0;
-    $("reference").open = false;
     render();
+  }
+
+  function silence() {
+    stop();
+    document.querySelectorAll("[data-playing]").forEach(el => el.removeAttribute("data-playing"));
+    $("audioError").textContent = $("resultError").textContent = "";
+  }
+  function speak(q, button, error) {
+    silence();
+    const main = button === $("play");
+    play(q.answer, {
+      onStart() {
+        button.setAttribute("data-playing", "true");
+        if (main) {
+          q.heard = true;
+          $("playText").textContent = t("重听", "Replay");
+          if (!q.picked) {
+            $("feedback").textContent = t("选出你听到的假名。", "Pick the kana you heard.");
+            for (const option of $("choices").children) option.disabled = false;
+          }
+        }
+      },
+      onEnd() { button.removeAttribute("data-playing"); },
+      onError() {
+        error.textContent = t("播放失败，请检查网络后重试。", "Couldn’t play the clip. Check your connection and try again.");
+      }
+    });
   }
 
   function labels() {
     document.documentElement.lang = t("zh-CN", "en");
-    document.title = $("title").textContent = t("假名认读", "Kana practice");
+    document.title = $("title").textContent = t("日语五十音", "Japanese kana");
+    $("modes").setAttribute("aria-label", t("学习方式", "Study mode"));
+    const modes = {chart:t("五十音表","Chart"), listen:t("听音选字","Listen"), read:t("看字选音","Read")};
+    for (const button of $("modes").children) {
+      button.textContent = modes[button.dataset.mode];
+      button.setAttribute("aria-pressed", button.dataset.mode === mode ? "true" : "false");
+    }
+    const isChart = mode === "chart";
+    $("kana-board").hidden = !isChart;
+    $("settings").hidden = $("about").hidden = isChart;
+    $("quiz").classList.toggle("listening", listening());
+    $("round").textContent = t("46 个基本假名", "46 basic kana");
+    const credit = document.createElement("a");
+    credit.href = "https://ja.wikipedia.org/wiki/利用者:Hakatanoshio117117/ファイル-日本語発音サンプル";
+    credit.textContent = "Hakatanoshio117117";
+    $("about").replaceChildren(
+      listening()
+        ? t("听力题不会把 お 和 を 放在同一组，它们通常同音。", "お and を usually sound alike, so they never appear as competing answers.")
+        : t("を（ヲ）记作 wo，作助词时通常读 o。ん（ン）记作 n。", "Pick wo for を (ヲ), usually pronounced o as a particle, and n for ん (ン)."),
+      document.createElement("br"), t("录音 ", "Recordings by "), credit, t(" · 公有领域", " · Public domain")
+    );
     $("language").textContent = t("English", "中文");
     $("language").lang = t("en", "zh-CN");
     $("back").href = t("/zh", "") + "/notes/japanese-from-zero/#kana";
@@ -231,32 +314,19 @@
       const range = row[0] + "～" + row[n - 1];
       option.textContent = range + " · " + (n === 5 ? t("5 个元音", "5 vowels") : n);
     }
-    $("kanaLabel").textContent = t("假名", "Kana");
+    $("kanaLabel").textContent = t("点读", "Play");
     $("pickedLabel").textContent = t("你的选择", "Your pick");
     $("answerLabel").textContent = t("正确答案", "Answer");
     $("again").textContent = t("再来 5 题", "New round of 5");
-    $("referenceLabel").textContent = t("本轮练习范围的假名表", "Kana chart for this range");
-    $("tip").textContent = t(
-      "本页用 shi、chi、tsu、fu 表示 し、ち、つ、ふ。を（ヲ）记作 wo，作助词时通常读 o。ん（ン）记作 n。",
-      "Use shi, chi, tsu and fu for し, ち, つ and ふ. Choose wo for を (ヲ), usually pronounced o as a particle. Choose n for ん (ン)."
-    );
-    $("chart").replaceChildren(...pool().map((sound, i) => {
-      const cell = document.createElement("div");
-      const letter = document.createElement("span");
-      letter.lang = "ja";
-      letter.textContent = script() === 2 ? kana[0][i] + kana[1][i] : kana[script()][i];
-      cell.append(letter, sound);
-      // Leave empty vowel columns in the ya and wa rows.
-      if (i === 36) cell.style.gridColumn = "3";
-      if (i === 37 || i === 44) cell.style.gridColumn = "5";
-      if (i === 45) cell.style.gridColumn = "1";
-      return cell;
-    }));
   }
 
   function render() {
+    if (mode === "chart") {
+      $("quiz").hidden = $("results").hidden = true;
+      return;
+    }
     const total = questions.length;
-    const score = questions.filter(q => q.picked === q.answer).length;
+    const score = questions.filter(q => q.picked === q.key).length;
     $("round").textContent = review ? t("错题重练", "Review") : t("每轮 5 题", "5 per round");
     $("quiz").hidden = index === total;
     $("results").hidden = index !== total;
@@ -266,13 +336,24 @@
       for (const q of questions) {
         const row = $("rows").insertRow();
         const glyph = row.insertCell();
-        glyph.lang = "ja";
-        glyph.textContent = q.glyph;
+        const listen = document.createElement("button");
+        listen.className = "replay";
+        listen.setAttribute("aria-label", t("播放 ", "Play ") + q.glyph);
+        const letter = document.createElement("span");
+        letter.lang = "ja";
+        letter.textContent = q.glyph;
+        listen.append(letter, $("play").querySelector("svg").cloneNode(true));
+        listen.onclick = () => speak(q, listen, $("resultError"));
+        glyph.append(listen);
         const pick = row.insertCell();
-        const hit = q.picked === q.answer;
+        const hit = q.picked === q.key;
         pick.className = hit ? "good" : "bad";
         pick.textContent = (hit ? "✓ " : "✗ ") + q.picked;
-        row.insertCell().textContent = q.answer;
+        const answer = row.insertCell();
+        if (listening()) {
+          pick.lang = answer.lang = "ja";
+          answer.textContent = q.glyph + " · " + q.answer;
+        } else answer.textContent = q.answer;
       }
       $("retry").hidden = score === total;
       $("retry").textContent = t("只练错题（" + (total - score) + "）", "Retry missed kana (" + (total - score) + ")");
@@ -280,29 +361,38 @@
       return;
     }
     const q = questions[index];
-    const hit = q.picked === q.answer;
+    const hit = q.picked === q.key;
     $("position").textContent = (index + 1) + " / " + total;
     $("correct").textContent = t("答对 " + score, score + " correct");
     $("marks").replaceChildren(...questions.map((card, i) => {
       const mark = document.createElement("i");
-      if (card.picked) mark.className = card.picked === card.answer ? "hit" : "miss";
+      if (card.picked) mark.className = card.picked === card.key ? "hit" : "miss";
       else if (index === i) mark.className = "here";
       return mark;
     }));
-    $("glyph").textContent = q.glyph;
+    $("letter").hidden = listening();
+    $("glyph").textContent = listening() ? "" : q.glyph;
+    $("play").hidden = !listening() && !q.picked;
+    $("playText").textContent = listening()
+      ? q.heard ? t("重听", "Replay") : t("听发音", "Play")
+      : t("听发音", "Play sound");
     $("feedback").className = q.picked ? (hit ? "good" : "bad") : "";
     const verdict = hit ? t("✓ 答对了", "✓ Correct") : t("✗ 正确答案", "✗ Correct answer");
     const note = q.answer === "wo" ? t("（作助词通常读 o）", " (usually o as a particle)") : "";
     $("feedback").textContent = q.picked
       ? verdict + " · " + q.glyph + " → " + q.answer + note
+      : listening()
+      ? q.heard ? t("选出你听到的假名。", "Pick the kana you heard.") : t("点上方播放，再选出对应的假名。", "Press play, then pick the matching kana.")
       : t("先读出声，再选对应的罗马字。", "Say it aloud, then pick the rōmaji.");
-    $("choices").replaceChildren(...q.choices.map(choice => {
+    $("choices").replaceChildren(...q.options.map(choice => {
       const button = document.createElement("button");
       button.textContent = choice;
-      button.disabled = Boolean(q.picked);
-      if (q.picked && choice === q.answer) button.className = "good";
+      if (listening()) button.lang = "ja";
+      button.disabled = Boolean(q.picked) || (listening() && !q.heard);
+      if (q.picked && choice === q.key) button.className = "good";
       else if (choice === q.picked) button.className = "bad";
       button.addEventListener("click", () => {
+        silence();
         q.picked = choice;
         render();
         $("next").focus({preventScroll: true});
@@ -313,21 +403,51 @@
     $("next").hidden = !q.picked;
     $("next").textContent = isLast ? t("看本轮结果", "See results") : t("下一题 →", "Next →");
     $("hint").hidden = Boolean(q.picked);
-    $("hint").textContent = t("点选答案，或按数字键 1–4。", "Tap an answer or press 1–4.");
+    $("hint").textContent = listening()
+      ? t("按 R 重听，按 1–4 选择。", "R to replay · 1–4 to answer")
+      : t("点选答案，或按数字键 1–4。", "Tap an answer or press 1–4.");
   }
 
+  function focusPrompt() {
+    $(listening() ? "play" : "letter").focus({preventScroll: true});
+  }
+  $("play").onclick = () => speak(questions[index], $("play"), $("audioError"));
   $("next").onclick = () => {
+    silence();
     index++;
     render();
-    $(index === questions.length ? "score" : "letter").focus({preventScroll: true});
+    if (index === questions.length) $("score").focus({preventScroll: true});
+    else {
+      focusPrompt();
+      if (listening()) $("play").click();
+    }
   };
   $("retry").onclick = () => {
-    start(questions.filter(q => q.answer !== q.picked));
-    $("letter").focus();
+    start(questions.filter(q => q.key !== q.picked));
+    focusPrompt();
   };
-  $("again").onclick = () => { start(); $("letter").focus(); };
+  $("again").onclick = () => { start(); focusPrompt(); };
+  for (const button of $("modes").children) button.onclick = () => {
+    if (mode === button.dataset.mode) return;
+    silence();
+    if (mode !== "chart") sessions.set(mode, {questions, index, review, set: $("script").value, size: $("range").value});
+    mode = button.dataset.mode;
+    url.searchParams.set("mode", mode);
+    history.replaceState(null, "", url);
+    const state = sessions.get(mode);
+    if (state) {
+      ({questions, index, review} = state);
+      $("script").value = state.set;
+      $("range").value = state.size;
+    }
+    labels();
+    if (mode === "chart" || state) render();
+    else start();
+  };
   $("language").onclick = () => {
+    silence();
     english = !english;
+    setBoardLanguage(english);
     if (english) url.searchParams.set("lang", "en");
     else url.searchParams.delete("lang");
     if (location.protocol !== "file:") history.replaceState(null, "", url);
@@ -339,10 +459,13 @@
   }
   document.addEventListener("keydown", event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.repeat || event.target.tagName === "SELECT") return;
+    if (event.key.toLowerCase() === "r" && !$("quiz").hidden && !$("play").hidden) $("play").click();
     if (/^[1-4]$/.test(event.key) && !$("quiz").hidden) $("choices").children[Number(event.key) - 1].click();
   });
+  if (english) setBoardLanguage(true);
   labels();
-  start();
+  if (mode === "chart") render();
+  else start();
 </script>
 </body>
 </html>

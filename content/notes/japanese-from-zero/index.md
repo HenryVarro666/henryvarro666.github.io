@@ -1,7 +1,7 @@
 ---
 title: "Japanese from zero, one exchange at a time"
 date: 2026-12-25
-description: "A 12-week plan for beginners, from saying hello to ordering lunch. Practice with free audio, a kana quiz, six listening questions and a printable worksheet."
+description: "A 12-week plan for beginners, from saying hello to ordering lunch. Practice with free audio, a talking kana chart, listening and reading quizzes and a printable worksheet."
 topics: [languages]
 toc: true
 homeNote: true
@@ -11,7 +11,7 @@ When you see your teacher in the morning, say **おはようございます**. W
 
 For everyday conversation and travel, I’d start with the Japan Foundation’s **[IRODORI Starter](https://www.irodori.jpf.go.jp/en/starter/pdf.html)**. It’s free, with instructions in English or [Simplified Chinese](https://www2.jpfbj.cn/irodori/starter/pdf.php), short audio tracks and an answer key. A phone, headphones and a sheet of paper will get you through the first week.
 
-[Lesson 1 audio](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [Five-question kana quiz](/media/japanese-from-zero/kana.html?lang=en) · [Two-page worksheet and kana chart (Chinese/Japanese PDF)](/media/japanese-from-zero/first-steps.pdf) · [Choose a resource](#resources)
+[Lesson 1 audio](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [Kana sound chart](/media/japanese-from-zero/kana.html?mode=chart&lang=en) · [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) · [Read kana](/media/japanese-from-zero/kana.html?mode=read&lang=en) · [Two-page worksheet and kana chart (Chinese/Japanese PDF)](/media/japanese-from-zero/first-steps.pdf) · [Choose a resource](#resources)
 
 ## Your first 30 minutes {#today}
 
@@ -27,7 +27,7 @@ Open the {{< new-tab "Lesson 1 PDF" "https://www.irodori.jpf.go.jp/assets/data/s
 1. **First 5 minutes.** Play 01-01. Point to each situation in the table and repeat the greeting. The mark over the ō tells you to hold the vowel for an extra beat. The last two greetings both end in は, pronounced *wa* here.
 2. **Minutes 5–15.** Listen to 01-02 through 01-05. For each clip, write down just the time of day (morning, daytime or evening). Replay the two morning exchanges. Which sounds more polite? Commit to an answer before opening the key below.
 3. **Minutes 15–25.** Play 01-06 through 01-09. Listen all the way through once. On the second pass, pause after the first greeting and reply before the second speaker does. Turn off the screen and record three greetings in this order — evening, morning, daytime.
-4. **Last 5 minutes.** Open the [hiragana chart](https://a1.marugotoweb.jp/en/hiragana.php) and tap just the first row, あ・い・う・え・お. Read them out of order (え、あ、お、い、う), then find お and う in the morning greeting.
+4. **Last 5 minutes.** Open the [sound chart below](#kana) and tap just the first row, あ・い・う・え・お. Read them out of order (え、あ、お、い、う), then find お and う in the morning greeting.
 
 {{< details summary="After listening · What time of day is each clip?" >}}
 01-02 is daytime, 01-03 morning, 01-04 evening and 01-05 morning. The extra ございます makes 01-03 more polite. Tomorrow morning, try greeting your teacher and your friend from memory. The first page of the [official answer key](https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_answer.pdf) covers the picture exercise in the book.
@@ -53,9 +53,13 @@ Keep using the [same audio player](https://www.irodori.jpf.go.jp/en/starter/audi
 
 In **水を飲みます（みずを のみます）** (“I drink water”), the action comes last. The kanji 水 and 飲 carry the meanings “water” and “drink.” Hiragana show the reading in parentheses and spell out the particle を and the ending みます. Swap water for coffee and you’ll meet katakana, often used for borrowed words. The sentence becomes コーヒーを のみます (“I drink coffee”).
 
-- **Weeks 1–2, hiragana.** Work through the は row in week one. Add the ま, や, ら and わ rows plus ん in week two. Follow the chart with 01-30 through 01-33 to hear basic sounds, voiced sounds and combinations. Two small marks change か to が (ka → ga), and a small circle changes は to ぱ (ha → pa). Try reading いえ (house), あお (blue) and すし (sushi). If shuffling the characters throws you off, practice one confusing pair at a time, such as ぬ and め.
+**Start with one row.** Tap the speaker to hear あいうえお, then hide the rōmaji and find う. [Open the chart](/media/japanese-from-zero/kana.html?mode=chart&lang=en) · [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) · [Read kana](/media/japanese-from-zero/kana.html?mode=read&lang=en)
+
+{{< kana-board >}}
+
+- **Weeks 1–2, hiragana.** Work through the は row in week one. Add the ま, や, ら and わ rows plus ん in week two. Follow the [hiragana stroke chart](https://a1.marugotoweb.jp/en/hiragana.php) with 01-30 through 01-33 to hear basic sounds, voiced sounds and combinations. Two small marks change か to が (ka → ga), and a small circle changes は to ぱ (ha → pa). Try reading いえ (house), あお (blue) and すし (sushi). If shuffling the characters throws you off, practice one confusing pair at a time, such as ぬ and め.
 - **Weeks 3–4, katakana.** Follow the same sequence on the [katakana chart](https://a1.marugotoweb.jp/en/katakana.php) with [Lesson 2 tracks](https://www.irodori.jpf.go.jp/en/starter/audio/lesson02.html) 02-24 through 02-30. Compare the strokes in シ and ツ, then ソ and ン. Look for パン (bread), カレー (curry) and コーヒー (coffee) on a menu.
-- **Test yourself in both directions each day.** In the [five-question quiz](/media/japanese-from-zero/kana.html?lang=en), choose the reading for a character. You can limit the range and retry just the characters you missed. Then try the MARUGOTO+ [hiragana](https://a1.marugotoweb.jp/en/hiragana_drill.php) or [katakana](https://a1.marugotoweb.jp/en/katakana_drill.php) drill to hear a sound and pick the character. Finally, cover the Roman letters and read a whole word.
+- **Test yourself in both directions each day.** [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) from four choices. Replay the clip as needed and retry just the missed questions after each round of five. Then [read kana and pick the sound](/media/japanese-from-zero/kana.html?mode=read&lang=en). Mixed mode varies the script between questions. The listening quiz keeps お and を out of the same set of choices.
 
 ### When you recognize a word on paper but miss it by ear {#sound}
 
