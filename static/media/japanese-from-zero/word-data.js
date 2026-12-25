@@ -6,13 +6,19 @@ function word(id, beats, written, zh, en) {
   const kana = morae.join("");
   return {id, clip: "words/" + id, kana, written, morae, accent, zh, en};
 }
-// Tokyo citation forms with two morae. 0 and 2 both sound low–high in isolation.
-// The number is the position of the pitch drop, not a pitch in hertz.
+// The nucleus is the last high mora before a drop, or zero for heiban.
+// 0 and a final nucleus have the same contour until a particle follows.
 function pitch(id, kana, written, zh, en, nucleus) {
-  return {
-    ...word(id, [...kana].join(" "), written, zh, en),
-    nucleus, pattern: nucleus === 1 ? "HL" : "LH"
-  };
+  const beats = [...kana].reduce((parts, c) => {
+    if (/[ゃゅょャュョ]/.test(c)) parts[parts.length - 1] += c;
+    else parts.push(c);
+    return parts;
+  }, []);
+  const pattern = beats.map((_, i) => {
+    if (nucleus === 1) return i === 0 ? "H" : "L";
+    return i === 0 || (nucleus && i >= nucleus) ? "L" : "H";
+  }).join("");
+  return {...word(id, beats.join(" "), written, zh, en), nucleus, pattern};
 }
 export const rhythmGroups = ["long", "sokuon", "nasal"];
 const costume = word("ishou", "い しょ う", "衣装", "戏服", "costume");
@@ -67,7 +73,9 @@ export const groupLabels = {
   contour: ["判断高低", "Pitch pattern"],
   bare: ["单读选词", "Noun alone"],
   ga: ["加「が」", "With が"],
-  "ga-contour": ["加が判高低", "Pitch with が"]
+  "ga-contour": ["加が判高低", "Pitch with が"],
+  mora3: ["三拍词", "3 morae"],
+  mora4: ["四拍词", "4 morae"]
 };
 
 // A particle exposes a final drop that is inaudible in a two-mora noun alone.
@@ -85,4 +93,54 @@ export function withGa(noun) {
     pattern: noun.pattern + (noun.nucleus === 0 ? "H" : "L")
   };
 }
-export const wordTabs = [...Object.keys(pairs), "ga"];
+
+// The written length excludes が. Each inner list shares a drop position.
+export const moraSets = {
+  mora3: [
+    [
+      pitch("fish", "さかな", "魚", "鱼", "fish", 0),
+      pitch("child", "こども", "子供", "孩子", "child", 0),
+      pitch("money", "おかね", "お金", "钱", "money", 0)
+    ],
+    [
+      pitch("camera", "カメラ", "カメラ", "相机", "camera", 1),
+      pitch("pillow", "まくら", "枕", "枕头", "pillow", 1),
+      pitch("tomato", "トマト", "トマト", "番茄", "tomato", 1)
+    ],
+    [
+      pitch("egg", "たまご", "卵", "鸡蛋", "egg", 2),
+      pitch("kitten", "こねこ", "子猫", "小猫", "kitten", 2),
+      pitch("shutter", "あまど", "雨戸", "防雨窗板", "storm shutter", 2)
+    ],
+    [
+      pitch("language", "ことば", "言葉", "词语", "word", 3),
+      pitch("man", "おとこ", "男", "男人", "man", 3),
+      pitch("mirror", "かがみ", "鏡", "镜子", "mirror", 3)
+    ]
+  ],
+  mora4: [
+    [
+      pitch("friend-kana", "ともだち", "友達", "朋友", "friend", 0),
+      pitch("souvenir", "おみやげ", "お土産", "伴手礼", "souvenir", 0),
+      pitch("shopping", "かいもの", "買い物", "购物", "shopping", 0)
+    ],
+    [
+      pitch("god", "かみさま", "神様", "神明", "deity", 1),
+      pitch("daily", "まいにち", "毎日", "每天", "every day", 1)
+    ],
+    [
+      pitch("gloves", "てぶくろ", "手袋", "手套", "gloves", 2),
+      pitch("arrangement", "いけばな", "生け花", "插花", "flower arrangement", 2),
+      pitch("morning-glory", "あさがお", "朝顔", "牵牛花", "morning glory", 2)
+    ],
+    [
+      pitch("blue-sky", "あおぞら", "青空", "蓝天", "blue sky", 3),
+      pitch("thunder", "かみなり", "雷", "雷声", "thunder", 3)
+    ],
+    [
+      pitch("brother", "おとうと", "弟", "弟弟", "younger brother", 4),
+      pitch("sister", "いもうと", "妹", "妹妹", "younger sister", 4)
+    ]
+  ]
+};
+export const wordTabs = [...Object.keys(pairs), "ga", ...Object.keys(moraSets)];

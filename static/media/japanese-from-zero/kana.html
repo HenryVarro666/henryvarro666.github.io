@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>日语五十音</title>
 <link rel="stylesheet" href="kana-board.css?v=2">
-<link rel="stylesheet" href="word-board.css?v=3">
+<link rel="stylesheet" href="word-board.css?v=4">
 <style>
   :root {
     --ground: #f6f5f0;
@@ -188,6 +188,26 @@
     #quiz.pitch-quiz #choices.three:lang(en) small { margin: 0; }
     #quiz.pitch-quiz #choices.three .pitch-diagram { width: min(3.8rem,100%); }
   }
+  #moraSettings { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: -.4rem 0 .8rem; }
+  #moraSettings .modes { grid-template-columns: 1fr 1fr; margin: 0; padding: .18rem; gap: .1rem; }
+  #moraSettings button { font-size: clamp(.8rem, 3.7vw, .92rem); min-height: 2.5rem; }
+  #quiz.mora-quiz #choices button { font-size: clamp(1rem, 4.7vw, 1.24rem); overflow-wrap: anywhere; }
+  #quiz.mora-quiz #choices button[data-pattern] { font: 600 .92rem/1.35 system-ui, sans-serif; }
+  #quiz.mora-quiz #choices .pitch-diagram { width: calc(var(--points) * clamp(1.18rem, 5.7vw, 1.5rem)); }
+  #quiz.mora-quiz #choices button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #quiz.mora-quiz #choices.words-only { grid-template-columns: 1fr; }
+  #quiz.mora-quiz #choices.words-only button { display: flex; align-items: center; justify-content: space-evenly; gap: .25rem; min-height: 2.95rem; }
+  #quiz.mora-quiz #choices.words-only small { margin: 0; }
+  #quiz.word-quiz.mora-quiz #play {
+    flex-direction: row; gap: .45rem; width: auto; height: auto; min-height: 2.9rem;
+    padding: .35rem 1.25rem; margin: .65rem auto; font-size: .98rem;
+  }
+  #quiz.mora-quiz #wordReview { margin-top: .45rem; }
+  #quiz.mora-quiz .foot { margin-top: .45rem; }
+  #quiz.mora-quiz #wordReview .word-cell { padding-block: .38rem; }
+  #quiz.mora-quiz #wordReview .word-meaning { font-size: .8rem; }
+  #quiz.mora-quiz #play svg { width: 1.85rem; height: 1.85rem; }
+  #quiz.mora-quiz #feedback { font-size: .94rem; }
   #wordReview { margin-top: .8rem; }
   #wordReview .review-label { font-size: .85rem; color: var(--muted); margin-bottom: .4rem; text-align: center; }
   #quiz.word-quiz #play { width: 6.5rem; height: 6.5rem; margin-block: .95rem; }
@@ -236,11 +256,20 @@
           <option value="nasal"></option><option value="words"></option>
           <option value="contour"></option><option value="pitch"></option>
           <option value="bare"></option><option value="ga"></option><option value="ga-contour"></option>
+          <option value="mora3"></option><option value="mora4"></option>
         </optgroup>
       </select>
     </label>
   </div>
   <label id="focusRow" hidden><input type="checkbox" id="hashiOnly"><span id="focusText"></span></label>
+  <div id="moraSettings" hidden>
+    <div class="modes" id="moraForm" role="group">
+      <button type="button" data-form="bare"></button><button type="button" data-form="ga"></button>
+    </div>
+    <div class="modes" id="moraTask" role="group">
+      <button type="button" data-task="pitch"></button><button type="button" data-task="word"></button>
+    </div>
+  </div>
   <article id="quiz" hidden>
     <div class="status">
       <span id="position"></span><div class="marks" id="marks" aria-hidden="true"></div><span id="correct"></span>
@@ -274,8 +303,8 @@
 <script type="module">
   import { chartRows, ranges } from "./kana-data.js";
   import { play, stop, setBoardLanguage, setBoardGroup, addCredits } from "./kana-board.js?v=3";
-  import { pairs, groupLabels, rhythmGroups, wordTabs, nounSets, withGa } from "./word-data.js?v=3";
-  import { comparison, setWordGroup, wordCredits, diagram, patternLabel, accentLabel } from "./word-board.js?v=3";
+  import { pairs, groupLabels, rhythmGroups, wordTabs, nounSets, withGa, moraSets } from "./word-data.js?v=4";
+  import { comparison, setWordGroup, wordCredits, diagram, patternLabel, accentLabel, typeLabel, dropHint } from "./word-board.js?v=4";
   const $ = id => document.getElementById(id);
   const url = new URL(location.href);
   let english = url.searchParams.get("lang") === "en";
@@ -298,12 +327,15 @@
   let kanaRange = isWords() ? "5" : range();
   const wordSet = key => ["ga", "bare", "ga-contour"].includes(key) ? "ga" : key === "contour" ? "pitch" : key;
   const isGa = () => wordSet(range()) === "ga";
-  const isPitch = () => isGa() || wordSet(range()) === "pitch";
-  const isContour = key => key === "contour" || key === "ga-contour";
+  const isMoraSet = (key = range()) => Object.hasOwn(moraSets, key);
+  let form = url.searchParams.get("form") === "ga" ? "ga" : "bare";
+  let task = url.searchParams.get("task") === "word" ? "word" : "pitch";
+  const isPitch = () => isMoraSet() || isGa() || wordSet(range()) === "pitch";
+  const isContour = key => (isMoraSet(key) && task === "pitch") || key === "contour" || key === "ga-contour";
   $("hashiOnly").checked = url.searchParams.get("focus") === "hashi";
   const focused = () => isGa() && $("hashiOnly").checked;
   let wordGroup = wordTabs.includes(wordSet(requested)) ? wordSet(requested) : "long";
-  const lastPractice = {pitch: "pitch", ga: "ga"};
+  const lastPractice = {pitch: "pitch", ga: "ga", mora3: "mora3", mora4: "mora4"};
   if (isPitch()) lastPractice[wordGroup] = range();
   if (mode === "words") $("range").value = wordGroup;
   if (mode === "chart" || mode === "read") $("range").value = kanaRange;
@@ -372,7 +404,44 @@
     }));
   }
 
+  const inForm = noun => form === "ga" ? withGa(noun) : noun;
+
+  // Use the audible shape as the key. Two different nuclei can share it.
+  function contourName(pattern) {
+    const groups = moraSets[range()];
+    const matches = groups.map(g => g[0]).filter(w => inForm(w).pattern === pattern);
+    if (matches.length > 1) return t("平板型 / 尾高型", "Heiban / Odaka");
+    return typeLabel(matches[0].nucleus, matches[0].morae.length);
+  }
+
+  function longerQuestions(missed) {
+    const sets = moraSets[range()];
+    const bank = sets.flat();
+    const patterns = [...new Set(sets.map(g => inForm(g[0]).pattern))];
+    // Visit every nucleus in one round. With three morae there is one extra slot.
+    let nouns;
+    if (missed) nouns = shuffled(missed.map(q => q.pair[0]));
+    else {
+      nouns = sets.map(g => shuffled(g)[0]);
+      const others = shuffled(bank.filter(noun => !nouns.includes(noun)));
+      nouns = shuffled([...nouns, ...others.slice(0, 5 - nouns.length)]);
+    }
+    return nouns.map(noun => {
+      const pair = [noun, withGa(noun)];
+      const item = form === "ga" ? pair[1] : noun;
+      const distractors = shuffled(bank.filter(w => w.kana !== noun.kana)).slice(0, 2);
+      const candidates = shuffled([item, ...distractors.map(inForm)]);
+      return {
+        group: range(), item, pair, candidates, glyph: item.written,
+        key: task === "pitch" ? item.pattern : item.written,
+        options: task === "pitch" ? patterns : candidates.map(w => w.written),
+        picked: null, heard: false
+      };
+    });
+  }
+
   function wordQuestions(missed) {
+    if (isMoraSet()) return longerQuestions(missed);
     if (isGa()) return particleQuestions(missed);
     let cards;
     if (missed) cards = shuffled(missed);
@@ -433,6 +502,9 @@
     $("audioError").textContent = $("resultError").textContent = "";
   }
   function heardHint() {
+    if (isMoraSet()) return task === "pitch"
+      ? t("选出听到的音调走势。", "Which pitch pattern did you hear?")
+      : t("你听到了哪个词？", "Which word did you hear?");
     if (range() === "ga-contour") return t("三拍的高低顺序是什么？", "Which pattern did you hear?");
     if (range() === "contour") return t("哪一拍更高？", "Which beat was higher?");
     if (isPitch()) {
@@ -465,7 +537,9 @@
 
   function labels() {
     document.documentElement.lang = t("zh-CN", "en");
-    document.title = $("title").textContent = isGa() ? t("单读与加「が」", "Nouns with が") : isPitch() ? t("高低音调", "Pitch accent") : isWords() ? t("单词听辨", "Word pairs") : t("日语五十音", "Japanese kana");
+    document.title = $("title").textContent = isMoraSet()
+      ? t(...groupLabels[range()]) + t("音调", " · Pitch")
+      : isGa() ? t("单读与加「が」", "Nouns with が") : isPitch() ? t("高低音调", "Pitch accent") : isWords() ? t("单词听辨", "Word pairs") : t("日语五十音", "Japanese kana");
     $("modes").setAttribute("aria-label", t("学习方式", "Study mode"));
     const judgePitch = isContour(mode === "words" ? lastPractice[wordGroup] : range());
     const modes = {
@@ -483,6 +557,19 @@
     $("settings").hidden = $("about").hidden = isChart || mode === "words";
     $("settings").classList.toggle("word-settings", isWords());
     $("focusRow").hidden = !listening() || !isGa();
+    $("moraSettings").hidden = !listening() || !isMoraSet();
+    $("moraForm").setAttribute("aria-label", t("发音形式", "Word form"));
+    $("moraTask").setAttribute("aria-label", t("答题方式", "Question type"));
+    const controls = {
+      bare: t("单读", "Alone"), ga: t("加が", "With が"),
+      pitch: t("判调型", "Pitch"), word: t("选词义", "Word")
+    };
+    for (const button of $("moraSettings").querySelectorAll("button")) {
+      const value = button.dataset.form || button.dataset.task;
+      button.textContent = controls[value];
+      button.setAttribute("aria-pressed", value === form || value === task);
+    }
+    $("quiz").classList.toggle("mora-quiz", isMoraSet());
     $("focusText").textContent = t("只练「はし」", "Practice はし only");
     $("quiz").classList.toggle("word-quiz", isWords());
     $("quiz").classList.toggle("pitch-quiz", isPitch());
@@ -491,7 +578,10 @@
     $("wordRanges").disabled = $("wordRanges").hidden = mode === "read";
     $("quiz").classList.toggle("listening", listening());
     $("round").textContent = t("本表 " + ranges[chartGroup()].length + " 项", ranges[chartGroup()].length + " in this set");
-    if (mode === "words") $("round").textContent = isGa() ? t("8 组 · 17 词", "17 nouns") : t("每组 8 对", "8 pairs per set");
+    if (mode === "words" && isMoraSet()) {
+      const count = moraSets[range()].flat().length;
+      $("round").textContent = t("4 型 · " + count + " 词", count + " nouns");
+    } else if (mode === "words") $("round").textContent = isGa() ? t("8 组 · 17 词", "17 nouns") : t("每组 8 对", "8 pairs per set");
     const tips = {
       voiced: t("「じ／ぢ」和「ず／づ」各自同音，听力题会分开出。", "じ and ぢ sound alike, as do ず and づ. The quiz separates each pair."),
       semi: t("听「ぱ、ぴ、ぷ、ぺ、ぽ」结尾的元音。熟悉后，再选「は・ば・ぱ」练对比。", "Listen for the vowel in each p sound. Next, compare the は, ば and ぱ rows."),
@@ -513,11 +603,16 @@
           "橋 and 端 share one low–high answer here. 花 and 鼻 also sound alike on their own, so they appear only with が.")
         : t("听完整的三拍，留意音高在哪一拍后下降。答完点喇叭可以连听同组的读法。",
           "Listen for a drop after beat one or two, or no drop. After answering, tap the speaker to compare the group.");
-      wordCredits($("credits"), isGa() && range() !== "bare");
+      if (isMoraSet()) $("tip").textContent = form === "bare"
+        ? t("单读时平板型和尾高型听起来相同。答完后连听两种读法，注意「が」的高低。",
+            "Heiban and odaka sound alike in isolation. Compare both forms after answering and listen for the pitch of が.")
+        : t("把「が」也算一拍。平板型的「が」保持高音，尾高型的「が」降下来。数字表示在哪一拍后降。",
+            "Count が as one more beat. It stays high in heiban and drops in odaka. The number marks the last high beat before a drop.");
+      wordCredits($("credits"), isMoraSet() || (isGa() && range() !== "bare"));
     } else addCredits($("credits"), range());
     $("language").textContent = t("English", "中文");
     $("language").lang = t("en", "zh-CN");
-    $("back").href = t("/zh", "") + "/notes/japanese-from-zero/" + (isGa() ? "#ga" : isPitch() ? "#pitch" : isWords() ? "#sound" : "#kana");
+    $("back").href = t("/zh", "") + "/notes/japanese-from-zero/" + (isMoraSet() ? "#" + range() : isGa() ? "#ga" : isPitch() ? "#pitch" : isWords() ? "#sound" : "#kana");
     $("back").textContent = t("← 返回日语入门指南", "← Back to the Japanese guide");
     $("scriptLabel").textContent = t("字形", "Script");
     $("rangeLabel").textContent = t("练习范围", "Range");
@@ -530,6 +625,10 @@
     };
     for (const option of $("range").options) {
       const key = option.value;
+      if (isMoraSet(key)) {
+        option.textContent = t(...groupLabels[key]) + t(" · 四种调型", " · Pitch types");
+        continue;
+      }
       if (wordSet(key) === "ga") {
         option.textContent = key === "ga" ? t("加が选词", "Meaning with が") : t(...groupLabels[key]);
         continue;
@@ -581,7 +680,8 @@
         const hit = q.picked === q.key;
         pick.className = hit ? "good" : "bad";
         const contour = isContour(range());
-        pick.textContent = (hit ? "✓ " : "✗ ") + (contour ? patternLabel(q.picked) : q.picked);
+        const choice = contour ? patternLabel(q.picked) : q.picked;
+        pick.textContent = (hit ? "✓ " : "✗ ") + (isMoraSet() ? choice.replaceAll("→", "") : choice);
         const answer = row.insertCell();
         if (q.pair) {
           if (!contour) pick.lang = "ja";
@@ -590,7 +690,7 @@
           if (q.item.pattern) {
             const pattern = document.createElement("span");
             pattern.className = "score-pattern";
-            pattern.textContent = accentLabel(word);
+            pattern.textContent = isMoraSet() ? accentLabel(word).replaceAll("→", "") : accentLabel(word);
             answer.append(pattern);
           }
         } else if (listening()) {
@@ -617,6 +717,7 @@
     $("glyph").textContent = listening() ? "" : q.glyph;
     $("letter").classList.toggle("pair", q.glyph.length > 1);
     $("choices").classList.toggle("pairs", listening() && (q.pair || q.options.some(opt => opt.length > 1)));
+    $("choices").classList.toggle("words-only", isMoraSet() && task === "word");
     $("choices").classList.toggle("three", isGa() && q.options.length === 3);
     $("play").hidden = !listening() && !q.picked;
     $("playText").textContent = listening()
@@ -629,7 +730,8 @@
     $("wordReview").replaceChildren();
     if (q.pair && q.picked) {
       const n = q.item.morae.length;
-      const detail = q.item.pattern ? " · " + accentLabel(q.solution || q.item) : t("（" + n + " 拍）", " (" + n + " beats)");
+      const detail = isMoraSet() ? " · " + typeLabel(q.item.nucleus, q.pair[0].morae.length)
+        : q.item.pattern ? " · " + accentLabel(q.solution || q.item) : t("（" + n + " 拍）", " (" + n + " beats)");
       $("feedback").textContent = verdict + " · " + q.glyph + detail;
       const label = document.createElement("p");
       label.className = "review-label";
@@ -637,10 +739,15 @@
       if (isGa()) label.textContent = range() === "bare" && q.pair.length === 3
         ? t("「橋」和「端」单读同调，加「が」才能分辨。", "橋 and 端 sound alike alone. Try them with が.")
         : t("点喇叭连听这组词，或点卡片重听。", "Play the set or tap a card to compare.");
+      if (isMoraSet()) {
+        const noun = q.pair[0];
+        label.textContent = dropHint(noun) + t(" · 连听对比", " · Play both");
+      }
       $("wordReview").append(label, comparison(q.pair, $("audioError")));
     } else if (q.picked) $("feedback").textContent = verdict + " · " + q.glyph + " → " + q.answer + note;
     else if (!listening()) $("feedback").textContent = t("先读出声，再选对应的罗马字。", "Say it aloud, then pick the rōmaji.");
     else if (q.heard) $("feedback").textContent = heardHint();
+    else if (isMoraSet() && task === "pitch") $("feedback").textContent = t("点播放，听音高在哪里下降。", "Play and listen for a pitch drop.");
     else if (range() === "ga-contour") $("feedback").textContent = t("播放后选出三拍的音调。", "Play the clip and choose the pattern.");
     else if (range() === "contour") $("feedback").textContent = t("点上方播放，听哪一拍更高。", "Press play. Which beat is higher?");
     else $("feedback").textContent = isWords()
@@ -650,7 +757,11 @@
       const button = document.createElement("button");
       if (isContour(range())) {
         button.dataset.pattern = choice;
-        button.append(diagram(choice), patternLabel(choice));
+        if (isMoraSet()) {
+          const type = contourName(choice);
+          button.setAttribute("aria-label", type + " · " + patternLabel(choice));
+          button.append(diagram(choice), type);
+        } else button.append(diagram(choice), patternLabel(choice));
       } else if (q.item.pattern) {
         const word = (q.candidates || q.pair).find(w => w.written === choice);
         const written = document.createElement("span");
@@ -671,6 +782,7 @@
         q.picked = choice;
         render();
         $("next").focus({preventScroll: true});
+        if (isMoraSet()) $("next").scrollIntoView({block: "nearest"});
       });
       return button;
     }));
@@ -678,15 +790,16 @@
     $("next").hidden = !q.picked;
     $("next").textContent = isLast ? t("看本轮结果", "See results") : t("下一题 →", "Next →");
     $("hint").hidden = Boolean(q.picked);
+    const keys = "1–" + q.options.length;
     $("hint").textContent = listening()
-      ? isGa() && q.options.length === 3 ? t("按 R 重听，按 1–3 选择。", "R to replay · 1–3 to answer")
-      : isWords() ? t("按 R 重听，按 1 或 2 选择。", "R to replay · 1 or 2 to answer")
-                  : t("按 R 重听，按 1–4 选择。", "R to replay · 1–4 to answer")
-      : t("点选答案，或按数字键 1–4。", "Tap an answer or press 1–4.");
+      ? t("按 R 重听，按 " + keys + " 选择。", "R to replay · " + keys + " to answer")
+      : t("点选答案，或按数字键 " + keys + "。", "Tap an answer or press " + keys + ".");
   }
 
   function focusPrompt() {
-    $(listening() ? "play" : "letter").focus({preventScroll: true});
+    const prompt = $(listening() ? "play" : "letter");
+    prompt.focus({preventScroll: true});
+    if (isMoraSet()) prompt.scrollIntoView({block: "nearest"});
   }
   $("play").onclick = () => speak(questions[index], $("play"), $("audioError"));
   $("next").onclick = () => {
@@ -704,11 +817,18 @@
     focusPrompt();
   };
   $("again").onclick = () => { start(); focusPrompt(); };
-  const sessionKey = () => [mode, range(), isWords() ? "" : script(), focused()].join("-");
+  const sessionKey = () => [mode, range(), isWords() ? "" : script(), focused(), isMoraSet() ? form + task : ""].join("-");
   function syncUrl() {
     url.searchParams.set("mode", mode);
     url.searchParams.set("group", mode === "chart" && range() === "46" ? "basic" : range());
     const family = mode === "chart" ? $("chartScript").value : $("script").value;
+    if (isMoraSet()) {
+      url.searchParams.set("form", form);
+      url.searchParams.set("task", task);
+    } else {
+      url.searchParams.delete("form");
+      url.searchParams.delete("task");
+    }
     if (focused()) url.searchParams.set("focus", "hashi");
     else url.searchParams.delete("focus");
     if (isWords()) url.searchParams.delete("script");
@@ -765,9 +885,28 @@
     const link = event.target.closest("a[data-practice]");
     if (!link || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
+    if (link.dataset.form) {
+      form = link.dataset.form;
+      task = "pitch";
+    }
     switchMode("listen", link.dataset.practice);
     focusPrompt();
   });
+  $("moraSettings").onclick = event => {
+    const button = event.target.closest("button");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    sessions.set(sessionKey(), {questions, index, review});
+    form = button.dataset.form || form;
+    task = button.dataset.task || task;
+    silence();
+    syncUrl();
+    labels();
+    const state = sessions.get(sessionKey());
+    if (state) {
+      ({questions, index, review} = state);
+      render();
+    } else start();
+  };
   $("language").onclick = () => {
     silence();
     english = !english;
@@ -791,7 +930,7 @@
   document.addEventListener("keydown", event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.repeat || event.target.tagName === "SELECT") return;
     if (event.key.toLowerCase() === "r" && !$("quiz").hidden && !$("play").hidden) $("play").click();
-    if (/^[1-4]$/.test(event.key) && !$("quiz").hidden) $("choices").children[Number(event.key) - 1]?.click();
+    if (/^[1-5]$/.test(event.key) && !$("quiz").hidden) $("choices").children[Number(event.key) - 1]?.click();
   });
   if (english) setBoardLanguage(true);
   if (mode === "chart") setBoardGroup(chartGroup());
