@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta name="description" content="按顺序看 18 节 YouTube 修车课，按阶段选工具和估算预算，用 Camry 练习轮胎检查和基础保养，查阅 2021 美规奥迪 RS 7 的手册要点，练读故障码和十组美国汽修店英语对话。">
+<meta name="description" content="按顺序看 18 节 YouTube 修车课，按阶段选工具，查保养周期和自己动手的费用，用 Camry 练习轮胎检查和基础保养，查阅 2021 美规奥迪 RS 7 的手册要点，练读故障码和十组美国汽修店英语对话。">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
@@ -24,7 +24,7 @@
  </div>
 </header>
 <nav aria-label="学习内容"><div class="wrap">
- <a href="#start"><span>入门</span>路线</a><a href="#videos">视频<span>课</span></a><a href="#tools">工具<span>清单</span></a><a href="#checks"><span>随车</span>自检</a><a href="#scan">诊断<span>练习</span></a><a href="#english"><span>汽修</span>英语</a><a href="#library"><span>课程</span>资料</a>
+ <a href="#start"><span>入门</span>路线</a><a href="#videos">视频<span>课</span></a><a href="#tools">工具<span>清单</span></a><a href="#service">保养<span>费用</span></a><a href="#checks"><span>随车</span>自检</a><a href="#scan">诊断<span>练习</span></a><a href="#english"><span>汽修</span>英语</a><a href="#library"><span>课程</span>资料</a>
 </div></nav>
 <main class="wrap">
 <section id="start">
@@ -47,7 +47,7 @@
   <p class="sub" id="storage">练习进度仅保存在当前浏览器，可取消勾选。</p>
  </div><aside>
   <div class="note"><div class="mini">动手之前</div><h3>先拍照，再拆件</h3><p>查清车型年款、拆装顺序和复查方法。卡扣对不上或需要强行拆卸时，先停下来查图。</p><a href="#checks">看 RS 7 操作要点 →</a></div>
-  <div class="sheet box"><div class="mini">随手查</div><a class="jump" href="#videos">按顺序看 18 节 YouTube 修车课</a><a class="jump" href="#tools">分阶段买工具，查美国价格</a><a class="jump" href="#library">Allen 实操课与免费教材</a><a class="jump" href="#scan">读懂一份全车扫描</a><a class="jump" href="#english">听 10 组汽修店对话</a></div>
+  <div class="sheet box"><div class="mini">随手查</div><a class="jump" href="#videos">按顺序看 18 节 YouTube 修车课</a><a class="jump" href="#tools">分阶段买工具，查美国价格</a><a class="jump" href="#service">RS 7 保养周期、配件和费用</a><a class="jump" href="#library">Allen 实操课与免费教材</a><a class="jump" href="#scan">读懂一份全车扫描</a><a class="jump" href="#english">听 10 组汽修店对话</a></div>
  </aside></div>
 </section>
 <section id="videos" hidden>
@@ -367,8 +367,329 @@
 </div></details>
  <p class="sub">勾选仅用于计算预算，保存在当前浏览器。商品链接在新标签页打开，购买前请在商家页面确认型号和到手价。</p>
 </section>
+<section id="service" hidden>
+ <div class="title"><div><div class="cap">04 &nbsp;/&nbsp; MAINTENANCE　·　US 2021</div><h2>C8 RS 7 保养周期与费用</h2></div><a class="svvin" href="https://maintenance.audiusa.com/" target="_blank" rel="noopener noreferrer">查 Audi 原厂计划 ↗</a></div>
+ <p class="svintro">每 10,000 英里或 1 年换机油和机滤，先到先做。发动机空滤每 20,000 英里，座舱滤每 20,000 英里或 2 年，火花塞每 30,000 英里或 3 年，制动液每 2 年。</p>
+ <div class="svlinks"><a href="#service/schedule">查周期</a><a href="#service/visit">检查项目</a><a href="#service/oil">换油耗材</a><a href="#service/filters">滤芯与火花塞</a><a href="#service/wear">磨损件</a><a href="#service/drive">传动系统</a></div>
+ <div class="svwork">
+  <div class="sheet svform">
+   <div class="svtop"><h3>这次做哪些</h3><select id="svmile" aria-label="按每年一万英里选择保养节点"><option value="1">10K mi · 第 1 年</option><option value="2">20K mi · 第 2 年</option><option value="3">30K mi · 第 3 年</option><option value="4">40K mi · 第 4 年</option><option value="5">50K mi · 第 5 年</option><option value="6">60K mi · 第 6 年</option><option value="7">70K mi · 第 7 年</option><option value="8">80K mi · 第 8 年</option><option value="9">90K mi · 第 9 年</option><option value="10">100K mi · 第 10 年</option><option value="11">110K mi · 第 11 年</option><option value="12">120K mi · 第 12 年</option></select></div>
+   <p id="svwhen"></p>
+   <p class="sub">按正常使用、每年行驶 1 万英里且按时保养举例。换节点会重列项目。实际请按发票日期和里程调整，已做的选「本次不计」。</p>
+   <div class="svpreview"><span>所选合计 · Atlanta 估算</span><b id="svshort"></b></div>
+   <div class="svlist"><div class="svitem" data-step="1" data-low="29600" data-high="36400" data-material="13565">
+ <div><strong>机油机滤</strong><small>10,000 mi 或 1 年</small></div>
+ <div class="svquote"><a href="#service/oil">材料 $135.65</a><small>到店 <a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=oil-change&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$296–364</a></small></div>
+ <label><select aria-label="机油机滤的处理方式"><option value="shop">交店</option><option value="home">带教换油</option><option value="skip">本次不计</option></select><small>带教</small></label>
+</div><div class="svitem" data-step="2" data-low="14200" data-high="18100" data-material="2782">
+ <div><strong>发动机空滤</strong><small>20,000 mi</small></div>
+ <div class="svquote"><a href="#service/filters">材料 $27.82</a><small>到店 <a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=engine-air-filter---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$142–181</a></small></div>
+ <label><select aria-label="发动机空滤的处理方式"><option value="shop">交店</option><option value="home">自己换</option><option value="skip">本次不计</option></select><small>先核进气箱</small></label>
+</div><div class="svitem" data-step="2" data-low="10700" data-high="17800" data-material="2445">
+ <div><strong>座舱滤芯</strong><small>20,000 mi 或 2 年</small></div>
+ <div class="svquote"><a href="#service/filters">材料 $24.45</a><small>到店 <a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=cabin-air-filter---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$107–178</a></small></div>
+ <label><select aria-label="座舱滤芯的处理方式"><option value="shop">交店</option><option value="home">自己换</option><option value="skip">本次不计</option></select><small>适合入门</small></label>
+</div><div class="svitem" data-step="3" data-low="36600" data-high="46800" data-material="13945">
+ <div><strong>火花塞</strong><small>30,000 mi 或 3 年</small></div>
+ <div class="svquote"><a href="#service/filters">材料 $139.45</a><small>到店 <a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=spark-plugs---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$366–468</a></small></div>
+ <label><select aria-label="火花塞的处理方式"><option value="shop">交店</option><option value="skip">本次不计</option></select><small>交专修</small></label>
+</div><div class="svitem" data-step="2" data-low="22300" data-high="29700" data-material="1098">
+ <div><strong>制动液</strong><small>每 2 年</small></div>
+ <div class="svquote"><a href="#service/filters">材料 $10.98/瓶</a><small>到店 <a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=brake-fluid---flush-fluid--bleed-brakes&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$223–297</a></small></div>
+ <label><select aria-label="制动液的处理方式"><option value="shop">交店</option><option value="skip">本次不计</option></select><small>换液与排气</small></label>
+</div></div>
+  </div>
+  <aside class="svside">
+   <div class="svbill" aria-live="polite">
+    <div class="mini">所选合计 · KBB Atlanta 估算</div><div id="svtotal"></div>
+    <dl><div><dt>自购材料</dt><dd id="svparts"></dd></div><div><dt>到店含料工</dt><dd id="svshop"></dd></div><div><dt>同项全送店</dt><dd id="svdealer"></dd></div><div><dt>预计少花</dt><dd id="svsave"></dd></div></dl>
+   </div>
+   <div class="note svnote"><h4>先从座舱滤芯开始</h4><p>熟悉进气箱后再换发动机空滤，首次换油要有技师带教。制动液和火花塞按送店计算。</p>
+    <a class="jump" href="#service/cost">费用明细与计算依据</a><a class="jump" href="#tools/4">另算首次工具费</a>
+   </div>
+  </aside>
+ </div>
+ <p class="sub svscope">KBB 2021 RS 7 · 美国 Atlanta 30301 含料工估价，2026-12-25 查阅。仅比较列出的五项，未计单收的标准检查、天窗测试、工具、税费及磨损件。门店套餐和实际报价可能不同。</p>
+ <div class="svbook"><h3>保养清单与美国购买链接</h3><details id="sv-schedule" class="sheet text"><summary>周期怎么读<small>里程与时间</small></summary><div class="body"><p>适用基准为 <strong>2021 美规 Audi RS 7 Sportback（C8，4.0 TFSI）</strong>，正常路况。其他年份、Performance 版本、不同市场或改装车先到 <a href="https://maintenance.audiusa.com/" rel="noopener noreferrer" target="_blank">Audi USA 车型与 VIN 查询</a> 复核。以下 1 万英里约合 1.61 万公里。车龄从交付起算，之后按每项的上次完成记录推算，有时间和里程两条规则时按先到者。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>什么时候做</th>
+<th>自己做还是送店</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="项目">机油和机滤</td>
+<td data-title="什么时候做">首次 10,000 mi 或 1 年，之后每次小保养和标准保养都换</td>
+<td data-title="自己做还是送店">第一次跟技师做。换油不代表完成了整次保养。</td>
+</tr>
+<tr>
+<td data-title="项目">标准检查</td>
+<td data-title="什么时候做">首次 20,000 mi 或 2 年，之后每 20,000 mi 或 2 年</td>
+<td data-title="自己做还是送店">车主可预检，底盘、制动、诊断与路试由店里完成。</td>
+</tr>
+<tr>
+<td data-title="项目">发动机空气滤芯</td>
+<td data-title="什么时候做">每 20,000 mi。2021 表此项只写里程</td>
+<td data-title="自己做还是送店">识别原厂进气箱后可练。尘土大时提早检查。</td>
+</tr>
+<tr>
+<td data-title="项目">座舱空调滤芯</td>
+<td data-title="什么时候做">每 20,000 mi 或 2 年</td>
+<td data-title="自己做还是送店">适合新手。异味、风量变化时可提前检查。</td>
+</tr>
+<tr>
+<td data-title="项目">制动液</td>
+<td data-title="什么时候做">每 2 年，与里程无关</td>
+<td data-title="自己做还是送店">送店换液和排气，不能靠补液代替。</td>
+</tr>
+<tr>
+<td data-title="项目">火花塞 8 支</td>
+<td data-title="什么时候做">每 30,000 mi 或 3 年</td>
+<td data-title="自己做还是送店">新手交专修。先核发动机和改装情况。</td>
+</tr>
+<tr>
+<td data-title="项目">全景天窗排水</td>
+<td data-title="什么时候做">配备时每 20,000 mi 或 2 年按原厂程序做通水检查</td>
+<td data-title="自己做还是送店">自己清除可见杂物，通水测试、堵塞与漏水交店。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://static.nhtsa.gov/odi/tsbs/2021/MC-10199712-0001.pdf#page=1" rel="noopener noreferrer" target="_blank">2021 美规保养表第 1–4 页</a>规定小保养从 10K 开始，每隔 20K 或 2 年重复，标准保养从 20K 开始，每隔 20K 或 2 年重复，并覆盖小保养。两者交替，通常每年或每 10K 进一次店。<strong>低里程也要看日期</strong>，例如满两年只跑了 8,000 mi，仍应看标准保养、制动液、座舱滤和适用的天窗检查。多尘、极寒等严苛环境应提早评估机油和进气滤芯。</p>
+</div></details><details id="sv-miles" class="sheet text"><summary>里程速查<small>10K – 120K</small></summary><div class="body"><p>按每年行驶 10,000 mi 且从新车按时保养举例。K 表示千英里，不能把总里程当成上次更换时间。已经提前换过的项目先查发票。</p>
+<table>
+<thead>
+<tr>
+<th>里程</th>
+<th>本次工单</th>
+<th>额外周期项目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="里程">10K、50K、70K、110K</td>
+<td data-title="本次工单">小保养</td>
+<td data-title="额外周期项目">核日期及实际磨损</td>
+</tr>
+<tr>
+<td data-title="里程">20K、40K、80K、100K</td>
+<td data-title="本次工单">标准保养</td>
+<td data-title="额外周期项目">发动机空滤、座舱滤、制动液、全景天窗排水检查（如有）</td>
+</tr>
+<tr>
+<td data-title="里程">30K、90K</td>
+<td data-title="本次工单">小保养</td>
+<td data-title="额外周期项目">火花塞</td>
+</tr>
+<tr>
+<td data-title="里程">60K、120K</td>
+<td data-title="本次工单">标准保养</td>
+<td data-title="额外周期项目">上述两种滤芯、制动液、火花塞和适用的天窗检查一并核对</td>
+</tr>
+</tbody>
+</table>
+<p>只见到“60K service”或提醒已复位，不能据此认定所有追加项目都已做。二手接车先拿有日期、里程、分项和零件号的发票，未找到证据的列为待核。</p>
+</div></details><details id="sv-visit" class="sheet text"><summary>进店要检查什么<small>小保养与标准保养</small></summary><div class="body"><p><strong>小保养。</strong> 更换机油和机滤、量刹车片厚度、多点检查、核补胎套件完整性和有效期（如有）。完成相应项目后复位提醒。要一份记录测量值的检查报告。</p>
+<p><strong>标准保养含以上全部项目。</strong> 请维修店逐组核对。下面按用途归纳了 <a href="https://static.nhtsa.gov/odi/tsbs/2021/MC-10199712-0001.pdf#page=2" rel="noopener noreferrer" target="_blank">Audi 检查表第 1–2 页</a> 中与这代车有关的项目。</p>
+<ul>
+<li><strong>车身与排水</strong>　检查车漆、腐蚀、门盖及门铰链，润滑车门限位器、铰链和锁扣。查风挡下方集水槽及排水阀，确认天窗功能。疏通和漏水修理可能另收费。</li>
+<li><strong>发动机与底部</strong>　检查冷却液液位及防冻能力。按程序拆检遮挡件，查发动机、变速箱、终传和转向系统的渗漏与损伤，以及护板、轮拱内衬、管路固定。</li>
+<li><strong>制动与底盘</strong>　查制动系统渗漏、软管、排气嘴帽、内外片厚度、球头和拉杆防尘套及间隙。测四轮胎压和胎纹、看内侧偏磨，核备胎状态（如有）。</li>
+<li><strong>安全与功能</strong>　检查内外灯光和大灯照射位置、喇叭、仪表警告、安全带、雨刷及清洗系统、适用的急救包和警示三角牌。按配置测联网服务备用电池，完成路试和记录。</li>
+</ul>
+</div></details><details id="sv-cost" class="sheet text"><summary>单项费用怎么比<small>分项报价与首次工具</small></summary><div class="body"><p>以下为 2026-12-25 查阅的美元样本。自购列只算常规材料，不含工具、工时、税运和回收。到店列用 <strong>KBB 的 2021 RS 7、Atlanta 30301</strong> 同一邮编含料工估价。页面可能按地点重算，未核实税和杂费。DFW 店价需另询。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align:right">自购材料</th>
+<th>到店含料工</th>
+<th>建议与差额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="项目">机油机滤</td>
+<td data-title="自购材料" style="text-align:right">$135.65</td>
+<td data-title="到店含料工"><a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=oil-change&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$296–364</a></td>
+<td data-title="建议与差额">带教。只比较常规料，少 $160.35–228.35。</td>
+</tr>
+<tr>
+<td data-title="项目">发动机空滤</td>
+<td data-title="自购材料" style="text-align:right">$27.82</td>
+<td data-title="到店含料工"><a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=engine-air-filter---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$142–181</a></td>
+<td data-title="建议与差额">核实进气箱后可练，少 $114.18–153.18。</td>
+</tr>
+<tr>
+<td data-title="项目">座舱滤芯</td>
+<td data-title="自购材料" style="text-align:right">$24.45</td>
+<td data-title="到店含料工"><a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=cabin-air-filter---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$107–178</a></td>
+<td data-title="建议与差额">首选自己做，少 $82.55–153.55。</td>
+</tr>
+<tr>
+<td data-title="项目">火花塞</td>
+<td data-title="自购材料" style="text-align:right">$139.45</td>
+<td data-title="到店含料工"><a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=spark-plugs---replace&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$366–468</a></td>
+<td data-title="建议与差额">8 支原厂件。一旦涉及拆管、密封和缸盖螺纹，建议交店。</td>
+</tr>
+<tr>
+<td data-title="项目">制动液</td>
+<td data-title="自购材料" style="text-align:right">$10.98/瓶</td>
+<td data-title="到店含料工"><a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=brake-fluid---flush-fluid--bleed-brakes&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">$223–297</a></td>
+<td data-title="建议与差额">1 L 单瓶价，整车用量由店核对。不能用一瓶价格算整次换液省多少钱。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>60K 算例。</strong> 假设这五项都到期，逐项交店合计 $1,134–1,488。座舱滤和发动机空滤自己换共 $52.27，其余三项交店 $885–1,129，加上两滤材料共 $937.27–1,181.27，差 $196.73–306.73。若仅自己换座舱滤，合计 $1,051.45–1,334.45。以上是同一组项目相加，未含另收的标准检查、天窗测试、故障诊断及磨损件，打包工时可能不同。</p>
+<p><strong>首次工具另算。</strong> 举例由工位提供支撑、棘轮、扭矩扳手和通用工具时，只补 32 mm 机滤套筒、漏斗和接油盘共 $34.67，换油材料加三件工具约 $170.32。额外密封圈、备用油、工位和资料费按需要另计。已有工具不重复买。</p>
+</div></details><details id="sv-oil" class="sheet text"><summary>机油机滤买什么<small>油品、机滤与密封件</small></summary><div class="body"><p>2021 美规表第 5–6 页给出 4.0 TFSI 含机滤约 <strong>9.5 L（10 US qt）</strong>，VW 511 00，表列原厂油 0W-40。看清认证与型号，不能只匹配黏度。<a href="https://static.nhtsa.gov/odi/tsbs/2021/MC-10199712-0001.pdf#page=5" rel="noopener noreferrer" target="_blank">Audi 油表</a> · <a href="https://www.castrol.com/en_us/united-states/home/products/our-brands/automotive/castrol-edge-oils/castrol-edge-euro.html" rel="noopener noreferrer" target="_blank">Castrol 美国认证</a></p>
+<table>
+<thead>
+<tr>
+<th>美国购买链接</th>
+<th>备货数量</th>
+<th style="text-align:right">预算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.fcpeuro.com/products/0w-40-m-synthetic-engine-oil-1-qt-castrol-edge-1621cd" rel="noopener noreferrer" target="_blank">Castrol EDGE Euro 0W-40 M · 1621CD</a></td>
+<td data-title="备货数量">1 US qt × 10，$11.39/瓶。认准 M 版及 VW 511 00</td>
+<td data-title="预算" style="text-align:right">$113.90</td>
+</tr>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.fcpeuro.com/products/porsche-engine-oil-filter-purflux-l1048" rel="noopener noreferrer" target="_blank">Purflux L1048 机滤</a></td>
+<td data-title="备货数量">1 个，含机滤盖密封圈</td>
+<td data-title="预算" style="text-align:right">$14.73</td>
+</tr>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.fcpeuro.com/products/audi-vw-engine-oil-drain-plug-vag-n91167901" rel="noopener noreferrer" target="_blank">Audi 原厂放油螺塞 N91167901</a></td>
+<td data-title="备货数量">底部放油示例，1 个</td>
+<td data-title="预算" style="text-align:right">$4.09</td>
+</tr>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.fcpeuro.com/products/audi-engine-oil-drain-plug-gasket-allroad-quattro-a4-a4-quattro-vag-n0138495" rel="noopener noreferrer" target="_blank">Audi 原厂密封垫 N0138495</a></td>
+<td data-title="备货数量">1 个，确认原车螺塞结构</td>
+<td data-title="预算" style="text-align:right">$2.93</td>
+</tr>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.fcpeuro.com/products/vw-seal-ring-genuine-vw-wht007923" rel="noopener noreferrer" target="_blank">接头密封圈 WHT007923</a></td>
+<td data-title="备货数量">条件项，每枚 $5.09，按工序确认是否动到 EVAP 蒸发管接头</td>
+<td data-title="预算" style="text-align:right">两枚另加 $10.18</td>
+</tr>
+</tbody>
+</table>
+<p>基础合计 <strong>$135.65</strong>。可多备一瓶同款机油，合计 $147.04。备货量不是加注指令，依实际工序与电子油位复查，不要整批倒入或按抽出量回填。密封件按拆动处和维修资料更换。<a href="https://www.fcpeuro.com/products/audi-oil-change-kit-liqui-moly-06m198405fkt8" rel="noopener noreferrer" target="_blank">套装中的零件与密封用途</a>仅供比对，该套装的 5W-40 不计入本例。</p>
+<p><strong>什么时候停手。</strong> 第一次由技师带教。先确认实际机滤盖、放油塞和工具配合，取得对应紧固要求，准备足够容量的接油容器和回收渠道。无法安全支撑、无法按程序读取油位、碰到不熟悉的管线或发现渗漏时停止操作。不要在仅由千斤顶支撑的车下作业。</p>
+</div></details><details id="sv-filters" class="sheet text"><summary>滤芯、火花塞和制动液<small>配件和用量</small></summary><div class="body"><table>
+<thead>
+<tr>
+<th>美国购买链接</th>
+<th>每次备料与价格</th>
+<th>怎么决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.fcpeuro.com/products/audi-cabin-filter-corteco-49363447" rel="noopener noreferrer" target="_blank">Micronair 49363447 活性炭座舱滤芯</a></td>
+<td data-title="每次备料与价格">1 个 $24.45</td>
+<td data-title="怎么决定">先核旧件，拍下气流方向。复装后查盖板、各挡风量和异响。</td>
+</tr>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.shopdap.com/products/c-61-002-mann" rel="noopener noreferrer" target="_blank">MANN-FILTER C 61 002 发动机空滤</a></td>
+<td data-title="每次备料与价格">1 个 $27.82。可对照 <a href="https://www.genuineaudiparts.com/oem-parts/audi-air-filter-4k0133843g" rel="noopener noreferrer" target="_blank">Audi 原厂 4K0133843G</a></td>
+<td data-title="怎么决定">仅限匹配的原厂进气箱。核密封边和卡扣，改装进气先查套件说明。</td>
+</tr>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.ecstuning.com/b-genuine-volkswagen-audi-parts/spark-plug-set-of-eight/0p2905601kt/" rel="noopener noreferrer" target="_blank">Audi 原厂火花塞 0P2905601KT</a></td>
+<td data-title="每次备料与价格">1 套 8 支 $139.45，查价时促销</td>
+<td data-title="怎么决定">按发动机和最新替代号核对。改装程序另询调校方。点火线圈无故障不随整套例行更换。</td>
+</tr>
+<tr>
+<td data-title="美国购买链接"><a href="https://www.shopdap.com/products/b0007501ldsp-vw-audi" rel="noopener noreferrer" target="_blank">VW/Audi 原厂制动液 B0007501LDSP</a></td>
+<td data-title="每次备料与价格">每瓶 1 L，$10.98。先让店确认所需瓶数</td>
+<td data-title="怎么决定">核对 VW 501 14 和本车手册，要求完整换液、排气及复查。先问店家能否自带，避免重复购买。</td>
+</tr>
+</tbody>
+</table>
+<p>进气箱与座舱滤芯对不上就停手。火花塞和制动液请专修处理，配件价主要用于核对报价，店方自供件的质保范围可能更完整。</p>
+</div></details><details id="sv-wear" class="sheet text"><summary>雨刷、冷却液、轮胎和刹车<small>看状态更换</small></summary><div class="body"><p>按实测与状态处理。下列是可对照的美国商品，不计入定期保养合计。年款相同仍可能有不同配置。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>自购示例</th>
+<th>何时处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="项目">前雨刷</td>
+<td data-title="自购示例"><a href="https://www.europaparts.com/wiper-blade-set-4k1998002d.html" rel="noopener noreferrer" target="_blank">Valeo 4K1998002D</a> 前排一对 $37.95，仅无集成喷嘴款</td>
+<td data-title="何时处理">刮不净、跳动或胶条开裂时，先查原件及接口，按手册进入更换位置再抬臂。<a href="https://www.kbb.com/audi/rs-7/2021/auto-repair/?repair=wiper-blades---replace-1-front-wiper&amp;vehicleid=453563" rel="noopener noreferrer" target="_blank">KBB 单支含工 $88–106</a>，数量不同不能直接相减。</td>
+</tr>
+<tr>
+<td data-title="项目">玻璃水</td>
+<td data-title="自购示例"><a href="https://www.fcpeuro.com/products/audi-vw-windshield-washer-fluid-32oz-zaw096311a" rel="noopener noreferrer" target="_blank">Audi ZAW096311BDSP 浓缩液 32 oz</a> $21.02</td>
+<td data-title="何时处理">用量按气温与瓶身说明，认准清洗液加注口。车主可做。</td>
+</tr>
+<tr>
+<td data-title="项目">冷却液</td>
+<td data-title="自购示例"><a href="https://www.shopdap.com/products/g12e0501grtu-vw-audi" rel="noopener noreferrer" target="_blank">VW/Audi G12evo 50/50 预混液 G12E0501GRTU</a> 1 美制加仑 $25.26</td>
+<td data-title="何时处理">手册规格 TL 774 L。冷车在平地看液位，热车不开盖。反复下降、冒蒸汽或报警先安全停车，交店诊断。</td>
+</tr>
+<tr>
+<td data-title="项目">轮胎</td>
+<td data-title="自购示例"><a href="https://www.tirerack.com/tires/tires.jsp?tireMake=Michelin&amp;tireModel=Pilot+Sport+4S&amp;partnum=83YR2PS4SXL" rel="noopener noreferrer" target="_blank">Michelin Pilot Sport 4S</a> 夏胎 285/30ZR22 (101Y) XL，$599.99/条，4 条 $2,399.96</td>
+<td data-title="何时处理">只作符合该规格的 22 英寸示例。核车门标签、承重、速度级别与使用气温。车主量胎压和磨耗，店内装胎、动平衡并按需定位，另收费。</td>
+</tr>
+<tr>
+<td data-title="项目">前刹车片</td>
+<td data-title="自购示例"><a href="https://www.ecstuning.com/b-genuine-volkswagen-audi-parts/brk-lining/4m8698151d/" rel="noopener noreferrer" target="_blank">Audi 原厂 4M8698151D</a>，单套前片商品页样价 $1,296.98，促销会变</td>
+<td data-title="何时处理"><a href="https://www.audiusaparts.com/oem-parts/audi-brake-lining-4m8698151d" rel="noopener noreferrer" target="_blank">限匹配的非碳陶制动配置</a>。按 VIN、制动代码、生产日期核对。让店测内外片和盘厚，另报盘、磨损传感器、紧固件及工时。碳陶盘另核整套适配。</td>
+</tr>
+</tbody>
+</table>
+<p>雨刷、冷却液、制动液和车轮项目参考 <a href="https://ownersmanual.audi.com/home/en_US" rel="noopener noreferrer" target="_blank">2021 北美手册</a> 印刷第 61、266–268、283、307–310 页。刹车异响、踏板异常、持续失压或红色警告不要等到下个保养日。按车上警告和手册处理，需要时安排拖车。</p>
+</div></details><details id="sv-drive" class="sheet text"><summary>变速箱、后桥与电气系统<small>按配置核实</small></summary><div class="body"><p><strong>八速 Tiptronic。</strong> 美规 2021 RS 7 配八速 Tiptronic。<a href="https://media.audiusa.com/releases/393" rel="noopener noreferrer" target="_blank">Audi 美国车型说明</a>与<a href="https://static.nhtsa.gov/odi/tsbs/2021/MC-10199712-0001.pdf#page=3" rel="noopener noreferrer" target="_blank">当年附加项目表</a>要一起看。表里其他车型 S tronic 的 40K 或 80K 周期不适用于本车。ZF 的 <a href="https://vs-protech-portal.mmm.azure.zf.com/lubricants-datasheets/lifeguardfluid-8/pds_zf_lifeguardfluid_8_en_20170920.pdf" rel="noopener noreferrer" target="_blank">LifeguardFluid 8 资料</a>给出约 150,000 km（约 93,000 mi）的一般建议，高温、高负荷或历史不明可更早评估。最终按变速箱代码、车况和厂方工艺决定。</p>
+<p><strong>后桥运动差速器。</strong> 2021 美规表的 60K 换液名单含 S7、RS Q8 等，未列 RS 7。没有固定里程条目也不能理解为永远不用管。先核车桥代码、渗漏、历史与本车资料。以下仅供对账，先让专修核实再购。</p>
+<table>
+<thead>
+<tr>
+<th>待核项目</th>
+<th>美国配件参考</th>
+<th>费用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-title="待核项目">8AT 油底壳与油</td>
+<td data-title="美国配件参考"><a href="https://www.fcpeuro.com/products/audi-zf8-automatic-transmission-service-kit-zf-1104298054kt" rel="noopener noreferrer" target="_blank">ZF 1104298054KT</a> $409.68，套装含一体滤芯油底壳和 7 瓶 1 L LifeguardFluid 8</td>
+<td data-title="费用边界">套装数量不等于实际加注量，核螺栓、密封件和补充油，工时另询。</td>
+</tr>
+<tr>
+<td data-title="待核项目">GH2 后桥示例</td>
+<td data-title="美国配件参考"><a href="https://www.fcpeuro.com/products/vw-axle-oil-genuine-vw-g055190a2" rel="noopener noreferrer" target="_blank">G055190A2</a> $52.79/瓶，另一路 <a href="https://www.fcpeuro.com/products/vw-gear-oil-genuine-vw-g055515a2" rel="noopener noreferrer" target="_blank">G055515A2</a> $39.27/瓶</td>
+<td data-title="费用边界"><a href="https://solocatalog.com/catalogue/audi/rs7-sportback-au-u-538/rear-axle-differential-8-cylinder-50020" rel="noopener noreferrer" target="_blank">零件图位置 4、5</a> 区分两个油路及 GH1/GH2。两种油不能混用。装车量、瓶数和店价待核。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>其他专项。</strong> 12V 电池按健康检测和启动表现决定，核电池规格与注册要求。48V 电池、起动发电机、空悬、DRC、四轮转向有异常先诊断，别按固定里程采购。48V 有<a href="https://www.audi.com/en/publications/more/audi-a7-hatchback-2018-2025-5d-gd-en-2115/download#page=2" rel="noopener noreferrer" target="_blank">电弧风险</a>，交给专业人员。</p>
+</div></details><details id="sv-records" class="sheet text"><summary>到店询价和保养记录<small>英文询价与记录</small></summary><div class="body"><p>北德州 <a href="https://www.tommyseuro.com/services/brake-flush" rel="noopener noreferrer" target="_blank">Tommy’s European</a> 公示制动液服务 $199，未核 RS 7 适用性。外州经销商 <a href="https://www.audigreenville.com/en/service/audi-service-menu/" rel="noopener noreferrer" target="_blank">Audi Greenville</a> 给 RS 6/7/8 等列 0W-40 机油机滤 $308，最多 10 qt。这两个例子仅供询价，未混入 KBB 合计。可向 <a href="https://www.dubsquared.com/services" rel="noopener noreferrer" target="_blank">Dubsquared</a> 和 <a href="https://www.audigrapevine.com/en/service/" rel="noopener noreferrer" target="_blank">Audi Grapevine</a> 索取同口径分项价格。</p>
+<blockquote>
+<p>Could you quote the maintenance due for my model year and mileage? Please separate the standard inspection, parts, labor, shop supplies, disposal fees and tax. Which items are already included? Please check the service records and contact me before doing any additional work.</p>
+</blockquote>
+<p>先问机油机滤是否已含在标准保养，换发动机空滤和座舱滤后能否从套餐扣除。火花塞和制动液按发票核期限。天窗排水测试与清堵分开报，确认自带配件是否影响质保。</p>
+<p><strong>每项分别记</strong>　日期 ____　里程 ____ mi　项目 ____　零件号、规格及数量 ____　实测值及复查结果 ____　材料 ____　工时和税费 ____　下次日期／里程 ____　发票 ____。没有记录就填待核。不要将 VIN 或发票发到公开页面。</p>
+</div></details><details id="sv-sources" class="sheet text"><summary>资料与范围<small>原厂表与价格说明</small></summary><div class="body"><p>查阅日期 2026-12-25。周期依据 <a href="https://static.nhtsa.gov/odi/tsbs/2021/MC-10199712-0001.pdf" rel="noopener noreferrer" target="_blank">Audi 2021 年美国保养表，2021-07-21 修订</a>。<a href="https://ownersliterature.vw.com/owners-literature-service/v1/document/48f34af1-bcd3-497e-9722-2f07ce2a1ee6#page=3" rel="noopener noreferrer" target="_blank">2026 美规表</a>也将 RS 7 发动机空滤和火花塞分别列在 20K、30K 或 3 年项目中。年款、市场与配置不同仍需查<a href="https://maintenance.audiusa.com/" rel="noopener noreferrer" target="_blank">自己的保养计划</a>。维修操作、扭矩和一次性件查 <a href="https://audi-us.erwin-store.com/erwin/showSearch.do" rel="noopener noreferrer" target="_blank">Audi 美国 erWin</a>。</p>
+<p>美国商品、KBB 估价和店家菜单按各项所列链接核对。部分零售价格或估价来自网页检索快照，页面会按邮编、促销和库存变化，未核实结账价。表内差额不含个人时间或额外设备，不能用单瓶制动液或一套火花塞价格代替施工总价。</p>
+</div></details></div>
+ <div class="svlinks"><a href="#service">回到估算 ↑</a><a href="#checks">随车自检</a><a href="#videos/14">换油视频</a><a href="#english/06">店内询价练习</a></div>
+</section>
 <section id="checks" hidden>
- <div class="title"><div><div class="cap">04 &nbsp;/&nbsp; OWNER'S MANUAL</div><h2>RS 7 随车自检</h2></div></div>
+ <div class="title"><div><div class="cap">05 &nbsp;/&nbsp; OWNER'S MANUAL</div><h2>RS 7 随车自检</h2></div></div>
  <div class="grid"><div>
   <div class="sheet box text"><h3>四项手册速查</h3><p class="sub">2021 美规 A7 / RS 7 · 4K8012721BG。按本车 VIN 查手册，其他年款和配置另核。</p><p>先在静止车辆上认位置和菜单。页码均为印刷页，轮胎门柱标签见第 283 页。</p>
 <table>
@@ -407,7 +728,7 @@
  <div class="sheet box"><a class="jump" target="_blank" rel="noopener noreferrer" href="https://ownersmanual.audi.com/home/en_US">Audi 北美车主手册</a><a class="jump" target="_blank" rel="noopener noreferrer" href="https://maintenance.audiusa.com/">按 VIN 查保养表</a><a class="jump" href="#library">查原厂拆装与扭矩资料</a></div></aside></div>
 </section>
 <section id="scan" hidden>
- <div class="title"><div><div class="cap">05 &nbsp;/&nbsp; DIAGNOSTICS</div><h2>两个模块同时报错</h2></div></div>
+ <div class="title"><div><div class="cap">06 &nbsp;/&nbsp; DIAGNOSTICS</div><h2>两个模块同时报错</h2></div></div>
  <div class="grid"><div>
   <div class="sheet box text"><h3>先找两条记录的共同点</h3>
   <p>下表整理自 Ross-Tech 的大众车样本。它只用于练习读码，不对应任何 RS 7 的实车诊断。</p>
@@ -426,7 +747,7 @@
  </aside></div>
 </section>
 <section id="english" hidden>
- <div class="title"><div><div class="cap">06 &nbsp;/&nbsp; SERVICE DESK</div><h2>汽修店听说练习</h2></div><div class="counter"><span id="spoken" aria-live="polite"></span><progress max="10" value="0" aria-label="口语练习进度"></progress></div></div>
+ <div class="title"><div><div class="cap">07 &nbsp;/&nbsp; SERVICE DESK</div><h2>汽修店听说练习</h2></div><div class="counter"><span id="spoken" aria-live="polite"></span><progress max="10" value="0" aria-label="口语练习进度"></progress></div></div>
  <div class="grid speaking"><div>
  <div class="sheet box practice">
    <div class="line"><label for="scene">选择情景</label><select id="scene"></select></div>
@@ -608,7 +929,7 @@
 </div></details></div>
 </section>
 <section id="library" hidden>
- <div class="title"><div><div class="cap">07 &nbsp;/&nbsp; RESOURCES</div><h2>课程与原厂资料</h2></div></div>
+ <div class="title"><div><div class="cap">08 &nbsp;/&nbsp; RESOURCES</div><h2>课程与原厂资料</h2></div></div>
  <div class="grid"><div class="sheet box text"><h3>入门工具和课程</h3><ul>
 <li><strong>按任务添工具。</strong> 先在老师或技师指导下练举升和扭矩扳手，确定自己能安全完成哪一步，再添置相应工具。练读报告时用公开样本即可。</li>
 <li><a href="https://crawfordsautoservice.com/automotive-education/beginners-auto-guide-online/" rel="noopener noreferrer" target="_blank">Crawford’s 免费入门课</a>先看第 1–6 课，按工具安全、日常维护、仪表灯、轮胎、润滑和冷却的顺序学习。</li>
