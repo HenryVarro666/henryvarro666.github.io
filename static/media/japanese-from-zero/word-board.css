@@ -1,0 +1,76 @@
+.word-box {
+  --tone: var(--green, #007164);
+  --border: var(--line, var(--rule));
+  --jp-word: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
+  --secondary: color-mix(in srgb, var(--ink) 25%, var(--muted));
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.55;
+  container-type: inline-size;
+}
+#word-board { max-width: 40rem; width: 100%; margin: .75rem auto 1.25rem; }
+html[data-theme="dark"] .word-box { --tone: #85dfce; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .word-box { --tone: #85dfce; }
+}
+.word-box button, #word-board .word-actions a {
+  background: var(--paper);
+  color: inherit;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  border-radius: .55rem;
+  min-height: 44px;
+  font: inherit;
+  line-height: 1.3;
+  padding: .3rem .12rem;
+  touch-action: manipulation;
+}
+.word-box :focus-visible { outline: 3px solid var(--tone); outline-offset: 1px; }
+.word-box button:hover, #word-board .word-actions a:hover { border-color: var(--tone); }
+.word-box .word-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: .38rem; }
+.word-box .word-groups button { font-size: .98rem; font-weight: 600; }
+.word-box .word-row { display: grid; grid-template-columns: 2.65rem repeat(2, minmax(0,1fr)); gap: .35rem; align-items: stretch; }
+.word-box .word-list { display: grid; gap: .4rem; }
+.word-box .word-row .compare { background: transparent; color: var(--tone); border-color: transparent; align-self: center; }
+.word-box .compare:hover { border-color: var(--tone); }
+.word-box .compare svg { height: 1.25rem; width: 1.25rem; display: block; margin: auto; }
+.word-box .word-cell { padding: .55rem .1rem .45rem; }
+.word-box .word-kana {
+  font: 550 clamp(1.05rem, 5.2cqi, 1.48rem)/1.25 var(--jp-word);
+  display: flex;
+  justify-content: center;
+  gap: .08em;
+  white-space: nowrap;
+}
+.word-box .word-beat { display: grid; justify-items: center; }
+.word-box .word-beat::after {
+  content: ""; width: .29em; height: .29em; margin-top: .19em;
+  border-radius: 50%; background: currentColor; opacity: .32;
+}
+.word-box .added { color: var(--tone); font-weight: 750; }
+.word-box .added::after { width: .8em; border-radius: 1rem; opacity: 1; }
+.word-box .word-meaning { display: block; margin-top: .35rem; font-size: .83rem; color: var(--secondary); }
+.word-box .word-meaning span { font-family: var(--jp-word); }
+.word-box button[aria-pressed=true], .word-box button.sounding, .word-box button:active,
+#word-board .word-actions .word-practice {
+  color: var(--paper); background-color: var(--tone); border-color: var(--tone);
+}
+.word-box button:is(.sounding,:active) :is(.added, .word-meaning) { color: inherit; }
+#word-board p.word-note { font-size: .95rem; margin: .7rem 0; }
+#word-board .word-guide { font-size: .86rem; color: var(--secondary); margin: .15rem 0; }
+#word-board .word-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .55rem 0; }
+#word-board .word-actions a {
+  display: flex; justify-content: center; align-items: center;
+  color: var(--tone); font-size: .92rem; font-weight: 600;
+  text-align: center; text-decoration: none;
+}
+#word-board .word-actions a:hover { text-decoration: underline; text-underline-offset: .16em; }
+.word-box .word-error { color: var(--red, #b83b20); font-size: .84rem; }
+#word-board .word-credits { margin-top: .95rem; font-size: .78rem; color: var(--secondary); }
+#word-board .word-credits a { color: var(--tone); text-decoration: underline; text-underline-offset: .15em; }
+@container (max-width: 330px) {
+  .word-box .word-row { grid-template-columns: 2.35rem repeat(2, minmax(0,1fr)); gap: .2rem; }
+  .word-box .word-kana { gap: .02em; font-size: 1.03rem; }
+  .word-box .word-meaning { font-size: .78rem; }
+  .word-box .word-groups button { font-size: .85rem; }
+}

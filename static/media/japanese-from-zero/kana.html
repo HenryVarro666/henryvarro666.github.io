@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>日语五十音</title>
 <link rel="stylesheet" href="kana-board.css?v=2">
+<link rel="stylesheet" href="word-board.css">
 <style>
   :root {
     --ground: #f6f5f0;
@@ -102,7 +103,7 @@
   td { border-top: 1px solid var(--line); padding: .38rem 0; }
   td:lang(ja) { font-size: 1.38rem; }
   #again { margin-top: .65rem; }
-  .modes { display: grid; grid-template-columns: repeat(3,1fr); gap: .25rem; margin-bottom: 1rem; padding: .24rem; border-radius: .7rem; background: var(--line); }
+  .modes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .25rem; margin-bottom: 1rem; padding: .24rem; border-radius: .7rem; background: var(--line); }
   .modes button { font-weight: 550; font-size: .94rem; padding: .2rem; background: transparent; border: none; min-width: 0; }
   .modes button[aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 4px #16272116; color: var(--green); }
   #play { background: var(--wash); color: var(--green); border-color: var(--green); display: flex; gap: .45rem; align-items: center; justify-content: center; margin: 1.65rem auto; padding: .65rem 1.2rem; border-radius: 5rem; font-size: 1rem; font-weight: 600; }
@@ -162,6 +163,30 @@
     #results .replay svg { margin-left: .1rem; }
     #range { font-size: .92rem; }
   }
+  .modes button { padding-inline: 0; font-size: clamp(.79rem, 3.8vw, .95rem); }
+  .settings.word-settings { grid-template-columns: 1fr; }
+  .word-settings label:first-child { display: none; }
+  .word-settings label:last-child { display: flex; align-items: center; gap: .8rem; }
+  .word-settings #rangeLabel { white-space: nowrap; }
+  .word-settings #range { min-width: 0; }
+  #quiz.word-quiz #choices button { font-size: clamp(1.07rem, 5.35vw, 1.6rem); min-height: 3.5rem; }
+  #wordReview { margin-top: .8rem; }
+  #wordReview .review-label { font-size: .85rem; color: var(--muted); margin-bottom: .4rem; text-align: center; }
+  #quiz.word-quiz #play { width: 6.5rem; height: 6.5rem; margin-block: .95rem; }
+  #quiz.word-quiz #feedback { margin-bottom: .6rem; }
+  #results.word-score table { table-layout: fixed; }
+  #results.word-score td { overflow-wrap: anywhere; font-size: 1rem; }
+  #results.word-score th:first-child { width: 38%; }
+  #results.word-score .replay { padding: .2rem; max-width: 100%; }
+  #results.word-score .replay svg { margin: 0 auto; display: block; }
+  @media (max-width: 365px) {
+    #results.word-score td, #results.word-score .replay { font-size: .88rem; }
+    #results.word-score th:first-child { width: 34%; }
+    #results.word-score th:nth-child(2) { width: 38%; }
+  }
+  @media (max-height: 700px) {
+    #quiz.word-quiz #play { width: 5rem; height: 5rem; margin-block: .6rem; }
+  }
 </style>
 </head>
 <body>
@@ -174,10 +199,12 @@
   <noscript>请开启 JavaScript 以练习假名。 Enable JavaScript to practice kana.</noscript>
   <div class="modes" role="group" id="modes">
     <button type="button" data-mode="chart"></button>
+    <button type="button" data-mode="words"></button>
     <button type="button" data-mode="listen"></button>
     <button type="button" data-mode="read"></button>
   </div>
   <div id="kana-board" hidden></div>
+  <div id="word-board" class="word-box" hidden></div>
   <div class="settings" id="settings">
     <label><span id="scriptLabel"></span>
       <select id="script"><option value="0"></option><option value="1"></option><option value="2"></option></select>
@@ -186,6 +213,10 @@
       <select id="range"><option value="5"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="46"></option>
         <option value="voiced"></option><option value="semi"></option><option value="yoon"></option>
         <option value="contrast"></option><option value="all"></option><option value="yoon-plus"></option>
+        <optgroup id="wordRanges" label="单词听辨">
+          <option value="long"></option><option value="sokuon"></option>
+          <option value="nasal"></option><option value="words"></option>
+        </optgroup>
       </select>
     </label>
   </div>
@@ -201,6 +232,7 @@
     <p id="audioError" role="alert"></p>
     <p id="feedback" role="status"></p>
     <div id="choices"></div>
+    <div id="wordReview" class="word-box" hidden></div>
     <div class="foot">
       <span id="hint"></span>
       <button class="action primary" id="next"></button>
@@ -220,12 +252,14 @@
 </main>
 <script type="module">
   import { chartRows, ranges } from "./kana-data.js";
-  import { play, stop, setBoardLanguage, setBoardGroup, addCredits } from "./kana-board.js?v=2";
+  import { play, stop, setBoardLanguage, setBoardGroup, addCredits } from "./kana-board.js?v=3";
+  import { pairs, groupLabels } from "./word-data.js";
+  import { comparison, setWordGroup, wordCredits } from "./word-board.js";
   const $ = id => document.getElementById(id);
   const url = new URL(location.href);
   let english = url.searchParams.get("lang") === "en";
   const t = (zh, en) => english ? en : zh;
-  let mode = ["listen", "chart"].includes(url.searchParams.get("mode")) ? url.searchParams.get("mode") : "read";
+  let mode = ["listen", "chart", "words"].includes(url.searchParams.get("mode")) ? url.searchParams.get("mode") : "read";
   const listening = () => mode === "listen";
   const sessions = new Map();
   const script = () => Number($("script").value);
@@ -239,6 +273,11 @@
     $("script").value = initialScript;
     $("chartScript").value = initialScript;
   }
+  const isWords = () => Object.hasOwn(groupLabels, range());
+  let kanaRange = isWords() ? "5" : range();
+  let wordGroup = Object.hasOwn(pairs, requested) ? requested : "long";
+  if (mode === "words") $("range").value = wordGroup;
+  if (mode === "chart" || mode === "read") $("range").value = kanaRange;
   let questions, index, review;
 
   function shuffled(list) {
@@ -263,9 +302,36 @@
     return picked;
   }
 
+  function wordQuestions(missed) {
+    let cards;
+    if (missed) cards = shuffled(missed);
+    else {
+      // A mixed round visits all three contrasts. Do not draw both 衣装 pairs.
+      const groups = range() === "words" ? shuffled(Object.keys(pairs)) : [range()];
+      const used = new Set();
+      const sides = shuffled([0, 1, 0, 1, Math.round(Math.random())]);
+      cards = sides.map((side, i) => {
+        const group = groups[i % groups.length];
+        const pair = shuffled(pairs[group]).find(([first]) => !used.has(first.id));
+        used.add(pair[0].id);
+        return {group, pair, item: pair[side]};
+      });
+    }
+    return shuffled(cards).map(({group, pair, item}) => ({
+      item, group, pair, glyph: item.kana, key: item.kana,
+      options: shuffled(pair).map(word => word.kana), picked: null, heard: false
+    }));
+  }
+
   function start(missed) {
     silence();
     review = Boolean(missed);
+    if (isWords()) {
+      questions = wordQuestions(missed);
+      index = 0;
+      render();
+      return;
+    }
     const available = ranges[range()];
     const scripts = shuffled([0, 0, 1, 1, Math.round(Math.random())]);
     // The h/b/p drill samples each vowel once and always offers the three matching syllables.
@@ -290,8 +356,10 @@
 
   function silence() {
     stop();
-    document.querySelectorAll("[data-playing]").forEach(el => el.removeAttribute("data-playing"));
     $("audioError").textContent = $("resultError").textContent = "";
+  }
+  function heardHint() {
+    return isWords() ? t("你听到了哪个词？", "Which word did you hear?") : t("选出你听到的假名。", "Pick the kana you heard.");
   }
   function speak(q, button, error) {
     silence();
@@ -303,7 +371,7 @@
           q.heard = true;
           $("playText").textContent = t("重听", "Replay");
           if (!q.picked) {
-            $("feedback").textContent = t("选出你听到的假名。", "Pick the kana you heard.");
+            $("feedback").textContent = heardHint();
             for (const option of $("choices").children) option.disabled = false;
           }
         }
@@ -317,18 +385,28 @@
 
   function labels() {
     document.documentElement.lang = t("zh-CN", "en");
-    document.title = $("title").textContent = t("日语五十音", "Japanese kana");
+    document.title = $("title").textContent = isWords() ? t("单词听辨", "Word pairs") : t("日语五十音", "Japanese kana");
     $("modes").setAttribute("aria-label", t("学习方式", "Study mode"));
-    const modes = {chart:t("五十音表","Chart"), listen:t("听音选字","Listen"), read:t("看字选音","Read")};
+    const modes = {
+      chart: t("五十音表", "Chart"), words: t("单词对比", "Words"),
+      listen: isWords() ? t("听音选词", "Listen") : t("听音选字", "Listen"), read: t("看字选音", "Read")
+    };
     for (const button of $("modes").children) {
       button.textContent = modes[button.dataset.mode];
       button.setAttribute("aria-pressed", button.dataset.mode === mode ? "true" : "false");
     }
     const isChart = mode === "chart";
     $("kana-board").hidden = !isChart;
-    $("settings").hidden = $("about").hidden = isChart;
+    $("word-board").hidden = mode !== "words";
+    $("settings").hidden = $("about").hidden = isChart || mode === "words";
+    $("settings").classList.toggle("word-settings", isWords());
+    $("quiz").classList.toggle("word-quiz", isWords());
+    $("results").classList.toggle("word-score", isWords());
+    $("wordRanges").label = t("单词听辨", "Word pairs");
+    $("wordRanges").disabled = $("wordRanges").hidden = mode === "read";
     $("quiz").classList.toggle("listening", listening());
     $("round").textContent = t("本表 " + ranges[chartGroup()].length + " 项", ranges[chartGroup()].length + " in this set");
+    if (mode === "words") $("round").textContent = t("每组 8 对", "8 pairs per set");
     const tips = {
       voiced: t("「じ／ぢ」和「ず／づ」各自同音，听力题会分开出。", "じ and ぢ sound alike, as do ず and づ. The quiz separates each pair."),
       semi: t("听「ぱ、ぴ、ぷ、ぺ、ぽ」结尾的元音。熟悉后，再选「は・ば・ぱ」练对比。", "Listen for the vowel in each p sound. Next, compare the は, ば and ぱ rows."),
@@ -340,10 +418,13 @@
     $("tip").textContent = tips[range()] || (listening()
       ? t("听力题不会把 お 和 を 放在同一组，它们通常同音。", "お and を usually sound alike, so they never appear as competing answers.")
       : t("を（ヲ）记作 wo，作助词时通常读 o。ん（ン）记作 n。", "Pick wo for を (ヲ), usually pronounced o as a particle, and n for ん (ン)."));
-    addCredits($("credits"), range());
+    if (isWords()) {
+      $("tip").textContent = t("先听完整个词，再选答案。答完后点喇叭，连听两个词。", "Listen to the whole word before choosing. After answering, tap the speaker to compare both.");
+      wordCredits($("credits"));
+    } else addCredits($("credits"), range());
     $("language").textContent = t("English", "中文");
     $("language").lang = t("en", "zh-CN");
-    $("back").href = t("/zh", "") + "/notes/japanese-from-zero/#kana";
+    $("back").href = t("/zh", "") + "/notes/japanese-from-zero/" + (isWords() ? "#sound" : "#kana");
     $("back").textContent = t("← 返回日语入门指南", "← Back to the Japanese guide");
     $("scriptLabel").textContent = t("字形", "Script");
     $("rangeLabel").textContent = t("练习范围", "Range");
@@ -356,6 +437,11 @@
     };
     for (const option of $("range").options) {
       const key = option.value;
+      if (Object.hasOwn(groupLabels, key)) {
+        const n = key === "words" ? Object.values(pairs).flat().length : pairs[key].length;
+        option.textContent = t(...groupLabels[key]) + t(" · " + n + " 对词", " · " + n + " pairs");
+        continue;
+      }
       const items = ranges[key];
       const family = script() === 1 ? 1 : 0;
       const label = namesByRange[key] || items[0].glyphs[family] + "～" + items.at(-1).glyphs[family];
@@ -363,12 +449,13 @@
     }
     $("kanaLabel").textContent = t("点读", "Play");
     $("pickedLabel").textContent = t("你的选择", "Your pick");
-    $("answerLabel").textContent = t("正确答案", "Answer");
+    $("answerLabel").textContent = isWords() ? t("词义", "Meaning") : t("正确答案", "Answer");
+    if (isWords()) $("kanaLabel").textContent = t("答案点读", "Answer");
     $("again").textContent = t("再来 5 题", "New round of 5");
   }
 
   function render() {
-    if (mode === "chart") {
+    if (mode === "chart" || mode === "words") {
       $("quiz").hidden = $("results").hidden = true;
       return;
     }
@@ -397,13 +484,16 @@
         pick.className = hit ? "good" : "bad";
         pick.textContent = (hit ? "✓ " : "✗ ") + q.picked;
         const answer = row.insertCell();
-        if (listening()) {
+        if (q.pair) {
+          pick.lang = "ja";
+          answer.textContent = q.item[english ? "en" : "zh"];
+        } else if (listening()) {
           pick.lang = answer.lang = "ja";
           answer.textContent = q.glyph + " · " + q.answer;
         } else answer.textContent = q.answer;
       }
       $("retry").hidden = score === total;
-      $("retry").textContent = t("只练错题（" + (total - score) + "）", "Retry missed kana (" + (total - score) + ")");
+      $("retry").textContent = t("只练错题（" + (total - score) + "）", "Retry missed (" + (total - score) + ")");
       $("again").classList.toggle("primary", score === total);
       return;
     }
@@ -428,11 +518,21 @@
     $("feedback").className = q.picked ? (hit ? "good" : "bad") : "";
     const verdict = hit ? t("✓ 答对了", "✓ Correct") : t("✗ 正确答案", "✗ Correct answer");
     const note = q.answer === "wo" ? t("（作助词通常读 o）", " (usually o as a particle)") : "";
-    $("feedback").textContent = q.picked
-      ? verdict + " · " + q.glyph + " → " + q.answer + note
-      : listening()
-      ? q.heard ? t("选出你听到的假名。", "Pick the kana you heard.") : t("点上方播放，再选出对应的假名。", "Press play, then pick the matching kana.")
-      : t("先读出声，再选对应的罗马字。", "Say it aloud, then pick the rōmaji.");
+    $("wordReview").hidden = !(q.pair && q.picked);
+    $("wordReview").replaceChildren();
+    if (q.pair && q.picked) {
+      const n = q.item.morae.length;
+      $("feedback").textContent = verdict + " · " + q.glyph + t("（" + n + " 拍）", " (" + n + " beats)");
+      const label = document.createElement("p");
+      label.className = "review-label";
+      label.textContent = t(...groupLabels[q.group]) + t(" · 点喇叭对比两词", " · Tap the speaker to compare");
+      $("wordReview").append(label, comparison(q.pair, $("audioError")));
+    } else if (q.picked) $("feedback").textContent = verdict + " · " + q.glyph + " → " + q.answer + note;
+    else if (!listening()) $("feedback").textContent = t("先读出声，再选对应的罗马字。", "Say it aloud, then pick the rōmaji.");
+    else if (q.heard) $("feedback").textContent = heardHint();
+    else $("feedback").textContent = isWords()
+      ? t("点上方播放，再选出听到的词。", "Press play, then choose the word.")
+      : t("点上方播放，再选出对应的假名。", "Press play, then pick the matching kana.");
     $("choices").replaceChildren(...q.options.map(choice => {
       const button = document.createElement("button");
       button.textContent = choice;
@@ -453,7 +553,8 @@
     $("next").textContent = isLast ? t("看本轮结果", "See results") : t("下一题 →", "Next →");
     $("hint").hidden = Boolean(q.picked);
     $("hint").textContent = listening()
-      ? t("按 R 重听，按 1–4 选择。", "R to replay · 1–4 to answer")
+      ? isWords() ? t("按 R 重听，按 1 或 2 选择。", "R to replay · 1 or 2 to answer")
+                  : t("按 R 重听，按 1–4 选择。", "R to replay · 1–4 to answer")
       : t("点选答案，或按数字键 1–4。", "Tap an answer or press 1–4.");
   }
 
@@ -476,19 +577,26 @@
     focusPrompt();
   };
   $("again").onclick = () => { start(); focusPrompt(); };
-  const sessionKey = () => [mode, range(), script()].join("-");
+  const sessionKey = () => [mode, range(), isWords() ? "" : script()].join("-");
   function syncUrl() {
     url.searchParams.set("mode", mode);
     url.searchParams.set("group", mode === "chart" && range() === "46" ? "basic" : range());
     const family = mode === "chart" ? $("chartScript").value : $("script").value;
-    url.searchParams.set("script", family);
+    if (isWords()) url.searchParams.delete("script");
+    else url.searchParams.set("script", family);
     if (location.protocol !== "file:") history.replaceState(null, "", url);
   }
-  function switchMode(next, practiceGroup = false) {
+  function switchMode(next, practiceGroup = "") {
     if (mode === next) return;
     silence();
-    if (mode !== "chart") sessions.set(sessionKey(), {questions, index, review});
-    if (practiceGroup) $("range").value = chartGroup() === "basic" ? "46" : chartGroup();
+    if (mode === "read" || mode === "listen") sessions.set(sessionKey(), {questions, index, review});
+    if (!isWords()) kanaRange = range();
+    else if (range() !== "words") wordGroup = range();
+    if (practiceGroup) $("range").value = practiceGroup;
+    if (next === "words") {
+      $("range").value = wordGroup;
+      setWordGroup(wordGroup, english);
+    } else if (next !== "listen") $("range").value = kanaRange;
     mode = next;
     if (mode === "chart") {
       $("chartScript").value = $("script").value;
@@ -498,7 +606,7 @@
     labels();
     const state = sessions.get(sessionKey());
     if (state) ({questions, index, review} = state);
-    if (mode === "chart" || state) render();
+    if (mode === "chart" || mode === "words" || state) render();
     else start();
   }
   for (const button of $("modes").children) button.onclick = () => switchMode(button.dataset.mode);
@@ -514,13 +622,25 @@
   document.querySelector(".kana-practice").onclick = event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    switchMode("listen", true);
+    switchMode("listen", chartGroup() === "basic" ? "46" : chartGroup());
     focusPrompt();
   };
+  $("word-board").addEventListener("wordgroupchange", event => {
+    wordGroup = $("range").value = event.detail;
+    syncUrl();
+  });
+  $("word-board").addEventListener("click", event => {
+    const link = event.target.closest("a[data-practice]");
+    if (!link || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    switchMode("listen", link.dataset.practice);
+    focusPrompt();
+  });
   $("language").onclick = () => {
     silence();
     english = !english;
     setBoardLanguage(english);
+    setWordGroup(wordGroup, english);
     if (english) url.searchParams.set("lang", "en");
     else url.searchParams.delete("lang");
     if (location.protocol !== "file:") history.replaceState(null, "", url);
@@ -528,17 +648,24 @@
     render();
   };
   for (const control of [$("script"), $("range")]) {
-    control.onchange = () => { syncUrl(); labels(); start(); };
+    control.onchange = () => {
+      if (!isWords()) kanaRange = range();
+      else if (range() !== "words") wordGroup = range();
+      syncUrl();
+      labels();
+      start();
+    };
   }
   document.addEventListener("keydown", event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.repeat || event.target.tagName === "SELECT") return;
     if (event.key.toLowerCase() === "r" && !$("quiz").hidden && !$("play").hidden) $("play").click();
-    if (/^[1-4]$/.test(event.key) && !$("quiz").hidden) $("choices").children[Number(event.key) - 1].click();
+    if (/^[1-4]$/.test(event.key) && !$("quiz").hidden) $("choices").children[Number(event.key) - 1]?.click();
   });
   if (english) setBoardLanguage(true);
   if (mode === "chart") setBoardGroup(chartGroup());
+  setWordGroup(wordGroup, english);
   labels();
-  if (mode === "chart") render();
+  if (mode === "chart" || mode === "words") render();
   else start();
 </script>
 </body>

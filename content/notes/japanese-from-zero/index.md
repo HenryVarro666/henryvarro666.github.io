@@ -11,7 +11,7 @@ When you see your teacher in the morning, say **おはようございます**. W
 
 For everyday conversation and travel, I’d start with the Japan Foundation’s **[IRODORI Starter](https://www.irodori.jpf.go.jp/en/starter/pdf.html)**. It’s free, with instructions in English or [Simplified Chinese](https://www2.jpfbj.cn/irodori/starter/pdf.php), short audio tracks and an answer key. A phone, headphones and a sheet of paper will get you through the first week.
 
-[Lesson 1 audio](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [Kana sound chart](/media/japanese-from-zero/kana.html?mode=chart&lang=en) · [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) · [Read kana](/media/japanese-from-zero/kana.html?mode=read&lang=en) · [Two-page worksheet and kana chart (Chinese/Japanese PDF)](/media/japanese-from-zero/first-steps.pdf) · [Choose a resource](#resources)
+[Lesson 1 audio](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [Kana sound chart](/media/japanese-from-zero/kana.html?mode=chart&lang=en) · [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) · [Word pairs](/media/japanese-from-zero/kana.html?mode=words&group=long&lang=en) · [Read kana](/media/japanese-from-zero/kana.html?mode=read&lang=en) · [Two-page worksheet and kana chart (Chinese/Japanese PDF)](/media/japanese-from-zero/first-steps.pdf) · [Choose a resource](#resources)
 
 ## Your first 30 minutes {#today}
 
@@ -78,9 +78,17 @@ If you read Chinese, you might guess that 病院 means “hospital.” But split
 | Listen for | Say these side by side | What to notice |
 | --- | --- | --- |
 | Long vowel | お・ば・さ・ん (aunt) and お・ば・あ・さ・ん (grandmother) | The extra あ takes one beat. |
-| Doubled consonant | き・て (come here) and き・っ・て (postage stamp) | In the second word, hold the closure before the *t* for one beat. Don’t say *tsu* for the small っ. |
-| Nasal ん | こ・ん・に・ち・は (hello) | Give ん a beat of its own before に. |
+| Doubled consonant | お・と (sound) and お・っ・と (husband) | In the second word, hold the closure before the *t* for one beat. Don’t say *tsu* for the small っ. |
+| Nasal ん | か・じ (fire) and か・ん・じ (kanji) | Give ん a beat of its own before じ. |
 | Small ょ | びょ・う・い・ん (hospital) and び・よ・う・い・ん (hair salon) | Small ょ shares a beat with the preceding character. Full-size よ gets its own. |
+
+**Listen for one extra beat.** Tap a word to hear it or use the speaker to compare both words. Try the first pair with your eyes closed, then count the beats with your fingers.
+
+[Open the word chart](/media/japanese-from-zero/kana.html?mode=words&group=long&lang=en) · [Long vowels](/media/japanese-from-zero/kana.html?mode=listen&group=long&lang=en) · [Small っ](/media/japanese-from-zero/kana.html?mode=listen&group=sokuon&lang=en) · [Nasal ん](/media/japanese-from-zero/kana.html?mode=listen&group=nasal&lang=en) · [Mixed quiz](/media/japanese-from-zero/kana.html?mode=listen&group=words&lang=en)
+
+{{< word-board >}}
+
+**Try a three-way comparison.** The last pair in both the small っ and nasal ん sets starts with 衣装 (い・しょ・う, costume). Listen to 一生 (い・っ・しょ・う, lifetime) and 印象 (い・ん・しょ・う, impression). Both have four beats. Does the second beat extend the *sh* sound or carry a nasal sound?
 
 Listen to [the last two tracks of Lesson 1](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html), 01-34 and 01-35, then try [JP-lab’s listening exercises](https://www.jp-lab.com/en/special-moras-practice1). The first three sets cover long vowels, doubled consonants and ん, respectively. Replay whichever set gave you trouble. The [Tokyo University of Foreign Studies pronunciation lessons](https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php) cover combinations like びょ, rhythm and pitch accent.
 
