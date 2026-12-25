@@ -1,0 +1,54 @@
+.es-dialog {
+  margin: 0 0 1rem;
+  padding: .8rem 1rem;
+  font-size: var(--step--1);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.es-dialog [hidden] { display:none }
+.es-dialog .es-controls, .es-dialog .es-line {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:.5rem;
+}
+.es-dialog .es-controls { gap: .25rem .65rem }
+.es-dialog .es-count { margin-left:auto; font-variant-numeric:tabular-nums }
+.es-dialog .es-pair {
+  padding:.9rem 0;
+  margin:.65rem 0;
+  border-block:1px solid var(--rule);
+}
+.es-dialog .es-line { justify-content:flex-start; gap:.35rem .7rem }
+.es-dialog [lang="es"] { color:var(--ink); font: bold 1.26rem/1.35 Georgia, serif }
+.es-dialog details .es-line { margin-top:.5rem }
+.es-dialog details { margin:.5rem 0 0 }
+.es-dialog summary { color:var(--fig-hl); font-weight:600; padding:.3rem 0 }
+.es-dialog :is(button,select) {
+  font:inherit;
+  font-weight:550;
+  color:var(--ink);
+  background:var(--wash);
+  border:1px solid var(--rule);
+  border-radius:6px;
+  padding:.33rem .65rem;
+  min-height:2.3rem;
+  max-width:100%;
+  cursor:pointer;
+}
+.es-dialog .es-line button { color:var(--fig-hl); background:var(--fig-hl-soft); border:0 }
+.es-dialog .es-line button::before { content:"▶"; font-size:.72em; margin-right:.42em }
+.es-dialog [data-step="1"] { color:var(--fig-on-hl); background:var(--fig-hl); border-color:var(--fig-hl) }
+.es-dialog button:disabled { opacity:.45; cursor:default }
+.es-dialog :is(button:not(:disabled),select,summary):hover { text-decoration: underline }
+.es-dialog .es-status { flex:1; font-size: .83rem; text-align:center }
+.es-dialog label { cursor:pointer }
+.es-dialog input { accent-color:var(--fig-hl); vertical-align:middle }
+@media (max-width: 27rem) {
+  .es-dialog { padding:.6rem .72rem }
+  .es-dialog .es-controls { gap: .3rem }
+  .es-dialog :is(button,select) { padding:.3rem .45rem }
+  .es-dialog .es-status:not(:empty) { flex-basis:100%; order:1 }
+}

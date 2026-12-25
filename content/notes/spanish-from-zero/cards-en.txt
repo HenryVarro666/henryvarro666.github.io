@@ -1,0 +1,24 @@
+01 · Meeting someone  /  ¡Hola! ¿Qué tal?	Bien, gracias. ¿Y tú?  |  Good, thanks. And you?  /  Hi! How’s it going?
+01 · Meeting someone  /  ¿Cómo te llamas?	Me llamo Ana. Mucho gusto.  |  My name is Ana. Nice to meet you.  /  What’s your name?
+01 · Meeting someone  /  ¿De dónde eres?	Soy de China. ¿Y tú?  |  I’m from China. And you?  /  Where are you from?
+02 · Home and languages  /  ¿Dónde vives?	Vivo en Dallas.  |  I live in Dallas.  /  Where do you live?
+02 · Home and languages  /  ¿Qué idiomas hablas?	Hablo chino y un poco de español.  |  I speak Chinese and a little Spanish.  /  What languages do you speak?
+02 · Home and languages  /  ¿Cómo se escribe tu apellido?	Perdón, ¿puedes repetirlo más despacio?  |  Sorry, can you repeat that more slowly?  /  How do you spell your last name?
+03 · Shopping  /  ¿Cuántas manzanas quiere?	Cuatro, por favor.  |  Four, please.  /  How many apples would you like?
+03 · Shopping  /  ¿Algo más?	Nada más, gracias. ¿Cuánto es en total?  |  That’s all, thanks. How much is it altogether?  /  Anything else?
+03 · Shopping  /  Son seis dólares. ¿Paga en efectivo?	¿Puedo pagar con tarjeta?  |  Can I pay by card?  /  That’s six dollars. Are you paying cash?
+04 · At a café  /  Buenos días. ¿Qué le sirvo?	Un café con leche, por favor.  |  A coffee with milk, please.  /  Good morning. What can I get you?
+04 · At a café  /  No tenemos leche. ¿Le parece bien un café solo?	Sí, está bien. Sin azúcar, por favor.  |  Yes, that’s fine. No sugar, please.  /  We’re out of milk. Would black coffee be okay?
+04 · At a café  /  ¿Para aquí o para llevar?	Para llevar, gracias.  |  To go, thanks.  /  For here or to go?
+05 · Finding a place  /  ¿Le puedo ayudar?	Sí, gracias. ¿Hay una farmacia cerca?  |  Yes, thanks. Is there a pharmacy nearby?  /  Can I help you?
+05 · Finding a place  /  Sí, hay una en esta calle.	¿Dónde está exactamente?  |  Where exactly is it?  /  Yes, there’s one on this street.
+05 · Finding a place  /  Está a la derecha del banco.	¿A la derecha? Muchas gracias.  |  On the right? Thank you very much.  /  It’s to the right of the bank.
+06 · Weekend interests  /  ¿Qué haces los sábados?	Por la mañana camino por el parque.  |  In the morning I walk in the park.  /  What do you do on Saturdays?
+06 · Weekend interests  /  ¿Te gusta correr?	No mucho. Prefiero caminar.  |  Not much. I prefer walking.  /  Do you like running?
+06 · Weekend interests  /  ¿Y qué te gusta hacer en casa?	Me gusta leer y me gustan las películas.  |  I like reading and I like movies.  /  And what do you like doing at home?
+07 · Making plans  /  ¿Quieres tomar un café el sábado?	Sí, ¿a qué hora?  |  Sure, what time?  /  Want to get coffee on Saturday?
+07 · Making plans  /  ¿Te parece bien a las tres de la tarde?	Sí, perfecto. ¿Dónde nos vemos?  |  Yes, perfect. Where should we meet?  /  Does three in the afternoon work for you?
+07 · Making plans  /  En la cafetería del parque.	Perfecto. Nos vemos allí a las tres.  |  Great. See you there at three.  /  At the park café.
+08 · Changing plans  /  El sábado no puedo. ¿Puedes el domingo?	Sí, ¿a la misma hora?  |  Yes, same time?  /  I can’t make Saturday. Can you do Sunday?
+08 · Changing plans  /  Mejor a las cuatro y media.	De acuerdo. ¿En el mismo lugar?  |  Okay. Same place?  /  Four thirty would be better.
+08 · Changing plans  /  Sí, en la cafetería del parque.	Entonces, el domingo a las cuatro y media en la cafetería del parque.  |  So, Sunday at four thirty at the park café.  /  Yes, at the park café.
