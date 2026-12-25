@@ -211,3 +211,74 @@ nav div.wrap{gap:0;justify-content:space-between}
 @media(max-width:560px){.osub{font-size:14px}.ohero{padding:17px 14px 13px}.ohero div+div{padding-left:13px}.ohero small,.ohero span{font-size:13px}.ohero strong{font-size:clamp(19px,5.4vw,29px)}.ohero p{margin-top:12px;font-size:14px;padding-top:10px}.opresets{gap:7px}.opresets button{min-width:59px;padding:8px 12px}.opresets a{font-size:14px}.otable,.oannual,.osettings{padding:16px}.ocline,.oyrow{font-size:14px;gap:4px;line-height:1.55}.ocline,.oyrow{grid-template-columns:1fr 1fr 1fr}.ochead{font-size:13px}.oyrow small{font-size:12px}.omajor{margin-inline:-7px;padding-inline:7px}.ohint{font-size:12.5px}.ofields{gap:10px}.ofields :is(input,select){padding-inline:7px}#olegend{gap:5px 13px;font-size:13px}}
 @media(max-width:430px){nav div.wrap{overflow-x:auto;gap:10px;scrollbar-width:none;justify-content:flex-start}nav div.wrap a{min-width:31px;flex:none}nav div.wrap::-webkit-scrollbar{display:none}}
 @media(max-width:360px){.ocline,.oyrow{font-size:12.5px;letter-spacing:-.01em}.otable,.oannual,.osettings{padding:12px}.ohero{padding-inline:11px}.ohero div+div{padding-left:9px}.ohero small{font-size:12px}.ohero strong{font-size:18px}.ofields label{font-size:12.5px}.ofields :is(input,select){font-size:16px}.opresets button{padding-inline:7px;min-width:52px}}
+
+/* DFW insurance */
+.qhero{display:grid;grid-template-columns:minmax(255px,30%) 1fr;align-items:center;gap:28px;background:#143b3d;color:white;border-radius:16px;padding:24px 29px;margin-top:18px}
+.qhero span{color:#d8eeeb;font-size:15px}
+.qhero strong{display:block;font-size:clamp(28px,3vw,38px);line-height:1.35;letter-spacing:-.025em}
+.qhero p+p{margin-top:7px;color:#d8eeeb}
+.qhero a{color:#bdf4d9}
+.qhero div+div{border-left:1px solid #537779;padding-left:26px}
+.qbook .sheet+.sheet{margin-top:10px}
+.qbook .sheet>summary{padding-block:14px}
+.qbook td{line-height:1.7}
+.qcopy,.qhead,.qcheck{display:flex;align-items:center;gap:12px}
+.qcopy,.qcheck{margin-top:16px;color:var(--tone);font-size:15px}
+.qhead{justify-content:space-between}
+.qhead button{flex:none}
+.qcalc{margin-top:26px;scroll-margin-top:74px}
+.qcalc .sub{margin:10px 0 14px}
+.qrow{display:grid;grid-template-columns:minmax(181px,1.6fr) minmax(92px,.85fr) repeat(2,minmax(106px,1fr)) minmax(150px,1.25fr) max-content;align-items:end;gap:13px;border-top:1px solid var(--edge);padding:16px 0}
+.qrow label{min-width:0;font-size:14px;color:var(--muted)}
+.qrow :is(input,select){display:block;font-size:16px;font-weight:500;color:var(--ink);width:100%;background:var(--bg);border:1px solid var(--edge);border-radius:8px;min-width:0;height:45px;margin-top:5px;padding:5px 8px}
+.qrow input[aria-invalid=true]{background:var(--warn);border-color:var(--warm)}
+.qname{display:flex;gap:9px;align-items:center}
+.qname b{font:700 18px var(--mono);color:var(--tone)}
+.qrow .qname select{margin-top:0}
+.qtotal{min-width:0;text-align:right;font-variant-numeric:tabular-nums;line-height:1.4}
+.qtotal strong,.qtotal small{display:block}
+.qrow button{font-size:14px;height:45px;padding:6px 10px}
+.qrow button:enabled,#qcopy{color:var(--paper);background:var(--tone);border-color:var(--tone)}
+.qrow button:enabled:hover,#qcopy:hover{box-shadow:0 0 0 2px var(--edge)}
+.qdiff,#qbreak{padding:12px 15px;background:var(--soft);color:var(--tone);font-weight:600;border-radius:10px;font-size:15px}
+.qcheck{align-items:flex-start;gap:10px;color:var(--ink)}
+.qcheck input{height:19px;width:19px;flex:none;margin:4px 0 0}
+#qerror{color:var(--warm);margin-bottom:0}
+#qerror:empty{display:none}
+@media(min-width:621px){
+ #insurance-limits td:first-child{width:21%}
+ #insurance-limits td:nth-child(2),#insurance-limits td:nth-child(3){width:17%}
+ #insurance-agents td:nth-child(2){width:31%}
+ #insurance-agents td:first-child{min-width:4em}
+ #insurance-rates td:first-child{width:24%}
+ #insurance-rates td:nth-child(2){width:21%}
+}
+@media(max-width:990px){
+ .qrow{grid-template-columns:minmax(0,1.7fr) minmax(92px,1fr) repeat(2,minmax(0,1.1fr))}
+ .qtotal{grid-column:1/4;text-align:left;align-self:center}
+ .qtotal strong,.qtotal small{display:inline-block;margin-right:12px}
+ .qhero{grid-template-columns:210px 1fr;gap:16px;padding:21px}
+ .qhero div+div{padding-left:18px}
+}
+@media(max-width:700px){
+ .qhero{display:block;padding:15px 18px;font-size:15px}
+ .qhero strong{font-size:28px}
+ .qhero div+div{border-left:0;padding:10px 0 0;border-top:1px solid #537779;margin-top:10px}
+ .qrow{grid-template-columns:minmax(0,1.2fr) minmax(103px,1fr);gap:10px}
+ .qtotal{grid-column:auto}.qtotal strong,.qtotal small{display:block;margin-right:0}
+ .qrow button{padding-inline:4px}
+ .qhead h3{font-size:17px;line-height:1.45}
+ .qhead button{font-size:14px;padding:6px 9px}
+ .qcopy{flex-wrap:wrap}
+}
+@media(max-width:620px){
+ .qbook .text td:last-child:before{content:attr(data-title) "　";font-weight:600}
+ .qbook .text td:first-child{min-width:0}
+}
+@media(max-width:385px){
+ .qcalc{padding:14px}.qrow{gap:8px}
+ .qname{gap:5px}
+ .qrow :is(input,select){padding-inline:4px}
+ .qtotal strong{font-size:14px}
+ .qtotal small{font-size:13px}
+}

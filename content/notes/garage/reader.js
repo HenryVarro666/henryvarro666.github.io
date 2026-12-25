@@ -415,9 +415,82 @@ opresets.forEach(b=>b.onclick=()=>chooseCost(b.dataset.ocase));
 $("oreset").onclick=()=>chooseCost("1");
 chooseCost("1");
 
+// Quote amounts stay on this page. Keep cents through annualization and comparison.
+const quoteRows=all("#insurance [data-quote]").map(el=>{
+ const row={letter:el.dataset.quote};
+ el.querySelectorAll("[data-q]").forEach(e=>row[e.dataset.q]=e);
+ return row;
+});
+function updateQuotes(){
+ $("qerror").textContent="";
+ const active=[];
+ for(const r of quoteRows){
+   const badFee=!r.fees.validity.valid, badBase=!r.base.validity.valid||(!r.base.value&&!!r.fees.value);
+   r.base.setAttribute("aria-invalid",String(badBase));
+   r.fees.setAttribute("aria-invalid",String(badFee));
+   const invalid=badFee||badBase;
+   r.annual=invalid||!r.base.value?0:
+     (Math.round(Number(r.base.value)*100)+Math.round(Number(r.fees.value)*100))*(12/Number(r.term.value));
+   r.apply.disabled=!r.annual;
+   r.year.textContent=r.annual?usPrice(r.annual)+" / 年":"—";
+   r.month.textContent=invalid?"请核对金额，最多两位小数":r.annual?usPrice(Math.round(r.annual/12))+" / 月":"折合年费 / 月均";
+   if(r.annual)active.push(r);
+ }
+ const [a,b]=quoteRows;
+ const paired=$("qdeduct").checked;
+ $("qbreak").hidden=!paired;
+ if(paired){
+   const saving=a.annual-b.annual;
+   $("qbreak").textContent=!a.annual||!b.annual?"填好 A、B 后可算多久省回多付的 $500。":
+     a.carrier.selectedIndex&&b.carrier.selectedIndex&&a.carrier.value!==b.carrier.value?"请用同一家公司的两份报价比较免赔额。":
+     saving>0?"B 每年少付 "+usPrice(saving)+"。按一次足额理赔多自付 $500 计算，约 "+(50000/saving).toLocaleString("zh-CN",{maximumFractionDigits:2})+" 年省回。":
+     "B 没有降低保费，单看价格和免赔额，A 更有利。";
+ }
+ let info="填入两份同保障报价，可查看年费和五年差额。";
+ if(active.length===1)info="按当前年费不变，"+active[0].letter+" 的五年保费约 "+usPrice(5*active[0].annual)+"。";
+ if(active.length>1){
+   active.sort((a,b)=>a.annual-b.annual);
+   const low=active[0],high=active[active.length-1],delta=high.annual-low.annual;
+   info=delta?low.letter+" 比 "+high.letter+" 每年少 "+usPrice(delta)+"，五年少 "+usPrice(delta*5)+"。":"已填的有效报价折合年费相同。";
+   info+=paired?" 此处只比保费，出险自付另计。":" 选择前核对保障与免赔额是否一致。";
+ }
+ $("qdiff").textContent=info;
+}
+for(const r of quoteRows)r.apply.onclick=()=>{
+ updateQuotes();
+ if(!r.annual)return;
+ if(ocontrols.some(e=>e.dataset.own!=="insurance"&&!e.validity.valid)){
+   $("qerror").textContent="请先到五年成本页修正其他无效输入，再带入年费。";
+   return;
+ }
+ $("own-insurance").value=(r.annual/100).toFixed(2);
+ redrawCost("");
+ history.pushState(null,"","#cost");
+ show();
+};
+$("insurance-compare").addEventListener("input",updateQuotes);
+$("qclear").onclick=()=>{
+ quoteRows.forEach(r=>{
+   r.base.value=r.fees.value="";
+   r.term.selectedIndex=r.carrier.selectedIndex=0;
+ });
+ $("qdeduct").checked=false;
+ updateQuotes();
+};
+$("qcopy").onclick=async()=>{
+ const message=all("#insurance-message p").map(p=>p.textContent).join("\n\n");
+ try{
+   await navigator.clipboard.writeText(message);
+   $("qnotice").textContent="已复制英文模板";
+ }catch{
+   $("qnotice").textContent="请手动选取上面的英文段落复制。";
+ }
+};
+updateQuotes();
+
 function show(first=false){
  const [hash,question]=location.hash.slice(1).replace(/^handbook$/, "phrases").split("/");
- const id=hash==="phrases"?"english":(["start","videos","tools","service","faults","ppi","cost","scan","checks","english","library"].includes(hash)?hash:"start");
+ const id=hash==="phrases"?"english":(["start","videos","tools","service","faults","ppi","cost","insurance","scan","checks","english","library"].includes(hash)?hash:"start");
  if(id!=="english")stop();
  all("main>section").forEach(el=>el.hidden=el.id!==id);
  all("nav a").forEach(el=>{if(el.hash==="#"+id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
@@ -430,8 +503,8 @@ function show(first=false){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
  }
- if(id==="cost"&&question&&$("cost-"+question)){
-   const guide=$("cost-"+question);
+ if((id==="cost"||id==="insurance")&&question&&$(id+"-"+question)){
+   const guide=$(id+"-"+question);
    if(guide.tagName==="DETAILS")guide.open=true;
    guide.scrollIntoView({block:"start"});
  }else if(id==="ppi"&&question&&$("ppi-"+question)){
