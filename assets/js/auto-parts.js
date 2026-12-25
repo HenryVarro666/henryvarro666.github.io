@@ -3,7 +3,8 @@
   const book = el('parts-top');
   const zh = book.dataset.lang === 'zh';
   const tools = el('parts-tools'), query = el('parts-query'), system = el('parts-system');
-  const play = el('parts-play'), slow = el('parts-slow'), quiz = el('parts-quiz');
+  const names = el('parts-play'), examples = el('parts-examples');
+  const slow = el('parts-slow'), quiz = el('parts-quiz');
   const reset = el('parts-reset'), count = el('parts-count'), message = el('part-message');
   const groups = [...book.querySelectorAll('.parts-group')];
   const up = book.querySelector('.parts-up');
@@ -15,46 +16,80 @@
   const terms = cards.map(card => norm([card.id, card.querySelector('h3').textContent,
     card.querySelector('.part-terms').textContent].join(' ')));
   let results = cards, current, timer, generation = 0;
-  const playText = play.textContent;
+  let playlist, practice;
+  const speed = () => practice || pressed(slow) ? .8 : 1;
+  function activate(button) {
+    button.dataset.label = button.textContent;
+    toggle(button, true);
+  }
   function stop() {
     generation++;
     clearTimeout(timer);
     player.onended = null;
     player.pause();
-    if (current) current.classList.remove('playing');
-    current = null;
-    play.textContent = playText;
-    toggle(play, false);
+    if (current) {
+      current.closest('.part').classList.remove('playing');
+      current.classList.remove('sounding');
+    }
+    if (practice) practice.nextElementSibling.textContent = '';
+    for (const button of [playlist, practice]) {
+      if (button) {
+        button.textContent = button.dataset.label;
+        toggle(button, false);
+      }
+    }
+    playlist = practice = current = null;
     up.textContent = zh ? '↑ 回到检索' : '↑ Search';
   }
-  function speak(queue, i, sequence) {
+  function speak(queue, i = 0) {
     const turn = ++generation;
-    const card = current = queue[i];
+    const link = current = queue[i];
+    const card = link.closest('.part');
+    const example = link.matches('.part-example');
+    message.hidden = true;
+    link.classList.add('sounding');
     card.classList.add('playing');
-    if (sequence) {
-      play.textContent = (zh ? '停止 ' : 'Stop ') + (i+1) + '/' + queue.length;
-      up.textContent = play.textContent;
-      const rect = card.getBoundingClientRect();
-      if (rect.top < 130 || rect.top + 280 > innerHeight) card.scrollIntoView({block:'start'});
+    if (practice) {
+      practice.textContent = zh ? '停止跟读' : 'Stop practice';
+      practice.nextElementSibling.textContent = i
+        ? (zh ? '再听一遍' : 'Listen again')
+        : (zh ? '先听一遍' : 'Listen first');
     }
-    player.src = card.querySelector('.part-speak').href;
-    player.playbackRate = pressed(slow) ? .8 : 1;
+    if (playlist) {
+      playlist.textContent = (zh ? '停止 ' : 'Stop ') + (i+1) + '/' + queue.length;
+      up.textContent = playlist.textContent;
+      const target = link.offsetHeight ? (example ? link.closest('.part-ask') : link) : card;
+      const rect = target.getBoundingClientRect();
+      if (rect.top < 135 || rect.bottom > innerHeight - 40) target.scrollIntoView({block:'center'});
+      showUp();
+    }
+    player.src = link.href;
+    player.preservesPitch = true;
+    player.defaultPlaybackRate = player.playbackRate = speed();
     player.onended = () => {
-      if (generation !== turn) return;
-      card.classList.remove('playing');
-      if (i+1 < queue.length) timer = setTimeout(() => speak(queue, i+1, true), 650);
-      else stop();
+      if (turn !== generation) return;
+      link.classList.remove('sounding');
+      if (i+1 >= queue.length) return stop();
+      // Leave enough room to repeat this entire line at the selected practice speed.
+      let gap = example ? 1200 : 650;
+      if (practice) {
+        gap = Math.ceil(player.duration / speed() * 1000) + 500;
+        practice.nextElementSibling.textContent = zh ? '轮到你说' : 'Your turn';
+      } else {
+        card.classList.remove('playing');
+      }
+      timer = setTimeout(() => { if (turn === generation) speak(queue, i+1); }, gap);
     };
     player.play().catch(() => {
       if (generation !== turn) return;
       stop();
       message.hidden = false;
       message.textContent = zh ? '录音未能播放，请检查网络或直接打开 ' : 'Playback failed. Check your connection or open ';
-      const link = document.createElement('a');
-      link.href = player.src;
-      link.textContent = card.querySelector('.part-speak').textContent + ' (MP3)';
-      message.append(link);
-      card.querySelector('h3').after(message);
+      const fallback = document.createElement('a');
+      fallback.href = link.href;
+      fallback.textContent = (example ? (zh ? '例句' : 'Example') : link.textContent) + ' (MP3)';
+      message.append(fallback);
+      card.append(message);
     });
   }
   function cover(card, hide) {
@@ -77,7 +112,7 @@
     groups.forEach(g => { g.hidden = !g.querySelector('.part:not([hidden])'); });
     count.textContent = results.length + ' / ' + cards.length;
     el('parts-empty').hidden = results.length !== 0;
-    play.disabled = !results.length;
+    names.disabled = examples.disabled = !results.length;
     reset.hidden = !q && !system.value;
   }
   function clearFilters() {
@@ -88,13 +123,25 @@
     const img = card.querySelector('img');
     img.dataset.full = img.alt;
     const speakLink = card.querySelector('.part-speak');
-    speakLink.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
+    const example = card.querySelector('.part-example');
+    for (const link of [speakLink, example]) {
+      link.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        stop();
+        speak([link]);
+      });
+    }
+    const button = card.querySelector('.part-practice');
+    button.parentElement.hidden = false;
+    button.onclick = () => {
+      const active = practice === button;
       stop();
-      message.hidden = true;
-      speak([card], 0, false);
-    });
+      if (active) return;
+      practice = button;
+      activate(practice);
+      speak([example, example]);
+    };
     card.querySelector('.part-reveal').addEventListener('click', () => {
       cover(card, false);
       speakLink.focus({preventScroll:true});
@@ -103,16 +150,21 @@
   query.addEventListener('input', filter);
   system.addEventListener('change', filter);
   reset.onclick = () => { clearFilters(); query.focus(); };
-  play.onclick = () => {
-    const active = pressed(play);
-    stop();
-    if (!active && results.length) {
-      message.hidden = true;
-      toggle(play, true);
-      speak(results, 0, true);
-    }
+  for (const button of [names, examples]) {
+    button.onclick = () => {
+      const active = playlist === button;
+      stop();
+      if (active || !results.length) return;
+      playlist = button;
+      activate(playlist);
+      const selector = button === examples ? '.part-example' : '.part-speak';
+      speak(results.map(card => card.querySelector(selector)));
+    };
+  }
+  slow.onclick = () => {
+    toggle(slow);
+    player.defaultPlaybackRate = player.playbackRate = speed();
   };
-  slow.onclick = () => { toggle(slow); player.playbackRate = pressed(slow) ? .8 : 1; };
   quiz.onclick = () => {
     stop();
     toggle(quiz);
@@ -120,7 +172,7 @@
     cards.forEach(card => cover(card, pressed(quiz)));
   };
   up.addEventListener('click', e => {
-    if (pressed(play)) { e.preventDefault(); stop(); }
+    if (playlist) { e.preventDefault(); stop(); }
   });
   function showUp() { up.hidden = tools.getBoundingClientRect().bottom > 110; }
   function followHash() {
