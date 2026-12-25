@@ -196,9 +196,41 @@ function showTools(step){
  if(step)$("kitpages").previousElementSibling.scrollIntoView({block:"start"});
 }
 
+const serviceRows=all(".svitem"),serviceMiles=$("svmile");
+const usPrice=n=>"$"+(n/100).toLocaleString("en-US",{minimumFractionDigits:n%100?2:0,maximumFractionDigits:2});
+const intervalPrice=(low,high)=>usPrice(low)+(low===high?"":"–"+usPrice(high));
+function priceService(){
+ let self=0,low=0,high=0,outsourcedLow=0,outsourcedHigh=0;
+ serviceRows.forEach(row=>{
+   const action=row.querySelector("select").value;
+   row.classList.toggle("omit",action==="skip");
+   row.classList.toggle("athome",action==="home");
+   if(action==="skip")return;
+   const l=Number(row.dataset.low),h=Number(row.dataset.high);
+   low+=l;high+=h;
+   if(action==="home")self+=Number(row.dataset.material);
+   else{outsourcedLow+=l;outsourcedHigh+=h}
+ });
+ $("svparts").textContent=usPrice(self);
+ $("svdealer").textContent=intervalPrice(low,high);
+ $("svshop").textContent=intervalPrice(outsourcedLow,outsourcedHigh);
+ $("svshort").textContent=$("svtotal").textContent=intervalPrice(self+outsourcedLow,self+outsourcedHigh);
+ $("svsave").textContent=intervalPrice(low-outsourcedLow-self,high-outsourcedHigh-self);
+}
+function chooseService(){
+ const step=Number(serviceMiles.value);
+ $("svwhen").textContent=(step%2?"小保养 · 换油、量刹车片厚度和多点检查":"标准保养 · 含小保养，另核天窗排水及底盘等检查")+(step%3?"":"。本次还要核对 8 支火花塞");
+ serviceRows.forEach((row,i)=>row.querySelector("select").value=step%Number(row.dataset.step)?"skip":i===1||i===2?"home":"shop");
+ priceService();
+}
+serviceRows.forEach(row=>row.querySelector("select").onchange=priceService);
+serviceMiles.onchange=chooseService;
+serviceMiles.value="6";
+chooseService();
+
 function show(first=false){
  const [hash,question]=location.hash.slice(1).replace(/^handbook$/, "phrases").split("/");
- const id=hash==="phrases"?"english":(["start","videos","tools","scan","checks","english","library"].includes(hash)?hash:"start");
+ const id=hash==="phrases"?"english":(["start","videos","tools","service","scan","checks","english","library"].includes(hash)?hash:"start");
  if(id!=="english")stop();
  all("main>section").forEach(el=>el.hidden=el.id!==id);
  all("nav a").forEach(el=>{if(el.hash==="#"+id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
@@ -206,7 +238,10 @@ function show(first=false){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
  }
- if(id==="tools"){
+ if(id==="service"&&question&&$("sv-"+question)){
+   const guide=$("sv-"+question);
+   guide.open=true;guide.scrollIntoView({block:"start"});
+ }else if(id==="tools"){
    const valid=/^[1-5]$/.test(question);showTools(valid?question:null);
    if(!valid)window.scrollTo(0,document.querySelector("header").offsetHeight);
  }else if(id==="videos"&&/^\d{2}$/.test(question)&&$("video"+question)){
