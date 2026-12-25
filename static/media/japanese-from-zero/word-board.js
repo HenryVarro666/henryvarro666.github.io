@@ -1,4 +1,4 @@
-import { pairs, groupLabels, nounSets, withGa, wordTabs } from "./word-data.js?v=3";
+import { pairs, groupLabels, nounSets, withGa, wordTabs, moraSets } from "./word-data.js?v=4";
 import { icon, pronounce, stop } from "./kana-board.js?v=3";
 
 const board = document.getElementById("word-board");
@@ -30,6 +30,7 @@ export function wordCredits(target, includeGa = false) {
 }
 
 export function patternLabel(pattern) {
+  if (english && pattern.length > 3) return [...pattern].join("→");
   const arrow = pattern.length > 2 ? "→" : " → ";
   return [...pattern].map(level => level === "H" ? t("高", "High") : t("低", "Low")).join(arrow);
 }
@@ -39,14 +40,28 @@ export function diagram(pattern) {
   const graph = element("span", "pitch-diagram");
   graph.setAttribute("aria-hidden", "true");
   const points = [...pattern].map((level, i) => [16 + i * 32, level === "H" ? 5 : 19]);
+  graph.style.setProperty("--points", points.length);
   if (points.length === 3) graph.classList.add("three");
   graph.innerHTML = '<svg viewBox="0 0 ' + points.length * 32 + ' 24" fill="currentColor">' +
     '<polyline points="' + points.join(" ") + '" fill="none" stroke="currentColor" stroke-width="2.3"/>' +
     points.map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="4.1"/>').join("") + '</svg>';
   return graph;
 }
+const numbers = ["⓪", "①", "②", "③", "④"];
+export function typeLabel(nucleus, length) {
+  const type = nucleus === 0 ? t("平板型", "Heiban")
+    : nucleus === 1 ? t("头高型", "Atamadaka")
+    : nucleus === length ? t("尾高型", "Odaka") : t("中高型", "Nakadaka");
+  return type + " " + numbers[nucleus];
+}
+export function dropHint(noun) {
+  const n = noun.nucleus;
+  if (n === 0) return t("没有固定降点，が 也高", "No drop, even on が");
+  if (n === noun.morae.length) return t("最后一拍后降，が 读低", "Drops on が");
+  return t("第 " + n + " 拍后降", "Drops after beat " + n);
+}
 export function accentLabel(item) {
-  const number = ["⓪", "①", "②"][item.nucleus];
+  const number = numbers[item.nucleus];
   return (number ? number + " " : "") + patternLabel(item.pattern);
 }
 
@@ -74,6 +89,10 @@ function wordButton(item, buttons, status) {
       tone.setAttribute("aria-label", accentLabel(item));
       tone.dataset.compact = accentLabel(item).replaceAll("High", "H").replaceAll("Low", "L");
     }
+    if (item.pattern.length >= 4) {
+      tone.dataset.compact = accentLabel(item).replaceAll("→", "");
+      tone.setAttribute("aria-label", accentLabel(item));
+    }
     btn.append(diagram(item.pattern), reading, caption, tone);
   } else btn.append(reading, caption);
   buttons.set(item, btn);
@@ -85,6 +104,7 @@ function wordButton(item, buttons, status) {
 export function comparison(pair, status, buttons = new Map()) {
   const row = element("div", "word-row");
   if (pair.length === 3) row.classList.add("triple");
+  if (pair.some(item => item.pattern?.length >= 4)) row.classList.add("longer");
   const both = element("button", "compare");
   both.type = "button";
   both.setAttribute("aria-pressed", "false");
@@ -96,11 +116,18 @@ export function comparison(pair, status, buttons = new Map()) {
   return row;
 }
 
-function particleBlock(nouns) {
+function particleBlock(nouns, byType = false) {
   const block = element("div", "particle-block");
   const header = element("div", "particle-head");
-  const title = element("strong", "", nouns[0].kana);
-  title.lang = "ja";
+  const first = nouns[0];
+  const title = element("strong", "", byType ? "" : first.kana);
+  if (byType) {
+    const heading = element("div", "type-heading");
+    heading.append(element("strong", "", typeLabel(first.nucleus, first.morae.length)),
+      element("span", "", dropHint(first)));
+    block.append(heading);
+    title.setAttribute("aria-hidden", "true");
+  } else title.lang = "ja";
   const buttons = new Map();
   const phrases = nouns.map(withGa);
   function playColumn(items, text) {
@@ -138,13 +165,15 @@ for (const key of wordTabs) {
   };
   tabs.append(button);
 }
-function practice(group, title, cls) {
+function practice(group, title, cls, form = "") {
   const url = new URL("kana.html", import.meta.url);
   url.searchParams.set("mode", "listen");
   url.searchParams.set("group", group);
+  if (form) url.searchParams.set("form", form);
   if (english) url.searchParams.set("lang", "en");
   const a = link(url, title, cls);
   a.dataset.practice = group;
+  if (form) a.dataset.form = form;
   return a;
 }
 export function setWordGroup(key, en = english) {
@@ -160,6 +189,24 @@ export function setWordGroup(key, en = english) {
   }
   const particle = current === "ga";
   actions.classList.toggle("particle-actions", particle);
+  if (Object.hasOwn(moraSets, current)) {
+    const four = current === "mora4";
+    note.textContent = four
+      ? t("四拍词有两种中高型。「手袋」在第二拍后降，「青空」在第三拍后降。「弟」里的「とう」要读满两拍。",
+          "Listen for the drop after beat two in 手袋 or beat three in 青空. The long vowel in 弟 (おとうと) takes two beats.")
+      : t("先听「魚」和「言葉」。两词单读都是低高高。接上「が」，魚が 的最后一拍仍高，言葉が 的最后一拍降下来。",
+          "魚 and 言葉 both sound low–high–high alone. The pitch stays high on が in 魚が and falls in 言葉が.");
+    actions.replaceChildren(
+      practice(current, t("练单读", "Noun quiz"), "word-bare", "bare"),
+      practice(current, t("练加「が」 →", "Quiz with が →"), "word-practice", "ga")
+    );
+    const guide = element("div", "word-guide", t(
+      "左列是真人单读，右列为合成示范。点喇叭连听一行，点单词重听。每个点代表一拍。",
+      "Recordings on the left, synthesized phrases on the right. Tap a speaker for both forms. Each dot is one beat. H means high, L means low."));
+    rows.replaceChildren(guide, ...moraSets[current].map(group => particleBlock(group, true)));
+    wordCredits(credits, true);
+    return;
+  }
   if (particle) {
     note.textContent = t("先连听「はし」，再连听「はしが」。单读时「橋」和「端」都是低高。加上「が」，「橋が」降下来，「端が」保持高音。",
       "Play the nouns, then the forms with が. 橋 and 端 both sound low–high alone. Pitch drops on が in 橋が and stays high in 端が.");
@@ -225,6 +272,8 @@ export function setWordGroup(key, en = english) {
 function followSection() {
   if (location.hash === "#pitch") setWordGroup("pitch");
   if (location.hash === "#ga") setWordGroup("ga");
+  if (location.hash === "#mora3") setWordGroup("mora3");
+  if (location.hash === "#mora4") setWordGroup("mora4");
 }
 if (board.closest("figure")) {
   setWordGroup(current);

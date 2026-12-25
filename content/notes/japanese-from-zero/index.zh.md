@@ -112,6 +112,20 @@ homeNote: true
 
 [单读与加が对比](/media/japanese-from-zero/kana.html?mode=words&group=ga) · [只练「はしが」](/media/japanese-from-zero/kana.html?mode=listen&group=ga&focus=hashi) · [单读选词](/media/japanese-from-zero/kana.html?mode=listen&group=bare) · [加が选词](/media/japanese-from-zero/kana.html?mode=listen&group=ga) · [听三拍判高低](/media/japanese-from-zero/kana.html?mode=listen&group=ga-contour)
 
+### 三拍词，听懂四种调型 {#mora3}
+
+先轻敲三拍，听[东京式音调](https://www2.kobe-u.ac.jp/~kawatsu/nihongo/arenani/accent1.html)在哪里降。**头高型**「カメラ①」在 カ 后降，**中高型**「子猫②（こねこ）」在 ね 后降。再给**平板型**「魚⓪（さかな）」和**尾高型**「言葉③（ことば）」加上「が」。这两个词单读都是低高高，「魚が」保持高音，「言葉が」在 が 上降下来。
+
+[三拍词点读表](/media/japanese-from-zero/kana.html?mode=words&group=mora3) · [练单读](/media/japanese-from-zero/kana.html?mode=listen&group=mora3&form=bare) · [练加「が」](/media/japanese-from-zero/kana.html?mode=listen&group=mora3&form=ga) · [听音选词义](/media/japanese-from-zero/kana.html?mode=listen&group=mora3&form=bare&task=word)
+
+### 四拍词，听出中高型在哪一拍后降 {#mora4}
+
+对比[两种中高型](https://juxis.net/ane/2022/152/4mora-tokyostyle-5types/)。「手袋②（てぶくろ）」在 ぶ 后降，「青空③（あおぞら）」在 ぞ 后降。再数一数[「妹④」](https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf#page=10)的「い・も・う・と」。长音「もう」占两拍，加上「が」一共五拍。
+
+两张表各有 12 个词。可以听音判调型，也可以选词义。部分词有多种常见读法，练习按本页示范出题。单读时，平板型和尾高型合为一个选项。
+
+[四拍词点读表](/media/japanese-from-zero/kana.html?mode=words&group=mora4) · [练单读](/media/japanese-from-zero/kana.html?mode=listen&group=mora4&form=bare) · [练加「が」](/media/japanese-from-zero/kana.html?mode=listen&group=mora4&form=ga) · [听音选词义](/media/japanese-from-zero/kana.html?mode=listen&group=mora4&form=bare&task=word)
+
 {{< word-board >}}
 
 **遇到熟悉的汉字也要核对词义。** 比如日语的[手紙（てがみ）](https://takoboto.jp/?w=1327720)指一封信。把「手紙を書く（てがみを かく）」和“写信”一起记。隔天看到中文提示，先说出读音，再写汉字。

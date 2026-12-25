@@ -112,6 +112,20 @@ A number marks the beat after which pitch drops. ⓪ has no fixed drop. Try the 
 
 [Compare forms](/media/japanese-from-zero/kana.html?mode=words&group=ga&lang=en) · [Drill はしが](/media/japanese-from-zero/kana.html?mode=listen&group=ga&focus=hashi&lang=en) · [Noun quiz](/media/japanese-from-zero/kana.html?mode=listen&group=bare&lang=en) · [With が](/media/japanese-from-zero/kana.html?mode=listen&group=ga&lang=en) · [Pitch quiz](/media/japanese-from-zero/kana.html?mode=listen&group=ga-contour&lang=en)
 
+### Three morae, four pitch types {#mora3}
+
+Tap three beats. In a [Tokyo accent](https://www2.kobe-u.ac.jp/~kawatsu/nihongo/arenani/accent1.html), listen for the drop after カ in カメラ① (camera, **atamadaka**) and after ね in 子猫② (こねこ, kitten, **nakadaka**). Now add が to 魚⓪ (さかな, fish, **heiban**) and 言葉③ (ことば, word, **odaka**). Both nouns sound low–high–high alone. Only 言葉が drops on が.
+
+[3-mora chart](/media/japanese-from-zero/kana.html?mode=words&group=mora3&lang=en) · [Listen to nouns](/media/japanese-from-zero/kana.html?mode=listen&group=mora3&form=bare&lang=en) · [Listen with が](/media/japanese-from-zero/kana.html?mode=listen&group=mora3&form=ga&lang=en) · [Pick the meaning](/media/japanese-from-zero/kana.html?mode=listen&group=mora3&form=bare&task=word&lang=en)
+
+### Four morae, two places for a middle drop {#mora4}
+
+Try [both middle patterns](https://juxis.net/ane/2022/152/4mora-tokyostyle-5types/). 手袋② (てぶくろ, gloves) falls after ぶ. 青空③ (あおぞら, blue sky) falls after ぞ. In [妹④](https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf#page=10), count い・も・う・と. The long vowel takes two beats, and が adds a fifth.
+
+Each chart has 12 nouns. Pick a pitch pattern or a word. A noun may have more than one accepted accent. Follow the example you hear. The quiz groups heiban and odaka together for isolated nouns.
+
+[4-mora chart](/media/japanese-from-zero/kana.html?mode=words&group=mora4&lang=en) · [Listen to nouns](/media/japanese-from-zero/kana.html?mode=listen&group=mora4&form=bare&lang=en) · [Listen with が](/media/japanese-from-zero/kana.html?mode=listen&group=mora4&form=ga&lang=en) · [Pick the meaning](/media/japanese-from-zero/kana.html?mode=listen&group=mora4&form=bare&task=word&lang=en)
+
 {{< word-board >}}
 
 **Double-check the meaning of familiar characters.** In Japanese, [手紙 (てがみ)](https://takoboto.jp/?w=1327720) is a letter. Pair 手紙を書く (てがみを かく) with “write a letter.” Tomorrow, look at the English cue, say the phrase and only then write the kanji.
