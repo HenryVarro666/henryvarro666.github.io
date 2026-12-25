@@ -10,7 +10,7 @@ toc: true
 
 Practice a service call from booking to pickup using a U.S. 2021 Audi RS 7. For a 15-minute session, start with [a noise over bumps](#call-03), [a limit on diagnostic fees](#call-06) and [a brake estimate](#call-08). The ten scenarios use synthetic speech. All mileage, measurements and prices are examples for practice.
 
-[Videos, articles and books](#resources) · [60 parts in photos with pronunciation](/notes/auto-parts/) · [Download the Chinese guide with English dialogues (PDF)](/media/auto-repair-english/guide.pdf) · [Play all ten calls (MP3)](/media/auto-repair-english/ten-calls.mp3) · [Jump to practice](#calls) · [Listening drills in Chinese](/notes/garage/#english)
+**[28-day study plan and check-ins](/notes/auto-english-plan/)** · [Videos, articles and books](#resources) · [60 parts in photos with pronunciation](/notes/auto-parts/) · [Download the Chinese guide with English dialogues (PDF)](/media/auto-repair-english/guide.pdf) · [Play all ten calls (MP3)](/media/auto-repair-english/ten-calls.mp3) · [Jump to practice](#calls) · [Listening drills in Chinese](/notes/garage/#english)
 
 ## Booking your first visit {#book}
 
@@ -91,6 +91,8 @@ Keep the *estimate*, *authorization* and *invoice* separate. Ask the shop to put
 Fill in the two blanks with the agreed work and the total including tax and fees. If you haven’t authorized anything, say “I’m just requesting an estimate for now.”
 
 ## Two weeks of practice {#practice}
+
+For photos, sample sentences and calls, start the [28-day plan](/notes/auto-english-plan/) with about 25 minutes a day. The two weeks below focus on the ten calls.
 
 - **Spend 15 minutes a day.** Take three minutes to identify three parts, four to listen and note the numbers, four to repeat the driver’s lines and four to answer without looking. Start at normal speed, slow down if necessary and return to normal speed.
 - **Days 1–7.** Practice calls 01–05. Change one condition at a time, such as right front to left rear, over bumps to on smooth roads, or only when braking to even when coasting. On day seven, describe a new symptom in 30 seconds and answer two follow-up questions.

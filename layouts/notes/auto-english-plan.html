@@ -1,0 +1,153 @@
+{{ define "main" }}
+{{- $zh := eq site.Language.Lang "zh" -}}
+{{- $lang := site.Language.Lang -}}
+{{- $pre := cond $zh "/zh" "" -}}
+{{- $plan := .Resources.Get "course.json" | transform.Unmarshal -}}
+{{- $garage := hugo.Sites.Default.GetPage "/notes/garage" -}}
+{{- $audio := $garage.Resources.Get "dialogs.json" | transform.Unmarshal -}}
+{{- $parts := newScratch -}}
+{{- range hugo.Data.autoParts }}{{ range .parts }}{{ $parts.Set .id . }}{{ end }}{{ end -}}
+{{- $style := resources.Get "css/auto-english-plan.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<article id="course" lang="{{ site.Language.Locale }}">
+  <div class="post-head post-top">
+    <a class="back" href="{{ $pre }}/notes/auto-repair-english/">← {{ if $zh }}美国汽修英语讲义{{ else }}Repair shop English guide{{ end }}</a>
+    <nav class="lang-switch" aria-label="{{ T "language" }}">
+      {{- range .AllTranslations }}
+        {{ if eq .Language.Lang $.Language.Lang }}<span aria-current="true">{{ .Language.Label }}</span>{{ else }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>{{ end }}
+      {{- end }}
+    </nav>
+  </div>
+  <div class="course-intro">
+    <div>
+      <span class="eyebrow">RS 7 &nbsp; / &nbsp; {{ if $zh }}60 个零件 · 10 组电话{{ else }}60 PARTS · 10 CALLS{{ end }}</span>
+      <h1>{{ .Title }}</h1>
+      <p>{{ if $zh }}每天约 25 分钟。看资料、听录音、开口说，勾完三项自动打卡。{{ else }}About 25 minutes a day. Check off all three tasks to log a study day.{{ end }}</p>
+    </div>
+    <section class="meter interactive" aria-label="{{ if $zh }}总进度{{ else }}Progress{{ end }}">
+      <div><strong id="days-done">0 / 28</strong> {{ if $zh }}天{{ else }}days{{ end }}<span id="work-done"></span></div>
+      <progress id="overall" aria-label="{{ if $zh }}累计完成任务{{ else }}Tasks completed{{ end }}" value="0" max="84"></progress>
+      <div><button id="resume"></button><button id="backup-link">{{ if $zh }}进度备份{{ else }}Backup{{ end }}</button></div>
+    </section>
+  </div>
+  <noscript>{{ if $zh }}启用 JavaScript 后可打卡和慢速跟读。可直接打开下方音频。{{ else }}Enable JavaScript for check-ins and slow practice. Audio links work directly.{{ end }}</noscript>
+  <p id="volatile" role="alert" hidden>{{ if $zh }}浏览器未能保存记录。请在离开前导出进度。{{ else }}Storage is unavailable. Export progress before leaving.{{ end }}</p>
+  <div class="study-grid">
+    <aside>
+      <button id="route-toggle" aria-controls="calendar" aria-expanded="false"><span>{{ if $zh }}全部课表{{ else }}Schedule{{ end }}</span><b></b></button>
+      <nav id="calendar" aria-label="{{ if $zh }}四周课表{{ else }}Four weeks{{ end }}">
+        {{ range $i, $week := $plan.weeks }}
+        <details class="week" open>
+          <summary><span>{{ if $zh }}第 {{ add 1 $i }} 周{{ else }}W{{ add 1 $i }}{{ end }}</span>{{ index $week $lang }}<small></small></summary>
+          <ol>
+          {{ range $j, $d := first 7 (after (mul 7 $i) $plan.days) }}
+            {{ $num := add (add (mul 7 $i) $j) 1 }}
+            <li><a href="#day-{{ $num }}" data-day="{{ $num }}"><span>{{ printf "%02d" $num }}</span>{{ index $d.title $lang }}<small></small></a></li>
+          {{ end }}
+          </ol>
+        </details>
+        {{ end }}
+        <p class="privacy">{{ if $zh }}每周 5 天学新词，1 天复习，1 天模拟通话。进度只保存在本浏览器。{{ else }}Each week has five vocabulary lessons, a review and a role-play. Progress stays in this browser.{{ end }}</p>
+      </nav>
+    </aside>
+    <div id="lessons">
+    {{ range $i,$d := $plan.days }}
+      {{- $n := add $i 1 -}}
+      {{- $test := eq (mod $n 7) 0 -}}
+      <section class="lesson" id="day-{{ $n }}" aria-labelledby="name-{{ $n }}">
+        <header class="lesson-head">
+          <div class="day-line">
+            <span class="eyebrow">DAY {{ printf "%02d" $n }} &nbsp; / &nbsp; {{ if $test }}{{ if $zh }}脱稿测试{{ else }}ROLE-PLAY{{ end }}{{ else if $d.review }}{{ if $zh }}看图复习{{ else }}REVIEW{{ end }}{{ else if $zh }}3 个新词{{ else }}3 NEW PARTS{{ end }}</span>
+            <span class="status interactive" aria-live="polite"></span>
+          </div>
+          <h2 id="name-{{ $n }}" tabindex="-1">{{ index $d.title $lang }}</h2>
+        </header>
+        <section class="activity">
+          <label><input class="interactive" type="checkbox" data-task="read" autocomplete="off"><b>{{ if $zh }}看 · 找出重点{{ else }}Study the material{{ end }}</b><small>{{ if $zh }}7 分钟{{ else }}7 min{{ end }}</small></label>
+          <div class="refs">
+            {{ range $d.refs }}
+              {{ $ref := index $plan.resources . }}
+              {{ $url := $ref.url }}{{ if or (eq . "guide") (eq . "calls") (eq . "cards") }}{{ $url = print $pre $url }}{{ end }}
+              <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ index $ref $lang }} <span aria-hidden="true">↗</span></a>
+            {{ end }}
+          </div>
+          <p>{{ index $d.read $lang }}</p>
+        </section>
+        <section class="activity">
+          <label><input class="interactive" type="checkbox" data-task="listen" autocomplete="off"><b>{{ if $zh }}听 · 零件与例句{{ else }}Listen and repeat{{ end }}</b><small>{{ if $zh }}11 分钟{{ else }}11 min{{ end }}</small></label>
+          <p>{{ index $d.listen $lang }}</p>
+          <div class="training interactive">
+            <button class="test-switch" aria-pressed="false">{{ if $zh }}看图自测{{ else }}Photo quiz{{ end }}</button>
+            {{ if gt (len $d.parts) 3 }}<button class="skip-cards">{{ if $zh }}跳到听力 ↓{{ else }}Jump to calls ↓{{ end }}</button>{{ end }}
+            <span>{{ if $zh }}点名称或例句收听。慢速播放后留时间跟读，再自动重播。{{ else }}Tap a name or line. Slow practice pauses for you, then repeats.{{ end }}</span>
+          </div>
+          <div class="photo-set">
+          {{ range $d.parts }}
+            {{ $p := $parts.Get . }}{{ if not $p }}{{ errorf "Missing course part %s" . }}{{ end }}
+            <section class="photo-item">
+              <button class="reveal" aria-expanded="true" aria-label="{{ if $zh }}显示或隐藏图中零件名{{ else }}Show or hide the part name{{ end }}">
+                <img loading="lazy" decoding="async" src="/media/auto-parts/{{ . }}.webp" alt="{{ if $zh }}{{ $p.photo.hint }}{{ else }}{{ $p.photo.hintEn }}{{ end }}">
+                <span hidden>{{ if $zh }}说出名称，点开核对{{ else }}Name it, then reveal{{ end }}</span>
+              </button>
+              <div class="card-body">
+                <a class="word sound" data-sound href="/media/auto-parts/{{ . }}.mp3" lang="en"><i aria-hidden="true">▶</i>{{ $p.name }}</a>
+                <a class="part-ref" href="{{ $pre }}/notes/auto-parts/#{{ . }}" target="_blank" rel="noopener" title="{{ if $zh }}查看功能、细节和图片出处{{ else }}Details and photo credit{{ end }}">{{ $p.zh }} ↗</a>
+                <a class="sentence sound" data-sound href="/media/auto-parts/examples/{{ . }}.mp3" lang="en"><i aria-hidden="true">▶</i>{{ $p.ask }}</a>
+                <p lang="zh-CN">{{ $p.translation }}</p>
+                <button class="slow interactive" aria-pressed="false" aria-label="{{ if $zh }}慢速跟读{{ else }}Shadow{{ end }} · {{ $p.name }}">{{ if $zh }}慢速跟读{{ else }}Practice{{ end }} · 0.8×</button>
+              </div>
+            </section>
+          {{ end }}
+          </div>
+          <div class="calls" tabindex="-1">
+            <div class="calls-head"><strong>{{ if $zh }}听顾问，先自己回答{{ else }}Answer the advisor first{{ end }}</strong>
+              <button class="speed interactive" aria-pressed="false">{{ if $zh }}对话慢速{{ else }}Slow calls{{ end }} · 0.8×</button>
+            </div>
+            {{ range $d.calls }}
+              {{ $j := sub (int .) 1 }}{{ $num := printf "%02d" (int .) }}
+              {{ $a := index $audio.clips $j 0 }}{{ $b := index $audio.clips $j 1 }}{{ $drill := index $audio.drills $j }}
+              <div class="exchange">
+                <a data-sound class="sound advisor" href="{{ $a.url }}"><i aria-hidden="true">▶</i> {{ if $zh }}第 {{ $num }} 题 · {{ index $drill 0 }}{{ else }}Advisor {{ $num }}{{ end }}</a>
+                <details><summary>{{ if $zh }}对照原文，听车主示范{{ else }}Transcript and sample reply{{ end }}</summary>
+                  <p lang="en">{{ $a.line }}</p><p lang="zh-CN">{{ index $drill 3 }}</p>
+                  <a class="sound owner" data-sound href="{{ $b.url }}" lang="en"><i aria-hidden="true">▶</i>{{ $b.line }}</a>
+                  <p lang="zh-CN">{{ index $drill 4 }}</p>
+                  <a href="{{ $pre }}/notes/auto-repair-english/#call-{{ $num }}" target="_blank" rel="noopener">{{ if $zh }}查看听辨提示与加练{{ else }}Listening notes and extra practice{{ end }} ↗</a>
+                </details>
+              </div>
+            {{ end }}
+          </div>
+        </section>
+        <section class="activity">
+          <label><input class="interactive" type="checkbox" data-task="speak" autocomplete="off"><b>{{ if $zh }}说 · 脱稿演练{{ else }}Speak without a script{{ end }}</b><small>{{ if $zh }}7 分钟{{ else }}7 min{{ end }}</small></label>
+          <p>{{ index $d.speak $lang }}</p>
+          <details class="model"><summary>{{ if $zh }}说完再看参考表达{{ else }}Check a sample after speaking{{ end }}</summary><p lang="en">{{ $d.model }}</p></details>
+        </section>
+        <div class="check-all interactive"><button class="complete-day">{{ if $zh }}三项都练完了，打卡{{ else }}Mark all three tasks done{{ end }}</button><span>{{ if $zh }}取消勾选可撤销打卡。{{ else }}Uncheck a task to reopen this day.{{ end }}</span></div>
+        <div class="finish-day interactive">
+          <a class="prev" {{ if gt $n 1 }}href="#day-{{ sub $n 1 }}"{{ else }}hidden{{ end }}>← {{ if $zh }}上一天{{ else }}Previous{{ end }}</a>
+          <span class="status"></span>
+          {{ if lt $n 28 }}<a class="next" href="#day-{{ add $n 1 }}">{{ if $zh }}下一天{{ else }}Next day{{ end }} →</a>{{ else }}<button class="next review-progress">{{ if $zh }}查看进度{{ else }}See progress{{ end }} →</button>{{ end }}
+        </div>
+      </section>
+    {{ end }}
+    </div>
+  </div>
+  <div class="course-foot">
+    <details id="record" class="interactive">
+      <summary>{{ if $zh }}打卡记录与进度备份{{ else }}Check-in history and backup{{ end }}</summary>
+      <p>{{ if $zh }}三项勾完记录当地日期，取消任一项可撤销打卡。中英文版共用本浏览器的进度，不上传。换设备或清除浏览数据前导出文件，在新设备上导入合并。原有的单项练习打卡独立保留。{{ else }}The third check records your local date. Uncheck a task to reopen a day. Both languages share local progress in this browser. Nothing is uploaded. Export before clearing data or moving devices. Import merges progress. Standalone drills keep their own records.{{ end }}</p>
+      <div class="actions"><button id="export">{{ if $zh }}导出进度{{ else }}Export progress{{ end }}</button><button id="import">{{ if $zh }}导入并合并{{ else }}Import and merge{{ end }}</button><input type="file" id="backup" hidden accept=".json,application/json"></div>
+      <span role="status" id="import-status"></span>
+      <ol id="history"></ol>
+    </details>
+    <p><a href="{{ $pre }}/notes/auto-parts/">{{ if $zh }}60 种零件与图片出处{{ else }}60 parts and photo credits{{ end }}</a> · <a href="{{ $pre }}/notes/auto-repair-english/#resources">{{ if $zh }}视频、听力与书单{{ else }}Videos, audio and books{{ end }}</a> · <a href="/notes/garage/#videos">{{ if $zh }}18 节修车课{{ else }}18 garage lessons (中文){{ end }}</a></p>
+    <p>{{ if $zh }}录音为美式英语合成语音。车型、读数和报价用于口语演练。修车视频只作观察，书籍和图书馆资源选读即可。照片来自 Wikimedia Commons，点卡片中文名查看作者、原图与许可。{{ else }}Synthetic U.S. voices. Vehicles, readings and estimates are practice examples. Watch demonstrations for vocabulary. Books and library resources are optional. Follow each Chinese part name for Wikimedia Commons credits, originals and licenses.{{ end }}</p>
+  </div>
+  <div id="now-playing" hidden><span role="status"></span><button>{{ if $zh }}停止{{ else }}Stop{{ end }}</button></div>
+</article>
+{{ range slice "repair-progress" "auto-english-plan" }}
+{{- $js := resources.Get (printf "js/%s.js" .) | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
+{{ end }}
