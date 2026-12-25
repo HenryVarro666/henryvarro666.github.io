@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>日语五十音</title>
-<link rel="stylesheet" href="kana-board.css">
+<link rel="stylesheet" href="kana-board.css?v=2">
 <style>
   :root {
     --ground: #f6f5f0;
@@ -83,7 +83,8 @@
   }
   #letter::before, #letter::after { content: ""; position: absolute; inset: 50% 0; border-top: 1px dashed var(--line); }
   #letter::after { inset: 0 50%; border-top: 0; border-left: 1px dashed var(--line); }
-  #glyph { z-index: 1; }
+  #glyph { z-index: 1; white-space: nowrap; }
+  #letter.pair { width: 2.45em; aspect-ratio: 2; font-size: clamp(3.4rem, 24vw, 6.35rem); }
   #feedback { min-height: 1.6em; margin-bottom: 1rem; }
   .good { color: var(--green); }
   .bad { color: var(--red); }
@@ -124,6 +125,7 @@
   #results td[lang="ja"] { font-size: 1.2rem; }
   #about { font-size: .83rem; line-height: 1.65; margin-top: 1rem; color: var(--muted); }
   #about a { color: var(--green); }
+  #credits { border-top: 1px solid var(--line); padding-top: .65rem; margin-top: .65rem; font-size: .78rem; }
   @media (max-width: 365px), (max-height: 700px) {
     .modes { margin-bottom: .6rem; }
     .modes button { font-size: .84rem; min-height: 2.6rem; }
@@ -150,6 +152,16 @@
     select { padding-inline: .2rem; }
     #feedback { font-size: .95rem; }
   }
+  .listening #choices.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .listening #choices.pairs button { font-size: clamp(1.45rem, 7.4vw, 2rem); padding-block: .55rem; }
+  .listening #choices.pairs button:is(.good,.bad) { padding-block: calc(.55rem - 1px); }
+  @media (max-width: 400px) {
+    #quiz:not(.listening) #choices button { font-size: 1.1rem; }
+    #results td[lang="ja"] { font-size: 1rem; }
+    #results .replay { padding-inline: .22rem; }
+    #results .replay svg { margin-left: .1rem; }
+    #range { font-size: .92rem; }
+  }
 </style>
 </head>
 <body>
@@ -171,7 +183,10 @@
       <select id="script"><option value="0"></option><option value="1"></option><option value="2"></option></select>
     </label>
     <label><span id="rangeLabel"></span>
-      <select id="range"><option value="5"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="46"></option></select>
+      <select id="range"><option value="5"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="46"></option>
+        <option value="voiced"></option><option value="semi"></option><option value="yoon"></option>
+        <option value="contrast"></option><option value="all"></option><option value="yoon-plus"></option>
+      </select>
     </label>
   </div>
   <article id="quiz" hidden>
@@ -201,20 +216,29 @@
     <button class="action primary" id="retry"></button>
     <button class="action" id="again"></button>
   </article>
-  <p id="about"></p>
+  <div id="about"><p id="tip"></p><p id="credits"></p></div>
 </main>
 <script type="module">
-  import { kana, sounds, play, stop, setBoardLanguage } from "./kana-board.js";
+  import { chartRows, ranges } from "./kana-data.js";
+  import { play, stop, setBoardLanguage, setBoardGroup, addCredits } from "./kana-board.js?v=2";
   const $ = id => document.getElementById(id);
   const url = new URL(location.href);
   let english = url.searchParams.get("lang") === "en";
   const t = (zh, en) => english ? en : zh;
   let mode = ["listen", "chart"].includes(url.searchParams.get("mode")) ? url.searchParams.get("mode") : "read";
   const listening = () => mode === "listen";
-  const bySound = sound => sound === "wo" ? "o" : sound;
   const sessions = new Map();
   const script = () => Number($("script").value);
-  const pool = () => sounds.slice(0, Number($("range").value));
+  const range = () => $("range").value;
+  const chartGroup = () => Object.hasOwn(chartRows, range()) ? range() : "basic";
+  const requested = url.searchParams.get("group");
+  if ([...$("range").options].some(o => o.value === requested)) $("range").value = requested;
+  else if (mode === "chart" || requested === "basic") $("range").value = "46";
+  const initialScript = url.searchParams.get("script") || (mode === "chart" ? "2" : null);
+  if (["0", "1", "2"].includes(initialScript)) {
+    $("script").value = initialScript;
+    $("chartScript").value = initialScript;
+  }
   let questions, index, review;
 
   function shuffled(list) {
@@ -226,25 +250,39 @@
     return items;
   }
 
+  function distinct(items, count, key = item => item.pronunciation) {
+    const seen = new Set();
+    const picked = [];
+    for (const item of items) {
+      const id = key(item);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      picked.push(item);
+      if (picked.length === count) break;
+    }
+    return picked;
+  }
+
   function start(missed) {
     silence();
     review = Boolean(missed);
-    const available = pool();
-    // In mixed rounds, include both scripts and test five distinct readings.
+    const available = ranges[range()];
     const scripts = shuffled([0, 0, 1, 1, Math.round(Math.random())]);
-    const cards = missed ? shuffled(missed) : shuffled(available).slice(0, 5).map((answer, i) => ({
-      answer, glyph: kana[script() === 2 ? scripts[i] : script()][sounds.indexOf(answer)]
+    // The h/b/p drill samples each vowel once and always offers the three matching syllables.
+    const contrast = range() === "contrast";
+    const vowel = item => item.reading.at(-1);
+    const cards = missed ? shuffled(missed) : distinct(shuffled(available), 5, contrast ? vowel : undefined).map((item, i) => ({
+      item, scriptIndex: script() === 2 ? scripts[i] : script()
     }));
-    questions = cards.map(({answer, glyph}) => {
-      const choices = [answer];
-      // お / を and オ / ヲ can be pronounced identically. Never offer both.
-      for (const sound of shuffled(available)) {
-        if (!choices.some(c => listening() ? bySound(c) === bySound(sound) : c === sound)) choices.push(sound);
-        if (choices.length === 4) break;
-      }
-      const glyphs = kana.find(row => row.includes(glyph));
-      const options = shuffled(choices).map(sound => listening() ? glyphs[sounds.indexOf(sound)] : sound);
-      return {answer, glyph, options, key: listening() ? glyph : answer, picked: null, heard: false};
+    questions = cards.map(({item, scriptIndex}) => {
+      // Filter by pronunciation even when two spellings have separate clips.
+      const related = contrast ? available.filter(c => vowel(c) === vowel(item)) : [];
+      const choices = distinct([item, ...related, ...shuffled(available)], 4);
+      const display = c => listening() ? c.glyphs[scriptIndex] : c.reading;
+      return {
+        item, scriptIndex, glyph: item.glyphs[scriptIndex], answer: item.reading,
+        options: shuffled(choices).map(display), key: display(item), picked: null, heard: false
+      };
     });
     index = 0;
     render();
@@ -258,7 +296,7 @@
   function speak(q, button, error) {
     silence();
     const main = button === $("play");
-    play(q.answer, {
+    play(q.item.clip, {
       onStart() {
         button.setAttribute("data-playing", "true");
         if (main) {
@@ -290,16 +328,19 @@
     $("kana-board").hidden = !isChart;
     $("settings").hidden = $("about").hidden = isChart;
     $("quiz").classList.toggle("listening", listening());
-    $("round").textContent = t("46 个基本假名", "46 basic kana");
-    const credit = document.createElement("a");
-    credit.href = "https://ja.wikipedia.org/wiki/利用者:Hakatanoshio117117/ファイル-日本語発音サンプル";
-    credit.textContent = "Hakatanoshio117117";
-    $("about").replaceChildren(
-      listening()
-        ? t("听力题不会把 お 和 を 放在同一组，它们通常同音。", "お and を usually sound alike, so they never appear as competing answers.")
-        : t("を（ヲ）记作 wo，作助词时通常读 o。ん（ン）记作 n。", "Pick wo for を (ヲ), usually pronounced o as a particle, and n for ん (ン)."),
-      document.createElement("br"), t("录音 ", "Recordings by "), credit, t(" · 公有领域", " · Public domain")
-    );
+    $("round").textContent = t("本表 " + ranges[chartGroup()].length + " 项", ranges[chartGroup()].length + " in this set");
+    const tips = {
+      voiced: t("「じ／ぢ」和「ず／づ」各自同音，听力题会分开出。", "じ and ぢ sound alike, as do ず and づ. The quiz separates each pair."),
+      semi: t("听「ぱ、ぴ、ぷ、ぺ、ぽ」结尾的元音。熟悉后，再选「は・ば・ぱ」练对比。", "Listen for the vowel in each p sound. Next, compare the は, ば and ぱ rows."),
+      contrast: t("留意开头的辅音。试着轮流读「は、ば、ぱ」，再换成「ひ、び、ぴ」。", "Listen for the first consonant. Alternate は, ば, ぱ and then ひ, び, ぴ."),
+      yoon: t("小写的「ゃ、ゅ、ょ」和前一个假名合读一拍。", "Small ゃ, ゅ and ょ share a beat with the preceding kana."),
+      "yoon-plus": t("含少见的「ぢゃ、ぢゅ、ぢょ」，分别和「じゃ、じゅ、じょ」同音。", "Includes rare ぢゃ, ぢゅ and ぢょ, pronounced like じゃ, じゅ and じょ."),
+      all: t("从 104 个常用写法中抽题。同音的写法不会同时出现在选项里。", "Drawn from 104 common spellings. Homophones never compete in a question.")
+    };
+    $("tip").textContent = tips[range()] || (listening()
+      ? t("听力题不会把 お 和 を 放在同一组，它们通常同音。", "お and を usually sound alike, so they never appear as competing answers.")
+      : t("を（ヲ）记作 wo，作助词时通常读 o。ん（ン）记作 n。", "Pick wo for を (ヲ), usually pronounced o as a particle, and n for ん (ン)."));
+    addCredits($("credits"), range());
     $("language").textContent = t("English", "中文");
     $("language").lang = t("en", "zh-CN");
     $("back").href = t("/zh", "") + "/notes/japanese-from-zero/#kana";
@@ -308,11 +349,17 @@
     $("rangeLabel").textContent = t("练习范围", "Range");
     const names = t(["平假名", "片假名", "混合"], ["Hiragana", "Katakana", "Mixed"]);
     Array.from($("script").options).forEach((option, i) => option.textContent = names[i]);
-    const row = kana[script() === 1 ? 1 : 0];
+    const namesByRange = {
+      voiced: t("浊音", "Dakuon"), semi: t("半浊音", "Handakuon"), yoon: t("常用拗音", "Yōon"),
+      contrast: script() === 1 ? "ハ・バ・パ" : "は・ば・ぱ",
+      all: t("常用综合", "Mixed sets"), "yoon-plus": t("拗音含少见项", "Yōon + rare")
+    };
     for (const option of $("range").options) {
-      const n = Number(option.value);
-      const range = row[0] + "～" + row[n - 1];
-      option.textContent = range + " · " + (n === 5 ? t("5 个元音", "5 vowels") : n);
+      const key = option.value;
+      const items = ranges[key];
+      const family = script() === 1 ? 1 : 0;
+      const label = namesByRange[key] || items[0].glyphs[family] + "～" + items.at(-1).glyphs[family];
+      option.textContent = label + " · " + (key === "5" ? t("5 个元音", "5 vowels") : items.length);
     }
     $("kanaLabel").textContent = t("点读", "Play");
     $("pickedLabel").textContent = t("你的选择", "Your pick");
@@ -372,6 +419,8 @@
     }));
     $("letter").hidden = listening();
     $("glyph").textContent = listening() ? "" : q.glyph;
+    $("letter").classList.toggle("pair", q.glyph.length > 1);
+    $("choices").classList.toggle("pairs", listening() && q.options.some(opt => opt.length > 1));
     $("play").hidden = !listening() && !q.picked;
     $("playText").textContent = listening()
       ? q.heard ? t("重听", "Replay") : t("听发音", "Play")
@@ -427,22 +476,46 @@
     focusPrompt();
   };
   $("again").onclick = () => { start(); focusPrompt(); };
-  for (const button of $("modes").children) button.onclick = () => {
-    if (mode === button.dataset.mode) return;
-    silence();
-    if (mode !== "chart") sessions.set(mode, {questions, index, review, set: $("script").value, size: $("range").value});
-    mode = button.dataset.mode;
+  const sessionKey = () => [mode, range(), script()].join("-");
+  function syncUrl() {
     url.searchParams.set("mode", mode);
-    history.replaceState(null, "", url);
-    const state = sessions.get(mode);
-    if (state) {
-      ({questions, index, review} = state);
-      $("script").value = state.set;
-      $("range").value = state.size;
+    url.searchParams.set("group", mode === "chart" && range() === "46" ? "basic" : range());
+    const family = mode === "chart" ? $("chartScript").value : $("script").value;
+    url.searchParams.set("script", family);
+    if (location.protocol !== "file:") history.replaceState(null, "", url);
+  }
+  function switchMode(next, practiceGroup = false) {
+    if (mode === next) return;
+    silence();
+    if (mode !== "chart") sessions.set(sessionKey(), {questions, index, review});
+    if (practiceGroup) $("range").value = chartGroup() === "basic" ? "46" : chartGroup();
+    mode = next;
+    if (mode === "chart") {
+      $("chartScript").value = $("script").value;
+      setBoardGroup(chartGroup());
     }
+    syncUrl();
     labels();
+    const state = sessions.get(sessionKey());
+    if (state) ({questions, index, review} = state);
     if (mode === "chart" || state) render();
     else start();
+  }
+  for (const button of $("modes").children) button.onclick = () => switchMode(button.dataset.mode);
+  $("kana-board").addEventListener("groupchange", event => {
+    $("range").value = event.detail === "basic" ? "46" : event.detail;
+    syncUrl();
+    labels();
+  });
+  $("chartScript").addEventListener("change", () => {
+    $("script").value = $("chartScript").value;
+    syncUrl();
+  });
+  document.querySelector(".kana-practice").onclick = event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    switchMode("listen", true);
+    focusPrompt();
   };
   $("language").onclick = () => {
     silence();
@@ -455,7 +528,7 @@
     render();
   };
   for (const control of [$("script"), $("range")]) {
-    control.onchange = () => { labels(); start(); };
+    control.onchange = () => { syncUrl(); labels(); start(); };
   }
   document.addEventListener("keydown", event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.repeat || event.target.tagName === "SELECT") return;
@@ -463,6 +536,7 @@
     if (/^[1-4]$/.test(event.key) && !$("quiz").hidden) $("choices").children[Number(event.key) - 1].click();
   });
   if (english) setBoardLanguage(true);
+  if (mode === "chart") setBoardGroup(chartGroup());
   labels();
   if (mode === "chart") render();
   else start();
