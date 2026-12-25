@@ -1,0 +1,7 @@
+PDF.js from Mozilla, pdfjs-dist 6.5.438 (Apache-2.0)
+https://www.npmjs.com/package/pdfjs-dist/v/6.5.438
+
+The legacy/build/pdf.min.mjs and legacy/build/pdf.worker.min.mjs files
+are distributed unchanged with .js extensions for the site's MIME types.
+The OpenJPEG and QCMS files are from the package's wasm directory.
+See LICENSE.txt and the associated LICENSE_* files.

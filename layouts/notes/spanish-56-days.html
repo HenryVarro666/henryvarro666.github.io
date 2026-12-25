@@ -16,6 +16,7 @@
 {{- if ne (len $quiz) (len $lessons) }}{{ errorf "Each Spanish lesson needs a quiz" }}{{ end -}}
 {{- $books := $bundle.Resources.Get "books.json" | transform.Unmarshal -}}
 {{- $readings := $bundle.Resources.Get "readings.json" | transform.Unmarshal -}}
+{{- $practice := $bundle.Resources.Get "quick-practice.json" | transform.Unmarshal -}}
 {{- if ne (len $readings) (len $lessons) }}{{ errorf "Each Spanish lesson needs a reading" }}{{ end -}}
 {{- $workbook := $bundle.Resources.Get "workbook-zh.pdf" -}}
 {{- if ne $workbook.RelPermalink $books.workbook.url }}{{ errorf "Spanish workbook path has changed" }}{{ end -}}
@@ -84,6 +85,7 @@
       {{- if not $clip }}{{ errorf "Video missing for Spanish day %d" $n }}{{ end -}}
       {{- $q := index $quiz $i -}}
       {{- $read := index $readings (string $n) -}}
+      {{- $quick := index $practice (string $n) -}}
       {{- $book := index $books $read.book -}}
       {{- $check := cond (eq $read.book "cocc") $books.key $book -}}
       {{- if or (lt $read.page 1) (gt $read.page $book.pages) (ne (len $read.exercise) 2) }}{{ errorf "Invalid reading on Spanish day %d" $n }}{{ end -}}
@@ -113,7 +115,7 @@
         </header>
         <section class="step">
           <label><input type="checkbox" autocomplete="off" class="enhanced" data-task="1"><strong>{{ if $zh }}读教材，看视频{{ else }}Read and watch{{ end }}</strong><small>{{ index $times 0 }} {{ if $zh }}分钟{{ else }}min{{ end }}</small></label>
-          <div class="reading">
+          <div class="reading" data-volume="{{ $read.book }}">
             <a class="reading-title" target="_blank" rel="noopener noreferrer" href="{{ $book.url }}#page={{ $read.page }}">
               <span class="pdf-mark">PDF</span>
               <span>{{ index $book.name $lang }} · {{ if $zh }}第 {{ $read.page }} 页{{ else }}p. {{ $read.page }}{{ end }} ↗</span>
@@ -124,6 +126,13 @@
               {{ if eq $read.book "cocc" }}{{ if $zh }}配套答案{{ else }}Answer key{{ end }}{{ else if eq $read.book "viaje" }}{{ if $zh }}完整对话{{ else }}Full dialogue{{ end }}{{ else }}{{ if $zh }}课文录音稿{{ else }}Transcript{{ end }}{{ end }} · {{ if $zh }}第 {{ . }} 页{{ else }}p. {{ . }}{{ end }} ↗
             </a>
             {{ end }}
+            <div class="page-slot"></div>
+            <details class="quick-practice">
+              <summary>{{ if $zh }}随堂练习 · 不用翻书也能做{{ else }}Quick practice · no book needed{{ end }}</summary>
+              <p>{{ index $quick.prompt $lang }}</p>
+              <div class="quick-lines" lang="es">{{ range $quick.lines }}<div>{{ . }}</div>{{ end }}</div>
+              <details><summary>{{ if $zh }}核对这道题{{ else }}Check this exercise{{ end }}</summary><p>{{ index $quick.key $lang }}</p></details>
+            </details>
           </div>
           <p>{{ index $d.watch $lang }}</p>
           <div class="video">
@@ -155,7 +164,8 @@
               <a class="sheet" target="_blank" rel="noopener" href="{{ $workbook.RelPermalink }}#page={{ $sheet }}">{{ if $zh }}56 天练习册 · 第 {{ $sheet }} 页{{ if not $test }}{{ if eq (mod $dow 2) 0 }}（上）{{ else }}（下）{{ end }}{{ end }}{{ else }}Workbook · p. {{ $sheet }}{{ if not $test }}{{ if eq (mod $dow 2) 0 }} (top){{ else }} (bottom){{ end }}{{ end }}{{ end }} ↗</a>
               <a class="sheet-key" target="_blank" rel="noopener" href="{{ $workbook.RelPermalink }}#page={{ $answers }}">{{ if $zh }}本周答案 · 第 {{ $answers }} 页{{ else }}Weekly key · p. {{ $answers }}{{ end }} ↗</a>
             </div>
-            {{ if $test }}{{ if $zh }}填完再做下方的三轮接话，翻到下一页核对。{{ else }}Complete the three exchanges below the gap exercise, then check the next page.{{ end }}{{ else }}{{ if $zh }}可在网页或练习册上填词，选一种即可。{{ else }}Complete the same exercise here or in the Chinese–Spanish PDF.{{ end }}{{ end }}
+            {{ if $test }}{{ if $zh }}做完下方三轮接话，点「本周答案」核对。勾选「完成」会同时打卡当天三项。{{ else }}Try the three exchanges, then open the weekly key. Checking the workbook marks all three tasks complete.{{ end }}{{ else }}{{ if $zh }}在这里或练习册上填词都可以。勾选「完成」会同时打卡当天三项。{{ else }}Type in either box. Checking the workbook marks all three tasks complete.{{ end }}{{ end }}
+            <div class="page-slot"></div>
           </div>
         </section>
         <section class="step">
@@ -182,11 +192,21 @@
       <h2 id="books-title">{{ if $zh }}教材与练习册{{ else }}Books & worksheets{{ end }}</h2>
       <a id="back-to-day" class="enhanced" href="#day-1"></a>
     </div>
-    <p>{{ if $zh }}当天的书名直接链接到指定页。若打开后仍在封面，请在阅读器输入标出的 PDF 页码。{{ else }}Each lesson links to the assigned page. If a viewer opens the cover, enter the PDF page number shown in the lesson.{{ end }}</p>
+    <p>{{ if $zh }}页码按 PDF 阅读器计。每天自动定位教材和练习册，点「原 PDF」可单独打开。{{ else }}Daily readings and workbook pages use PDF page numbers. Use “Original PDF” to open the full document separately.{{ end }}</p>
+    <div id="es-library" class="enhanced">
+      <strong>{{ if $zh }}在这台设备上读原书{{ else }}Read your PDFs on this device{{ end }}</strong>
+      <p>{{ if $zh }}COCC 限制跨站内嵌，部分手机也无法预览外站 PDF。下载下方教材后，可一次选入四份 PDF。文件仅保存在本浏览器，不会上传。{{ else }}COCC blocks external frames, and some phones cannot preview external PDFs. Download the books below and select up to four PDFs at once. Files stay in this browser and are never uploaded.{{ end }}</p>
+      <div class="library-actions">
+        <input type="file" id="es-files" accept=".pdf,application/pdf" multiple hidden>
+        <button type="button" class="import-pdf">{{ if $zh }}选入本机教材{{ else }}Choose local PDFs{{ end }}</button>
+        <button type="button" id="es-forget" hidden>{{ if $zh }}移除本地副本{{ else }}Remove local copies{{ end }}</button>
+        <span class="import-status" role="status"></span>
+      </div>
+    </div>
     <div class="book-list">
       {{ range $id := slice "workbook" "curso" "viaje" "cocc" "key" }}
         {{ $b := index $books $id }}
-        <div class="book-item">
+        <div class="book-item" data-volume="{{ $id }}" data-digest="{{ $b.sha256 }}">
           <div>
             <a href="{{ $b.url }}" target="_blank" rel="noopener noreferrer">{{ index $b.name $lang }} ↗</a>
             <span>PDF · {{ $b.pages }} {{ if $zh }}页{{ else }}pages{{ end }}</span>
@@ -194,7 +214,7 @@
           <p>{{ index $b.note $lang }}</p>
           {{ if eq $id "workbook" }}
           <a class="download-book" href="{{ $workbook.RelPermalink }}" download="Spanish-56-days-zh.pdf">{{ if $zh }}下载可填写版 PDF{{ else }}Download fillable PDF{{ end }} ↓</a>
-          <p>{{ if $zh }}填完用支持表单的阅读器保存副本。PDF 里的勾选与网页打卡分别保存。{{ else }}Save a copy in a form-compatible reader. PDF fields and web check-ins are saved separately.{{ end }}</p>
+          <p>{{ if $zh }}网页保存打卡进度，刷新后会清空填词。想保留答案，可下载练习册，在支持表单的阅读器中填写并保存。下载版与网页打卡相互独立。{{ else }}Web check-ins persist, but typed words clear on refresh. To keep answers, fill and save the downloaded copy in a PDF form reader. It is separate from web progress.{{ end }}</p>
           {{ end }}
         </div>
       {{ end }}
@@ -229,7 +249,10 @@
       <a href="/notes/spanish-from-zero/cards-{{ site.Language.Lang }}.txt" download>{{ if $zh }}下载 24 张 Anki 卡片{{ else }}Download 24 Anki cards{{ end }}</a>
     </div>
   </footer>
+  <dialog id="es-enlarged" aria-label="{{ if $zh }}放大阅读{{ else }}Expanded reader{{ end }}"></dialog>
 </article>
 {{- $js := resources.Get "js/spanish-56.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- $reader := resources.Get "js/spanish-reader.js" | minify | fingerprint }}
+<script src="{{ $reader.RelPermalink }}" integrity="{{ $reader.Data.Integrity }}" defer></script>
 {{ end }}

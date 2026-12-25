@@ -6,24 +6,28 @@
     "note": ["每天一栏，点书名看教材，扫二维码回到当天。每周末有小测、听力答案和口语示例。", "Each day links to its reading and online lesson. Weekly tests, listening keys and sample replies are included."]
   },
   "curso": {
+    "sha256": "092509eb99e183b618e81bdb87f04193885ae3760e4b8c859285378fc7661452",
     "url": "https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf",
     "name": ["西班牙语起步课 A1.1-a", "Curso inicial de español A1.1-a"],
     "pages": 109,
     "note": ["上海塞万提斯学院 · Curso inicial de español。用图片和中文提示练发音、介绍自己和日常交流。", "Instituto Cervantes Shanghai. Illustrated introductions, pronunciation and everyday exchanges with Chinese prompts."]
   },
   "viaje": {
+    "sha256": "1f4dd769970634c287e455e1000bbb18708fbac2be44ea61dcce9b3da63ce32f",
     "url": "https://shanghai.cervantes.es/imagenes/File/Biblioteca/buen_viaje.pdf",
     "name": ["A1 西班牙语轻松学", "¡Buen viaje! A1"],
     "pages": 48,
     "note": ["上海塞万提斯学院 · ¡Buen viaje! 选读餐馆、商店和出行情景。两本书的在线课程需另行注册。", "Instituto Cervantes Shanghai. Café, shop and travel scenes. Both Cervantes courses require separate registration for the online extras."]
   },
   "cocc": {
+    "sha256": "5444af7df5706081f0b86d352349bcbd8d6a3bf8327d66ee50ccde729ab26d0c",
     "url": "https://cocc.edu/departments/community-ed/cossi/files/beginning_low.pdf",
     "name": ["Español Intensivo 初级练习", "Español Intensivo · Beginning Low"],
     "pages": 40,
     "note": ["Central Oregon Community College · 英西对照。核对题号时，用 PDF 页码减 4 就是书角页码。", "Central Oregon Community College. Spanish exercises with English prompts. Subtract four from the PDF page for the printed page number."]
   },
   "key": {
+    "sha256": "1ff48a753b60d15c2f4db58459a30327108daed0acfdf529b041c07b09eedfa7",
     "url": "https://cocc.edu/departments/community-ed/cossi/files/workbooksolutionsgroupa.pdf",
     "name": ["Español Intensivo 配套答案", "Español Intensivo · Answer key"],
     "pages": 8,

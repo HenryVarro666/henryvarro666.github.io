@@ -1,1 +1,4 @@
 content/notes/spanish-56-days/*.pdf binary
+
+# Pinned PDF.js distribution used only by the Spanish reader.
+static/media/spanish-56/pdfjs-*/** -diff -text

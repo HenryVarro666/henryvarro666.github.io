@@ -86,6 +86,7 @@
       t('已完成 ', 'Tasks ') + count(mask) + ' / 3'
     day.querySelector('.done').textContent = stamp ? t('撤销打卡', 'Undo check-in') : t('三项都练完了，打卡', 'Mark all three done')
     day.classList.toggle('completed', Boolean(stamp))
+    day.dispatchEvent(new CustomEvent('es:progress', {bubbles:true}))
     select('#es-count').textContent = completed + ' / ' + total
     select('#es-meter').value = tasks
     select('#es-today').textContent = completed === total ? t('全部完成！', 'Course complete!') :
@@ -134,6 +135,7 @@
     backToDay.textContent = t('回到第 ' + (i+1) + ' 天 ↑', 'Back to day ' + (i+1) + ' ↑')
     expand(false)
     render()
+    root.dispatchEvent(new CustomEvent('es:lesson', {detail:lessons[i]}))
     if (move) {
       lessons[i].querySelector('h2').focus({preventScroll:true})
       lessons[i].scrollIntoView({block:'start'})
