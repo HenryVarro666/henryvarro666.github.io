@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>假名认读</title>
+<style>
+  :root {
+    --ground: #f6f5f0;
+    --paper: #fffefa;
+    --ink: #1c2c29;
+    --muted: #536661;
+    --line: #d9dfd8;
+    --edge: #b6c3bd;
+    --green: #00675c;
+    --wash: #e5f4ed;
+    --red: #ad3926;
+    --blush: #ffede6;
+    --jp: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
+    font: 100%/1.5 system-ui, "PingFang SC", sans-serif;
+    background: var(--ground);
+    color: var(--ink);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #141a19;
+      --paper: #1e2624;
+      --ink: #f3f3e9;
+      --muted: #b6c6bf;
+      --line: #344440;
+      --edge: #586c65;
+      --green: #84deca;
+      --wash: #203f39;
+      --red: #ffa490;
+      --blush: #452d29;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { width: min(100% - 2rem, 34rem); margin: 0 auto; padding: 1rem 0 2rem; }
+  :lang(ja) { font-family: var(--jp); }
+  button, select { margin: 0; background: var(--paper); font: inherit; color: inherit; border: 1px solid var(--edge); border-radius: .5rem; }
+  button, select, summary { cursor: pointer; touch-action: manipulation; }
+  button, select, nav a { min-height: 2.75rem; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  nav, header, .status, .foot { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+  nav { font-size: .9rem; border-bottom: 1px solid var(--line); }
+  nav a { display: flex; align-items: center; text-decoration: none; color: var(--green); }
+  nav button { padding: 0; border: 0; color: var(--green); background: none; }
+  header { margin: 1.3rem 0 1rem; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 1.7rem; letter-spacing: .02em; }
+  header small { font-size: .86rem; color: var(--muted); }
+  .settings { display: grid; grid-template-columns: 2fr 3fr; gap: .75rem; margin-bottom: 1rem; }
+  .settings label { display: grid; min-width: 0; gap: .25rem; font-size: .85rem; color: var(--muted); }
+  select { width: 100%; padding: 0 .55rem; font-size: 1rem; color: var(--ink); }
+  article {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    padding: clamp(.9rem, 4vw, 1.5rem);
+    box-shadow: 0 3px 8px #16272106;
+    text-align: center;
+  }
+  .status { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .marks { display: flex; flex: 1; gap: .32rem; }
+  .marks i { flex: 1; height: .34rem; background: var(--line); border-radius: .15rem; }
+  .marks .here { border: 1px solid var(--green); background: var(--wash); }
+  .marks .hit { background: var(--green); }
+  .marks .miss { background: var(--red); }
+  #letter {
+    position: relative;
+    display: grid;
+    place-content: center;
+    width: 1.38em;
+    aspect-ratio: 1;
+    margin: clamp(1rem, 3.5vh, 2rem) auto;
+    border: 1px solid var(--line);
+    font: 400 clamp(5rem, 14vh, 7.8rem)/1 var(--jp);
+    outline: none;
+  }
+  #letter::before, #letter::after { content: ""; position: absolute; inset: 50% 0; border-top: 1px dashed var(--line); }
+  #letter::after { inset: 0 50%; border-top: 0; border-left: 1px dashed var(--line); }
+  #glyph { z-index: 1; }
+  #feedback { min-height: 1.6em; margin-bottom: 1rem; }
+  .good { color: var(--green); }
+  .bad { color: var(--red); }
+  #choices { display: grid; gap: clamp(.4rem, 2vw, .75rem); grid-template-columns: repeat(4, 1fr); }
+  #choices button { min-width: 0; padding: .75rem .1rem; font-size: 1.35rem; font-weight: 550; font-family: ui-monospace, monospace; }
+  #choices button:disabled { color: var(--muted); cursor: default; opacity: 1; }
+  #choices button.good { color: var(--green); background: var(--wash); border: 2px solid; padding-block: calc(.75rem - 1px); }
+  #choices button.bad { color: var(--red); background: var(--blush); border: 2px solid; text-decoration: line-through; padding-block: calc(.75rem - 1px); }
+  .foot { justify-content: center; margin-top: 1rem; min-height: 2.85rem; color: var(--muted); font-size: .86rem; }
+  .action { width: 100%; min-height: 2.85rem; padding: .55rem; font-weight: 600; font-size: 1rem; color: var(--green); border-color: var(--green); }
+  .primary { color: var(--paper); background: var(--green); }
+  #score { font-size: 1.35rem; outline: none; }
+  table { width: 100%; border-collapse: collapse; margin: .8rem auto 1rem; text-align: center; }
+  th { color: var(--muted); font-weight: 500; font-size: .86rem; }
+  td { border-top: 1px solid var(--line); padding: .38rem 0; }
+  td:lang(ja) { font-size: 1.38rem; }
+  #again { margin-top: .65rem; }
+  details { margin-top: .75rem; }
+  summary { padding: .75rem 0; color: var(--green); font-weight: 550; }
+  #chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; }
+  #chart div { text-align: center; font-size: .88rem; color: var(--muted); padding-block: .45rem; background: var(--paper); }
+  #chart span { display: block; font-size: 1.3rem; color: var(--ink); }
+  #tip { color: var(--muted); font-size: .9rem; margin-top: .8rem; }
+  @media (hover: hover) {
+    nav a:hover, nav button:hover, summary:hover { text-decoration: underline; }
+    #choices button:enabled:hover, .action:not(.primary):hover { background: var(--wash); color: var(--green); border-color: var(--green); }
+    .primary:hover { filter: brightness(1.12); }
+  }
+  @media (max-height: 700px) {
+    body { padding-top: .1rem; }
+    header { margin: .55rem 0; }
+    h1 { font-size: 1.4rem; }
+    .settings { margin-bottom: .65rem; }
+    #letter { margin-block: .75rem; font-size: 4.6rem; }
+    #feedback { margin-bottom: .6rem; }
+    .foot { margin-top: .55rem; }
+    details { margin-top: .3rem; }
+  }
+  @media (max-width: 365px) {
+    .settings { grid-template-columns: 1fr 1.3fr; gap: .4rem; }
+    select { padding-inline: .2rem; }
+    #chart span { font-size: 1.1rem; }
+    #feedback { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a id="back" href="/zh/notes/japanese-from-zero/#kana">← 返回日语入门指南</a>
+  <button type="button" id="language" lang="en">English</button>
+</nav>
+<main>
+  <header><h1 id="title">假名认读</h1><small id="round"></small></header>
+  <noscript>请开启 JavaScript 以练习假名。 Enable JavaScript to practice kana.</noscript>
+  <div class="settings">
+    <label><span id="scriptLabel"></span>
+      <select id="script"><option value="0"></option><option value="1"></option><option value="2"></option></select>
+    </label>
+    <label><span id="rangeLabel"></span>
+      <select id="range"><option value="5"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="46"></option></select>
+    </label>
+  </div>
+  <article id="quiz">
+    <div class="status">
+      <span id="position"></span><div class="marks" id="marks" aria-hidden="true"></div><span id="correct"></span>
+    </div>
+    <h2 id="letter" lang="ja" tabindex="-1"><span id="glyph"></span></h2>
+    <p id="feedback" role="status"></p>
+    <div id="choices"></div>
+    <div class="foot">
+      <span id="hint"></span>
+      <button class="action primary" id="next"></button>
+    </div>
+  </article>
+  <article id="results" hidden>
+    <h2 id="score" tabindex="-1"></h2>
+    <table aria-labelledby="score">
+      <thead><tr><th id="kanaLabel"></th><th id="pickedLabel"></th><th id="answerLabel"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button class="action primary" id="retry"></button>
+    <button class="action" id="again"></button>
+  </article>
+  <details id="reference">
+    <summary id="referenceLabel"></summary>
+    <div id="chart"></div>
+    <p id="tip"></p>
+  </details>
+</main>
+<script>
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const url = new URL(location.href);
+  let english = url.searchParams.get("lang") === "en";
+  const t = (zh, en) => english ? en : zh;
+  const kana = [
+    "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
+    "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン"
+  ];
+  const sounds = ("a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no " +
+    "ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n").split(" ");
+  const script = () => Number($("script").value);
+  const pool = () => sounds.slice(0, Number($("range").value));
+  let questions, index, review;
+
+  function shuffled(list) {
+    const items = list.slice();
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  function start(missed) {
+    review = Boolean(missed);
+    const available = pool();
+    // In mixed rounds, include both scripts and test five distinct readings.
+    const scripts = shuffled([0, 0, 1, 1, Math.round(Math.random())]);
+    const cards = missed ? shuffled(missed) : shuffled(available).slice(0, 5).map((answer, i) => ({
+      answer, glyph: kana[script() === 2 ? scripts[i] : script()][sounds.indexOf(answer)]
+    }));
+    questions = cards.map(({answer, glyph}) => {
+      const others = shuffled(available.filter(s => s !== answer)).slice(0, 3);
+      return {answer, glyph, choices: shuffled([answer, ...others]), picked: null};
+    });
+    index = 0;
+    $("reference").open = false;
+    render();
+  }
+
+  function labels() {
+    document.documentElement.lang = t("zh-CN", "en");
+    document.title = $("title").textContent = t("假名认读", "Kana practice");
+    $("language").textContent = t("English", "中文");
+    $("language").lang = t("en", "zh-CN");
+    $("back").href = t("/zh", "") + "/notes/japanese-from-zero/#kana";
+    $("back").textContent = t("← 返回日语入门指南", "← Back to the Japanese guide");
+    $("scriptLabel").textContent = t("字形", "Script");
+    $("rangeLabel").textContent = t("练习范围", "Range");
+    const names = t(["平假名", "片假名", "混合"], ["Hiragana", "Katakana", "Mixed"]);
+    Array.from($("script").options).forEach((option, i) => option.textContent = names[i]);
+    const row = kana[script() === 1 ? 1 : 0];
+    for (const option of $("range").options) {
+      const n = Number(option.value);
+      const range = row[0] + "～" + row[n - 1];
+      option.textContent = range + " · " + (n === 5 ? t("5 个元音", "5 vowels") : n);
+    }
+    $("kanaLabel").textContent = t("假名", "Kana");
+    $("pickedLabel").textContent = t("你的选择", "Your pick");
+    $("answerLabel").textContent = t("正确答案", "Answer");
+    $("again").textContent = t("再来 5 题", "New round of 5");
+    $("referenceLabel").textContent = t("本轮练习范围的假名表", "Kana chart for this range");
+    $("tip").textContent = t(
+      "本页用 shi、chi、tsu、fu 表示 し、ち、つ、ふ。を（ヲ）记作 wo，作助词时通常读 o。ん（ン）记作 n。",
+      "Use shi, chi, tsu and fu for し, ち, つ and ふ. Choose wo for を (ヲ), usually pronounced o as a particle. Choose n for ん (ン)."
+    );
+    $("chart").replaceChildren(...pool().map((sound, i) => {
+      const cell = document.createElement("div");
+      const letter = document.createElement("span");
+      letter.lang = "ja";
+      letter.textContent = script() === 2 ? kana[0][i] + kana[1][i] : kana[script()][i];
+      cell.append(letter, sound);
+      // Leave empty vowel columns in the ya and wa rows.
+      if (i === 36) cell.style.gridColumn = "3";
+      if (i === 37 || i === 44) cell.style.gridColumn = "5";
+      if (i === 45) cell.style.gridColumn = "1";
+      return cell;
+    }));
+  }
+
+  function render() {
+    const total = questions.length;
+    const score = questions.filter(q => q.picked === q.answer).length;
+    $("round").textContent = review ? t("错题重练", "Review") : t("每轮 5 题", "5 per round");
+    $("quiz").hidden = index === total;
+    $("results").hidden = index !== total;
+    if (index === total) {
+      $("score").textContent = t("答对 " + score + " / " + total + " 题", score + " / " + total + " correct");
+      $("rows").replaceChildren();
+      for (const q of questions) {
+        const row = $("rows").insertRow();
+        const glyph = row.insertCell();
+        glyph.lang = "ja";
+        glyph.textContent = q.glyph;
+        const pick = row.insertCell();
+        const hit = q.picked === q.answer;
+        pick.className = hit ? "good" : "bad";
+        pick.textContent = (hit ? "✓ " : "✗ ") + q.picked;
+        row.insertCell().textContent = q.answer;
+      }
+      $("retry").hidden = score === total;
+      $("retry").textContent = t("只练错题（" + (total - score) + "）", "Retry missed kana (" + (total - score) + ")");
+      $("again").classList.toggle("primary", score === total);
+      return;
+    }
+    const q = questions[index];
+    const hit = q.picked === q.answer;
+    $("position").textContent = (index + 1) + " / " + total;
+    $("correct").textContent = t("答对 " + score, score + " correct");
+    $("marks").replaceChildren(...questions.map((card, i) => {
+      const mark = document.createElement("i");
+      if (card.picked) mark.className = card.picked === card.answer ? "hit" : "miss";
+      else if (index === i) mark.className = "here";
+      return mark;
+    }));
+    $("glyph").textContent = q.glyph;
+    $("feedback").className = q.picked ? (hit ? "good" : "bad") : "";
+    const verdict = hit ? t("✓ 答对了", "✓ Correct") : t("✗ 正确答案", "✗ Correct answer");
+    const note = q.answer === "wo" ? t("（作助词通常读 o）", " (usually o as a particle)") : "";
+    $("feedback").textContent = q.picked
+      ? verdict + " · " + q.glyph + " → " + q.answer + note
+      : t("先读出声，再选对应的罗马字。", "Say it aloud, then pick the rōmaji.");
+    $("choices").replaceChildren(...q.choices.map(choice => {
+      const button = document.createElement("button");
+      button.textContent = choice;
+      button.disabled = Boolean(q.picked);
+      if (q.picked && choice === q.answer) button.className = "good";
+      else if (choice === q.picked) button.className = "bad";
+      button.addEventListener("click", () => {
+        q.picked = choice;
+        render();
+        $("next").focus({preventScroll: true});
+      });
+      return button;
+    }));
+    const isLast = index === total - 1;
+    $("next").hidden = !q.picked;
+    $("next").textContent = isLast ? t("看本轮结果", "See results") : t("下一题 →", "Next →");
+    $("hint").hidden = Boolean(q.picked);
+    $("hint").textContent = t("点选答案，或按数字键 1–4。", "Tap an answer or press 1–4.");
+  }
+
+  $("next").onclick = () => {
+    index++;
+    render();
+    $(index === questions.length ? "score" : "letter").focus({preventScroll: true});
+  };
+  $("retry").onclick = () => {
+    start(questions.filter(q => q.answer !== q.picked));
+    $("letter").focus();
+  };
+  $("again").onclick = () => { start(); $("letter").focus(); };
+  $("language").onclick = () => {
+    english = !english;
+    if (english) url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    if (location.protocol !== "file:") history.replaceState(null, "", url);
+    labels();
+    render();
+  };
+  for (const control of [$("script"), $("range")]) {
+    control.onchange = () => { labels(); start(); };
+  }
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.repeat || event.target.tagName === "SELECT") return;
+    if (/^[1-4]$/.test(event.key) && !$("quiz").hidden) $("choices").children[Number(event.key) - 1].click();
+  });
+  labels();
+  start();
+</script>
+</body>
+</html>
