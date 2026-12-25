@@ -24,7 +24,9 @@ i18n/                     界面固定文字的中英文（目录、更新于…
 data/publications.toml    论文列表：first = true 的显示主图 + 讲解，其余简列
 data/citations.json       引用数快照（构建时由 tools/citations.py 从 OpenAlex 刷新）
 tools/figs/               概览图生成脚本（figures.py）
-tools/notes/              笔记配图的生成脚本，一篇笔记一个
+tools/notes/              笔记配图、实验和公开目录的构建脚本
+tools/notes/library/      公开笔记索引、主题与专题配置
+static/notes-ui/          文库筛选、阅读记录和章节收藏
 MAINTENANCE.md            每周维护的清单（定时任务按它执行）
 .github/workflows/hugo.yml  push 到 master 后自动构建并发布
 ```
@@ -78,7 +80,24 @@ topics: [speech]          # 点状下划线的话题标签（最多 2 个，从�
 
 ## 写一篇笔记（Notes）
 
-笔记放在 `content/notes/`，每篇会生成自己的页面，并按日期倒序列在 Notes 栏目里（不进首页 All）。有配图时用文件夹形式，图和正文放在一起：
+笔记放在 `content/notes/`。文库默认按最新修改倒序，同一篇的中英文合并展示。首页继续用 `homeNote: true` 选择要展示的条目。建议用文件夹形式，图和正文放在一起。
+
+### 构建与维护文库
+
+GitHub Pages 在 Hugo 输出后运行索引脚本。普通 `hugo server` 可用于写稿，直接展示 Hugo 的原始列表。要预览完整目录，请在仓库根目录使用带提交历史的检出版本运行以下命令。
+
+```bash
+hugo --gc --minify
+python3 tools/notes/library/build.py
+python3 -m http.server 1313 --bind 127.0.0.1 --directory public
+```
+
+打开 [文库](http://127.0.0.1:1313/notes/?view=library&lang=zh)。每次测试新构建都要先运行 Hugo。索引脚本只读取 Hugo 列表中公开的笔记。修改时间取正文、译文与专属资源最近的 Git 提交时间，显示美国中部时间。全站换样式和例行重建不改变排序。收藏和阅读记录只保存在使用者的浏览器里。
+
+- 新稿未分类时会自动进入“其他笔记”。在 `tools/notes/library/areas.json` 填写主题、类型、双语短标题和检索词，可选附加主题。常用入口和相关阅读也在此配置。
+- 在 `collections.json` 用文章目录名和英文锚点编排专题。中文入口按对应章节生成。构建会检查这些引用，修改章节时一并更新。新增自定义交互页时，在 `catalog.py` 处理它的章节地址，并在 `build.py` 登记文章目录外的专属资源。
+
+### 新建文章
 
 ```bash
 hugo new content notes/precision-vs-recall/index.md   # 按 archetypes/notes.md 生成模板
@@ -120,7 +139,7 @@ draft: false             # 模板默认是 true，正式构建会跳过草稿
 | `index.zh.md` | 中文正文，地址 `/zh/notes/<slug>/`。标题和 `description` 写中文，`date`、`topics` 和英文版保持一致 |
 | `fig.svg` / `fig.zh.svg` | 同一张图的英文版和中文版。两份正文里都写 `![…](fig.svg "图注")`，Hugo 会自动取当前语言的那一张；没有 `.zh.svg` 时中文页用英文图 |
 
-有中文版的笔记，标题上方右侧会出现 `English | 中文` 切换，Notes 列表里这一条下面会出现“中文”链接，页面里还会带 `hreflang`，搜索引擎能把两个版本对应起来。界面上的固定文字（“目录”“更新于”）在 `i18n/en.toml` 和 `i18n/zh.toml`。
+有中文版的笔记，标题上方右侧会出现 `English | 中文` 切换。文库可以整体切换语言，也可以展开笔记的摘要进入另一版。页面里还会带 `hreflang`，搜索引擎能把两个版本对应起来。界面上的固定文字（“目录”“更新于”）在 `i18n/en.toml` 和 `i18n/zh.toml`。
 
 两个版本的标题层级顺序一致时，切换里还有第三项“对照”（英文页上写作 Both）：同一篇的英文和中文按段落配对显示，宽屏左右两栏，窄屏一段原文、一段译文交替。配对规则写在 `layouts/_partials/both-languages.html` 开头，要点是：
 

@@ -1,0 +1,18 @@
+<section id="notebook" class="nb" aria-labelledby="notes-name" hidden>
+  <div class="nb-header">
+    <h1 id="notes-name">Notes</h1>
+    <div class="nb-lang" aria-label="Language">
+      <button type="button" data-language="0" lang="en">English</button>
+      <button type="button" data-language="1" lang="zh">中文</button>
+    </div>
+  </div>
+  <div class="nb-find" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+    <input id="find-notes" type="search" autocomplete="off" spellcheck="false" aria-label="Search notes" placeholder="Search notes and sections">
+    <kbd aria-hidden="true">/</kbd>
+    <button class="nb-clear" hidden type="button" aria-label="Clear search">×</button>
+  </div>
+  <nav class="nb-tabs" aria-label="Notes"></nav>
+  <div id="nb-page"></div>
+  <div class="nb-notice" role="status" hidden></div>
+</section>
