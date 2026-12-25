@@ -136,9 +136,69 @@ videos.forEach(v=>{
 });
 updateLessons();
 
+const supplies=all(".kitrow input"),plans=all("[data-kit]"),kitKey="cc.garage.tools.v1";
+const dollars=n=>"$"+(n/100).toFixed(2);
+const shopping=()=>supplies.filter(el=>el.checked);
+const sumKit=items=>items.reduce((n,el)=>n+Number(el.dataset.price),0);
+function kitSummary(save=true){
+ const chosen=shopping(),keys=chosen.map(el=>el.value);
+ $("kitcount").textContent="预算 · "+chosen.length+" 项";
+ $("kitcost").textContent=dollars(sumKit(chosen));
+ $("kitnotice").textContent="";
+ for(const p of plans)p.setAttribute("aria-pressed",String(p.dataset.kit===keys.join(" ")));
+ for(const id of ["kitreview","kitcopy","kitempty"])$(id).disabled=!chosen.length;
+ if(!chosen.length)toggleCart(false);
+ $("kitcart").replaceChildren(...chosen.map(el=>{
+   const row=el.closest(".kitrow"),line=document.createElement("div"),link=document.createElement("a"),remove=document.createElement("button");
+   link.href=row.querySelector("a").href;link.target="_blank";link.rel="noopener noreferrer";
+   link.textContent=el.value+"　"+row.querySelector("strong").textContent+" · "+dollars(Number(el.dataset.price))+" ↗";
+   remove.textContent="移除";remove.setAttribute("aria-label","移除"+row.querySelector("strong").textContent);
+   remove.onclick=()=>{el.checked=false;kitSummary()};
+   line.append(link,remove);return line;
+ }));
+ if(save)try{localStorage.setItem(kitKey,JSON.stringify(keys))}catch{$("kitnotice").textContent="当前浏览器无法保存清单。"}
+}
+function toggleCart(open){
+ $("kitcart").hidden=!open;$("kitreview").setAttribute("aria-expanded",String(open));
+ $("kitreview").textContent=open?"收起":"看清单";
+}
+function chooseKit(keys,save=true){
+ for(const el of supplies)el.checked=keys.includes(el.value);
+ if(keys.includes("11")&&keys.includes("12"))supplies[11].checked=false;
+ toggleCart(false);kitSummary(save);
+}
+for(const el of supplies)el.onchange=()=>{
+ if(el.checked&&["11","12"].includes(el.value))supplies[el.value==="11"?11:10].checked=false;
+ kitSummary();
+};
+for(const p of plans)p.onclick=()=>chooseKit(p.dataset.kit.split(" "));
+$("kitreview").onclick=()=>toggleCart($("kitcart").hidden);
+$("kitempty").onclick=()=>chooseKit([]);
+$("kitcopy").onclick=async()=>{
+ const items=shopping();
+ const lines=items.map(el=>{
+    const row=el.closest(".kitrow");
+    return [el.value,row.querySelector("strong").textContent,row.querySelector(".model").textContent,dollars(Number(el.dataset.price)),row.querySelector("a").href].join(" ");
+ });
+ const message=["修车工具预算 · 税前 "+dollars(sumKit(items)),...lines].join("\n");
+ try{await navigator.clipboard.writeText(message);$("kitnotice").textContent="已复制型号、价格和链接。"}
+ catch{toggleCart(true);$("kitnotice").textContent="无法自动复制，请从清单中选择。"}
+};
+let kitStart;
+try{kitStart=JSON.parse(localStorage.getItem(kitKey))}catch{}
+chooseKit(Array.isArray(kitStart)?kitStart:["01","02"],false);
+function showTools(step){
+ $("kitnotice").textContent="";
+ const target=/^[1-5]$/.test(step)?step:"1";
+ toggleCart(false);
+ all(".kitlinks a").forEach((a,i)=>{if(i+1===Number(target))a.setAttribute("aria-current","step");else a.removeAttribute("aria-current")});
+ all(".kitgroup").forEach(group=>group.hidden=group.id!=="kit"+target);
+ if(step)$("kitpages").previousElementSibling.scrollIntoView({block:"start"});
+}
+
 function show(first=false){
  const [hash,question]=location.hash.slice(1).replace(/^handbook$/, "phrases").split("/");
- const id=hash==="phrases"?"english":(["start","videos","scan","checks","english","library"].includes(hash)?hash:"start");
+ const id=hash==="phrases"?"english":(["start","videos","tools","scan","checks","english","library"].includes(hash)?hash:"start");
  if(id!=="english")stop();
  all("main>section").forEach(el=>el.hidden=el.id!==id);
  all("nav a").forEach(el=>{if(el.hash==="#"+id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
@@ -146,7 +206,10 @@ function show(first=false){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
  }
- if(id==="videos"&&/^\d{2}$/.test(question)&&$("video"+question)){
+ if(id==="tools"){
+   const valid=/^[1-5]$/.test(question);showTools(valid?question:null);
+   if(!valid)window.scrollTo(0,document.querySelector("header").offsetHeight);
+ }else if(id==="videos"&&/^\d{2}$/.test(question)&&$("video"+question)){
    filter="all";updateLessons();$("video"+question).scrollIntoView({block:"start"});
  }else if(hash==="phrases")$("phrases").scrollIntoView({block:"start"});
  else if(!first||id!=="start"){
