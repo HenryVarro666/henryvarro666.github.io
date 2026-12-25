@@ -1,0 +1,167 @@
+{{ define "main" }}
+{{- $zh := eq site.Language.Lang "zh" -}}
+{{- $lang := cond $zh 0 1 -}}
+{{- $dir := cond $zh "/zh" "" -}}
+{{- $guide := printf "%s/notes/spanish-from-zero/" $dir -}}
+{{- $bundle := hugo.Sites.Default.GetPage "/notes/spanish-56-days" -}}
+{{- $weeks := cond $zh (slice "初次见面" "住处与语言" "购物问价" "咖啡与点餐" "问路与方位" "周末爱好" "约朋友" "临时改约") (slice "Meet" "Home" "Shopping" "Dining" "Directions" "Hobbies" "Plans" "Changes") -}}
+{{- $lessons := slice -}}
+{{- range seq 8 -}}
+  {{- $days := $bundle.Resources.Get (printf "week-%02d.json" .) | transform.Unmarshal -}}
+  {{- if ne (len $days) 7 }}{{ errorf "Spanish week %d needs seven days" . }}{{ end -}}
+  {{- $lessons = $lessons | append $days -}}
+{{- end -}}
+{{- $videos := $bundle.Resources.Get "videos.json" | transform.Unmarshal -}}
+{{- $quiz := $bundle.Resources.Get "quiz.json" | transform.Unmarshal -}}
+{{- if ne (len $quiz) (len $lessons) }}{{ errorf "Each Spanish lesson needs a quiz" }}{{ end -}}
+{{- $css := resources.Get "css/spanish-56.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<article id="es56">
+  <div class="bar">
+    <a href="{{ $guide }}">← {{ if $zh }}西班牙语入门指南{{ else }}Spanish starter guide{{ end }}</a>
+    <nav class="lang-switch" aria-label="{{ T "language" }}">
+      {{ range .AllTranslations }}
+      {{ if eq .Language.Lang $.Language.Lang }}<span aria-current="true">{{ .Language.Label }}</span>{{ else }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>{{ end }}
+      {{ end }}
+    </nav>
+  </div>
+  <header class="intro">
+    <h1>{{ .Title }}</h1>
+    <p>{{ if $zh }}每周 5 天新课，1 天复习，1 天小测。每天勾完三项自动打卡。{{ else }}Five lessons, one review and one test each week. Check all three tasks to log a day.{{ end }}</p>
+  </header>
+  <noscript>{{ if $zh }}可以直接阅读全部课程。开启 JavaScript 后可以打卡和做填空题。{{ else }}Read every lesson below. Enable JavaScript for check-ins and quizzes.{{ end }}</noscript>
+  <p id="es-warning" role="alert" hidden></p>
+  <div class="course-grid">
+    <aside>
+      <div class="tracker">
+        <div class="enhanced overview">
+          <div><strong id="es-count">0 / 56</strong> {{ if $zh }}天{{ else }}days{{ end }}</div>
+          <span id="es-today"></span>
+          <progress id="es-meter" value="0" max="168" aria-label="{{ if $zh }}任务完成进度{{ else }}Task progress{{ end }}"></progress>
+          <button id="es-resume"></button>
+          <button id="es-toggle" aria-expanded="false" aria-controls="es-weeks">{{ if $zh }}全部课表{{ else }}Schedule{{ end }} <span>⌄</span></button>
+        </div>
+        <nav id="es-weeks" aria-label="{{ if $zh }}按周选择课程{{ else }}Choose a lesson by week{{ end }}">
+          <div class="week labels">
+            <span>{{ if $zh }}八周课表{{ else }}Schedule{{ end }}</span>
+            {{ range seq 5 }}<span>{{ . }}</span>{{ end }}
+            <span>{{ if $zh }}复{{ else }}R{{ end }}</span><span>{{ if $zh }}测{{ else }}T{{ end }}</span>
+          </div>
+          {{ range $i,$label := $weeks }}
+          <div class="week">
+            <strong>{{ $label }}</strong>
+            {{ range $j,$d := first 7 (after (mul $i 7) $lessons) }}
+              {{- $n := add 1 (add (mul $i 7) $j) -}}
+              {{- $title := printf "%02d · %s" $n (index $d.title $lang) }}
+              <a href="#day-{{ $n }}" aria-label="{{ $title }}" title="{{ $title }}">{{ printf "%02d" $n }}</a>
+            {{ end }}
+          </div>
+          {{ end }}
+          <div class="legend enhanced"><span>{{ if $zh }}当前{{ else }}Selected{{ end }}</span><span>{{ if $zh }}练习中{{ else }}Started{{ end }}</span><span>{{ if $zh }}已打卡{{ else }}Done{{ end }}</span></div>
+        </nav>
+        <div class="tracker-foot enhanced">
+          <span id="es-summary"></span><button id="es-history">{{ if $zh }}记录与备份{{ else }}History & backup{{ end }}</button>
+        </div>
+      </div>
+    </aside>
+    <div id="es-lessons">
+    {{ range $i, $d := $lessons }}
+      {{- $n := add $i 1 -}}
+      {{- $w := div $i 7 -}}
+      {{- $dow := mod $i 7 -}}
+      {{- $review := eq $dow 5 -}}
+      {{- $test := eq $dow 6 -}}
+      {{- $times := cond $review (slice 3 4 3 10) (cond $test (slice 4 4 7 15) (slice 7 8 10 25)) -}}
+      {{- $clip := index $videos $d.video -}}
+      {{- if not $clip }}{{ errorf "Video missing for Spanish day %d" $n }}{{ end -}}
+      {{- $q := index $quiz $i -}}
+      <section class="lesson" id="day-{{ $n }}" aria-labelledby="es-title-{{ $n }}">
+        <header class="lesson-head">
+          <div class="day-nav">
+            <div class="kicker">DÍA {{ printf "%02d" $n }}</div>
+            <span>{{ if $zh }}第 {{ add 1 $w }} 周 · {{ if $review }}复习{{ else if $test }}小测{{ else }}新课{{ end }} · {{ index $times 3 }} 分钟{{ else }}Week {{ add 1 $w }} · {{ if $review }}Review{{ else if $test }}Test{{ else }}Lesson{{ end }} · {{ index $times 3 }} min{{ end }}</span>
+            <span class="arrows">
+              {{ if gt $n 1 }}<a href="#day-{{ sub $n 1 }}" aria-label="{{ if $zh }}上一天{{ else }}Previous day{{ end }}">←</a>{{ end }}
+              {{ if lt $n 56 }}<a href="#day-{{ add $n 1 }}" aria-label="{{ if $zh }}下一天{{ else }}Next day{{ end }}">→</a>{{ end }}
+            </span>
+          </div>
+          <h2 tabindex="-1" id="es-title-{{ $n }}">{{ index $d.title $lang }}</h2>
+          <div class="phrase">
+            <div><p lang="es">{{ index $d.line 0 }}</p><span>{{ index $d.line (add 1 $lang) }}</span></div>
+            <div class="voices" hidden>
+              <button class="speak">{{ if $zh }}听示范{{ else }}Listen{{ end }}</button>
+              <button class="speak slow">{{ if $zh }}慢速{{ else }}Slow{{ end }}</button>
+            </div>
+          </div>
+          <span class="voice-note" role="status"></span>
+        </header>
+        <section class="step">
+          <label><input type="checkbox" autocomplete="off" class="enhanced" data-task="1"><strong>{{ if $zh }}看视频，听出关键信息{{ else }}Watch and listen for a detail{{ end }}</strong><small>{{ index $times 0 }} {{ if $zh }}分钟{{ else }}min{{ end }}</small></label>
+          <p>{{ index $d.watch $lang }}</p>
+          <div class="video">
+            <a class="video-title" href="{{ $d.video }}" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true">▶</span><span>{{ $clip.title }} ↗</span></a>
+            <div class="links">
+              <span>{{ $clip.source }}</span>
+              {{ with $clip.id }}<a href="https://www.youtube.com/watch?v={{ . }}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>{{ end }}
+              {{ with $clip.text }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if $zh }}文字稿{{ else }}Transcript{{ end }} ↗</a>{{ end }}
+            </div>
+          </div>
+          <details><summary>{{ if $zh }}听完核对答案{{ else }}Check the listening answer{{ end }}</summary><p>{{ index $d.key $lang }}</p></details>
+        </section>
+        <section class="step">
+          <label><input type="checkbox" autocomplete="off" class="enhanced" data-task="2"><strong>{{ if $zh }}跟读，换词再说{{ else }}Repeat, then change a detail{{ end }}</strong><small>{{ index $times 1 }} {{ if $zh }}分钟{{ else }}min{{ end }}</small></label>
+          <p>{{ index $d.drill $lang }}</p>
+          <div class="quiz" data-answer="{{ index $q 1 }}">
+            <p>{{ index $q (add $lang 2) }}</p>
+            <div class="quiz-line"><b lang="es">{{ index $q 0 }}</b></div>
+            <form class="enhanced">
+              <input type="text" maxlength="60" placeholder="{{ if $zh }}填入一个词{{ else }}One missing word{{ end }}" aria-label="{{ if $zh }}填入缺少的西语单词{{ else }}Missing Spanish word{{ end }}" lang="es" spellcheck="false" autocomplete="off" autocapitalize="off">
+              <button type="submit">{{ if $zh }}检查{{ else }}Check{{ end }}</button>
+              <button type="button" class="hint">{{ if $zh }}看答案{{ else }}Answer{{ end }}</button>
+            </form>
+            <div role="status"></div>
+            <noscript><details><summary>{{ if $zh }}填空答案{{ else }}Solution{{ end }}</summary>{{ index $q 1 }}</details></noscript>
+          </div>
+        </section>
+        <section class="step">
+          <label><input type="checkbox" autocomplete="off" class="enhanced" data-task="4"><strong>{{ if $zh }}脱稿完成任务{{ else }}Try it without a script{{ end }}</strong><small>{{ index $times 2 }} {{ if $zh }}分钟{{ else }}min{{ end }}</small></label>
+          <p>{{ index $d.task $lang }}</p>
+          <details><summary>{{ if $zh }}查看参考表达{{ else }}See a sample answer{{ end }}</summary>
+            <p lang="es">{{ $d.model }}</p>
+            <div class="voices" hidden><button class="speak">{{ if $zh }}听回答{{ else }}Listen{{ end }}</button><button class="speak slow">{{ if $zh }}慢速{{ else }}Slow{{ end }}</button></div>
+            <span class="voice-note" role="status"></span>
+          </details>
+          <a class="extra" target="_blank" rel="noopener" href="{{ $guide }}?scene={{ add 1 $w }}#practice">{{ if $zh }}加练 · {{ index $weeks $w }}的三轮问答{{ else }}Extra practice · {{ index $weeks $w }} dialogue{{ end }} ↗</a>
+        </section>
+        <div class="finish enhanced">
+          <span class="stamp" role="status"></span>
+          <button class="done"></button>
+          {{ if lt $n 56 }}<a href="#day-{{ add 1 $n }}">{{ if $zh }}下一天{{ else }}Next day{{ end }} →</a>{{ else }}<button class="result">{{ if $zh }}查看记录{{ else }}See history{{ end }}</button>{{ end }}
+        </div>
+      </section>
+    {{ end }}
+    </div>
+  </div>
+  <footer class="study-footer">
+    <details id="es-record" class="enhanced">
+      <summary>{{ if $zh }}打卡记录与进度备份{{ else }}Check-in history and backup{{ end }}</summary>
+      <p>{{ if $zh }}完成三项后按设备当地日期打卡。取消任一项可撤销。进度只存在当前浏览器，中英文版共用。换设备前先导出，在新设备上导入并合并，已有记录会保留。{{ else }}Finish three tasks to log the local date. Uncheck any one to reopen the day. Both languages share progress in this browser only. To move devices, export and then import. Merging keeps existing checks.{{ end }}</p>
+      <div class="backup">
+        <button id="es-save">{{ if $zh }}导出进度{{ else }}Export{{ end }}</button>
+        <button id="es-load">{{ if $zh }}导入并合并{{ else }}Import and merge{{ end }}</button>
+        <input type="file" accept=".json,application/json" hidden>
+        <span role="status"></span>
+      </div>
+      <div id="es-log"></div>
+    </details>
+    <p>{{ if $zh }}片名链接打开原课程或视频，A2 片段只需听出题目指定的信息。点读使用浏览器可用的西语语音。进度保存在本浏览器，填空内容不保存。{{ else }}Open the lesson or video by its title. For A2 clips, focus only on the detail in the prompt. Playback uses the browser’s Spanish voices. Progress stays in this browser. Typed answers are not saved.{{ end }}</p>
+    <div class="links">
+      <a href="{{ $guide }}#resources">{{ if $zh }}课程与词典{{ else }}Courses and dictionaries{{ end }}</a>
+      <a href="/notes/spanish-from-zero/workbook.pdf">{{ if $zh }}中西练习册 PDF{{ else }}Chinese–Spanish workbook{{ end }}</a>
+      <a href="/notes/spanish-from-zero/cards-{{ site.Language.Lang }}.txt" download>{{ if $zh }}下载 24 张 Anki 卡片{{ else }}Download 24 Anki cards{{ end }}</a>
+    </div>
+  </footer>
+</article>
+{{- $js := resources.Get "js/spanish-56.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

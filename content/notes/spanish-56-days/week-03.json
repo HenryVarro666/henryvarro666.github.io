@@ -1,0 +1,72 @@
+[
+  {
+    "title": ["说清要买几个", "Say how many you want"],
+    "line": ["Dos manzanas, por favor.", "请给我两个苹果。", "Two apples, please."],
+    "video": "https://www.videoele.com/A1-numeros-20-latino.html",
+    "watch": ["听第二遍数数，从几倒数到几？", "On the second count, what number does the countdown start and end with?"],
+    "key": ["从 veinte（20）倒数到 diez（10）。", "From veinte (20) down to diez (10)."],
+    "drill": ["跟读数量，伸手比出 2、3、5。每次换一个数，接上 manzanas（苹果）或 naranjas（橙子），最后加 por favor。", "Repeat the numbers. Hold up two, three or five fingers and put that number before manzanas (apples) or naranjas (oranges). End with por favor."],
+    "task": ["合上笔记。你在水果摊，要三个苹果和两个橙子。用 y 把两样连起来，一口气说完。", "Close your notes. Ask a fruit vendor for three apples and two oranges in one sentence, joining them with y."],
+    "model": "Tres manzanas y dos naranjas, por favor."
+  },
+  {
+    "title": ["听懂整元报价", "Catch whole-dollar prices"],
+    "line": ["Son treinta y dos dólares.", "一共三十二美元。", "That’s thirty-two dollars."],
+    "video": "https://www.videoele.com/A1-numeros-100.html",
+    "watch": ["跟到 veintinueve 时暂停。预测后面两个数，再播放核对。哪个数中间多了 y？", "Pause at veintinueve. Predict the next two numbers and play to check. Which one includes y?"],
+    "key": ["接下来是 treinta（30）和 treinta y uno（31）。31 中间有 y。", "Next come treinta (30) and treinta y uno (31). The y is in 31."],
+    "drill": ["跟读 22、32、42，再打乱顺序。把 veintidós、treinta y dos、cuarenta y dos 轮流放在 Son 和 dólares 之间。", "Repeat 22, 32 and 42, then shuffle them. Put veintidós, treinta y dos or cuarenta y dos between Son and dólares."],
+    "task": ["只看两张价签 $22 和 $42。扮演收银员，给两位不同的顾客各报一次总价。", "Look only at the two price tags, $22 and $42. As the cashier, tell each of two customers their separate total."],
+    "model": "Son veintidós dólares. Son cuarenta y dos dólares."
+  },
+  {
+    "title": ["找到对的店", "Find the right shop"],
+    "line": ["¿Dónde puedo comprar pan?", "我在哪儿能买到面包？", "Where can I buy bread?"],
+    "video": "https://www.videoele.com/A1-Tiendas-latino.html",
+    "watch": ["听到 pan 和 pescado 时各记下一个店名。面包和鱼分别去哪儿买？", "Listen for pan and pescado. Which shop sells each one?"],
+    "key": ["面包在 la panadería 买，鱼在 la pescadería 买。", "Bread comes from la panadería and fish from la pescadería."],
+    "drill": ["跟读两个店名，再用 pan 和 pescado 轮流提问。每问一次，就用 En la… 加店名回答自己。", "Echo the two shop names. Ask the question with pan, then pescado. Answer each time with En la… and the shop name."],
+    "task": ["不看稿分饰两人。顾客问哪里能买到鱼，路人用店名回答。", "Without notes, play both parts. Ask where to buy fish, then give the name of the shop."],
+    "model": "¿Dónde puedo comprar pescado? En la pescadería."
+  },
+  {
+    "title": ["按公斤问价", "Ask the price per kilo"],
+    "line": ["¿Cuánto cuesta un kilo de manzanas?", "一公斤苹果多少钱？", "How much is a kilo of apples?"],
+    "video": "https://www.videoele.com/A1-Numeros-y-letras.html",
+    "watch": ["略过车牌和电话号码。听到 banana 时，把每公斤价格写成数字，别漏掉小数部分。", "Skip the license plates and phone numbers. When you hear banana, write down the price per kilo, including the cents."],
+    "key": ["每公斤 1.89 欧元。末尾的 ochenta y nueve 是 89 欧分。", "It’s €1.89 per kilo. The final ochenta y nueve means 89 cents."],
+    "drill": ["把 manzanas 换成 naranjas 或 uvas（葡萄）。再练报价，1.50 欧元说 un euro con cincuenta，2.50 欧元说 dos euros con cincuenta。", "Replace manzanas with naranjas or uvas (grapes). Practice quoting €1.50 as un euro con cincuenta and €2.50 as dos euros con cincuenta."],
+    "task": ["只看价签“葡萄 €2.50/kg”。先当顾客问一公斤多少钱，再当摊主用完整句报价。", "Use only the sign “Grapes €2.50/kg.” Ask the price of one kilo, then answer as the vendor in a full sentence."],
+    "model": "¿Cuánto cuesta un kilo de uvas? Cuesta dos euros con cincuenta."
+  },
+  {
+    "title": ["比较两种价格", "Compare two prices"],
+    "line": ["¿Cuánto cuestan dos kilos de naranjas?", "两公斤橙子多少钱？", "How much are two kilos of oranges?"],
+    "video": "https://www.videoele.com/A2-En-el-mercado-latino.html",
+    "watch": ["只听水果摊开头的橙子报价。买一公斤和买两公斤各要付多少钱？", "Focus on the orange prices near the start. What do you pay for one kilo and for two kilos?"],
+    "key": ["一公斤 0.69 欧元，两公斤优惠价合计 1 欧元。", "One kilo costs €0.69. The special price for two kilos is €1 in total."],
+    "drill": ["把 un kilo 和 dos kilos 交替放进问句，分别说 cuesta 和 cuestan。再用 Me llevo…（我就买……）加上选好的分量。", "Switch between un kilo with cuesta and dos kilos with cuestan. Then use Me llevo… (I’ll take…) to state your choice."],
+    "task": ["关掉字幕。向摊主先问一公斤橙子的价格，再追问两公斤多少钱，最后决定买两公斤。", "Turn off subtitles. Ask about one kilo of oranges, then ask about two. Finish by choosing two kilos."],
+    "model": "¿Cuánto cuesta un kilo de naranjas? ¿Y cuánto cuestan dos kilos? Me llevo dos kilos, por favor."
+  },
+  {
+    "title": ["复习商品和数量", "Review items and quantities"],
+    "line": ["¿Dónde puedo comprar naranjas?", "哪儿能买到橙子？", "Where can I buy oranges?"],
+    "video": "https://www.videoele.com/A1-Tiendas-latino.html",
+    "watch": ["重听面包店和鱼店两段。这次听购买频率，什么每天买，什么每周买？", "Replay the bakery and fish shop scenes. This time, what does the speaker buy daily and what does she buy weekly?"],
+    "key": ["每天买面包，每周买鱼。留意 todos los días 和 todas las semanas。", "She buys bread every day and fish every week. Listen for todos los días and todas las semanas."],
+    "drill": ["看着苹果和橙子的图片或实物，先问哪里能买，再换成按公斤问价。用 un kilo 和 dos kilos 各练一次。", "Use real apples and oranges or pictures. Ask where to buy each fruit, then ask the price. Try un kilo and dos kilos in turn."],
+    "task": ["不看稿。先向路人打听哪里能买到苹果，到了摊位再问两公斤苹果多少钱。", "Without notes, ask a passerby where to buy apples. At the stall, ask the price of two kilos of apples."],
+    "model": "¿Dónde puedo comprar manzanas? ¿Cuánto cuestan dos kilos de manzanas?"
+  },
+  {
+    "title": ["小测水果摊购物", "Quiz at the fruit stand"],
+    "line": ["Me llevo un kilo de uvas.", "我买一公斤葡萄。", "I’ll take a kilo of grapes."],
+    "video": "https://www.videoele.com/A2-En-el-mercado-latino.html",
+    "watch": ["重看水果摊。这次记下 cerezas（樱桃）和 uvas（葡萄）每公斤各多少钱，选出便宜的那种。", "Replay the fruit stand scene. Note the price per kilo of cerezas (cherries) and uvas (grapes). Which costs less?"],
+    "key": ["樱桃每公斤 6.99 欧元，葡萄每公斤 2.49 欧元。葡萄便宜。", "Cherries cost €6.99 per kilo and grapes cost €2.49. Grapes are cheaper."],
+    "drill": ["遮住价格，把两个金额分别说成西语，再对照录音。试着用 con 连接整数和小数，如 dos con cuarenta y nueve。", "Hide both prices and say them in Spanish. Check against the recording. Try joining the two parts with con, as in dos con cuarenta y nueve."],
+    "task": ["关掉视频，录一段三句对话。顾客问一公斤葡萄多少钱，摊主报出片中价格，顾客确认买一公斤。", "Close the video and record three lines. Ask the price of a kilo of grapes, quote the video price as the vendor, then confirm you’ll take one kilo."],
+    "model": "¿Cuánto cuesta un kilo de uvas? Cuesta dos euros con cuarenta y nueve. Me llevo un kilo, gracias."
+  }
+]

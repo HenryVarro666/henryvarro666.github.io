@@ -38,7 +38,9 @@
     show((current + Number(b.dataset.step)) % pairs.length)
   }))
   card.querySelectorAll('.es-controls').forEach(el => { el.hidden = false })
-  show(0)
+  const scene = new URLSearchParams(location.search).get('scene')
+  const start = pairs.findIndex(p => Number(p.dataset.scene) + 1 === Number(scene))
+  show(start < 0 ? 0 : start)
 
   // Reading aloud is optional. Leave the whole exercise usable without a voice or JavaScript.
   if (!speech || !window.SpeechSynthesisUtterance) return

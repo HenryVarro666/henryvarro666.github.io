@@ -11,7 +11,9 @@ What would you say if someone asked **¿De dónde eres?** You could tell them wh
 
 Set aside **25 minutes** today. Start with [a recording of students meeting](https://trayectosoer.org/v1/mod0/introduccion-comunicativa/) and [an illustrated Spanish workbook with Chinese prompts](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=6). Both are free. Your goal is to say your name, say where you’re from and ask the other person a question.
 
-[Practice a conversation](#practice) · [Eight-week plan](#weeks) · [Find a resource](#resources) · [Four-page workbook in Chinese and Spanish (PDF)](/notes/spanish-from-zero/workbook.pdf)
+**[Start the 56-day course](/notes/spanish-56-days/)** · [Practice a conversation](#practice) · [Eight-week plan](#weeks) · [Find a resource](#resources) · [Four-page workbook in Chinese and Spanish (PDF)](/notes/spanish-from-zero/workbook.pdf)
+
+For daily videos and check-ins, start with [day one](/notes/spanish-56-days/#day-1). The audio and workbook exercises below cover the same goals. Pick one route.
 
 ## Your first 25 minutes {#today}
 
@@ -34,7 +36,7 @@ The read-aloud buttons use your browser’s synthetic Spanish voices and need no
 
 ## The rest of week one {#week-one}
 
-Practice five days each week, leaving two days for rest or catching up. After day one, use [the three conversations in the same Trayectos lesson](https://trayectosoer.org/v1/mod0/introduccion-comunicativa/). Change one thing each day.
+Spend five days on new material. Keep two days for rest or use the [daily course](/notes/spanish-56-days/) for a short review and a test. After day one, use [the three conversations in the same Trayectos lesson](https://trayectosoer.org/v1/mod0/introduccion-comunicativa/). Change one thing each day.
 
 | Day | What to practice | Try it from memory |
 | --- | --- | --- |
@@ -55,20 +57,20 @@ If you’ll use Spanish in the US, pick one speaker from Mexico or elsewhere in 
 
 ## Eight weeks of everyday tasks {#weeks}
 
-Five 25-minute sessions a week add up to **16 hours and 40 minutes** in eight weeks. Aim to handle everyday exchanges when the other person can slow down and repeat things. Start each week with the matching [practice scene](#practice), then choose one resource. Podcast numbers refer to [Coffee Break Spanish, Season 1](https://coffeebreaklanguages.com/tag/cbs-season-1/). Pick by topic or skip the English explanations.
+Five 25-minute sessions a week add up to **16 hours and 40 minutes** in eight weeks. Add the weekly 10-minute review and 15-minute test for **20 hours** in total. Aim to handle everyday exchanges when the other person can slow down and repeat things. Start each week with the matching [practice scene](#practice), then choose one resource. Podcast numbers refer to [Coffee Break Spanish, Season 1](https://coffeebreaklanguages.com/tag/cbs-season-1/). Pick by topic or skip the English explanations.
 
-**A daily routine.** Recall old lines for 5 minutes, listen to new material for 8, play both parts for 8 and spend the last 4 writing two sentences. At the end of the week, change the menu, map or meeting time.
+**Select a week number** to open its first lesson. On a new lesson day, watch and check your listening for 7 minutes, practice substitutions and fill the gap for 8, then spend 10 minutes speaking or writing from memory. At the end of the week, change the menu, map or meeting time.
 
 | Week | Material and phrases | End-of-week task |
 | --- | --- | --- |
-| 01 Meet someone | Follow week one above or listen to lessons 1–3. *Me llamo… / Soy de…* | Greet someone, give your name and origin and ask them back without notes. |
-| 02 Talk about yourself | [Languages](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=52) and [asking for help](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=65), or lessons 4 and 11. *Vivo en… / Hablo…* | Say where you live and what you speak. Ask for a slower repeat if you miss a line. |
-| 03 Go shopping | [Numbers 1–20 from Mexico](https://www.videoele.com/A1-numeros-20-latino.html). *¿Cuánto cuesta?* How much does it cost? | Change four apples to two, ask for the total and repeat the amount back. |
-| 04 Order a drink | [Food vocabulary](https://www.videoele.com/A1-La-comida-latino.html) or lessons 15–18. *Con* means with and *sin* means without. | Order a drink with milk or without sugar. Answer “For here or to go?” |
-| 05 Find a place | [My neighborhood](https://www.videoele.com/A1-En-mi-barrio-hay-latino.html) or lessons 13–14. *¿Hay…? / ¿Dónde está…?* | Sketch a street. Put the pharmacy to the right of the bank, then switch to the left (*a la izquierda del banco*). |
-| 06 Talk about weekends | [Likes](https://www.videoele.com/A1-Las-cosas-que-me-gustan-latino.html) and [the present tense](https://www.videoele.com/A1-En-el-presente-latino.html), or lesson 8. | Describe two things you do on Saturdays. Ask someone what they enjoy. |
-| 07 Set a date | [Telling time](https://www.videoele.com/A1-Que-hora-es-latino.html) and [plans](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=82), or lessons 12 and 20. | Write a two-sentence invitation to the park café at three on Saturday afternoon. |
-| 08 Reschedule | Play scenes 07 and 08 together. *¿A la misma hora?* Same time? *Mejor a las…* A better time would be… | Respond to a change. Confirm the day, time and place, then write down the new plan. |
+| [01](/notes/spanish-56-days/#day-1) Meet someone | Follow week one above or listen to lessons 1–3. *Me llamo… / Soy de…* | Greet someone, give your name and origin and ask them back without notes. |
+| [02](/notes/spanish-56-days/#day-8) Talk about yourself | [Languages](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=52) and [asking for help](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=65), or lessons 4 and 11. *Vivo en… / Hablo…* | Say where you live and what you speak. Ask for a slower repeat if you miss a line. |
+| [03](/notes/spanish-56-days/#day-15) Go shopping | [Numbers 1–20 from Mexico](https://www.videoele.com/A1-numeros-20-latino.html). *¿Cuánto cuesta?* How much does it cost? | Change four apples to two, ask for the total and repeat the amount back. |
+| [04](/notes/spanish-56-days/#day-22) Order a drink | [Food vocabulary](https://www.videoele.com/A1-La-comida-latino.html) or lessons 15–18. *Con* means with and *sin* means without. | Order a drink with milk or without sugar. Answer “For here or to go?” |
+| [05](/notes/spanish-56-days/#day-29) Find a place | [My neighborhood](https://www.videoele.com/A1-En-mi-barrio-hay-latino.html) or lessons 13–14. *¿Hay…? / ¿Dónde está…?* | Sketch a street. Put the pharmacy to the right of the bank, then switch to the left (*a la izquierda del banco*). |
+| [06](/notes/spanish-56-days/#day-36) Talk about weekends | [Likes](https://www.videoele.com/A1-Las-cosas-que-me-gustan-latino.html) and [the present tense](https://www.videoele.com/A1-En-el-presente-latino.html), or lesson 8. | Describe two things you do on Saturdays. Ask someone what they enjoy. |
+| [07](/notes/spanish-56-days/#day-43) Set a date | [Telling time](https://www.videoele.com/A1-Que-hora-es-latino.html) and [plans](https://shanghai.cervantes.es/imagenes/File/Biblioteca/curso_inicial.pdf#page=82), or lessons 12 and 20. | Write a two-sentence invitation to the park café at three on Saturday afternoon. |
+| [08](/notes/spanish-56-days/#day-50) Reschedule | Play scenes 07 and 08 together. *¿A la misma hora?* Same time? *Mejor a las…* A better time would be… | Respond to a change. Confirm the day, time and place, then write down the new plan. |
 
 ### Grammar for each conversation {#patterns}
 
@@ -106,7 +108,7 @@ Keep the transcript closed at first. You can replay a line or ask a partner to s
 
 - **Chinese support.** Look for *Curso inicial de español A1.1-a* on the [Instituto Cervantes Shanghai publications page](https://shanghai.cervantes.es/cn/library_chinese/publications_spanish.htm). This illustrated 15 MB starter booklet is for Chinese speakers. The accompanying online course requires registration. For explanations, try [Nanjing University’s pronunciation and conversation course](https://www.icourse163.org/course/NJU-1462051167). In the [syllabus](https://higher.smartedu.cn/course/69ab427995df98bb279df464), find 1.3 for vowels, 1.5 for greetings, 2.6 for introductions, 4.4 for the two r sounds and 6.3 for dining out. Access depends on the current session and your account.
 - **English explanations.** Start with [Coffee Break Spanish, lesson 1](https://coffeebreaklanguages.com/2008/10/lesson-01-coffee-break-spanish/). Season 1 has 40 free podcast lessons. [Video, full notes and quizzes cost extra](https://coffeebreaklanguages.com/courses/coffee-break-spanish-level-1/). If you like working out sentences yourself, try [Language Transfer](https://www.languagetransfer.org/courses) instead. Choose *Complete Spanish*, start at track 1 and pause before the student answers. Downloads are free.
-- **Latin American listening.** [VideoEle A1](https://www.videoele.com/menu-A1.html) has [free lessons and exercises](https://www.videoele.com/Que-es-videoele.html) with embedded YouTube videos that typically run 3–6 minutes. Start with the [first lesson narrated in Colombian Spanish](https://www.videoele.com/A1-Primera-clase-de-espanol-latino.html). Guess three words from the pictures, then check the transcript on your second pass.
+- **Latin American listening.** [VideoEle A1](https://www.videoele.com/menu-A1.html) has [free lessons and exercises](https://www.videoele.com/Que-es-videoele.html) with embedded YouTube videos that typically run 3–6 minutes. Start with the [first lesson narrated in Colombian Spanish](https://www.videoele.com/A1-Primera-clase-de-espanol-latino.html). Guess three words from the pictures, then listen for them again without reading.
 - **Dictionaries and verb forms.** Try the [Spanish–Chinese entry for hablar](https://www.esdict.cn/dicts/es/hablar). Find just *hablo* (I speak) and *hablas* (you speak). To compare accents, follow [SpanishDictionary’s pronunciation guide](https://help.spanishdict.com/pronunciation/phonetic-pronunciations/) to switch between Latin America and Spain. Close the dictionary and say *Hablo un poco de español.*
 - **Structured reading and writing.** Consider borrowing [Modern Spanish, student book 1, second edition](https://mlp.fltrp.com/wys/bookstore/detail?id=925&mid=) by Dong Yansheng and Liu Jian. The publisher lists ISBN 978-7-5213-6914-4 at CNY 75 with recordings from Spain and Latin America. Allow several sessions per lesson for this university textbook.
 - **US library access.** Enter a city or ZIP code in [Find Mango](https://www.mangolanguages.com/find-mango). Free access depends on eligibility through a participating library or school. Check local library databases too, such as [Transparent Language at Arlington Public Library in Texas](https://arlingtonlibrary.org/az/databases?q=transparent).

@@ -1,0 +1,72 @@
+[
+  {
+    "title": ["问公交站在哪儿", "Find the bus stop"],
+    "line": ["¿Dónde está la parada de autobús?", "公交站在哪儿？", "Where is the bus stop?"],
+    "video": "https://www.videoele.com/A1-que-donde-como-latino.html",
+    "watch": ["听到 ¿Dónde está…? 时，记下公交车和椅子分别在哪里。", "Listen for ¿Dónde está…? Where are the bus and the chair?"],
+    "key": ["公交车在街上，en la calle。椅子在阳台上，en el balcón。", "The bus is on the street, en la calle. The chair is on the balcony, en el balcón."],
+    "drill": ["跟读问句，把 la parada de autobús 换成 el parque（公园）和 el banco（银行）。每次都从 ¿Dónde está…? 开始。", "Repeat the question. Replace la parada de autobús with el parque (park) and el banco (bank). Start each time with ¿Dónde está…?"],
+    "task": ["合上提示，向路人打声招呼，问公交站在哪儿，得到指点后道谢。", "Without notes, greet a passerby, ask where the bus stop is and thank them for the directions."],
+    "model": "Buenos días. ¿Dónde está la parada de autobús? Muchas gracias."
+  },
+  {
+    "title": ["附近有没有", "Ask what’s nearby"],
+    "line": ["¿Hay una farmacia cerca?", "附近有药房吗？", "Is there a pharmacy nearby?"],
+    "video": "https://www.videoele.com/A1-En-mi-barrio-hay-latino.html",
+    "watch": ["留意 metro 和 tren。这个街区有地铁站吗？有火车站吗？", "Listen for metro and tren. Are there metro stations in the neighborhood? Is there a train station?"],
+    "key": ["有地铁站，没有火车站。tampoco hay 表示“也没有”。", "There are metro stations but no train station. Tampoco hay means there isn’t one either."],
+    "drill": ["把 una farmacia 依次换成 un banco、una biblioteca（图书馆）。先问 ¿Hay…?，假设对方说有，再追问 ¿Dónde está?", "Swap in un banco and una biblioteca (library). Ask ¿Hay…? first. Imagine the answer is yes and follow up with ¿Dónde está?"],
+    "task": ["不看提示，问附近有没有图书馆。对方说有，再问具体位置。", "Without notes, ask if there’s a library nearby. When you hear yes, ask for its exact location."],
+    "model": "¿Hay una biblioteca cerca? ¿Dónde está exactamente?"
+  },
+  {
+    "title": ["买东西去哪里", "Find the right shop"],
+    "line": ["¿Dónde puedo comprar medicamentos?", "我在哪里可以买药？", "Where can I buy medicine?"],
+    "video": "https://www.videoele.com/A1-Tiendas-latino.html",
+    "watch": ["说话人每天去哪家店买面包？又去哪家店买药？", "Where does the speaker buy bread every day? Where do they buy medicine?"],
+    "key": ["面包在 panadería 买，药在 farmacia 买。", "Bread comes from the panadería (bakery) and medicine from the farmacia (pharmacy)."],
+    "drill": ["说两轮问答。第一轮问哪里买 pan，回答 En la panadería。第二轮改成 medicamentos（药品），回答 En la farmacia。", "Practice two exchanges. Pair pan with En la panadería. Then use medicamentos (medicine) and En la farmacia."],
+    "task": ["合上提示，替一位想买药的游客问路，再扮演路人，告诉他这条街上就有一家药房。", "Without notes, ask where to buy medicine. Switch roles and tell the visitor there’s a pharmacy on this street."],
+    "model": "¿Dónde puedo comprar medicamentos? Hay una farmacia en esta calle."
+  },
+  {
+    "title": ["以银行为参照", "Give a landmark"],
+    "line": ["La farmacia está a la derecha del banco.", "药房在银行右边。", "The pharmacy is to the right of the bank."],
+    "video": "https://www.videoele.com/A1-donde-esta-la-ni%C3%B1a-latino.html",
+    "watch": ["第一次介绍女孩在房子两侧的位置时，先说左边还是右边？爸爸在哪里？", "When the girl appears on both sides of the house, which side is named first? Where is Dad?"],
+    "key": ["先说右边 derecha，再说左边 izquierda。爸爸在女孩和房子之间。", "Right (derecha) comes before left (izquierda). Dad is between the girl and the house."],
+    "drill": ["画一座银行，把硬币当药房，左右移动。每移一次就说 a la derecha del banco 或 a la izquierda del banco。de 和 el 在这里合成 del。", "Draw a bank. Move a coin representing the pharmacy from side to side. Say a la derecha del banco or a la izquierda del banco each time. Here de and el combine into del."],
+    "task": ["只看自己画的图，告诉朋友药房在银行左边，面包店在银行右边。", "Use only your sketch. Tell a friend the pharmacy is left of the bank and the bakery is right of it."],
+    "model": "La farmacia está a la izquierda del banco. La panadería está a la derecha del banco."
+  },
+  {
+    "title": ["直走再转弯", "Go straight and turn"],
+    "line": ["Sigue recto y gira a la izquierda.", "直走，然后左转。", "Go straight and turn left."],
+    "video": "https://www.videoele.com/A2-sigue-recto.html",
+    "watch": ["这段是 A2。只听 gira，第一次和最后一次分别往哪边转？", "This is an A2 clip. Listen just for gira. Which way are the first and last turns?"],
+    "key": ["第一次左转，最后一次右转。四次转弯依次为左、左、左、右。", "First left, last right. The four turns go left, left, left, right."],
+    "drill": ["边用手指画路线边说 Sigue recto（直走）。到拐角时交替说 gira a la izquierda（左转）和 gira a la derecha（右转）。", "Trace a route with your finger and say Sigue recto (go straight). At each corner, alternate gira a la izquierda (turn left) and gira a la derecha (turn right)."],
+    "task": ["不看文字，给找公园的朋友指路。让他直走再右转，告诉他公园在左边。", "Without notes, guide a friend to the park. Tell them to go straight, turn right and look on the left for the park."],
+    "model": "Sigue recto y gira a la derecha. El parque está a la izquierda."
+  },
+  {
+    "title": ["复习有没有和在哪", "Review hay and está"],
+    "line": ["¿Hay un banco en esta calle?", "这条街上有银行吗？", "Is there a bank on this street?"],
+    "video": "https://www.videoele.com/A1-que-donde-como-latino.html",
+    "watch": ["重听 ¿Qué hay…? 这一段。海上有什么？公园里有什么人？", "Replay the ¿Qué hay…? section. What’s out at sea? Who’s in the park?"],
+    "key": ["海上有一艘船 un barco，公园里有几个孩子 unos niños。", "There’s a boat (un barco) at sea and there are children (unos niños) in the park."],
+    "drill": ["把 un banco 换成 una panadería。先问这条街有没有面包店，再用 ¿Dónde está la panadería? 问已知的那家店在哪儿。", "Replace un banco with una panadería. Ask if there’s a bakery on the street. Then use ¿Dónde está la panadería? to locate the bakery you now know about."],
+    "task": ["合上提示，一人分饰两角。先问这条街上有没有银行，再回答有，并说银行在药房右边。", "Play both roles from memory. Ask if there’s a bank on this street. Say yes and explain that it’s to the right of the pharmacy."],
+    "model": "¿Hay un banco en esta calle? Sí, hay uno. Está a la derecha de la farmacia."
+  },
+  {
+    "title": ["小测给朋友指路", "Check your directions"],
+    "line": ["¿Cómo llego a la farmacia?", "去药房怎么走？", "How do I get to the pharmacy?"],
+    "video": "https://www.videoele.com/A2-sigue-recto.html",
+    "watch": ["重听路线中提到 correos 的一句。要经过哪栋建筑的前面？", "Replay the instruction with correos. Which building do you walk past?"],
+    "key": ["经过邮局大楼前面。el edificio de correos 指邮局大楼。", "Walk past the front of the post office, el edificio de correos."],
+    "drill": ["把 a la farmacia 换成 al banco 和 al parque，各问一次路线。注意 a 和 el 合成 al。", "Replace a la farmacia with al banco and al parque. Ask for each route. Notice how a and el combine into al."],
+    "task": ["凭记忆演两角。先问去药房怎么走，再让朋友直走、左转，说明药房在银行右边。听回放画出路线。", "Record both roles from memory. Ask how to get to the pharmacy. Give directions to go straight, turn left and find it to the right of the bank. Replay your recording and sketch the route."],
+    "model": "¿Cómo llego a la farmacia? Sigue recto y gira a la izquierda. La farmacia está a la derecha del banco."
+  }
+]

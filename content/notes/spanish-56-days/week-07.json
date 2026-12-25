@@ -1,0 +1,72 @@
+[
+  {
+    "title": ["约在星期几", "Pick a day"],
+    "line": ["¿Tienes tiempo el sábado?", "你周六有空吗？", "Are you free on Saturday?"],
+    "video": "https://www.videoele.com/A1-Dias-y-meses.html",
+    "watch": ["只听开头的日历部分。星期五后面是哪两天？片中把它们合称为什么？", "Focus on the opening calendar. Which two days come after Friday, and what are they called together?"],
+    "key": ["sábado 和 domingo，合起来是 el fin de semana（周末）。", "Saturday and Sunday, sábado and domingo, make up el fin de semana (the weekend)."],
+    "drill": ["对着日历指三个日期，分别用 el viernes、el sábado、el domingo 问一次。再把 el sábado 换成 los sábados，听听“一次”和“每周”的差别。", "Point to three dates and ask about el viernes, el sábado and el domingo. Contrast el sábado (this Saturday) with los sábados (on Saturdays)."],
+    "task": ["朋友周五要上班。发一条两句的邀请，问周六是否有空，提议喝咖啡。", "Your friend works Friday. Write two questions asking about Saturday and suggesting coffee."],
+    "model": "¿Tienes tiempo el sábado? ¿Quieres tomar un café?"
+  },
+  {
+    "title": ["把时间听准", "Catch the time"],
+    "line": ["¿A qué hora nos vemos?", "我们几点见？", "What time shall we meet?"],
+    "video": "https://www.videoele.com/A1-Que-hora-es-latino.html",
+    "watch": ["听到 la una 后留意 cuarto 和 media。写出这两次报时，相差多少分钟？", "Listen for cuarto and media after la una. Write both times. How far apart are they?"],
+    "key": ["一点一刻和一点半，相差 15 分钟。cuarto 在这里表示一刻钟。", "1:15 and 1:30, fifteen minutes apart. Cuarto here means a quarter of an hour."],
+    "drill": ["指着钟面读 1:00、1:30、3:30。约一点用 a la una，约三点用 a las tres。每次都先问再答。", "Point to 1:00, 1:30 and 3:30. Ask and answer each time. Use a la una for one and a las tres for three."],
+    "task": ["分别录两条回复。第一条约一点半，第二条约下午三点半。听回放，检查 la 和 las。", "Record two replies, one for 1:30 and the other for 3:30 p.m. Check la and las on playback."],
+    "model": "A la una y media. / A las tres y media de la tarde."
+  },
+  {
+    "title": ["问朋友有什么安排", "Ask about plans"],
+    "line": ["¿Qué vas a hacer el sábado?", "你周六打算做什么？", "What are you going to do on Saturday?"],
+    "video": "https://www.videoele.com/A2-Ir-a-infinitivo-latino.html",
+    "watch": ["选听 sábado por la tarde 那一段。说话人和父母下午分别去哪里？", "Listen only for sábado por la tarde. Where will the speaker and the parents go that afternoon?"],
+    "key": ["说话人去图书馆学习，父母去博物馆。留意 biblioteca 和 museo。", "The speaker will study at the library. The parents will visit a museum. Listen for biblioteca and museo."],
+    "drill": ["把 voy a 后面的动词依次换成 estudiar、caminar、descansar。再换角色，每次用 ¿Vas a…? 向对方确认。", "Follow voy a with estudiar, caminar and descansar in turn. Switch roles and confirm each plan with ¿Vas a…?"],
+    "task": ["用两句话说明周六上午要学习，下午可以一起散步。最后一句用问句邀请对方。", "Say you’ll study Saturday morning. Use your second sentence to invite a friend for an afternoon walk."],
+    "model": "El sábado por la mañana voy a estudiar. ¿Quieres dar un paseo por la tarde?"
+  },
+  {
+    "title": ["发出邀请", "Invite a friend"],
+    "line": ["¿Te va bien a las tres?", "三点对你方便吗？", "Does three work for you?"],
+    "video": "https://thespanishforum.com/spanish-video-lessons/quedar/",
+    "watch": ["看三位朋友商量出门的短片。他们准备做什么？除了活动本身，还得商量哪两个细节？", "Watch the three friends making plans. What do they want to do? Name two details they need to agree on."],
+    "key": ["他们想看电影，要商量看哪一场、在哪里碰面。quedar 在这里表示约好见面。", "They plan to see a movie and need to choose a showing and a meeting place. Quedar here means arranging to meet."],
+    "drill": ["用 ¿Te va bien…? 先问时间，再问日期。试填 a las tres、el viernes、el domingo por la mañana，每次用 Sí, perfecto 接话。", "Try ¿Te va bien…? with a las tres, el viernes and el domingo por la mañana. Reply Sí, perfecto each time."],
+    "task": ["录一段邀请，先问对方要不要一起看电影，再确认周六下午四点是否方便。", "Record an invitation to the movies. Check whether four on Saturday afternoon works."],
+    "model": "¿Quieres ir al cine conmigo? ¿Te va bien el sábado a las cuatro de la tarde?"
+  },
+  {
+    "title": ["约好碰面地点", "Choose a meeting spot"],
+    "line": ["Nos vemos en la entrada.", "我们在入口见。", "See you at the entrance."],
+    "video": "https://www.videoele.com/A1-Ahora-esta-cerrado.html",
+    "watch": ["看开头介绍普拉多博物馆的部分。按片中的时间表，周日比周六早关门多久？", "Watch the opening about the Prado. In the video’s schedule, how much earlier does it close on Sunday than on Saturday?"],
+    "key": ["片中周六晚上八点、周日晚上七点关门，相差一小时。这是听力材料，实际参观要另查开放时间。", "The clip gives 8 p.m. on Saturday and 7 p.m. on Sunday, an hour earlier. Use these hours only for practice."],
+    "drill": ["画出入口、售票处和咖啡店。轮流指向三处，回答 ¿Dónde nos vemos? 用 en la entrada、en la taquilla、en la cafetería。", "Sketch an entrance, ticket office and café. Answer ¿Dónde nos vemos? with en la entrada, en la taquilla and en la cafetería."],
+    "task": ["按片中的时间，约周日闭馆前一小时在博物馆门口碰面。写清日期、时间和地点。", "Arrange to meet at the museum entrance an hour before Sunday closing in the clip. Include day, time and place."],
+    "model": "Nos vemos el domingo a las seis de la tarde en la entrada del museo."
+  },
+  {
+    "title": ["听懂差几分到几点", "Minutes to the hour"],
+    "line": ["¿Nos vemos a las doce?", "我们十二点见吗？", "Shall we meet at twelve?"],
+    "video": "https://www.videoele.com/A1-Que-hora-es-latino.html",
+    "watch": ["重听开头，专门记下两次带 para 的报时。把它们写成数字。", "Replay the opening. Write the first two times with para as digits."],
+    "key": ["11:55 和 12:40。先听目标整点，再分别减去五分钟和二十分钟。", "11:55 and 12:40. Identify the next hour and subtract five and twenty minutes respectively."],
+    "drill": ["把纸上的 11:55 和 12:40 各读两遍，分别试用 cinco para las doce、veinte para la una。", "Read each time twice using cinco para las doce and veinte para la una."],
+    "task": ["现在是 11:55，朋友问几点碰面。说出现在的时间，再约五分钟后在咖啡店见。", "It’s 11:55. Give the current time, then arrange to meet at the café in five minutes."],
+    "model": "Son cinco para las doce. Nos vemos a las doce en la cafetería."
+  },
+  {
+    "title": ["独立约一次咖啡", "Make a coffee date"],
+    "line": ["¿Quieres tomar un café conmigo?", "想和我一起喝杯咖啡吗？", "Would you like to have coffee with me?"],
+    "video": "https://www.videoele.com/A2-Ir-a-infinitivo-latino.html",
+    "watch": ["重听周日的安排。上午朋友们做什么运动？说话人自己做什么？", "Replay the Sunday plans. What sport will the friends play in the morning, and what will the speaker do?"],
+    "key": ["朋友们踢足球，说话人去骑自行车。分别听 fútbol 和 bicicleta。", "The friends will play soccer and the speaker will go for a bike ride. Listen for fútbol and bicicleta."],
+    "drill": ["合上本周讲义。分别用西语问“哪天”“几点”“在哪里”。每问一次，停三秒再自己接一句。", "Put your notes away. Ask which day, what time and where. Pause for three seconds before answering each question."],
+    "task": ["一人演两角，约周六下午三点在公园咖啡店见。录完检查有没有邀请、回应、时间和地点。把这条约定留给下一课。", "Play both roles. Arrange coffee at the park café at three on Saturday afternoon. Check for an invitation, reply, time and place. Keep the plan for tomorrow."],
+    "model": "¿Tomamos un café el sábado? — Sí, ¿a qué hora? — A las tres de la tarde en la cafetería del parque. — ¡Perfecto!"
+  }
+]
