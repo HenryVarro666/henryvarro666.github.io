@@ -1,0 +1,40 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $guide := hugo.Sites.Default.GetPage "/notes/spanish-from-zero" -}}
+{{- $scenes := $guide.Resources.Get "practice.json" | transform.Unmarshal -}}
+{{- $css := $guide.Resources.Get "practice.css" | minify | fingerprint -}}
+{{- $js := $guide.Resources.Get "practice.js" | minify | fingerprint -}}
+<figure class="es-dialog" lang="{{ .Page.Language.Locale }}" aria-label="{{ if $zh }}西语接话练习{{ else }}Spanish conversation practice{{ end }}">
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <div class="es-controls" hidden>
+    <select aria-label="{{ if $zh }}选择情景{{ else }}Select a scene{{ end }}">
+      {{ range $i, $scene := $scenes }}
+        <option value="{{ $i }}">{{ printf "%02d" (add 1 $i) }} · {{ if $zh }}{{ $scene.zh }}{{ else }}{{ $scene.en }}{{ end }}</option>
+      {{ end }}
+    </select>
+    <label class="es-speech" hidden><input type="checkbox"> {{ if $zh }}慢速{{ else }}Slow{{ end }}</label>
+    <span class="es-count" aria-live="polite"></span>
+  </div>
+  {{ range $i, $scene := $scenes }}
+    {{ range $j, $line := $scene.turns }}
+      <div class="es-pair" data-scene="{{ $i }}">
+        <div class="es-line"><span lang="es">{{ index $line 0 }}</span>
+          <button type="button" class="es-speech" hidden>{{ if $zh }}听原句{{ else }}Listen{{ end }}</button>
+        </div>
+        <details>
+          <summary>{{ if $zh }}说完再看译文和示范回答{{ else }}Check the meaning and a sample reply{{ end }}</summary>
+          <div>{{ if $zh }}{{ index $line 1 }}{{ else }}{{ index $line 2 }}{{ end }}</div>
+          <div class="es-line"><span lang="es">{{ index $line 3 }}</span>
+            <button type="button" class="es-speech" hidden>{{ if $zh }}听回答{{ else }}Hear reply{{ end }}</button>
+          </div>
+          <div>{{ if $zh }}{{ index $line 4 }}{{ else }}{{ index $line 5 }}{{ end }}</div>
+        </details>
+      </div>
+    {{ end }}
+  {{ end }}
+  <div class="es-controls" hidden>
+    <button type="button" data-step="-1">{{ if $zh }}上一句{{ else }}Back{{ end }}</button>
+    <span class="es-status" role="status"></span>
+    <button type="button" data-step="1">{{ if $zh }}下一句{{ else }}Next{{ end }}</button>
+  </div>
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</figure>

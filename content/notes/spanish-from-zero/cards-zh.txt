@@ -1,0 +1,24 @@
+01 · 初次见面  /  ¡Hola! ¿Qué tal?	Bien, gracias. ¿Y tú?  |  挺好的，谢谢。你呢？  /  你好！最近怎么样？
+01 · 初次见面  /  ¿Cómo te llamas?	Me llamo Ana. Mucho gusto.  |  我叫安娜。很高兴认识你。  /  你叫什么名字？
+01 · 初次见面  /  ¿De dónde eres?	Soy de China. ¿Y tú?  |  我来自中国。你呢？  /  你来自哪里？
+02 · 住处与语言  /  ¿Dónde vives?	Vivo en Dallas.  |  我住在达拉斯。  /  你住在哪里？
+02 · 住处与语言  /  ¿Qué idiomas hablas?	Hablo chino y un poco de español.  |  我说中文，也会一点西语。  /  你会说哪些语言？
+02 · 住处与语言  /  ¿Cómo se escribe tu apellido?	Perdón, ¿puedes repetirlo más despacio?  |  不好意思，你能慢一点再说一遍吗？  /  你的姓怎么拼？
+03 · 买东西  /  ¿Cuántas manzanas quiere?	Cuatro, por favor.  |  请给我四个。  /  您要几个苹果？
+03 · 买东西  /  ¿Algo más?	Nada más, gracias. ¿Cuánto es en total?  |  不用了，谢谢。一共多少钱？  /  还要别的吗？
+03 · 买东西  /  Son seis dólares. ¿Paga en efectivo?	¿Puedo pagar con tarjeta?  |  能刷卡吗？  /  一共六美元。您付现金吗？
+04 · 在咖啡店  /  Buenos días. ¿Qué le sirvo?	Un café con leche, por favor.  |  请给我一杯加奶咖啡。  /  早上好。您要点什么？
+04 · 在咖啡店  /  No tenemos leche. ¿Le parece bien un café solo?	Sí, está bien. Sin azúcar, por favor.  |  可以。麻烦不加糖。  /  没有牛奶了。您喝黑咖啡可以吗？
+04 · 在咖啡店  /  ¿Para aquí o para llevar?	Para llevar, gracias.  |  带走，谢谢。  /  在这儿喝还是带走？
+05 · 问路  /  ¿Le puedo ayudar?	Sí, gracias. ¿Hay una farmacia cerca?  |  谢谢。附近有药房吗？  /  有什么可以帮您的吗？
+05 · 问路  /  Sí, hay una en esta calle.	¿Dónde está exactamente?  |  具体在哪里？  /  有，这条街上有一家。
+05 · 问路  /  Está a la derecha del banco.	¿A la derecha? Muchas gracias.  |  右边，对吗？非常感谢。  /  在银行右边。
+06 · 周末爱好  /  ¿Qué haces los sábados?	Por la mañana camino por el parque.  |  我上午在公园散步。  /  你每周六做什么？
+06 · 周末爱好  /  ¿Te gusta correr?	No mucho. Prefiero caminar.  |  不太喜欢。我更喜欢走路。  /  你喜欢跑步吗？
+06 · 周末爱好  /  ¿Y qué te gusta hacer en casa?	Me gusta leer y me gustan las películas.  |  我喜欢读书，也喜欢电影。  /  那你在家喜欢做什么？
+07 · 约朋友见面  /  ¿Quieres tomar un café el sábado?	Sí, ¿a qué hora?  |  好啊，几点？  /  周六想一起喝杯咖啡吗？
+07 · 约朋友见面  /  ¿Te parece bien a las tres de la tarde?	Sí, perfecto. ¿Dónde nos vemos?  |  好，太好了。在哪儿见？  /  下午三点可以吗？
+07 · 约朋友见面  /  En la cafetería del parque.	Perfecto. Nos vemos allí a las tres.  |  好。三点在那里见。  /  在公园的咖啡店。
+08 · 临时改时间  /  El sábado no puedo. ¿Puedes el domingo?	Sí, ¿a la misma hora?  |  可以，还是原来的时间吗？  /  周六我不行。你周日可以吗？
+08 · 临时改时间  /  Mejor a las cuatro y media.	De acuerdo. ¿En el mismo lugar?  |  好的。还是原来的地方吗？  /  最好改到四点半。
+08 · 临时改时间  /  Sí, en la cafetería del parque.	Entonces, el domingo a las cuatro y media en la cafetería del parque.  |  那就周日四点半在公园的咖啡店见。  /  对，在公园的咖啡店。

@@ -1,0 +1,66 @@
+[
+  {
+    "zh":"初次见面", "en":"Meeting someone",
+    "turns":[
+      ["¡Hola! ¿Qué tal?", "你好！最近怎么样？", "Hi! How’s it going?", "Bien, gracias. ¿Y tú?", "挺好的，谢谢。你呢？", "Good, thanks. And you?"],
+      ["¿Cómo te llamas?", "你叫什么名字？", "What’s your name?", "Me llamo Ana. Mucho gusto.", "我叫安娜。很高兴认识你。", "My name is Ana. Nice to meet you."],
+      ["¿De dónde eres?", "你来自哪里？", "Where are you from?", "Soy de China. ¿Y tú?", "我来自中国。你呢？", "I’m from China. And you?"]
+    ]
+  },
+  {
+    "zh":"住处与语言", "en":"Home and languages",
+    "turns":[
+      ["¿Dónde vives?", "你住在哪里？", "Where do you live?", "Vivo en Dallas.", "我住在达拉斯。", "I live in Dallas."],
+      ["¿Qué idiomas hablas?", "你会说哪些语言？", "What languages do you speak?", "Hablo chino y un poco de español.", "我说中文，也会一点西语。", "I speak Chinese and a little Spanish."],
+      ["¿Cómo se escribe tu apellido?", "你的姓怎么拼？", "How do you spell your last name?", "Perdón, ¿puedes repetirlo más despacio?", "不好意思，你能慢一点再说一遍吗？", "Sorry, can you repeat that more slowly?"]
+    ]
+  },
+  {
+    "zh":"买东西", "en":"Shopping",
+    "turns":[
+      ["¿Cuántas manzanas quiere?", "您要几个苹果？", "How many apples would you like?", "Cuatro, por favor.", "请给我四个。", "Four, please."],
+      ["¿Algo más?", "还要别的吗？", "Anything else?", "Nada más, gracias. ¿Cuánto es en total?", "不用了，谢谢。一共多少钱？", "That’s all, thanks. How much is it altogether?"],
+      ["Son seis dólares. ¿Paga en efectivo?", "一共六美元。您付现金吗？", "That’s six dollars. Are you paying cash?", "¿Puedo pagar con tarjeta?", "能刷卡吗？", "Can I pay by card?"]
+    ]
+  },
+  {
+    "zh":"在咖啡店", "en":"At a café",
+    "turns":[
+      ["Buenos días. ¿Qué le sirvo?", "早上好。您要点什么？", "Good morning. What can I get you?", "Un café con leche, por favor.", "请给我一杯加奶咖啡。", "A coffee with milk, please."],
+      ["No tenemos leche. ¿Le parece bien un café solo?", "没有牛奶了。您喝黑咖啡可以吗？", "We’re out of milk. Would black coffee be okay?", "Sí, está bien. Sin azúcar, por favor.", "可以。麻烦不加糖。", "Yes, that’s fine. No sugar, please."],
+      ["¿Para aquí o para llevar?", "在这儿喝还是带走？", "For here or to go?", "Para llevar, gracias.", "带走，谢谢。", "To go, thanks."]
+    ]
+  },
+  {
+    "zh":"问路", "en":"Finding a place",
+    "turns":[
+      ["¿Le puedo ayudar?", "有什么可以帮您的吗？", "Can I help you?", "Sí, gracias. ¿Hay una farmacia cerca?", "谢谢。附近有药房吗？", "Yes, thanks. Is there a pharmacy nearby?"],
+      ["Sí, hay una en esta calle.", "有，这条街上有一家。", "Yes, there’s one on this street.", "¿Dónde está exactamente?", "具体在哪里？", "Where exactly is it?"],
+      ["Está a la derecha del banco.", "在银行右边。", "It’s to the right of the bank.", "¿A la derecha? Muchas gracias.", "右边，对吗？非常感谢。", "On the right? Thank you very much."]
+    ]
+  },
+  {
+    "zh":"周末爱好", "en":"Weekend interests",
+    "turns":[
+      ["¿Qué haces los sábados?", "你每周六做什么？", "What do you do on Saturdays?", "Por la mañana camino por el parque.", "我上午在公园散步。", "In the morning I walk in the park."],
+      ["¿Te gusta correr?", "你喜欢跑步吗？", "Do you like running?", "No mucho. Prefiero caminar.", "不太喜欢。我更喜欢走路。", "Not much. I prefer walking."],
+      ["¿Y qué te gusta hacer en casa?", "那你在家喜欢做什么？", "And what do you like doing at home?", "Me gusta leer y me gustan las películas.", "我喜欢读书，也喜欢电影。", "I like reading and I like movies."]
+    ]
+  },
+  {
+    "zh":"约朋友见面", "en":"Making plans",
+    "turns":[
+      ["¿Quieres tomar un café el sábado?", "周六想一起喝杯咖啡吗？", "Want to get coffee on Saturday?", "Sí, ¿a qué hora?", "好啊，几点？", "Sure, what time?"],
+      ["¿Te parece bien a las tres de la tarde?", "下午三点可以吗？", "Does three in the afternoon work for you?", "Sí, perfecto. ¿Dónde nos vemos?", "好，太好了。在哪儿见？", "Yes, perfect. Where should we meet?"],
+      ["En la cafetería del parque.", "在公园的咖啡店。", "At the park café.", "Perfecto. Nos vemos allí a las tres.", "好。三点在那里见。", "Great. See you there at three."]
+    ]
+  },
+  {
+    "zh":"临时改时间", "en":"Changing plans",
+    "turns":[
+      ["El sábado no puedo. ¿Puedes el domingo?", "周六我不行。你周日可以吗？", "I can’t make Saturday. Can you do Sunday?", "Sí, ¿a la misma hora?", "可以，还是原来的时间吗？", "Yes, same time?"],
+      ["Mejor a las cuatro y media.", "最好改到四点半。", "Four thirty would be better.", "De acuerdo. ¿En el mismo lugar?", "好的。还是原来的地方吗？", "Okay. Same place?"],
+      ["Sí, en la cafetería del parque.", "对，在公园的咖啡店。", "Yes, at the park café.", "Entonces, el domingo a las cuatro y media en la cafetería del parque.", "那就周日四点半在公园的咖啡店见。", "So, Sunday at four thirty at the park café."]
+    ]
+  }
+]
