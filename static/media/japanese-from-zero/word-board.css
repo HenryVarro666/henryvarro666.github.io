@@ -27,7 +27,7 @@ html[data-theme="dark"] .word-box { --tone: #85dfce; }
 }
 .word-box :focus-visible { outline: 3px solid var(--tone); outline-offset: 1px; }
 .word-box button:hover, #word-board .word-actions a:hover { border-color: var(--tone); }
-.word-box .word-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: .38rem; }
+.word-box .word-groups { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .38rem; }
 .word-box .word-groups button { font-size: .98rem; font-weight: 600; }
 .word-box .word-row { display: grid; grid-template-columns: 2.65rem repeat(2, minmax(0,1fr)); gap: .35rem; align-items: stretch; }
 .word-box .word-list { display: grid; gap: .4rem; }
@@ -55,7 +55,7 @@ html[data-theme="dark"] .word-box { --tone: #85dfce; }
 #word-board .word-actions .word-practice {
   color: var(--paper); background-color: var(--tone); border-color: var(--tone);
 }
-.word-box button:is(.sounding,:active) :is(.added, .word-meaning) { color: inherit; }
+.word-box button:is(.sounding,:active) :is(.added, .word-meaning, .pitch-diagram, .pitch-caption) { color: inherit; }
 #word-board p.word-note { font-size: .95rem; margin: .7rem 0; }
 #word-board .word-guide { font-size: .86rem; color: var(--secondary); margin: .15rem 0; }
 #word-board .word-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .55rem 0; }
@@ -68,6 +68,24 @@ html[data-theme="dark"] .word-box { --tone: #85dfce; }
 .word-box .word-error { color: var(--red, #b83b20); font-size: .84rem; }
 #word-board .word-credits { margin-top: .95rem; font-size: .78rem; color: var(--secondary); }
 #word-board .word-credits a { color: var(--tone); text-decoration: underline; text-underline-offset: .15em; }
+.pitch-diagram { display: block; width: 3.2rem; margin: 0 auto .06rem; }
+.pitch-diagram svg { display: block; width: 100%; height: auto; }
+.word-box [data-pattern] .word-kana { gap: 0; font-size: 1.4rem; }
+.word-box [data-pattern] .word-beat { width: 1.6rem; }
+.word-box [data-pattern] .word-beat::after { display: none; }
+.word-box [data-pattern] .word-meaning { margin-top: .17rem; }
+.word-box .pitch-diagram, .word-box .pitch-caption { color: var(--tone); }
+.word-box .pitch-caption { display: block; font-size: .84rem; margin-top: .22rem; font-weight: 550; }
+#word-board .pitch-key {
+  margin-top: .65rem; padding: .9rem; border-radius: .55rem;
+  font-size: .91rem; background: color-mix(in srgb, var(--tone) 7%, var(--paper));
+}
+#word-board .pitch-key p { font: inherit; margin: .45rem 0; }
+#word-board .pitch-key div { color: var(--tone); font-weight: 550; }
+@container (max-width: 435px) {
+  .word-box .word-groups { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .word-box:lang(zh) .word-groups { grid-template-columns: 1fr 1fr 1fr 1.5fr; }
+}
 @container (max-width: 330px) {
   .word-box .word-row { grid-template-columns: 2.35rem repeat(2, minmax(0,1fr)); gap: .2rem; }
   .word-box .word-kana { gap: .02em; font-size: 1.03rem; }

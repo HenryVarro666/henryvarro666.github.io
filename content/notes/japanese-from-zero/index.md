@@ -1,7 +1,7 @@
 ---
 title: "Japanese from zero, one exchange at a time"
 date: 2026-12-25
-description: "A 12-week plan for beginners, from saying hello to ordering lunch. Practice with free audio, a talking kana chart, listening and reading quizzes and a printable worksheet."
+description: "A 12-week plan for beginners, from saying hello to ordering lunch. Practice with free audio, a talking kana chart, word pairs for rhythm and pitch, listening quizzes and a printable worksheet."
 topics: [languages]
 toc: true
 homeNote: true
@@ -11,7 +11,7 @@ When you see your teacher in the morning, say **おはようございます**. W
 
 For everyday conversation and travel, I’d start with the Japan Foundation’s **[IRODORI Starter](https://www.irodori.jpf.go.jp/en/starter/pdf.html)**. It’s free, with instructions in English or [Simplified Chinese](https://www2.jpfbj.cn/irodori/starter/pdf.php), short audio tracks and an answer key. A phone, headphones and a sheet of paper will get you through the first week.
 
-[Lesson 1 audio](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [Kana sound chart](/media/japanese-from-zero/kana.html?mode=chart&lang=en) · [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) · [Word pairs](/media/japanese-from-zero/kana.html?mode=words&group=long&lang=en) · [Read kana](/media/japanese-from-zero/kana.html?mode=read&lang=en) · [Two-page worksheet and kana chart (Chinese/Japanese PDF)](/media/japanese-from-zero/first-steps.pdf) · [Choose a resource](#resources)
+[Lesson 1 audio](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [Kana sound chart](/media/japanese-from-zero/kana.html?mode=chart&lang=en) · [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) · [Word pairs](/media/japanese-from-zero/kana.html?mode=words&group=long&lang=en) · [Pitch accent](#pitch) · [Read kana](/media/japanese-from-zero/kana.html?mode=read&lang=en) · [Two-page worksheet and kana chart (Chinese/Japanese PDF)](/media/japanese-from-zero/first-steps.pdf) · [Choose a resource](#resources)
 
 ## Your first 30 minutes {#today}
 
@@ -86,11 +86,19 @@ If you read Chinese, you might guess that 病院 means “hospital.” But split
 
 [Open the word chart](/media/japanese-from-zero/kana.html?mode=words&group=long&lang=en) · [Long vowels](/media/japanese-from-zero/kana.html?mode=listen&group=long&lang=en) · [Small っ](/media/japanese-from-zero/kana.html?mode=listen&group=sokuon&lang=en) · [Nasal ん](/media/japanese-from-zero/kana.html?mode=listen&group=nasal&lang=en) · [Mixed quiz](/media/japanese-from-zero/kana.html?mode=listen&group=words&lang=en)
 
-{{< word-board >}}
-
 **Try a three-way comparison.** The last pair in both the small っ and nasal ん sets starts with 衣装 (い・しょ・う, costume). Listen to 一生 (い・っ・しょ・う, lifetime) and 印象 (い・ん・しょ・う, impression). Both have four beats. Does the second beat extend the *sh* sound or carry a nasal sound?
 
 Listen to [the last two tracks of Lesson 1](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html), 01-34 and 01-35, then try [JP-lab’s listening exercises](https://www.jp-lab.com/en/special-moras-practice1). The first three sets cover long vowels, doubled consonants and ん, respectively. Replay whichever set gave you trouble. The [Tokyo University of Foreign Studies pronunciation lessons](https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php) cover combinations like びょ, rhythm and pitch accent.
+
+### Rain or candy? Listen for the higher beat {#pitch}
+
+Try the **Pitch** tab. Hum the two beats of each word without saying the vowels. In [Tokyo Japanese](https://www2.kobe-u.ac.jp/~kawatsu/nihongo/arenani/accent1.html), [雨 and 飴](https://accent.u-biq.org/a.html) both read あめ. A higher あ means rain (雨). A higher め means candy (飴). Try [はし](https://accent.u-biq.org/ha.html) next. A higher は gives you 箸 (chopsticks), a higher し gives you 橋 (bridge).
+
+The dots show relative pitch. These eight pairs use isolated words. Regional accents can differ. Start by picking the pitch pattern, then try choosing the meaning.
+
+[Pitch chart](/media/japanese-from-zero/kana.html?mode=words&group=pitch&lang=en) · [Hear the pitch](/media/japanese-from-zero/kana.html?mode=listen&group=contour&lang=en) · [Pick the meaning](/media/japanese-from-zero/kana.html?mode=listen&group=pitch&lang=en)
+
+{{< word-board >}}
 
 **Double-check the meaning of familiar characters.** In Japanese, [手紙 (てがみ)](https://takoboto.jp/?w=1327720) is a letter. Pair 手紙を書く (てがみを かく) with “write a letter.” Tomorrow, look at the English cue, say the phrase and only then write the kanji.
 
