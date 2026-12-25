@@ -1,4 +1,4 @@
-import { pairs, groupLabels } from "./word-data.js?v=2";
+import { pairs, groupLabels, nounSets, withGa, wordTabs } from "./word-data.js?v=3";
 import { icon, pronounce, stop } from "./kana-board.js?v=3";
 
 const board = document.getElementById("word-board");
@@ -19,30 +19,35 @@ function link(href, text, cls = "") {
   return a;
 }
 
-export function wordCredits(target) {
+export function wordCredits(target, includeGa = false) {
   target.replaceChildren(t("单词录音 ", "Words recorded by "),
     link(new URL("audio/words/sources.html", import.meta.url), "Fukujinzuke · Lingua Libre"),
     " / Wikimedia Commons · ", link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"),
     t("。已剪去首尾空白、调整音量并转为 MP3。", ". Trimmed, level-adjusted and converted to MP3."));
+  if (includeGa) target.append(document.createElement("br"),
+    t("带「が」的整词合成示范 ", "Synthesized examples with が by "),
+    link(new URL("audio/words/sources.html#ga", import.meta.url), "VOICEVOX:四国めたん"));
 }
 
 export function patternLabel(pattern) {
-  return pattern === "HL" ? t("高 → 低", "High → Low") : t("低 → 高", "Low → High");
+  const arrow = pattern.length > 2 ? "→" : " → ";
+  return [...pattern].map(level => level === "H" ? t("高", "High") : t("低", "Low")).join(arrow);
 }
 
-// A schematic, one point per mora. The speaker's natural pitch varies within each beat.
+// One point per mora, aligned to the kana in the row below it.
 export function diagram(pattern) {
   const graph = element("span", "pitch-diagram");
   graph.setAttribute("aria-hidden", "true");
-  const [a, b] = pattern === "HL" ? [5, 19] : [19, 5];
-  graph.innerHTML = `<svg viewBox="0 0 64 24" fill="currentColor">
-    <path d="M16 ${a} L48 ${b}" stroke="currentColor" stroke-width="2.3"/>
-    <circle cx="16" cy="${a}" r="4.1"/><circle cx="48" cy="${b}" r="4.1"/>
-  </svg>`;
+  const points = [...pattern].map((level, i) => [16 + i * 32, level === "H" ? 5 : 19]);
+  if (points.length === 3) graph.classList.add("three");
+  graph.innerHTML = '<svg viewBox="0 0 ' + points.length * 32 + ' 24" fill="currentColor">' +
+    '<polyline points="' + points.join(" ") + '" fill="none" stroke="currentColor" stroke-width="2.3"/>' +
+    points.map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="4.1"/>').join("") + '</svg>';
   return graph;
 }
 export function accentLabel(item) {
-  return ["⓪", "①", "②"][item.nucleus] + " " + patternLabel(item.pattern);
+  const number = ["⓪", "①", "②"][item.nucleus];
+  return (number ? number + " " : "") + patternLabel(item.pattern);
 }
 
 function wordButton(item, buttons, status) {
@@ -64,7 +69,12 @@ function wordButton(item, buttons, status) {
   caption.append(meaning);
   if (item.pattern) {
     btn.dataset.pattern = item.pattern;
-    btn.append(diagram(item.pattern), reading, caption, element("span", "pitch-caption", accentLabel(item)));
+    const tone = element("span", "pitch-caption", accentLabel(item));
+    if (english && item.pattern.length === 3) {
+      tone.setAttribute("aria-label", accentLabel(item));
+      tone.dataset.compact = accentLabel(item).replaceAll("High", "H").replaceAll("Low", "L");
+    }
+    btn.append(diagram(item.pattern), reading, caption, tone);
   } else btn.append(reading, caption);
   buttons.set(item, btn);
   btn.onclick = () => pronounce([item], null, buttons, status);
@@ -72,17 +82,41 @@ function wordButton(item, buttons, status) {
 }
 
 // Used both for the comparison chart and for feedback after a listening answer.
-export function comparison(pair, status) {
+export function comparison(pair, status, buttons = new Map()) {
   const row = element("div", "word-row");
-  const buttons = new Map();
+  if (pair.length === 3) row.classList.add("triple");
   const both = element("button", "compare");
   both.type = "button";
   both.setAttribute("aria-pressed", "false");
   both.setAttribute("aria-label", t("连听或停止 ", "Play both or stop ") + pair.map(w => w.pattern ? w.written : w.kana).join(" / "));
   both.innerHTML = icon;
+  if (pair.length === 3) both.append(t("连听三个词", "Play all three"));
   both.onclick = () => pronounce(pair, both, buttons, status);
   row.append(both, ...pair.map(item => wordButton(item, buttons, status)));
   return row;
+}
+
+function particleBlock(nouns) {
+  const block = element("div", "particle-block");
+  const header = element("div", "particle-head");
+  const title = element("strong", "", nouns[0].kana);
+  title.lang = "ja";
+  const buttons = new Map();
+  const phrases = nouns.map(withGa);
+  function playColumn(items, text) {
+    const b = element("button", "play-column");
+    b.type = "button";
+    b.innerHTML = icon;
+    b.append(text);
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", text + " · " + items.map(item => item.written).join(" / "));
+    b.onclick = () => pronounce(items, b, buttons, status);
+    return b;
+  }
+  header.append(title, playColumn(nouns, t("连听单读", "Nouns")),
+    playColumn(phrases, t("连听加が", "With が")));
+  block.append(header, ...nouns.map((noun, i) => comparison([noun, phrases[i]], status, buttons)));
+  return block;
 }
 
 const tabs = element("div", "word-groups");
@@ -94,7 +128,7 @@ status.setAttribute("role", "status");
 const rows = element("div", "word-list");
 const credits = element("div", "word-credits");
 board.append(tabs, note, actions, status, rows, credits);
-for (const key of Object.keys(pairs)) {
+for (const key of wordTabs) {
   const button = element("button", "");
   button.type = "button";
   button.dataset.wordGroup = key;
@@ -115,7 +149,7 @@ function practice(group, title, cls) {
 }
 export function setWordGroup(key, en = english) {
   stop();
-  current = Object.hasOwn(pairs, key) ? key : "long";
+  current = wordTabs.includes(key) ? key : "long";
   english = en;
   status.textContent = "";
   tabs.setAttribute("aria-label", t("单词对比类别", "Word contrast"));
@@ -123,6 +157,23 @@ export function setWordGroup(key, en = english) {
     const k = button.dataset.wordGroup;
     button.textContent = t(...groupLabels[k]);
     button.setAttribute("aria-pressed", current === k);
+  }
+  const particle = current === "ga";
+  actions.classList.toggle("particle-actions", particle);
+  if (particle) {
+    note.textContent = t("先连听「はし」，再连听「はしが」。单读时「橋」和「端」都是低高。加上「が」，「橋が」降下来，「端が」保持高音。",
+      "Play the nouns, then the forms with が. 橋 and 端 both sound low–high alone. Pitch drops on が in 橋が and stays high in 端が.");
+    actions.replaceChildren(
+      practice("bare", t("单读选词", "Noun quiz"), "word-bare"),
+      practice("ga", t("加が选词", "With が"), "word-practice"),
+      practice("ga-contour", t("听三拍判高低", "Pitch quiz"), "word-contour")
+    );
+    rows.replaceChildren(element("div", "word-guide", t(
+      "点卡片听一遍，点左侧喇叭听同一个词的两种读法。左列为真人单读，右列为合成示范。",
+      "Tap a card or play both forms with the speaker on the left. The left column uses recordings, the right uses synthesized speech.")),
+      ...nounSets.map(particleBlock));
+    wordCredits(credits, true);
+    return;
   }
   const tip = {
     pitch: t("先听「雨」，再听「飴」。两词都读「あめ」。雨的第一拍高，飴的第二拍高。跟着两点的高低读一遍。",
@@ -160,13 +211,23 @@ export function setWordGroup(key, en = english) {
       element("div", "", t("飴が（あめが）⓪　低 · 高 · 高", "飴が (あめが) ⓪　Low · High · High")),
       element("div", "", t("橋が（はしが）②　低 · 高 · 低", "橋が (はしが) ②　Low · High · Low"))
     );
+    const openGa = element("button", "open-ga", t("对比箸が、橋が、端が →", "Compare 箸が, 橋が and 端が →"));
+    openGa.type = "button";
+    openGa.onclick = () => {
+      tabs.querySelector('[data-word-group="ga"]').click();
+      board.scrollIntoView({block: "start"});
+    };
+    explainer.append(openGa);
     rows.append(explainer);
   }
   wordCredits(credits);
 }
-setWordGroup(location.hash === "#pitch" ? "pitch" : current);
+function followSection() {
+  if (location.hash === "#pitch") setWordGroup("pitch");
+  if (location.hash === "#ga") setWordGroup("ga");
+}
 if (board.closest("figure")) {
-  window.addEventListener("hashchange", () => {
-    if (location.hash === "#pitch") setWordGroup("pitch");
-  });
+  setWordGroup(current);
+  followSection();
+  window.addEventListener("hashchange", followSection);
 }

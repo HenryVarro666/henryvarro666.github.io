@@ -64,5 +64,25 @@ export const groupLabels = {
   nasal: ["拨音", "Nasal ん"],
   words: ["节拍混合", "Mixed rhythm"],
   pitch: ["高低音调", "Pitch"],
-  contour: ["判断高低", "Pitch pattern"]
+  contour: ["判断高低", "Pitch pattern"],
+  bare: ["单读选词", "Noun alone"],
+  ga: ["加「が」", "With が"],
+  "ga-contour": ["加が判高低", "Pitch with が"]
 };
+
+// A particle exposes a final drop that is inaudible in a two-mora noun alone.
+// Only nouns take this が. Keep the verb pair 切る / 着る in the isolated chart.
+const nouns = new Map(pairs.pitch.map(pair => [pair[0].kana, pair]));
+export const nounSets = [
+  [...nouns.get("はし"), pitch("edge", "はし", "端", "边缘", "edge", 0)],
+  [pitch("flower", "はな", "花", "花朵", "flower", 2), pitch("nose", "はな", "鼻", "鼻子", "nose", 0)],
+  ...["あめ", "いま", "あさ", "いし", "しろ", "あき"].map(kana => nouns.get(kana))
+];
+export function withGa(noun) {
+  return {
+    ...noun, id: noun.id + "-ga", clip: noun.clip + "-ga",
+    kana: noun.kana + "が", written: noun.written + "が", morae: [...noun.morae, "が"],
+    pattern: noun.pattern + (noun.nucleus === 0 ? "H" : "L")
+  };
+}
+export const wordTabs = [...Object.keys(pairs), "ga"];

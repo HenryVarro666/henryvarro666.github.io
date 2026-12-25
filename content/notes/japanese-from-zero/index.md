@@ -11,7 +11,7 @@ When you see your teacher in the morning, say **おはようございます**. W
 
 For everyday conversation and travel, I’d start with the Japan Foundation’s **[IRODORI Starter](https://www.irodori.jpf.go.jp/en/starter/pdf.html)**. It’s free, with instructions in English or [Simplified Chinese](https://www2.jpfbj.cn/irodori/starter/pdf.php), short audio tracks and an answer key. A phone, headphones and a sheet of paper will get you through the first week.
 
-[Lesson 1 audio](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [Kana sound chart](/media/japanese-from-zero/kana.html?mode=chart&lang=en) · [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) · [Word pairs](/media/japanese-from-zero/kana.html?mode=words&group=long&lang=en) · [Pitch accent](#pitch) · [Read kana](/media/japanese-from-zero/kana.html?mode=read&lang=en) · [Two-page worksheet and kana chart (Chinese/Japanese PDF)](/media/japanese-from-zero/first-steps.pdf) · [Choose a resource](#resources)
+[Lesson 1 audio](https://www.irodori.jpf.go.jp/en/starter/audio/lesson01.html) · [Kana sound chart](/media/japanese-from-zero/kana.html?mode=chart&lang=en) · [Listen and pick kana](/media/japanese-from-zero/kana.html?mode=listen&lang=en) · [Word pairs](/media/japanese-from-zero/kana.html?mode=words&group=long&lang=en) · [Pitch accent](#pitch) · [With が](#ga) · [Read kana](/media/japanese-from-zero/kana.html?mode=read&lang=en) · [Two-page worksheet and kana chart (Chinese/Japanese PDF)](/media/japanese-from-zero/first-steps.pdf) · [Choose a resource](#resources)
 
 ## Your first 30 minutes {#today}
 
@@ -92,11 +92,25 @@ Listen to [the last two tracks of Lesson 1](https://www.irodori.jpf.go.jp/en/sta
 
 ### Rain or candy? Listen for the higher beat {#pitch}
 
-Try the **Pitch** tab. Hum the two beats of each word without saying the vowels. In [Tokyo Japanese](https://www2.kobe-u.ac.jp/~kawatsu/nihongo/arenani/accent1.html), [雨 and 飴](https://accent.u-biq.org/a.html) both read あめ. A higher あ means rain (雨). A higher め means candy (飴). Try [はし](https://accent.u-biq.org/ha.html) next. A higher は gives you 箸 (chopsticks), a higher し gives you 橋 (bridge).
+Try the **Pitch** tab. Hum the two beats of each word without saying the vowels. In [Tokyo Japanese](https://www2.kobe-u.ac.jp/~kawatsu/nihongo/arenani/accent1.html), [雨 and 飴](https://accent.u-biq.org/a.html) both read あめ. A higher あ means rain (雨). A higher め means candy (飴). Try [はし](https://accent.u-biq.org/ha.html) next. In this pair, the first beat is higher in 箸 (chopsticks) and the second in 橋 (bridge).
 
 The dots show relative pitch. These eight pairs use isolated words. Regional accents can differ. Start by picking the pitch pattern, then try choosing the meaning.
 
 [Pitch chart](/media/japanese-from-zero/kana.html?mode=words&group=pitch&lang=en) · [Hear the pitch](/media/japanese-from-zero/kana.html?mode=listen&group=contour&lang=en) · [Pick the meaning](/media/japanese-from-zero/kana.html?mode=listen&group=pitch&lang=en)
+
+### Three ways to say はしが {#ga}
+
+Open **With が** and play the first three nouns. Can you tell 橋 from 端? Both sound low–high on their own. Now play the right column with が and listen for the drop. The [National Institute for Japanese Language and Linguistics](https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-204/) gives these Tokyo patterns.
+
+| Noun | Alone · はし | With が · はしが |
+| --- | --- | --- |
+| 箸① chopsticks | High–low | High–low–low |
+| 橋② bridge | Low–high | Low–high–low |
+| 端⓪ edge | Low–high | Low–high–high |
+
+A number marks the beat after which pitch drops. ⓪ has no fixed drop. Try the same test with [花 (flower) and 鼻 (nose)](https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php). Both read はな. Pitch drops on が in 花が and stays high in 鼻が. The nouns are recorded, and the forms with が use synthesized speech.
+
+[Compare forms](/media/japanese-from-zero/kana.html?mode=words&group=ga&lang=en) · [Drill はしが](/media/japanese-from-zero/kana.html?mode=listen&group=ga&focus=hashi&lang=en) · [Noun quiz](/media/japanese-from-zero/kana.html?mode=listen&group=bare&lang=en) · [With が](/media/japanese-from-zero/kana.html?mode=listen&group=ga&lang=en) · [Pitch quiz](/media/japanese-from-zero/kana.html?mode=listen&group=ga-contour&lang=en)
 
 {{< word-board >}}
 
