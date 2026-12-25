@@ -202,3 +202,54 @@ body:has(#es56) .name-row { gap:1.3rem; align-items:center }
   #es56 .week strong { font-size:.7rem }
   #es56 .arrows a { width:1.9rem; height:1.9rem }
 }
+
+/* Daily PDF readers and the optional browser-local library. */
+#es56 .pdf-reader {
+  margin-top:.75rem; border:1px solid var(--rule); border-radius:10px;
+  overflow:hidden; background:var(--card); color:var(--text); font-size:.86rem;
+  line-height:1.45; scroll-margin-top:var(--top)
+}
+#es56 :is(.pdf-tools,.pdf-options,.pdf-local,.library-actions) {
+  display:flex; flex-wrap:wrap; gap:.25rem .5rem; align-items:center; padding:.36rem .6rem
+}
+#es56 .pdf-tools { border-bottom:1px solid var(--rule) }
+#es56 .pdf-position { margin-right:auto; color:var(--green); font-weight:650 }
+#es56 :is(.pdf-reader,#es-library) button { min-height:34px; min-width:2rem; padding:.24rem .45rem; border-radius:6px }
+#es56 :is(.pdf-reader,#es-library) button:hover { background:var(--wash) }
+#es56 .pdf-reader button:disabled { cursor:default; opacity:.4; text-decoration:none }
+#es56 .pdf-key, #es56 .pdf-check { background:var(--cream) }
+#es56 .pdf-key[aria-pressed=true] { background:var(--coral); color:var(--rust) }
+#es56 .pdf-stage { max-height:min(72dvh,780px); overflow:auto; background:var(--wash) }
+#es56 .pdf-paper { width:100%; position:relative; container-type:inline-size; background:white }
+#es56 .pdf-paper canvas { display:block; width:100%; height:auto; max-width:none; margin:0; border:0; border-radius:0 }
+#es56 .pdf-frame { display:block; width:100%; height:clamp(370px,65dvh,760px); border:0; margin:0 }
+#es56 input:is(.pdf-word,.pdf-done) { position:absolute; box-sizing:border-box; margin:0; padding:0; color-scheme:light; accent-color:#205e48; min-width:0; min-height:0 }
+#es56 input.pdf-word { background:#e4f4ef; border:1px solid #569681; border-radius:3px; color:#133b2d; font:2.1cqw/1.1 Arial,sans-serif; padding:0 .35cqw }
+#es56 input.pdf-done { cursor:pointer }
+#es56 .pdf-options { border-top:1px solid var(--rule); gap:.15rem .32rem }
+#es56 .pdf-options button:nth-child(-n+2) { font-size:1.12rem; background:var(--wash) }
+#es56 .pdf-original { margin-left:auto; order:2; font-size:.8rem }
+#es56 .pdf-feedback:not(:empty) { padding:.3rem .8rem .7rem; color:var(--green); font-weight:600 }
+#es56 .pdf-local { justify-content:space-between; font-size:.81rem; border-top:1px solid var(--rule); color:var(--muted) }
+#es56 .pdf-explain { flex:1 1 12rem }
+#es56 .pdf-local .import-pdf { background:var(--wash) }
+#es56 .import-status:empty { display:none }
+#es56 .pdf-wait, #es56 .pdf-error { display:inline-block; padding:1.5rem .8rem }
+#es56 .quick-practice { font-size:.9rem }
+#es56 .quick-lines { padding:.65rem .9rem; margin-top:.5rem; background:var(--card); color:var(--ink); border-left:3px solid var(--green); font:1.08rem/1.55 Georgia,serif }
+#es56 #es-enlarged { width:min(95vw,68rem); max-width:95vw; max-height:95dvh; margin:auto; padding:0; border:0; border-radius:12px; background:var(--card) }
+#es56 #es-enlarged::backdrop { background:rgba(9,23,17,.72) }
+#es56 #es-enlarged .pdf-reader { margin:0 }
+#es56 #es-enlarged .pdf-stage { max-height:calc(95dvh - 10rem) }
+#es56 #es-enlarged .pdf-frame { height:calc(95dvh - 10rem) }
+#es56 #es-library { margin:1rem 0; padding:1rem; border:1px solid var(--rule); border-radius:12px; font-size:.94rem }
+#es56 #es-library .library-actions { padding:.5rem 0 0; font-size:.85rem }
+#es56 #es-library .import-pdf { background:var(--green); color:var(--card); padding:.52rem .8rem }
+#es56 .on-device > div::after { content:'✓ On this device'; color:var(--green); font-size:.8rem }
+#es56:lang(zh) .on-device > div::after { content:'✓ 已选入本机' }
+@media(max-width:36rem) {
+  #es56 :is(.pdf-tools,.pdf-options,.pdf-local) { padding:.28rem .38rem; font-size:.81rem; gap:.2rem }
+  #es56 .pdf-reader button { padding:.3rem .34rem; min-height:36px }
+  #es56 .pdf-reader { margin-inline:-.25rem }
+  #es56 #es-enlarged .pdf-stage { max-height:calc(94dvh - 13rem) }
+}
