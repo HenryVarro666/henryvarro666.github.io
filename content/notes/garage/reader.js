@@ -259,9 +259,71 @@ faultInput.oninput=filterFaults;
 $("fxclear").onclick=()=>{resetFaults();faultInput.focus()};
 filterFaults();
 
+// Keep only checklist choices in this browser. Price entries are transient.
+const ppiKey="cc.garage.ppi.1", ppiStages=all("#ppi .ppstage"), ppiRows=all("#ppi .pprow select"), ppiJobs=all(".ppjobs input");
+function ppiLocalWarning(){$("pplocal").textContent="这个浏览器无法持久保存。离开前请复制检查结果。"}
+try{
+ const record=localStorage.getItem(ppiKey);
+ if(record&&/^[0-4]{24}$/.test(record))ppiRows.forEach((s,i)=>s.value=record[i]);
+}catch{ppiLocalWarning()}
+function ppiSummary(save){
+ const values=ppiRows.map(s=>s.value), count=n=>values.filter(v=>v===String(n)).length;
+ const pending=count(0), logged=ppiRows.length-pending;
+ $("ppmeter").textContent=logged+" / "+ppiRows.length;
+ $("ppi").querySelector("progress").value=logged;
+ ppiStages.forEach(d=>{
+   const inputs=Array.from(d.querySelectorAll("select"));
+   d.querySelector("summary small").textContent=inputs.filter(s=>s.value!=="0").length+" / "+inputs.length;
+ });
+ ppiRows.forEach(s=>s.dataset.result=s.value);
+ const title=count(4)?"已有放弃项，建议停止交易":count(2)?"暂停付款，先复核待查问题":pending?"还有 "+pending+" 项未查":count(3)?"拿分项报价再谈价":"已逐项记录，请复核报告与交割文件";
+ $("ppsummary").textContent=title;
+ $("ppsummary").dataset.warn=(count(4)||count(2))?"yes":"no";
+ $("ppsummary").append(Object.assign(document.createElement("small"),{textContent:"通过 "+count(1)+"　待核 "+count(2)+"　议价 "+count(3)+"　放弃 "+count(4)+"　未查 "+pending}));
+ if(save){
+  $("ppmsg").textContent="";
+  try{localStorage.setItem(ppiKey,values.join(""))}catch{ppiLocalWarning()}
+ }
+}
+function ppiPrice(){
+ const extra=$("ppother");
+ if(!extra.validity.valid){$("ppsum").textContent="请输入 0 至 999,999 的金额，最多两位小数。";return}
+ let lo=Math.round(Number(extra.value)*100),hi=lo;
+ for(const b of ppiJobs)if(b.checked){lo+=Number(b.dataset.min);hi+=Number(b.dataset.max)}
+ $("ppsum").textContent="所选合计　"+intervalPrice(lo,hi);
+}
+ppiRows.forEach(s=>s.onchange=()=>ppiSummary(true));
+ppiJobs.forEach(b=>b.onchange=ppiPrice);
+$("ppother").oninput=ppiPrice;
+$("ppcopy").onclick=async()=>{
+ const lines=["C8 RS 7 · 购前验车",...ppiRows.map(s=>s.closest(".pprow").querySelector("h4").innerText.trim()+"　"+s.selectedOptions[0].textContent),
+ ...ppiJobs.filter(b=>b.checked).map(b=>b.parentElement.textContent),$("ppother").value?"其他费用 $"+$("ppother").value:"",$("ppsum").textContent,
+ "轮胎、钢盘片仅为材料估价。未检项目不能视作通过。"].filter(Boolean);
+ const report=lines.join("\n");
+ const former=$("ppfallback");if(former)former.remove();
+ try{await navigator.clipboard.writeText(report);$("ppmsg").textContent="已复制"}
+ catch{
+  const reportBox=Object.assign(document.createElement("textarea"),{readOnly:true,id:"ppfallback",rows:6,value:report});
+  reportBox.setAttribute("aria-label","手动复制验车结果");
+  $("ppmsg").textContent="请手动复制下方内容";
+  $("pplocal").after(reportBox);reportBox.select();
+ }
+};
+$("ppreset").onclick=()=>{
+ if(!window.confirm("清空这辆车的检查结果和预算，开始看下一辆车？"))return;
+ ppiRows.forEach(s=>s.value="0");
+ ppiJobs.forEach((b,i)=>b.checked=i===0);
+ $("ppother").value="";
+ $("ppfallback")?.remove();
+ all("#ppi details").forEach(d=>d.open=d.id==="ppi-seller");
+ ppiSummary(true);ppiPrice();
+};
+ppiSummary(false);ppiPrice();
+
+
 function show(first=false){
  const [hash,question]=location.hash.slice(1).replace(/^handbook$/, "phrases").split("/");
- const id=hash==="phrases"?"english":(["start","videos","tools","service","faults","scan","checks","english","library"].includes(hash)?hash:"start");
+ const id=hash==="phrases"?"english":(["start","videos","tools","service","faults","ppi","scan","checks","english","library"].includes(hash)?hash:"start");
  if(id!=="english")stop();
  all("main>section").forEach(el=>el.hidden=el.id!==id);
  all("nav a").forEach(el=>{if(el.hash==="#"+id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
@@ -269,7 +331,11 @@ function show(first=false){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
  }
- if(id==="faults"&&question&&$("fx-"+question)?.tagName==="DETAILS"){
+ if(id==="ppi"&&question&&$("ppi-"+question)){
+   const guide=$("ppi-"+question);
+   if(guide.tagName==="DETAILS")guide.open=true;
+   guide.scrollIntoView({block:"start"});
+ }else if(id==="faults"&&question&&$("fx-"+question)?.tagName==="DETAILS"){
    const guide=$("fx-"+question);
    resetFaults();
    guide.open=true;guide.scrollIntoView({block:"start"});

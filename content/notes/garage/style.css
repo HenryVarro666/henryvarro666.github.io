@@ -115,3 +115,51 @@ nav div.wrap{gap:0;justify-content:space-between}
 @media(max-width:730px){nav a span{display:none}}
 @media(max-width:620px){.fxsafe.warn{font-size:14px;padding:13px 16px;margin-bottom:14px}.fxlog.sheet{padding:14px 15px 4px}.fxlog .sub{font-size:13px}.fxbands{gap:6px;margin:12px 0 6px}.fxbands button{font-size:14px;padding-inline:1px}.fxmile{padding:12px}.fxcard small{font-size:13px}.fxcard.sheet>summary{padding:14px 15px}.fxfind{margin:17px 0 8px}.fxfind label{font-size:17px}.fxbar{gap:7px;margin-bottom:12px}.fxbar input{width:0;padding:8px 10px}.fxbar button{min-height:44px;padding:6px 10px}.fxall th{width:auto}}
 @media(max-width:365px){.fxbands{gap:4px}.fxbands button{font-size:13px}.fxbar input::placeholder{font-size:14px}}
+
+/* Used-car inspection */
+.ppintro,.ppquick,.ppkey,.ppactions,.ppjobs label{display:flex;align-items:center;gap:10px}
+.ppintro,.ppkey{justify-content:space-between}
+.ppintro{margin-bottom:14px;flex-wrap:wrap;font-size:15px}
+.ppintro a,.ppquick a{color:var(--tone);font-weight:650;text-decoration:none}
+.ppintro a{border:1px solid var(--tone);border-radius:9px;padding:7px 14px}
+.ppintro b,.ppkey b{color:var(--tone);font:600 15px var(--mono)}
+.ppstop.warn{color:var(--warm);padding:0 18px}
+.ppstop.warn summary{color:var(--warm);min-height:50px}
+.ppstop.warn[open]{padding-bottom:19px}
+.ppstop.warn[open] summary:after,.ppstop.warn summary:after{border-color:var(--warm)}
+.ppquick{flex-wrap:wrap;gap:8px 22px;font-size:15px;margin:16px 0}
+.ppreport{padding:18px 23px}
+#ppsummary{font-size:18px;font-weight:660}
+#ppsummary[data-warn=yes]{color:var(--warm)}
+#ppsummary small{display:block;font-weight:500;margin-top:3px}
+.ppactions{margin-top:13px;flex-wrap:wrap}
+.ppactions button{font-size:14px;padding:8px 14px}
+#ppcopy{background:var(--tone);color:var(--paper);border-color:var(--tone)}
+#ppmsg{font-size:13px;color:var(--tone)}
+#ppfallback{font:inherit;color:inherit;background:var(--paper);width:100%}
+.ppstage.sheet,.ppextra.sheet{margin-top:12px!important}
+.ppstage summary small{font:600 14px var(--mono);margin-left:auto;white-space:nowrap}
+.ppstage summary:after{margin-left:0}
+.pprow{padding-top:16px;border-top:1px solid var(--edge)}
+.pprow+.pprow{margin-top:22px}
+.ppkey{margin-bottom:10px}
+.ppkey h4{font-size:17px;line-height:1.45;margin:0;display:flex;gap:10px;align-items:baseline}
+.ppkey select{font-size:16px;padding:7px 9px;min-height:42px;flex-shrink:0}
+.ppkey select[data-result="1"]{background:var(--soft);color:var(--tone)}
+.ppkey select:is([data-result="2"],[data-result="3"],[data-result="4"]){background:var(--warn);color:var(--warm)}
+.ppkey select[data-result="4"]{border-color:var(--warm);font-weight:700}
+.ppjudge{border-left:3px solid var(--tone);padding:4px 0 4px 12px;margin-top:10px;font-size:15px}
+.ppjudge strong{color:var(--tone)}
+#ppi-budget{scroll-margin-top:75px}
+.ppjobs{margin:12px 0}
+.ppjobs label{padding:11px 0;border-bottom:1px solid var(--edge);line-height:1.45;font-size:14px;gap:7px}
+.ppjobs input{width:18px;height:18px;flex-shrink:0;margin:0}
+.ppjobs small{margin-left:auto;white-space:nowrap;color:var(--tone);font-weight:560}
+.ppquote{font-size:14px;font-weight:550}
+#ppother{width:100%;padding:9px;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:8px;font-size:16px}
+#ppsum{padding:13px 10px;background:var(--soft);border-radius:9px;font-size:16px;color:var(--tone);font-weight:650}
+.pprefs{margin-top:26px}
+.ppgrid aside .note{margin-top:15px}
+@media(max-width:820px){nav div.wrap a{min-width:0}nav div.wrap a span{display:none}.ppgrid aside .note{margin:0}}
+@media(max-width:620px){.ppintro{gap:9px;font-size:14px}.ppquick{gap:6px;justify-content:space-between;font-size:14px}.ppreport{padding:14px 16px}.ppstage summary small{font-size:13px}.ppkey h4{font-size:16px;gap:7px}.ppkey select{padding-inline:6px}.ppactions button{padding:8px 11px}.ppstop.warn{font-size:15px;padding-inline:15px}.ppgrid{gap:16px}#ppsummary small{font-size:13px}}
+@media(max-width:365px){nav div.wrap a{min-width:0;font-size:13px}.ppquick{font-size:12.5px}#ppi h2{font-size:18px}.ppstage.sheet>summary{font-size:15px;gap:9px}.ppjobs label,.ppjobs small{font-size:13px}}
