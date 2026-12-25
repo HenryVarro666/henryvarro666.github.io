@@ -94,9 +94,51 @@ $("scene").onchange=()=>location.hash="english/"+num(Number($("scene").value));
 $("prev").onclick=()=>location.hash="english/"+num(cur-1);
 $("next").onclick=()=>location.hash="english/"+num(cur+1);
 
+const videos=all(".lesson"), tabs=all("[data-list]");
+let filter="all";
+const seen=v=>v.querySelector("input").checked;
+function updateLessons(){
+ const count=videos.filter(seen).length;
+ $("seen").textContent="已看 "+count+" / "+videos.length;
+ $("seen").nextElementSibling.value=count;
+ tabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.list===filter)));
+ videos.forEach(v=>{
+   v.classList.toggle("done",seen(v));
+   v.hidden=(filter==="rs"&&!v.classList.contains("rs"))||(filter==="todo"&&seen(v));
+ });
+ all(".chapter").forEach((group,i)=>{
+   const list=Array.from(group.querySelectorAll(".lesson:not([hidden])"));
+   group.hidden=!list.length;
+   const duration=list.reduce((sum,v)=>{
+     const [m,s]=v.querySelector("time").textContent.split(":").map(Number);
+     return sum+m*60+s;
+   },0);
+   group.querySelector(".cap span").textContent=list.length+" 节 · "+String(Math.floor(duration/60)).padStart(2,"0")+":"+String(duration%60).padStart(2,"0");
+   $("jumpStage").options[i+1].disabled=group.hidden;
+ });
+ $("jumpStage").disabled=!videos.some(v=>!v.hidden);
+ $("vhelp").textContent=({
+   all:"前 14 节主课约 82 分钟，最后 4 节选看。点击课名或时间前往 YouTube，观看进度手动勾选，仅保存在当前浏览器。",
+   rs:"这 8 节直接讲 C8 RS 7，保留原课号。先核对悬架配置，空气悬架车请跳过第 16 课。",
+   todo:count===videos.length?"全部看完了。切回「全部」可复习或取消勾选。":"还有 "+(videos.length-count)+" 节未看。勾选后会从此视图移除，切回「全部」可恢复。"
+ })[filter];
+}
+tabs.forEach(b=>b.onclick=()=>{filter=b.dataset.list;updateLessons()});
+$("jumpStage").onchange=event=>{
+ const option=event.target;
+ if(option.value)$("stage"+option.value).scrollIntoView({block:"start"});
+ option.value="";
+};
+videos.forEach(v=>{
+ const b=v.querySelector("input"),k="v-"+b.value;
+ b.checked=!!state[k];
+ b.onchange=()=>{mark(k,b.checked);updateLessons()};
+});
+updateLessons();
+
 function show(first=false){
  const [hash,question]=location.hash.slice(1).replace(/^handbook$/, "phrases").split("/");
- const id=hash==="phrases"?"english":(["start","scan","checks","english","library"].includes(hash)?hash:"start");
+ const id=hash==="phrases"?"english":(["start","videos","scan","checks","english","library"].includes(hash)?hash:"start");
  if(id!=="english")stop();
  all("main>section").forEach(el=>el.hidden=el.id!==id);
  all("nav a").forEach(el=>{if(el.hash==="#"+id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
@@ -104,7 +146,9 @@ function show(first=false){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
  }
- if(hash==="phrases")$("phrases").scrollIntoView({block:"start"});
+ if(id==="videos"&&/^\d{2}$/.test(question)&&$("video"+question)){
+   filter="all";updateLessons();$("video"+question).scrollIntoView({block:"start"});
+ }else if(hash==="phrases")$("phrases").scrollIntoView({block:"start"});
  else if(!first||id!=="start"){
    window.scrollTo(0,document.querySelector("header").offsetHeight);
  }
