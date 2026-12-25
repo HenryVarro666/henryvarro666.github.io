@@ -3,6 +3,7 @@ title: "从零学西班牙语，八周练习日常对话"
 date: 2026-12-25
 description: "给中文母语者的八周自学计划。用免费教材、拉美听力和 24 组问答，练习自我介绍、点餐、问路和改约。附可打印练习册。"
 topics: [languages]
+homeNote: true
 toc: true
 ---
 

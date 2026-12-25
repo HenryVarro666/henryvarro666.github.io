@@ -3,6 +3,7 @@ title: "Eight weeks of everyday Spanish for beginners"
 date: 2026-12-25
 description: "An eight-week plan for everyday Spanish, with free lessons, Latin American listening practice, 24 exchanges and a printable workbook for Chinese speakers."
 topics: [languages]
+homeNote: true
 toc: true
 ---
 
