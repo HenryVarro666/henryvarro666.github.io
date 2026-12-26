@@ -1,7 +1,7 @@
 ---
 title: "Tan Chengyi’s fat loss plans · 90-day taper and 40-day sprint"
 date: 2026-12-25
-description: "Switch between Tan Chengyi’s two plans. Compare exercise-based estimates with higher-carb days, work through meal examples and download a dated log."
+description: "Switch between Tan Chengyi’s two plans. Compare exercise-based estimates with higher-carb days, calculate carbs and calories by meal and download a dated log."
 topics: [nutrition]
 toc: true
 minimalFooter: true
@@ -47,6 +47,16 @@ For the **80 kg man** in the video, a regular day works out to 200 g of carbs, 1
 This illustrates the arithmetic in the video. Training intensity, daily activity, age and recovery all affect energy needs. Weight alone cannot tell you the size of a calorie deficit.
 {{< /tan-plan >}}
 
+## Food, carbs and calories {#food}
+
+Enter your weight in the [macro calculator](#calculator). Pick weekly exercise hours for the taper or a day type for the sprint. Add your foods by meal. Switching plans updates the daily estimates and keeps your entries.
+
+{{< tan-food >}}
+
+**100 g of cooked white rice and 40 g of dry rolled oats** each supply about 27–28 g of carbs, with roughly 130 and 150 kcal respectively. Tare your usual bowl and weigh a typical portion of rice once for a visual reference. Weigh oats before adding water. Count milk, toppings and cooking oil separately.
+
+Estimates use edible portions. Variety, water content and cooking method matter. Each food links to its source. For packaged foods, use the serving size, total carbohydrate and calories on the [nutrition label](https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label). If one serving weighs 40 g, eating 60 g counts as 1.5 servings.
+
 ## Translate grams into meals {#meals}
 
 {{< tan-plan "90" >}}
@@ -54,9 +64,9 @@ This illustrates the arithmetic in the video. Training intensity, daily activity
 
 Here’s one way to combine foods from the video. The portions are examples and the menu needs its own tally.
 
-- **Breakfast** pairs oats with eggs, blueberries and pumpkin seeds. If dry oats are 60% carbohydrate by weight, a 70 g portion contributes about 42 g of carbs.
-- **Lunch** combines rice with chicken breast or shrimp, broccoli and mushrooms. With the full batch of rice above, the oats and rice together account for about 102 g of carbs.
-- **Dinner** could be sweet potatoes or potatoes, lean beef and vegetables. Of the remaining 85 g of carbs in this example, some will already come from fruit, vegetables, dairy or sauces. Count those before sizing the potatoes. Eggs, nuts and cooking oil count toward the fat total too.
+- **Breakfast** pairs oats with eggs, blueberries and pumpkin seeds. A 40 g portion of [plain Quaker oats](https://www.pepsicoproductfacts.com/Home/Product?form=RTE&formula=104-1&size=18) supplies 27 g of carbs.
+- **Lunch** combines rice with chicken breast or shrimp, broccoli and mushrooms. With the full batch of rice above, the oats and rice together account for about 87 g of carbs.
+- **Dinner** could be sweet potatoes or potatoes, lean beef and vegetables. Of the remaining 100 g of carbs in this example, some will already come from fruit, vegetables, dairy or sauces. Count those before sizing the potatoes. Eggs, nuts and cooking oil count toward the fat total too.
 {{< /tan-plan >}}
 
 {{< tan-plan "40" >}}

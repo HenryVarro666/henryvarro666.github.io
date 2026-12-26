@@ -2,14 +2,20 @@
 {{- $part := .Get 0 -}}
 {{- if eq $part "switch" -}}
 {{- $script := .Page.Resources.Get "plan.js" | minify | fingerprint -}}
+{{- $food := .Page.Resources.Get "food.js" | minify | fingerprint -}}
 {{- $style := .Page.Resources.Get "plan.css" | minify -}}
 <figure class="tan-switch" lang="{{ .Page.Language.Locale }}">
   {{/* Paired reading moves this figure. Keep its styles active immediately on reattachment. */}}
   <style>{{ $style.Content | safeCSS }}</style>
+  <script defer src="{{ $food.RelPermalink }}"></script>
   <script defer src="{{ $script.RelPermalink }}"></script>
   <div class="tan-options" role="group" aria-label="{{ if $zh }}选择减脂计划{{ else }}Choose a plan{{ end }}" hidden>
     <button type="button" data-days="90" aria-pressed="true">{{ if $zh }}90 天渐降{{ else }}90-day taper{{ end }}</button>
     <button type="button" data-days="40" aria-pressed="false">{{ if $zh }}40 天冲刺{{ else }}40-day sprint{{ end }}</button>
+  </div>
+  <div class="tan-jumps">
+    <a href="#calculator">{{ if $zh }}算每日参考量{{ else }}Daily estimates{{ end }}</a>
+    <a href="#food">{{ if $zh }}算食物碳水和热量{{ else }}Food calculator{{ end }}</a>
   </div>
 </figure>
 {{- else if or (eq $part "90") (eq $part "40") -}}

@@ -13,6 +13,19 @@
   const dayType = calc.querySelector('[name="dayType"]');
   const stats = calc.querySelector('.tan-stats');
   const energy = calc.querySelector('.tan-energy');
+  const log = document.querySelector('.tan-food');
+  const compare = log.querySelector('[name="compare"]');
+  function updateLog(estimate) {
+    compare.options[0].textContent = tr('90 days · ', '90 天 · ') + hours.selectedOptions[0].text
+      + tr('/week', '/周');
+    compare.selectedIndex = duration === 90 ? 0 : dayType.selectedIndex + 1;
+    const profile = log.querySelector('.tf-profile');
+    const example = !editedWeight ? tr('Example · ', '示例 · ') : '';
+    profile.textContent = estimate
+      ? example + weight.value + ' kg · ' + sex.selectedOptions[0].text
+      : tr('Check your inputs', '检查输入');
+    log.dispatchEvent(new CustomEvent('estimate', {detail: estimate}));
+  }
   const grams = new Intl.NumberFormat(zh ? 'zh-CN' : 'en-US', {maximumFractionDigits: 1});
 
   function calculate() {
@@ -30,6 +43,7 @@
     stats.hidden = true;
     if (!Number.isFinite(kg) || kg <= 0 || kg >= 1000) {
       energy.textContent = tr('Check the weight in kilograms.', '请核对体重，单位为公斤。');
+      updateLog(null);
       return;
     }
     const kcal = [0, 1].map(i => Math.round(4 * (carbs[i] + protein[i]) + 9 * fat[i]));
@@ -38,6 +52,7 @@
         'The low end of this estimate is at or below 1,200 kcal a day. The example is hidden because this is a restrictive intake. Consult a clinician or dietitian before changing your diet.',
         '按这组系数折算，每日能量估算的下限不超过 1,200 千卡。这个结果偏低，页面不显示克数。调整饮食前请先咨询医生或注册营养师。'
       );
+      updateLog(null);
       return;
     }
     const range = ([low, high]) => low === high
@@ -49,6 +64,7 @@
     stats.hidden = false;
     energy.textContent = tr('About ' + range(kcal) + ' kcal/day from these amounts.',
       '以上三项合计约 ' + range(kcal) + ' 千卡／天。');
+    updateLog({carb: carbs, kcal});
   }
   function sampleWeight() {
     return duration === 40 ? '80' : weight.defaultValue;
@@ -143,15 +159,24 @@
     calculate();
     updateDates();
   }
+  function choosePlan(days, hash) {
+    const target = new URL(location.href);
+    target.hash = hash;
+    if (days === 40) target.searchParams.set('plan', '40');
+    else target.searchParams.delete('plan');
+    if (days !== duration) history.pushState(null, '', target);
+    switchPlan();
+  }
   switcher.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (!button || Number(button.dataset.days) === duration) return;
-    const target = new URL(location.href);
-    target.hash = '';
-    if (button.dataset.days === '40') target.searchParams.set('plan', '40');
-    else target.searchParams.delete('plan');
-    history.pushState(null, '', target);
-    switchPlan();
+    if (button && Number(button.dataset.days) !== duration) choosePlan(Number(button.dataset.days), '');
+  });
+  compare.addEventListener('change', () => {
+    const before = log.getBoundingClientRect().top;
+    const choice = compare.selectedIndex;
+    if (choice) dayType.selectedIndex = choice - 1;
+    choosePlan(choice ? 40 : 90, 'food');
+    window.scrollBy(0, log.getBoundingClientRect().top - before);
   });
   function showEarlier() {
     if (location.hash !== '#earlier' || duration !== 40) return;
