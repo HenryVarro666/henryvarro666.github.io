@@ -1,0 +1,360 @@
+# Each pair is [English, Chinese]. Times are local and count driving separately from visits.
+routes:
+  - key: slow
+    label: ["5 days · Route 66", "5 天 · 66 号公路"]
+    intro:
+      - "My pick for a first trip. Drive through a cave in the Ozarks, then spend a short day chasing old filling stations and neon on the way to Tulsa. The longest drive stays under six hours in good conditions."
+      - "第一次走这条路，我会选这版。坐吉普拖车穿过钟乳石洞，再花一天慢慢找老加油站和霓虹招牌。路况正常时，每天纯驾驶约 2.5–6 小时。"
+    days: [indy, arch, ozarks, tulsa, texas]
+  - key: quick
+    label: ["4 days · Express", "4 天 · 精简线"]
+    intro:
+      - "Keep the speedway, Arch and cave. Skip Tulsa and turn south at Big Cabin. Day four is a long drive, so leave the morning free and pick just one lunch stop."
+      - "保留赛道、拱门和溶洞。跳过 Tulsa，在 Big Cabin 转向南。最后一天车程最长，早上直接出发，午后只选一站。"
+    days: [indy, arch, ozarks, direct]
+  - key: south
+    label: ["5 days · Hot Springs", "5 天 · 温泉线"]
+    intro:
+      - "Turn south in St. Louis for a Memphis recording studio and the bathhouses of Hot Springs. Confirm a bath before committing to this detour. Quapaw closes January 4–14."
+      - "从圣路易斯转向南，去孟菲斯听录音棚里的故事，再去阿肯色州泡温泉。Quapaw 1 月 4–14 日检修，建议先约到矿泉浴再决定绕行。"
+    days: [indy, arch, memphis, springs, bath]
+days:
+  - key: indy
+    city: Indianapolis
+    title: ["Into the Indianapolis Motor Speedway", "开进印第安纳波利斯赛车场"]
+    highlight: ["Race cars & a track lap", "赛车博物馆与赛道"]
+    roads: I-94 · I-69
+    zone: ET
+    miles: 280
+    minutes: 320
+    lodging: Speedway / Indianapolis West
+    drive: ["Ann Arbor, MI", "Marshall, MI", "Indianapolis Motor Speedway Museum, Speedway, IN"]
+    stops:
+      - time: "07:45"
+        name: ["Ann Arbor to Speedway", "安娜堡出发，午后到赛道"]
+        detail:
+          - "Follow I-94 west to I-69 south near Marshall. Break around Fort Wayne, eat a quick lunch and aim for the museum by 14:00. Allow at least 45 minutes beyond driving time."
+          - "沿 I-94 西行，在 Marshall 附近转 I-69 南下。Fort Wayne 一带休息，午餐从简。路上至少留 45 分钟停车和吃饭，争取 14:00 前进馆。"
+      - time: "14:00"
+        name: ["Indy 500 winners up close", "看第一届 Indy 500 冠军车"]
+        place: "4750 W 16th St, Speedway, IN"
+        detail:
+          - "Enter through Gate 2. Find the rearview mirror on the 1911 Marmon Wasp, then try a pit stop. Allow 90–120 minutes. Winter hours are 10:00–16:00, adults $25. No cash or backpacks."
+          - "从 16 街 Gate 2 驶入。先找 1911 年冠军车 Marmon Wasp 上的后视镜，再试试模拟进站换胎。留 90–120 分钟。冬季 10:00–16:00，成人 $25，不收现金，背包留在馆外。"
+        links:
+          - ["Tickets & entry", "入场与停车", "https://imsmuseum.org/visit/plan-your-visit/"]
+          - ["Galleries", "展厅", "https://imsmuseum.org/visit/galleries/"]
+          - ["Track tours", "赛道游", "https://imsmuseum.org/visit/track-tours/"]
+      - time: "16:15"
+        name: ["Dawson’s on Main", "Dawson’s 炸猪里脊堡"]
+        place: "1464 Main St, Speedway, IN"
+        detail:
+          - "Order the hand-breaded tenderloin, an Indiana classic. Staying on the west side gives you an easy start on I-70 tomorrow."
+          - "点一份印第安纳特色 Hand-Breaded Tenderloin，看看炸得酥脆的猪里脊能伸出面包多远。住西侧，第二天上 I-70 省事。"
+        links:
+          - ["Menu", "菜单", "https://www.dawsonsonmain.com/menu"]
+    tip:
+      - "Arrive early? Check for a 30-minute Kiss the Bricks bus lap ($15 extra). Weather and track use decide. Arrive after 15:00? Save the admission fee and walk Main Street."
+      - "早到可另加 $15，坐 30 分钟 Kiss the Bricks 巴士绕场，在起终点的老砖上拍照。看天气和场地安排。15:00 后才到就省下门票，去 Main Street 逛逛。"
+  - key: arch
+    city: St. Louis
+    title: ["A working giant mailbox and the Gateway Arch", "从巨型邮筒走到密西西比河边"]
+    highlight: ["Casey & the Gateway Arch", "巨物小镇与圣路易斯拱门"]
+    roads: I-70
+    zone: ET → CT
+    miles: 245
+    minutes: 280
+    lodging: St. Louis · Downtown / Forest Park
+    drive: ["Indianapolis, IN", "World's Largest Mailbox, Casey, IL", "Stadium East Garage, 200 S Broadway, St Louis, MO"]
+    stops:
+      - time: "08:00 ET"
+        name: ["Set the clock back one hour", "过州界，时钟拨慢一小时"]
+        detail:
+          - "Leave Indianapolis on Eastern time. Casey and every stop after it use Central time. There’s no need to rush a timed ticket."
+          - "从印第安纳波利斯按东部时间出发。进入伊利诺伊州后用中部时间，后面一直到达拉斯都不用再换。"
+      - time: "09:15 CT"
+        name: ["Mail a postcard in Casey", "在 Casey 寄一张明信片"]
+        place: "19 W Main St, Casey, IL"
+        detail:
+          - "Take exit 129. Bring a stamped postcard for the giant mailbox, then walk east to the wind chime and rocking chair. Allow 30–40 minutes. Free outside. Skip the stairs if icy."
+          - "从 129 号出口下高速。带一张贴好邮票的明信片投进巨型邮筒，沿 Main Street 往东走，依次找风铃和摇椅。室外免费，留 30–40 分钟，结冰就别爬楼梯。"
+        links:
+          - ["Mailbox", "巨型邮筒", "https://www.bigthingssmalltown.com/mailbox"]
+          - ["Town guide", "小镇地图与看点", "https://www.enjoyillinois.com/explore/listing/big-things-in-a-small-town/"]
+      - time: "13:30 CT"
+        name: ["Gateway Arch National Park", "圣路易斯拱门国家公园"]
+        place: "Stadium East Garage, 200 S Broadway, St Louis, MO"
+        detail:
+          - "After lunch, frame the Old Courthouse inside the Arch from Kiener Plaza. The underground museum is free, normally 09:00–18:00 in winter. On a clear day, reserve the five-seat tram ($15–19 per adult). Allow 2–2½ hours with the walk and security. Stadium East offers $11 for five hours under the park program. Prepay for event days."
+          - "午饭后从 Kiener Plaza 取景，把旧法院穹顶框进拱门。地下博物馆免费，冬季通常 09:00–18:00。能见度好才值得买五人舱登顶票，成人 $15–19。含步行和安检留 2–2.5 小时。Stadium East 合作价 $11 停 5 小时，活动日要提前买停车票。"
+        links:
+          - ["Tram tickets", "登顶购票", "https://www.gatewayarch.com/buy-tickets/"]
+          - ["Park hours", "开放时间", "https://www.nps.gov/jeff/planyourvisit/hours.htm"]
+          - ["Parking", "停车优惠", "https://www.nps.gov/jeff/planyourvisit/parking.htm"]
+      - time: "17:30 CT"
+        name: ["Toasted ravioli on The Hill", "去 The Hill 吃炸意式馅饺"]
+        place: "Charlie Gitto's, 5226 Shaw Ave, St Louis, MO"
+        detail:
+          - "Split the toasted ravioli at Charlie Gitto’s and dip them in tomato sauce. Reserve ahead and check the smart-casual dress code."
+          - "Charlie Gitto’s 的 Toasted Ravioli 外皮酥脆，趁热蘸番茄酱。建议先订位，留意餐厅的休闲正装要求。"
+        links:
+          - ["Restaurant", "餐厅", "https://www.charliegittos.com/toasted-raviolis"]
+    tip:
+      - "Low cloud? Stay at ground level. The Saint Louis Art Museum has free general admission, closes Mondays and normally stays open until 21:00 on Fridays."
+      - "低云遮住拱顶就不登顶。想继续逛室内，圣路易斯美术馆常设展免费，周一休，周五通常开到 21:00。"
+    extra: ["Art museum", "美术馆日历", "https://www.slam.org/hours-location-parking/"]
+  - key: ozarks
+    city: Joplin
+    title: ["Route 66 murals and a ride through the Ozarks", "沿 66 号公路看壁画，坐车穿过溶洞"]
+    highlight: ["Cuba murals & Fantastic Caverns", "Cuba 壁画与吉普车溶洞"]
+    roads: I-44
+    zone: CT
+    miles: 295
+    minutes: 345
+    lodging: Joplin · I-44 / Range Line Rd
+    drive: ["St Louis, MO", "100 Washington St, Cuba, MO", "Fantastic Caverns, Springfield, MO", "Joplin, MO"]
+    stops:
+      - time: "08:30"
+        name: ["Cuba, Missouri · arrive around 10:10", "从圣路易斯出发，约 10:10 到 Cuba"]
+        place: "100 Washington St, Cuba, MO"
+        detail:
+          - "Use exit 208. Follow the old highway past murals of Amelia Earhart and Bette Davis. Pick two or three and allow 25 minutes. At 11:00 Missouri Hick BBQ opens at 913 E Washington Blvd. Get pulled pork to go if you’re keeping the cave tour."
+          - "走 208 号出口，在老公路旁找飞行员 Amelia Earhart 和影星 Bette Davis 的壁画。挑两三幅，免费逛 25 分钟。11:00 后可到 913 E Washington Blvd 的 Missouri Hick BBQ 买烟熏手撕猪肉，赶洞穴团就打包。"
+        links:
+          - ["Murals", "壁画导览", "https://www.visitmo.com/things-to-do/cuba-missouris-historical-murals"]
+          - ["BBQ", "烟熏烤肉", "https://missourihick.com/"]
+      - time: "14:00"
+        name: ["Fantastic Caverns · Springfield, MO", "Fantastic Caverns 地下河道探洞"]
+        place: "4872 N Farm Rd 125, Springfield, MO"
+        detail:
+          - "A Jeep pulls an open trailer along an ancient underground riverbed. Watch the columns slide past in the roughly 60°F cave. The tour takes about 55 minutes. Budget 90–120 with the wait. The 2026 adult rate was $36, with the last tour an hour before closing. Verify the 2027 schedule."
+          - "吉普车拖着敞篷观光车，沿古地下河床穿过一排排石柱。洞里约 16°C，导览约 55 分钟，含等车留 90–120 分钟。2026 年成人 $36，末班在闭馆前一小时。2027 年票价、班次需再查。"
+        links:
+          - ["Hours & prices", "开放与票价", "https://www.missouriscave.com/"]
+          - ["Cave guide", "洞穴介绍", "https://www.springfieldmo.org/blog/post/take-a-tour-of-these-amazing-caves-around-the-ozarks/"]
+      - time: "15:45"
+        name: ["Finish in Joplin", "开到 Joplin 休息"]
+        detail:
+          - "Allow another 1½ hours west. If the tour runs late or ice is forecast, stay in Springfield and leave the extra miles for daylight."
+          - "沿 I-44 再开约 1.5 小时。等车太久或预报有冰，就在 Springfield 过夜，把多出来的车程放在白天，必要时延长一天。"
+    tip:
+      - "For an earlier finish, leave at 08:00 and pack lunch to skip the wait in Cuba. I-44 carries the long stretches. Use old Route 66 only for selected stops."
+      - "想在天黑前收车，可提前到 08:00 出发，自带午餐，省去等餐时间。长距离走 I-44，只在选好的小镇下高速找老 66 号公路。"
+  - key: direct
+    city: Dallas
+    title: ["A long last leg via Big Cabin", "在 Big Cabin 转南，直奔达拉斯"]
+    highlight: ["US-69 & a Choctaw lunch stop", "沿 US-69 南下，可停乔克托文化中心"]
+    roads: I-44 · US-69 · US-75
+    zone: CT
+    miles: 350
+    minutes: 395
+    drive: ["Joplin, MO", "Big Cabin, OK", "Durant, OK", "Dallas, TX"]
+    stops:
+      - time: "08:00"
+        name: ["Leave Joplin early", "从 Joplin 早点出发"]
+        detail:
+          - "Use the Will Rogers Turnpike to Big Cabin, then follow US-69 south. Break around Muskogee. This day bypasses Tulsa, so skip the Blue Whale."
+          - "走 Will Rogers Turnpike 收费段到 Big Cabin，转 US-69。可在 Muskogee 一带休息。这天不经过 Tulsa，蓝鲸也留到下次。"
+      - time: "13:30"
+        name: ["Choctaw Cultural Center · optional", "有余力再去乔克托文化中心"]
+        place: "1919 Hina Hanta Way, Calera, OK"
+        detail:
+          - "Allow 60–90 minutes for the stories of two families on the Trail of Tears. Usually open Tuesday–Saturday, 10:00–17:00, adults $12. Closed? Stop for lunch in Durant and continue."
+          - "通过两个家庭的故事了解乔克托人被迫迁徙的「泪水之路」。留 60–90 分钟，通常周二至六 10:00–17:00，成人 $12。闭馆就在 Durant 吃个午饭。"
+        links:
+          - ["Hours", "开放时间", "https://choctawculturalcenter.com/contact-us/"]
+          - ["Exhibits", "常设展", "https://choctawculturalcenter.com/exhibitions/"]
+    tip:
+      - "Leave Calera by 15:00. Allow roughly 1¾–2 hours plus any Dallas delays. Cut the museum first if the roads slow you down."
+      - "争取 15:00 前离开 Calera，到 Dallas 还需约 1 小时 45 分至 2 小时，另计市区拥堵。路上有延误就先取消进馆。"
+  - key: tulsa
+    city: Tulsa
+    title: ["Old tow trucks, a blue whale and Tulsa neon", "老拖车、蓝鲸和 Tulsa 的霓虹灯"]
+    highlight: ["Galena, Catoosa & vintage neon", "老加油站、蓝鲸与霓虹招牌"]
+    roads: Historic 66 · I-44
+    zone: CT
+    miles: 125
+    minutes: 145
+    lodging: Tulsa · 11th St / Downtown
+    drive: ["Joplin, MO", "Cars on the Route, Galena, KS", "Blue Whale of Catoosa, OK", "Meadow Gold Sign, Tulsa, OK"]
+    stops:
+      - time: "09:30"
+        name: ["Cars on the Route · Galena, Kansas", "到堪萨斯州 Galena 找老拖车"]
+        place: "Cars on the Route, 119 N Main St, Galena, KS"
+        detail:
+          - "Leave Joplin around 09:00. Look for the rusty tow truck outside a former Kan-O-Tex filling station, then find the porcelain-tile Greetings from Galena mural. Allow 25–40 minutes outdoors. Don’t count on the shop being open."
+          - "09:00 从 Joplin 出发。旧 Kan-O-Tex 加油站门口那辆锈迹斑斑的拖车，是《赛车总动员》板牙的灵感来源。再去找瓷砖拼成的 Greetings from Galena 壁画。室外留 25–40 分钟，冬天不保证商店开门。"
+        links:
+          - ["Kansas stops", "堪萨斯老公路", "https://www.travelks.com/blog/stories/post/happy-100th-route-66-celebrate-along-the-13-mile-kansas-stretch-of-the-mother-road/"]
+      - time: "12:15"
+        name: ["Blue Whale of Catoosa", "湖边的蓝鲸"]
+        place: "2600 N State Hwy 66, Catoosa, OK"
+        detail:
+          - "Take a 15-minute photo break. Stand across the pond to fit all 80 feet in one frame. Check park access before leaving Galena. If the gate is closed or paths are slick, continue to lunch."
+          - "在池塘对岸取景，把长约 24 米的蓝鲸整只拍进画面，留 15 分钟。出发前查园区开放情况。遇到施工、关门或步道结冰，就直接进城吃饭。"
+        links:
+          - ["City updates", "市政府公告", "https://www.cityofcatoosa.org/page/blue-whale-of-catoosa"]
+      - time: "13:00"
+        name: ["Mother Road Market & Philbrook", "美食市场和石油大亨的别墅"]
+        place: "1124 S Lewis Ave, Tulsa, OK"
+        detail:
+          - "Try the food hall (Tue–Sun 11:00–21:00), then spend 90 minutes at Philbrook, 2727 S Rockford Rd. Look for Native American art and the view from the terrace. Normally Wed–Sun from 09:00, adults $22. In fine weather, swap in a free walk from Williams Lodge to the boathouse at Gathering Place."
+          - "在 Mother Road Market 吃午饭，周二至日 11:00–21:00。再去 2727 S Rockford Rd 的 Philbrook，花 90 分钟看原住民艺术和露台花园。通常周三至日 09:00 起开馆，成人 $22。晴天也可改去免费河滨公园 Gathering Place，从 Williams Lodge 散步到船屋。"
+        links:
+          - ["Market", "美食市场", "https://www.motherroadmarket.com/"]
+          - ["Philbrook", "美术馆", "https://www.philbrook.org/visit"]
+          - ["Gathering Place", "河滨公园", "https://www.gatheringplace.org/faqs"]
+      - time: "17:30"
+        name: ["Meadow Gold at dusk", "趁天色还蓝，拍 Meadow Gold"]
+        place: "Meadow Gold Sign, 1306 E 11th St, Tulsa, OK"
+        detail:
+          - "Walk a short stretch of 11th Street from a legal parking spot. Watch for the El Rancho Grande and Meadow Gold signs. Show up before the sky turns black to keep some blue behind the neon."
+          - "在 11 街附近停好车，再步行找 El Rancho Grande 和 Meadow Gold。趁天空还有一点蓝色拍招牌，红色霓虹会比全黑时更有层次。"
+        links:
+          - ["Neon trail", "霓虹灯路线", "https://www.visittulsa.com/blog/post/iconic-neon-signs-on-route-66-in-tulsa/"]
+    tip:
+      - "This is the flexible day. If a storm delayed you in Missouri, use the extra time to catch up in daylight and drop the Tulsa museum."
+      - "这是最有弹性的一天。如果前晚因天气停在 Springfield，就把上午留给赶路，下午少逛一个馆。"
+  - key: texas
+    city: Dallas
+    title: ["A Choctaw lunch stop before Texas", "去德州之前，尝尝乔克托人的午餐"]
+    highlight: ["Choctaw history & the Red River", "乔克托文化与红河"]
+    roads: US-75 · US-69
+    zone: CT
+    miles: 260
+    minutes: 300
+    drive: ["Tulsa, OK", "Durant, OK", "Dallas, TX"]
+    stops:
+      - time: "08:30"
+        name: ["Tulsa to Calera", "离开 Tulsa，往 Durant 方向走"]
+        detail:
+          - "Head south via Okmulgee. With a short break, you should reach the Durant area around noon. If the center is closed, take lunch in town."
+          - "往南经 Okmulgee，途中短休一次，约中午到 Durant 一带。如果文化中心闭馆，就在市区吃午餐。"
+      - time: "12:15"
+        name: ["Choctaw Cultural Center", "乔克托文化中心"]
+        place: "1919 Hina Hanta Way, Calera, OK"
+        detail:
+          - "Trace two families’ forced removal along the Trail of Tears. Check the café for a frybread taco or grape dumplings. Allow 90–120 minutes with lunch. Normally Tue–Sat 10:00–17:00, adults $12. The café needs no museum ticket. Check kitchen hours separately."
+          - "沿常设展看两个乔克托家庭在「泪水之路」上的迁徙经历。看看馆里咖啡厅当天有没有炸面饼塔可或葡萄汁面团甜点。含午餐留 90–120 分钟。通常周二至六 10:00–17:00，成人 $12，只进餐厅无需买馆票，供餐时间另查。"
+        links:
+          - ["Hours", "开放时间", "https://choctawculturalcenter.com/contact-us/"]
+          - ["Exhibits", "展览", "https://choctawculturalcenter.com/exhibitions/"]
+          - ["Admission", "票价", "https://choctawculturalcenter.com/admission/"]
+          - ["Café", "餐厅", "https://choctawculturalcenter.com/things-to-do/cafe/"]
+      - time: "14:15"
+        name: ["Cross the Red River into Texas", "过红河，沿 US-75 进 Dallas"]
+        detail:
+          - "Leave about two hours for the final stretch through Sherman and McKinney. Check Dallas traffic before the last break."
+          - "经 Sherman 和 McKinney 进城，给最后一段留约 2 小时，另计堵车。最后一次休息时看一下 Dallas 车流。"
+    tip:
+      - "If you missed Philbrook and it’s open today, visit at 09:00 and skip the cultural center. Two full museums would push the drive into the evening."
+      - "前一天错过 Philbrook，今天又恰好开馆，可以 09:00 进去，把文化中心删掉。两个馆都逛容易拖到晚上。"
+  - key: memphis
+    city: Memphis
+    title: ["Follow the Mississippi to Sun Studio", "沿密西西比河去孟菲斯听摇滚"]
+    highlight: ["Sun Studio & the Peabody ducks", "太阳录音棚与酒店鸭子巡游"]
+    roads: I-55
+    zone: CT
+    miles: 285
+    minutes: 295
+    lodging: Memphis · Downtown
+    drive: ["St Louis, MO", "Sun Studio, Memphis, TN"]
+    stops:
+      - time: "08:00"
+        name: ["St. Louis to Memphis", "从圣路易斯南下"]
+        detail:
+          - "Take I-55 south. With fuel and lunch, allow six hours to the studio. Enter the free rear lot from Monroe Avenue."
+          - "走 I-55 南下。含加油、午餐留 6 小时到录音棚。从 Monroe Avenue 进楼后免费停车场，别从正门找车位。"
+      - time: "14:30"
+        name: ["Sun Studio", "Sun Studio 录音室导览"]
+        place: "706 Union Ave, Memphis, TN"
+        detail:
+          - "Stand where Elvis recorded and listen to early takes in the original studio. Tours normally start hourly from 10:30 to 16:30. Adult $20, same-day tickets on site. Allow 60–90 minutes. If you get a late slot, skip the ducks."
+          - "走进猫王录过歌的房间，听早期录音。常规首团 10:30，之后每小时一团，末团 16:30。成人 $20，当天现场拿票，留 60–90 分钟。只拿到末团就跳过鸭子巡游。"
+        links:
+          - ["Studio tours", "导览时间", "https://www.sunstudio.com/visit"]
+      - time: "16:30"
+        name: ["The Peabody’s red carpet", "等小鸭子走红毯"]
+        place: "The Peabody, 149 Union Ave, Memphis, TN"
+        detail:
+          - "Find a spot in the lobby half an hour early. At 17:00 the ducks leave the fountain for the elevator. Then walk over to Beale Street for neon and Memphis dry-rub ribs."
+          - "提前半小时在 Peabody 酒店大堂找位置。17:00 看鸭子从喷泉走红毯回电梯。饭后想逛街，可到 Beale Street 看霓虹灯，附近找一家店尝干擦香料烤肋排。"
+        links:
+          - ["Duck march", "巡游安排", "https://peabodymemphis.com/peabody-ducks/"]
+    tip:
+      - "January 7–10, 2027 is Elvis’ birthday celebration at Graceland. For an event or mansion tour, check the actual slot and replace the studio or add a night."
+      - "2027 年 1 月 7–10 日，Graceland 有猫王生日庆典。想看专场或逛故居先查票，用它替换录音棚，或在孟菲斯加住一晚。"
+    extra: ["Birthday program", "庆典票历", "https://www.graceland.com/Elvis-Birthday"]
+  - key: springs
+    city: Hot Springs
+    title: ["From Little Rock to Bathhouse Row", "小石城河畔和温泉城的老浴场"]
+    highlight: ["Little Rock & Bathhouse Row", "小石城与温泉浴场街"]
+    roads: I-40 · I-30 · US-70
+    zone: CT
+    miles: 190
+    minutes: 215
+    lodging: Hot Springs · Central Ave / Downtown
+    drive: ["Memphis, TN", "Riverfront Park, Little Rock, AR", "128 Exchange St, Hot Springs, AR"]
+    stops:
+      - time: "08:30"
+        name: ["Cross into Arkansas", "从孟菲斯过河，进阿肯色州"]
+        detail:
+          - "Follow I-40 to Little Rock. Take a warm lunch break near River Market if the riverfront is wet."
+          - "沿 I-40 向西到 Little Rock。河岸湿滑就不走远，在 River Market 一带吃顿热午饭。"
+      - time: "11:15"
+        name: ["Riverfront Park · Little Rock", "找一找小石城的那块石头"]
+        place: "La Petite Roche Plaza, Little Rock, AR"
+        detail:
+          - "Follow the river to La Petite Roche Plaza by Junction Bridge to see the rock that gave the city its name. Allow 30–45 minutes, then another 75–90 minutes of driving after lunch."
+          - "沿河走到 Junction Bridge 旁的 La Petite Roche Plaza，看看这座城市因哪块石头得名。散步 30–45 分钟，饭后再开约 75–90 分钟。"
+        links:
+          - ["Park map", "公园导览", "https://www.littlerock.com/river-market/play/riverfront-park/"]
+      - time: "14:30"
+        name: ["Fordyce Bathhouse", "Fordyce 旧浴场博物馆"]
+        place: "128 Exchange St, Hot Springs, AR"
+        detail:
+          - "Use the paid municipal garage. Walk to the free museum, usually open 09:00–17:00. Give it an hour for the stained glass, piano and antique gym. If the bricks are dry, take the half-mile Grand Promenade to see steam curling up at Hot Water Cascade."
+          - "把车停在市营收费车库。免费旧浴场通常 09:00–17:00 开放，花一小时找彩色玻璃天花板、钢琴和老式健身房。路面干燥再走半英里长的红砖 Grand Promenade，去 Hot Water Cascade 看热气从泉边升起来。"
+        links:
+          - ["Parking", "车库", "https://www.nps.gov/hosp/planyourvisit/gettingaround.htm"]
+          - ["Fordyce", "旧浴场", "https://www.nps.gov/hosp/planyourvisit/fordyce-bathhouse.htm"]
+          - ["Promenade", "红砖步道", "https://www.nps.gov/places/grand-promenade.htm"]
+          - ["Cascade", "泉水瀑布", "https://www.nps.gov/thingstodo/visit-the-hot-water-cascade.htm"]
+    tip:
+      - "The outdoor springs are for viewing. To soak, book a bathhouse. If you have an afternoon reservation, swap today’s museum with tomorrow’s bath."
+      - "户外泉眼只能观赏，泡汤要去浴场。若只约到下午的矿泉浴，就把旧浴场博物馆换到次日早上。"
+  - key: bath
+    city: Dallas
+    title: ["A mineral bath before the drive to Dallas", "泡一次矿泉浴，再开回达拉斯"]
+    highlight: ["Morning soak & I-30 west", "清晨泡汤，沿 I-30 西行"]
+    roads: AR-7 · I-30
+    zone: CT
+    miles: 290
+    minutes: 315
+    drive: ["Hot Springs, AR", "Texarkana, TX", "Dallas, TX"]
+    stops:
+      - time: "09:00"
+        name: ["The Arlington · reserve ahead", "提前约 The Arlington 矿泉浴"]
+        place: "239 Central Ave, Hot Springs, AR"
+        detail:
+          - "Ask for the Thermal Mineral Bath, a private tub with a hot towel wrap and cool-down. About one hour, $45. Call 501-609-2514 to confirm availability. Allow extra time to change and check out."
+          - "问 Thermal Mineral Bath，独立浴缸、热毛巾包裹和休息降温全程约一小时，$45。打 501-609-2514 确认时段，另留换衣和退房时间。"
+        links:
+          - ["Bath menu", "项目与预约", "https://www.arlingtonhotel.com/pamper-relax/thermal-bathhouse"]
+      - time: "10:00"
+        name: ["Alternative · Quapaw public pools", "二选一，Quapaw 公共池"]
+        place: "413 Central Ave, Hot Springs, AR"
+        detail:
+          - "Closed January 4–14, 2027 for maintenance. Reopening is scheduled for January 15. Normally closed Tuesdays. Walk-in pools are $30, first come, first served. Bring a swimsuit and rubber or plastic non-slip slides. If there’s a line, keep your departure time."
+          - "2027 年 1 月 4–14 日整馆检修，预计 1 月 15 日恢复，常规周二休。公共池 $30，现场排队，带泳衣和全橡胶或全塑胶防滑拖鞋。排队太久就放弃，不拖到下午才出发。"
+        links:
+          - ["Closure notice", "检修公告", "https://quapawbaths.com/"]
+          - ["Pool rules", "入池要求", "https://quapawbaths.com/baths/"]
+      - time: "11:15"
+        name: ["West to Dallas via Texarkana", "经 Texarkana 进德州"]
+        detail:
+          - "Use the main approach to I-30 and take a lunch break near Texarkana. Allow about six hours including stops. Leave earlier or skip the soak if you need to reach Dallas before dark."
+          - "接上 I-30，在 Texarkana 附近吃午饭。含停车按约 6 小时准备。一定要在天黑前进城，就早点离开或取消泡汤。"
+    tip:
+      - "If a mineral bath is the reason for this route, confirm a reservation first. Without one, the historic interiors and steaming hillside still make a good half-day."
+      - "专程为泡汤绕路，先拿到预约再定住宿。没有预约，旧浴场、红砖路和冒着热气的山坡也够逛半天。"

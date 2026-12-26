@@ -1,5 +1,6 @@
 {
   "areas": {
+    "travel": [["Travel","旅行"],["Road trips and seasonal itineraries","自驾路线与季节行程"]],
     "ml": [["Machine learning & AI","机器学习与 AI"],["Model evaluation, MLOps and agents","模型评估、MLOps、智能体"]],
     "data": [["Data & experiments","数据工程与实验"],["Pipelines, A/B tests and causality","数据管道、A/B 测试、因果推断"]],
     "languages": [["Language learning","语言学习"],["Japanese, Spanish and spoken English","日语、西班牙语、英语口语"]],
@@ -12,6 +13,7 @@
     "guide":["Guide","教程"], "lab":["Lab","实验"], "course":["Course","课程"], "reference":["Reference","速查"], "concept":["Concept","原理"], "tool":["Tool","工具"], "case":["Case study","案例"]
   },
   "notes": {
+    "ann-arbor-dallas":["travel","guide","A winter drive from Ann Arbor to Dallas","安娜堡到达拉斯冬季自驾","密歇根 德州 Michigan Texas 66号公路 Route 66 Tulsa 温泉 一月 圣路易斯 孟菲斯 Hot Springs Dallas"],
     "ml-ai-interview-prep":["ml","guide","ML & AI interview study guide","机器学习与 AI 面试准备","手写面试题 系统设计 机器学习 面试题库 刷题 Transformer NumPy"],
     "precision-vs-recall":["ml","concept","Precision, recall and the confusion matrix","混淆矩阵、精确率与召回率","precision recall 精准率 查全率 查准率 敏感性 specificity"],
     "roc-auc-vs-pr-auc":["ml","concept","ROC-AUC versus PR-AUC","ROC-AUC 与 PR-AUC","模型评估 不平衡 分类指标 曲线下面积 average precision"],
@@ -39,6 +41,10 @@
     "dualsense-edge-guide":["devices","reference","PS5 DualSense Edge controller","PS5 DualSense Edge 手柄指南","索尼 游戏 手柄 controller"]
   },
   "quick": {
+    "travel": [
+      ["ann-arbor-dallas","calendar","January events","一月活动"],
+      ["ann-arbor-dallas","winter","Winter road maps","冬季路况"]
+    ],
     "ml": [
       ["ml-ai-interview-prep","ml-coding-from-numpy-to-a-transformer","Coding practice","面试手写题"],
       ["mlops-learning-guide","threshold-exercise","Set a threshold","阈值练习"],
