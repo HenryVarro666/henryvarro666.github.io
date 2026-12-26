@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta name="description" content="按顺序看 18 节 YouTube 修车课，按阶段选工具，查保养周期和自己动手的费用，用 Camry 练习轮胎检查和基础保养，查阅 2021 美规奥迪 RS 7 的DFW 车险比价、五年养车成本、验车清单、常见故障、维修费和手册要点，练读故障码和十组美国汽修店英语对话。">
+<meta name="description" content="按顺序看 18 节 YouTube 修车课，按阶段选工具，比较淘宝和美国的工具与保养耗材价格，查保养周期和自己动手的费用，用 Camry 练习轮胎检查和基础保养，查阅 2021 美规奥迪 RS 7 的DFW 车险比价、五年养车成本、验车清单、常见故障、维修费和手册要点，练读故障码和十组美国汽修店英语对话。">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>从零学修车 · 从 Camry 到 RS 7 | Chao Cao</title>
 {{- $style := .Resources.Get "style.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+{{- $shopCSS := .Resources.Get "shopping.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $shopCSS.RelPermalink }}" integrity="{{ $shopCSS.Data.Integrity }}">
 </head>
 <body>
 <header>
@@ -24,7 +26,7 @@
  </div>
 </header>
 <nav aria-label="学习内容"><div class="wrap">
- <a href="#start"><span>入门</span>路线</a><a href="#videos">视频<span>课</span></a><a href="#tools">工具<span>清单</span></a><a href="#service">保养<span>费用</span></a><a href="#faults">故障<span>排查</span></a><a href="#ppi">验车<span>清单</span></a><a href="#cost"><span>五年</span>成本</a><a href="#insurance">保险<span>攻略</span></a><a href="#checks"><span>随车</span>自检</a><a href="#scan">诊断<span>练习</span></a><a href="#english"><span>汽修</span>英语</a><a href="#library"><span>课程</span>资料</a>
+ <a href="#start"><span>入门</span>路线</a><a href="#videos">视频<span>课</span></a><a href="#tools">工具<span>清单</span></a><a href="#shopping">淘宝<span>比价</span></a><a href="#service">保养<span>费用</span></a><a href="#faults">故障<span>排查</span></a><a href="#ppi">验车<span>清单</span></a><a href="#cost"><span>五年</span>成本</a><a href="#insurance">保险<span>攻略</span></a><a href="#checks"><span>随车</span>自检</a><a href="#scan">诊断<span>练习</span></a><a href="#english"><span>汽修</span>英语</a><a href="#library"><span>课程</span>资料</a>
 </div></nav>
 <main class="wrap">
 <section id="start">
@@ -227,6 +229,7 @@
 </section>
 <section id="tools" hidden>
  <div class="title"><div><div class="cap">03 &nbsp;/&nbsp; TOOL LIST　·　US</div><h2>分阶段买工具</h2></div><span class="sub">2026-12-25 查价</span></div>
+ <p class="buy-ref"><a href="#shopping">从中国带工具？查淘宝型号与中美差价 →</a></p>
  <div class="kitintro"><strong>第一批只买胎压表和胎纹尺。</strong>沿用手电，先用 Camry 练四轮检查。下面以 2021 美规 C8 RS 7 为例，按实际年款、配置和维修工序选购。</div>
  <div class="kitplans" role="group" aria-label="选择一套预算示例"><button data-kit="01 02" aria-pressed="false">只测四轮<span>$22.98</span></button><button data-kit="01 02 03 05" aria-pressed="false">加上防护<span>$45.96</span></button><button data-kit="01 02 03 05 06 07 08 09" aria-pressed="false">基础工具<span>$103.92</span></button><button data-kit="01 02 03 05 06 07 08 09 11" aria-pressed="false">基础＋手机读码<span>$203.91</span></button><button data-kit="01 02 03 05 06 07 08 09 12" aria-pressed="false">基础＋VCDS<span>$302.92</span></button></div>
  <p class="sub">点示例可替换整份清单。基础工具含 01–09 中除头灯外的 8 项。两种诊断仪选其一，自备手机或电脑。美元标价未含税和运费，价格不会自动刷新。</p>
@@ -367,10 +370,11 @@
 </div></details>
  <p class="sub">勾选仅用于计算预算，保存在当前浏览器。商品链接在新标签页打开，购买前请在商家页面确认型号和到手价。</p>
 </section>
+{{ partial "garage-shopping.html" . }}
 <section id="service" hidden>
  <div class="title"><div><div class="cap">04 &nbsp;/&nbsp; MAINTENANCE　·　US 2021</div><h2>C8 RS 7 保养周期与费用</h2></div><a class="svvin" href="https://maintenance.audiusa.com/" target="_blank" rel="noopener noreferrer">查 Audi 原厂计划 ↗</a></div>
  <p class="svintro">每 10,000 英里或 1 年换机油和机滤，先到先做。发动机空滤每 20,000 英里，座舱滤每 20,000 英里或 2 年，火花塞每 30,000 英里或 3 年，制动液每 2 年。</p>
- <div class="svlinks"><a href="#service/schedule">查周期</a><a href="#service/visit">检查项目</a><a href="#service/oil">换油耗材</a><a href="#service/filters">滤芯与火花塞</a><a href="#service/wear">磨损件</a><a href="#service/drive">传动系统</a></div>
+ <div class="svlinks"><a href="#shopping">淘宝耗材比价</a><a href="#service/schedule">查周期</a><a href="#service/visit">检查项目</a><a href="#service/oil">换油耗材</a><a href="#service/filters">滤芯与火花塞</a><a href="#service/wear">磨损件</a><a href="#service/drive">传动系统</a></div>
  <div class="svwork">
   <div class="sheet svform">
    <div class="svtop"><h3>这次做哪些</h3><select id="svmile" aria-label="按每年一万英里选择保养节点"><option value="1">10K mi · 第 1 年</option><option value="2">20K mi · 第 2 年</option><option value="3">30K mi · 第 3 年</option><option value="4">40K mi · 第 4 年</option><option value="5">50K mi · 第 5 年</option><option value="6">60K mi · 第 6 年</option><option value="7">70K mi · 第 7 年</option><option value="8">80K mi · 第 8 年</option><option value="9">90K mi · 第 9 年</option><option value="10">100K mi · 第 10 年</option><option value="11">110K mi · 第 11 年</option><option value="12">120K mi · 第 12 年</option></select></div>
@@ -1796,5 +1800,7 @@
 <script type="application/json" id="audioData">{{ (.Resources.Get "dialogs.json").Content | safeJS }}</script>
 {{- $script := .Resources.Get "reader.js" | fingerprint }}
 <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{- $shopJS := .Resources.Get "shopping.js" | minify | fingerprint }}
+<script src="{{ $shopJS.RelPermalink }}" integrity="{{ $shopJS.Data.Integrity }}"></script>
 </body>
 </html>
