@@ -1,0 +1,124 @@
+{{ define "main" }}
+{{- $zh := eq site.Language.Lang "zh" -}}
+{{- $i := cond $zh 1 0 -}}
+{{- $trip := .Resources.Get "trip.yaml" | transform.Unmarshal -}}
+{{- $css := resources.Get "css/ann-arbor-dallas.css" | minify | fingerprint -}}
+{{- $js := resources.Get "js/ann-arbor-dallas.js" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<article id="trip">
+  <div class="post-top">
+    <a class="back" href="/notes/">← {{ if $zh }}全部笔记{{ else }}Notes{{ end }}</a>
+    <nav class="lang-switch" aria-label="{{ T "language" }}">
+      {{- range .AllTranslations }}
+      {{ if eq .Language.Lang $.Language.Lang }}<span aria-current="true">{{ .Language.Label }}</span>{{ else }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>{{ end }}
+      {{- end }}
+    </nav>
+  </div>
+  <header class="trip-title">
+    <div>
+      <p class="kicker">Michigan &nbsp; / &nbsp; Texas &nbsp; · &nbsp; January 2027</p>
+      <h1>{{ if $zh }}从安娜堡到达拉斯<span> 冬季自驾攻略</span>{{ else }}{{ .Title }}{{ end }}</h1>
+    </div>
+    <nav>
+      <a href="#calendar">{{ if $zh }}一月活动{{ else }}Events{{ end }}</a>
+      <a href="#winter">{{ if $zh }}查路况{{ else }}Roads{{ end }}</a>
+      <a href="#budget" class="trip-tools">{{ if $zh }}算预算{{ else }}Budget{{ end }}</a>
+      <button class="trip-tools" type="button" id="print-guide">{{ if $zh }}打印行程{{ else }}Print{{ end }}</button>
+    </nav>
+  </header>
+  <div id="choose" class="picker trip-tools">
+    <div role="group" aria-label="{{ if $zh }}选择路线{{ else }}Itinerary{{ end }}">
+      {{- range $trip.routes }}
+      <button type="button" data-route="{{ .key }}" data-days="{{ delimit .days " " }}" aria-pressed="{{ eq .key "slow" }}">{{ index .label $i }}</button>
+      {{- end }}
+    </div>
+    <label>{{ if $zh }}2027 年 1 月出发{{ else }}Start in January 2027{{ end }}
+      <select id="start-day"><option value="">{{ if $zh }}日期未定{{ else }}Undecided{{ end }}</option>
+        {{- range seq 20 }}
+        <option value="{{ . }}">{{ if $zh }}1 月 {{ . }} 日{{ else }}Jan {{ . }}{{ end }}</option>
+        {{- end }}
+      </select>
+    </label>
+  </div>
+  <noscript>{{ if $zh }}以下列出全部路线。前两天相同，第三天起选择经 Joplin 或 Memphis 的路线。{{ else }}All variants are listed. After St. Louis choose Joplin or Memphis.{{ end }}</noscript>
+  <div class="overview">
+    <div class="plan">
+      <div aria-live="polite">
+        <div class="stats trip-tools"><strong id="miles"></strong><span id="duration"></span><span id="nights"></span></div>
+        {{ range $trip.routes }}<p data-blurb="{{ .key }}"><b class="print-label">{{ index .label $i }} &nbsp;</b>{{ index .intro $i }}</p>{{ end }}
+      </div>
+      <nav id="itinerary" aria-label="{{ if $zh }}跳到当天行程{{ else }}Jump to a day{{ end }}">
+        {{ range $trip.days }}
+        <a href="#{{ .key }}" data-row="{{ .key }}" data-miles="{{ .miles }}" data-min="{{ .minutes }}">
+          <span class="when"></span><span class="city">{{ .city }}<small>{{ index .highlight $i }}</small></span>
+          <span class="driving">{{ .miles }} mi<small>{{ div .minutes 60 }}h{{ with mod .minutes 60 }} {{ . }}m{{ end }}</small></span>
+        </a>
+        {{ end }}
+      </nav>
+    </div>
+    <figure>
+      {{ (.Resources.Get "map.svg").Content | safeHTML }}
+      <figcaption>{{ if $zh }}路线示意 · 点城市看行程{{ else }}Route sketch · Select a city{{ end }} <span><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://project-osrm.org/">OSRM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></span></figcaption>
+    </figure>
+  </div>
+  <div class="trip-notice" id="alerts" role="status"></div>
+  <p class="method">{{ if $zh }}城市名为当天终点，点击查看沿途各站。按当地时间规划。ET 为东部时间，CT 为中部时间。里程与纯车程按沿线节点估算，未计停留、拥堵与雨雪。票价为美元成人参考价，出发前复核官网。{{ else }}Select a day’s destination to see the stops. Times are local. ET means Eastern, CT means Central. Rounded driving estimates exclude stops, traffic and weather. Check current hours and adult prices in USD before leaving.{{ end }}</p>
+  <div class="journal">
+    {{ range $trip.days }}
+    {{- $n := len .drive }}
+    {{- $args := dict "api" "1" "origin" (index .drive 0) "destination" (index .drive (sub $n 1)) "travelmode" "driving" }}
+    {{- if gt $n 2 }}{{ $args = merge $args (dict "waypoints" (delimit (first (sub $n 2) (after 1 .drive)) "|")) }}{{ end }}
+    <section class="drive" data-day="{{ .key }}">
+      <div class="day-title">
+        <div>
+          <span class="kicker"><span class="date">{{ .city }}</span> · {{ .zone }} &nbsp; / &nbsp; {{ .roads }}</span>
+          <h2 id="{{ .key }}">{{ index .title $i }}</h2>
+          <p>{{ .miles }} mi &nbsp;·&nbsp; {{ div .minutes 60 }}h{{ with mod .minutes 60 }} {{ . }}m{{ end }}{{ with .lodging }} &nbsp;·&nbsp; {{ if $zh }}住 {{ else }}Stay in {{ end }}{{ . }}{{ end }}</p>
+        </div>
+        <a class="navigate" href="https://www.google.com/maps/dir/?{{ querify $args | safeURL }}">{{ if $zh }}当日导航{{ else }}Driving route{{ end }} ↗</a>
+      </div>
+      <div class="trip-notice note"></div>
+      <ol>
+      {{- range .stops }}
+        <li><time>{{ .time }}</time><div>
+          <h3>{{ index .name $i }}</h3>
+          <p>{{ index .detail $i }}</p>
+          {{ if or .place .links }}<div class="refs">
+            {{ with .place }}<a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query={{ . | urlquery }}">{{ . }} ↗</a>{{ end }}
+            {{ range .links }}<a href="{{ index . 2 }}">{{ index . $i }}</a>{{ end }}
+          </div>{{ end }}
+        </div></li>
+      {{ end }}
+      </ol>
+      <p class="aside">{{ index .tip $i }} {{ with .extra }}<a href="{{ index . 2 }}">{{ index . $i }} ↗</a>{{ end }}</p>
+      <a class="back-up" href="#choose">{{ if $zh }}回到路线选择{{ else }}Back to routes{{ end }} ↑</a>
+    </section>
+    {{ end }}
+  </div>
+  <div class="prose">{{ .Content }}</div>
+  <div class="roads">
+    <a href="https://mdotjboss.state.mi.us/MiDrive/map">MI · Mi Drive</a>
+    <a href="https://511in.org/">IN · 511</a>
+    <a href="https://www.gettingaroundillinois.com/">IL · Getting Around</a>
+    <a href="https://traveler.modot.org/map/">MO · MoDOT</a>
+    <a href="https://www.kandrive.gov/">KS · KanDrive</a>
+    <a href="https://oklahoma.gov/odot/travel/traffic/drive-oklahoma.html">OK · Drive Oklahoma</a>
+    <a href="https://smartway.tn.gov/traffic">TN · SmartWay</a>
+    <a href="https://www.idrivearkansas.com/">AR · IDrive</a>
+    <a href="https://drivetexas.org/">TX · DriveTexas</a>
+  </div>
+  <section class="cost trip-tools">
+    <h2 id="budget">{{ if $zh }}一个人开自己的车要花多少{{ else }}One person, one car{{ end }}</h2>
+    <p>{{ if $zh }}以下都是试算值，按一人一车一间房。门票、停车与通行费合并预留，可以按实际项目改。未含租车、车辆损耗或天气多住一晚的费用。{{ else }}Illustrative amounts for a solo driver sharing no costs. Adjust the allowance for tickets, parking and tolls. Excludes rentals, wear and an extra night for weather.{{ end }}</p>
+    <div class="inputs">
+      {{- range slice (slice "mpg" "Fuel economy · mpg" "油耗 · 英里/加仑" 28) (slice "gas" "Gas · $/gal" "油价 · 美元/加仑" 3) (slice "room" "Room with tax · $/night" "含税住宿 · 美元/晚" 105) (slice "food" "Food · $/day" "吃饭 · 美元/天" 40) (slice "other" "Tickets & road fees · $" "门票停车通行费 · 美元" 150) }}
+      <label>{{ index . (add 1 $i) }}<input id="{{ index . 0 }}" type="number" inputmode="decimal" min="{{ if eq (index . 0) "mpg" }}1{{ else }}0{{ end }}" value="{{ index . 3 }}" step="any" required></label>
+      {{ end }}
+    </div>
+    <div class="total" aria-live="polite"><span id="breakdown"></span><output id="sum"></output></div>
+  </section>
+  <p class="method">{{ if $zh }}查阅于 2026-12-25。链接指向各场馆或当地旅游机构。日期提醒按已公布的活动和常规休息日推算，未实时查询余票、临时闭馆和天气。{{ else }}Checked December 25, 2026. Links lead to venues and local visitor resources. Date hints use announced events and regular hours. Ticket inventory, weather and exceptional closures are not monitored live.{{ end }}</p>
+  <a class="back-up" href="#choose">{{ if $zh }}回到路线选择{{ else }}Back to routes{{ end }} ↑</a>
+</article>
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

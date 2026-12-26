@@ -1,0 +1,156 @@
+(() => {
+  'use strict';
+  const root = document.getElementById('trip');
+  const one = s => root.querySelector(s);
+  const all = s => [...root.querySelectorAll(s)];
+  const zh = document.documentElement.lang.startsWith('zh');
+  const tr = (en, cn) => zh ? cn : en;
+  const picker = one('#start-day');
+  const routes = all('[data-route]');
+  const days = b => b.dataset.days.split(' ');
+  const row = id => one('[data-row="' + id + '"]');
+  const formatted = day => new Date(Date.UTC(2027, 0, day)).toLocaleDateString(zh ? 'zh-CN' : 'en-US', {
+    month: zh ? 'numeric' : 'short', day: 'numeric', weekday: 'short', timeZone: 'UTC'
+  });
+  let active = routes[0];
+  let miles = 0;
+  const dayOfWeek = d => new Date(Date.UTC(2027, 0, d)).getUTCDay();
+  for (const entry of picker.options) {
+    if (entry.value) entry.text = formatted(+entry.value);
+  }
+  function notices(id, d) {
+    const w = dayOfWeek(d);
+    const messages = [];
+    if (d === 1 || d === 18) messages.push(tr('Holiday hours may vary. Verify the venue calendar.', '节假日可能调整时间，先核实当天场次。'));
+    if (id === 'arch' && d === 9) messages.push(tr('Eagle Ice Festival in Alton, 10:00–16:00. Swap it for Casey and use the alternate directions under Events.', 'Alton 海雕冰雕节 10:00–16:00。可用它替换 Casey，另走「一月活动」里的绕行导航。'));
+    if (id === 'arch' && w === 1) messages.push(tr('The art museum is closed. The Arch museum is the indoor pick.', '美术馆周一休，室内备选留给拱门博物馆。'));
+    if (id === 'tulsa' && w === 1) messages.push(tr('Both Mother Road Market and Philbrook close on Mondays. Have lunch downtown and try Gathering Place if paths are dry.', '周一美食市场和 Philbrook 都休息。午餐改在市区吃，路干再去河滨公园。'));
+    if (id === 'tulsa' && w === 2) messages.push(tr('Philbrook is closed on Tuesdays. Try Gathering Place or visit the museum tomorrow morning.', 'Philbrook 周二休。可去河滨公园，或改到明早进馆。'));
+    if ((id === 'direct' || id === 'texas') && w <= 1) messages.push(tr('The Choctaw center is closed Sunday and Monday. Plan lunch in Durant.', '乔克托文化中心周日、周一休。直接在 Durant 午餐。'));
+    if (id === 'memphis' && d >= 7 && d <= 10) messages.push(tr('Graceland birthday events today. Check the time before replacing Sun Studio.', '今天有 Graceland 猫王生日活动。核实场次后可替换录音棚。'));
+    if (id === 'bath' || id === 'springs') {
+      if (d >= 4 && d <= 14) messages.push(tr('Quapaw is closed for maintenance. Reserve at The Arlington or stick to the historic baths walk.', 'Quapaw 整馆检修。改约 The Arlington，或只逛历史浴场街。'));
+      else if (w === 2) messages.push(tr('Quapaw closes on Tuesdays. Check The Arlington instead.', 'Quapaw 周二休，改查 The Arlington。'));
+      else if (d === 15) messages.push(tr('Quapaw plans to reopen today. Confirm before going.', 'Quapaw 预计今天复业，先确认再去。'));
+    }
+    return messages.join(' ');
+  }
+
+  function calculate() {
+    const fields = all('.inputs input');
+    const amount = one('#sum');
+    const line = one('#breakdown');
+    amount.textContent = '';
+    if (!fields.every(el => el.validity.valid)) {
+      line.textContent = tr('Enter at least 1 mpg and nonnegative costs.', '油耗至少填 1，费用请填 0 或正数。');
+      return;
+    }
+    const [mpg, gas, room, food, other] = fields.map(el => el.valueAsNumber);
+    const n = days(active).length;
+    const values = [miles / mpg * gas, room * (n - 1), food * n, other].map(v => Math.round(v * 100) / 100);
+    const cost = values.reduce((a,b) => a+b, 0);
+    if (!Number.isFinite(cost)) {
+      line.textContent = tr('Check amounts.', '请检查输入金额。');
+      return;
+    }
+    const currency = x => x.toLocaleString('en-US', {style:'currency', currency:'USD', minimumFractionDigits:0, maximumFractionDigits:2});
+    const labels = zh ? ['油费','住宿','餐饮','门票等'] : ['Fuel','Rooms','Food','Fees'];
+    line.textContent = values.map((v,i) => labels[i] + ' ' + currency(v)).join('  +  ');
+    amount.textContent = '≈ ' + currency(cost);
+  }
+
+  function render(button) {
+    active = button;
+    const keys = days(active);
+    const start = Number(picker.value);
+    const route = button.dataset.route;
+    for (const b of routes) b.setAttribute('aria-pressed', b === active);
+    all('[data-blurb]').forEach(p => p.hidden = p.dataset.blurb !== route);
+    all('[data-row], [data-day]').forEach(el => el.hidden = !keys.includes(el.dataset.day || el.dataset.row));
+    all('[data-leg]').forEach(el => el.style.display = keys.includes(el.dataset.leg) ? '' : 'none');
+    all('[data-for]').forEach(el => el.style.display = (el.dataset.for === 'west' ? route !== 'south' : route === el.dataset.for) ? '' : 'none');
+    const finish = one('.finish');
+    finish.dataset.target = keys.at(-1);
+    finish.setAttribute('href', '#' + keys.at(-1));
+    miles = 0;
+    let time = 0;
+    const alerts = one('#alerts');
+    alerts.replaceChildren();
+    keys.forEach((id,i) => {
+      const r = row(id);
+      const day = one('[data-day="' + id + '"]');
+      const date = start ? formatted(start+i) : '';
+      const num = tr('Day ' + (i+1),'第 ' + (i+1) + ' 天');
+      r.querySelector('.when').textContent = date || num;
+      day.querySelector('.date').textContent = [num, date].filter(Boolean).join(' · ');
+      const message = start ? notices(id, start + i) : '';
+      day.querySelector('.note').textContent = message;
+      const sameClosure = id === 'springs' && start + i >= 4 && start + i < 14;
+      if (message && !sameClosure) {
+        const a = document.createElement('a');
+        a.href = '#' + id;
+        a.textContent = date + ' · ' + message;
+        alerts.append(a);
+      }
+      miles += +r.dataset.miles;
+      time += +r.dataset.min;
+    });
+    if (!start) {
+      const a = document.createElement('a');
+      a.href = '#calendar';
+      a.textContent = route === 'south'
+        ? tr('Try January 5–8 for Elvis events. Quapaw is closed January 4–14. See alternatives →','1 月 5–8 日出发可赶上猫王生日庆典。Quapaw 1 月 4–14 日检修，查看泡汤备选 →')
+        : tr('Try a January 8 departure for the Eagle Ice Festival near St. Louis on day two →','想看白头海雕？试选 1 月 8 日出发，第二天可赶上 Alton 的海雕冰雕节 →');
+      alerts.append(a);
+    }
+    one('#miles').textContent = '≈ ' + miles.toLocaleString('en-US') + tr(' mi',' 英里');
+    one('#duration').textContent = tr('Driving ','纯驾驶 ') + Math.floor(time/60) + 'h ' + time%60 + 'm';
+    one('#nights').textContent = tr((keys.length-1) + ' nights',keys.length + ' 天 ' + (keys.length-1) + ' 晚');
+    calculate();
+  }
+
+  function showLinkedDay() {
+    const key = location.hash.slice(1);
+    if (!key || days(active).includes(key)) return;
+    const match = routes.find(b => days(b).includes(key));
+    if (!match) return;
+    render(match);
+    document.getElementById(key).scrollIntoView();
+  }
+  routes.forEach(b => b.addEventListener('click', () => {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    render(b);
+  }));
+  picker.addEventListener('change', () => render(active));
+  one('.inputs').addEventListener('input', calculate);
+  one('#print-guide').addEventListener('click', () => window.print());
+  window.addEventListener('hashchange', showLinkedDay);
+  // Keep the chosen route and date in this tab across language changes only.
+  const storageKey = 'ann-arbor-dallas:language';
+  try {
+    const incoming = JSON.parse(sessionStorage.getItem(storageKey));
+    sessionStorage.removeItem(storageKey);
+    if (incoming && incoming.to === location.pathname && Date.now() - incoming.at < 30000) {
+      active = routes.find(b => b.dataset.route === incoming.route) || active;
+      picker.value = incoming.start;
+    }
+  } catch {}
+  one('.lang-switch a')?.addEventListener('click', e => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({
+        at: Date.now(), to: e.currentTarget.pathname, route: active.dataset.route, start: picker.value
+      }));
+    } catch {}
+  });
+  const highlight = key => {
+    for (const path of all('[data-leg]')) path.classList.toggle('hot', path.dataset.leg === key);
+    for (const r of all('[data-row]')) r.classList.toggle('hot', r.dataset.row === key);
+  };
+  for (const el of all('[data-row], [data-target]')) {
+    ['mouseenter', 'focus'].forEach(ev => el.addEventListener(ev, () => highlight(el.dataset.row || el.dataset.target)));
+    ['mouseleave', 'blur'].forEach(ev => el.addEventListener(ev, () => highlight('')));
+  }
+  render(active);
+  root.classList.add('ready');
+  showLinkedDay();
+})();

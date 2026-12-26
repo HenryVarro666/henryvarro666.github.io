@@ -1,0 +1,145 @@
+/* Keep the site's navigation, reading controls and theme on a wider atlas spread. */
+body:has(#trip) { --measure-wide: 69rem; --measure: 69rem; }
+body:has(#trip) .banner-inner { display:flex; align-items:center; justify-content:space-between; padding-block:.85rem; gap:.5rem 1rem; flex-wrap:wrap; }
+body:has(#trip) .name-row { gap:1.1rem; align-items:center; }
+body:has(#trip) .name { font-size:1.15rem; }
+body:has(#trip) .slot { display:none; }
+body:has(#trip) .mainnav { margin:0; }
+#trip {
+  --blue:light-dark(#144d60,#92d4e0);
+  --quiet:light-dark(#556770,#c0cdd2);
+  --warm:light-dark(#9c4020,#ffb285);
+  --snow:light-dark(#eff5f5,#20383e);
+  --sand:light-dark(#fcf3e6,#413328);
+  color:var(--ink); line-height:1.72;
+}
+:root[data-theme=dark] #trip { color-scheme:dark; }
+:root[data-theme=light] #trip { color-scheme:light; }
+@media(prefers-color-scheme:dark){ :root:not([data-theme=light]) #trip {color-scheme:dark;} }
+#trip .trip-tools, #trip.ready .print-label, #trip .trip-notice:empty { display:none; }
+#trip [hidden] {display:none!important;}
+#trip.ready .trip-tools { display:flex; }
+#trip :is(h1,h2,h3,p,figure,ol) {margin:0;}
+#trip :is(h2,#choose) {scroll-margin-top:8.7rem;}
+#trip h1,#trip h2,#trip h3 { text-wrap:balance; }
+#trip h1 {font-size:clamp(1.85rem,3.2vw,2.8rem);letter-spacing:-.04em;line-height:1.25;font-weight:750;}
+#trip h2 {font-size:clamp(1.32rem,2.2vw,1.7rem);line-height:1.42;letter-spacing:-.02em;}
+#trip h3 {font-size:1.12rem;line-height:1.5;}
+#trip a {color:var(--blue);text-underline-offset:3px;}
+#trip :is(button,select,input) {font:inherit;}
+#trip :is(button,select) {cursor:pointer;}
+#trip .post-top {padding-block:.65rem 1rem;align-items:center;}
+#trip .trip-title {display:flex;align-items:flex-end;justify-content:space-between;gap:.9rem;flex-wrap:wrap;padding-block:1rem 1.6rem;}
+#trip .kicker {display:block;color:var(--warm);font-size:.8rem;letter-spacing:.105em;font-weight:700;text-transform:uppercase;line-height:1.65;margin-bottom:.5rem;}
+#trip .trip-title nav {display:flex;flex-wrap:wrap;gap:.4rem 1.15rem;align-items:center;font-size:.9rem;}
+#trip .trip-title nav :is(a,button) {padding:.35rem 0;color:var(--blue);border:0;background:none;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:.25rem;}
+#trip .picker {justify-content:space-between;align-items:center;gap:.85rem;flex-wrap:wrap;border-block:1px solid var(--rule);padding-block:.8rem;}
+#trip .picker [role=group] {display:flex;gap:.3rem;font-size:.95rem;flex-wrap:wrap;}
+#trip .picker button {border:0;border-radius:.4rem;background:var(--wash);padding:.6rem 1.2rem;font-weight:600;color:var(--ink);}
+#trip .picker button[aria-pressed=true],#trip .navigate {background:var(--blue);color:var(--paper);}
+#trip .picker button[aria-pressed=false]:hover {background:var(--snow);color:var(--blue);}
+#trip .picker label {display:flex;align-items:center;gap:.75rem;color:var(--quiet);font-size:.9rem;}
+#trip select,#trip input {padding:.5rem .65rem;min-height:44px;border-radius:.4rem;border:1px solid var(--rule);color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;}
+#trip .overview {display:grid;grid-template-columns: 1fr 1.12fr;gap:clamp(1.35rem,3.3vw,3.75rem);align-items:center;padding-block:1.5rem 1rem;}
+#trip .plan {min-width:0;}
+#trip .stats {gap:.25rem .9rem;align-items:baseline;flex-wrap:wrap;font-size:.93rem;font-variant-numeric:tabular-nums;color:var(--quiet);}
+#trip .stats strong {font-size:1.42rem;letter-spacing:-.025em;color:var(--blue);}
+#trip [data-blurb] {margin:.5rem 0 .9rem;font-size:.98rem;}
+#trip #itinerary {border-bottom:1px solid var(--rule);}
+#trip [data-row] {display:grid;grid-template-columns:5.65rem 1fr auto;gap:.65rem;align-items:center;border-top:1px solid var(--rule);padding:.52rem .3rem;font-variant-numeric:tabular-nums;line-height:1.38;}
+#trip [data-row].hot {background:var(--snow);text-decoration:none;}
+#trip .when {font-size:.83rem;font-weight:650;color:var(--warm);}
+#trip .city {font-size:1.05rem;line-height:1.45;font-weight:650;}
+#trip [data-row] small {display:block;color:var(--quiet);font-size:.83rem;font-weight:400;}
+#trip .driving {font-size:.9rem;text-align:right;}
+#trip .atlas {display:block;width:100%;height:auto;border-radius:.6rem;border:1px solid #aebcae;background:#f6f1df;font-family:Arial,sans-serif;}
+#trip .atlas .road-lines {stroke:#ba4b22;stroke-width:5;}
+#trip .atlas .hot {stroke:#007782;stroke-width:8;}
+#trip .atlas .towns {font-size:20px;font-weight:bold;fill:#123844;}
+#trip .atlas circle:not([fill]) {fill:#fff;stroke:#143e4a;stroke-width:3;}
+#trip .towns text {stroke:#f6f1df;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;}
+#trip .towns a:hover text {fill:#973d1c;}
+#trip .towns [r="4"]+text {font-size:17px;}
+#trip figcaption {display:flex;justify-content:space-between;gap:.3rem .6rem;flex-wrap:wrap;margin-top:.45rem;font-size:.73rem;color:var(--quiet);}
+#trip .trip-notice {background:var(--sand);color:var(--warm);border-inline-start:3px solid currentColor;padding:.7rem 1rem;font-size:.925rem;}
+#trip .trip-notice a {color:inherit;display:block;}
+#trip .trip-notice a+a {margin-top:.35rem;}
+#trip .method {font-size:.85rem;color:var(--quiet);margin:.8rem auto 1.45rem;}
+#trip :is(.journal,.prose,.cost,.roads,.nr-end,.cost~.method) {max-width:53rem;margin-inline:auto;}
+#trip .drive {padding:2rem 0 1.5rem;border-top:1px solid var(--rule);}
+#trip .day-title {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;}
+#trip .day-title p {font-size:.9rem;color:var(--quiet);margin-top:.5rem;}
+#trip .navigate {font-size:.92rem;border-radius:.4rem;padding:.6rem 1rem;white-space:nowrap;display:inline-flex;align-self:center;}
+#trip ol {list-style:none;padding:0;margin:1rem 0 0;}
+#trip li {display:grid;grid-template-columns:6rem 1fr;gap:1.25rem;position:relative;padding:.5rem 0 1.35rem;}
+#trip li:not(:last-child)::before {position:absolute;content:"";width:1px;top:1.3rem;bottom:-1.3rem;left:6rem;background:var(--rule);}
+#trip time {font-weight:650;color:var(--blue);font-size:.9rem;font-variant-numeric:tabular-nums;}
+#trip time::after {content:"";position:absolute;left:calc(6rem - 4px);top:1rem;width:9px;height:9px;background:var(--warm);border-radius:50%;box-shadow:0 0 0 4px var(--paper);}
+#trip li p {margin-top:.3rem;color:var(--text);}
+#trip .refs {display:flex;gap:.15rem .95rem;align-items:baseline;flex-wrap:wrap;margin-top:.45rem;}
+#trip .refs a,#trip .aside a,#trip .prose a {text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);}
+#trip .refs a {font-size:.86rem;line-height:1.9;}
+#trip .refs .pin {font-weight:550;}
+#trip .aside {padding:.9rem 1.15rem;background:var(--snow);font-size:.94rem;border-radius:.3rem;}
+#trip .back-up {display:block;text-align:right;margin-top:.75rem;font-size:.84rem;}
+#trip .prose {border-top:1px solid var(--rule);}
+#trip .prose h2,#trip .cost h2 {margin:1.75rem 0 1rem;padding:0;}
+#trip .prose p {margin:.85rem 0;}
+#trip .prose ol {list-style:decimal;padding-left:1.3rem;}
+#trip .prose li {display:list-item;padding:0 0 .75rem;}
+#trip .prose li::before {display:none;}
+#trip .roads {display:flex;flex-wrap:wrap;gap:.5rem;margin-block:.75rem 2rem;}
+#trip .roads a {padding:.45rem .8rem;background:var(--snow);border-radius:.35rem;font-size:.88rem;}
+#trip .cost {border-top:1px solid var(--rule);flex-direction:column;}
+#trip .inputs {display:grid;grid-template-columns:repeat(auto-fit,minmax(8.7rem,1fr));gap:.75rem;margin:1rem 0;}
+#trip .inputs label {font-size:.83rem;color:var(--quiet);}
+#trip input {display:block;width:100%;margin-top:.3rem;font-size:1rem;}
+#trip .total {display:flex;gap:.65rem 1.1rem;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--snow);padding:.8rem 1rem;border-radius:.4rem;font-size:.94rem;}
+#trip output {font-size:1.4rem;color:var(--blue);font-weight:700;}
+@media(max-width:920px){
+  #trip .overview {grid-template-columns:1fr;}
+  #trip figure {max-width:38rem;margin-inline:auto;}
+  #trip [data-row] {grid-template-columns:5.6rem 1fr auto;}
+  #trip .picker label {justify-content:space-between;flex:1 1 100%;}
+}
+@media(max-width:680px){
+  body:has(#trip) .name-row {width:100%;justify-content:space-between;}
+  body:has(#trip) .mainnav {font-size:.77rem;gap:.25rem .45rem;justify-content:space-between;width:100%;}
+  body:has(#trip) .banner-inner {padding-block:.5rem;}
+  #trip .post-top {padding:0;gap:.25rem;}
+  #trip h1 span {display:block;}
+  #trip .trip-title {padding-bottom:1rem;gap:.5rem;}
+  #trip .trip-title nav {font-size:.86rem;}
+  #trip .picker [role=group] {width:100%;display:grid;grid-template-columns:1.2fr 1fr 1fr;font-size:.83rem;}
+  #trip .picker button {padding:.5rem .18rem;min-height:44px;line-height:1.45;}
+  #trip select {font-size:1rem;}
+  #trip .overview {padding-top:1rem;}
+  #trip .stats {font-size:.84rem;gap:.15rem .6rem;}
+  #trip .stats strong {font-size:1.12rem;}
+  #trip [data-row] {grid-template-columns:4.6rem 1fr auto;gap:.45rem;padding:.6rem 0;}
+  #trip .when {font-size:.78rem;}
+  #trip .city {font-size:1rem;}
+  #trip [data-row] small {font-size:.79rem;}
+  #trip .day-title {display:block;}
+  #trip .navigate {margin-top:.7rem;}
+  #trip .journal li {grid-template-columns:1fr;gap:.2rem;padding-left:1.1rem;}
+  #trip .journal li::before {left:4px;}
+  #trip time::after {left:0;}
+  #trip .refs {gap:.25rem .85rem;}
+  #trip .refs a {line-height:1.7;padding:.18rem 0;}
+  #trip .pin {flex-basis:100%;}
+  #trip .roads a {padding:.65rem;}
+  #trip .atlas .towns {font-size:21px;}
+}
+@media print {
+  body:has(#trip), #trip {color-scheme:light;--paper:white;--text:#252525;--ink:#111;--rule:#ccc;--blue:#174653;--quiet:#333;--warm:#863716;background:white;font-size:10pt;}
+  body:has(#trip) :is(.banner,.site-footer,.nr-actions,.nr-end,.nr-save,.post-top,.trip-title nav,.picker,.back-up,.navigate,.inputs) {display:none!important;}
+  #trip .overview {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+  #trip .print-label {display:inline!important;}
+  #trip .drive {break-before:page;}
+  #trip :is(li,.cost,.aside,.total,.roads,figure) {break-inside:avoid;}
+  #trip .day-title,#trip h2 {break-after:avoid;}
+  #trip .journal li {padding-block:.3rem .8rem;}
+  #trip .trip-title {padding:.5rem 0;}
+  #trip .refs a:not(.pin) {display:none;}
+}
