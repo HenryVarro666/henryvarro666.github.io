@@ -342,7 +342,7 @@
 
   function showLinkedDay() {
     const key = location.hash.slice(1);
-    if (key === 'jan8' || key === 'hotels' || key.startsWith('stay-')) {
+    if (key === 'jan8' || key === 'hotels' || key === 'parking' || key.startsWith('stay-')) {
       const target = key === 'jan8' ? one('#choose') : document.getElementById(key);
       if (!target) return;
       if (active.dataset.route !== 'five') render(one('#jan8'));

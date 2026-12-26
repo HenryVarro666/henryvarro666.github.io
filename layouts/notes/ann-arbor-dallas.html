@@ -45,7 +45,7 @@
       <a href="#ratings">{{ if $zh }}一月星级{{ else }}January ratings{{ end }}</a>
       <a href="#photos">{{ if $zh }}看图选景点{{ else }}Photos{{ end }}</a>
       <a href="#rednote">{{ if $zh }}小红书口碑{{ else }}Rednote{{ end }}</a>
-      <a href="#hotels">{{ if $zh }}五星线住宿{{ else }}Jan 8 hotels{{ end }}</a>
+      <a href="#hotels">{{ if $zh }}住宿与停车{{ else }}Hotels & parking{{ end }}</a>
       <a href="#calendar">{{ if $zh }}一月活动{{ else }}Events{{ end }}</a>
       <a href="#winter">{{ if $zh }}查路况{{ else }}Roads{{ end }}</a>
       <a href="#budget" class="trip-tools">{{ if $zh }}算预算{{ else }}Budget{{ end }}</a>
@@ -105,6 +105,29 @@
     </div>
     <p class="stay-lead">{{ if $zh }}四家首选都能免费自助停车，前三晚含早餐。冬季路况多变，我会多花 ${{ sub $flex $low }} 选可取消的房价。第三晚同价可退，第四晚的取消期限比入住日早两天。{{ else }}All four picks include self-parking. The first three include breakfast. For a winter drive I’d spend the extra ${{ sub $flex $low }} for refundable rates. Night three already includes cancellation. Night four has an earlier cutoff.{{ end }}</p>
     <p class="method">{{ if $zh }}2026-12-26 查阅 Expedia，1 名成人、1 间房、每站 1 晚。美元总价已含税费，已知押金另列。房价随库存变化，预订前核对房型、含税总价和当地退订截止时间。备选不计入合计，改住时请替换导航地址。{{ else }}Expedia rates checked Dec 26, 2026 for one adult and one room per night. USD totals include taxes and fees. Deposits and alternatives are excluded. Rates can change. Confirm the room type, price and local deadline. Update directions if switching hotels.{{ end }}</p>
+    <section id="parking" aria-labelledby="parking-heading">
+      <h3 id="parking-heading">{{ if $zh }}过夜停车 · 8 家酒店核查{{ else }}Overnight parking at all eight hotels{{ end }}</h3>
+      <p>{{ if $zh }}截至 2026-12-26，按店名、可查到的旧名和地址查阅公开警情、当地报道和住客评论，没找到能明确归到这 8 家停车场的砸窗、车内失窃或整车被盗记录。公开资料有限，八家均未核实有专人整夜看守车场。{{ else }}As of Dec 26, 2026, searches by address, hotel name and known former names found no public reports of smashed car windows, theft from a car or vehicle theft that could be tied to these eight lots. Police logs, local reporting and reviews are incomplete. I could not verify overnight security staff at any of these lots.{{ end }}</p>
+      <p>{{ if $zh }}<b>四晚保留原首选，前提是箱包能进房。</b>第二晚 Troy 同路其他地址有车内盗窃报警，第三晚 Lebanon 两家只差 $5，先问车位再决定。若行李无法搬空，先确认能否寄存或使用有人值守的停车场。若箱包仍会露在车内，改选能寄存的酒店。{{ else }}<b>Keep the four picks if you can take your bags inside.</b> Troy has vehicle break-in calls at other addresses on the same road. The Lebanon hotels are just $5 apart, so ask about parking first. For bulky items, arrange indoor storage or staffed parking. If bags will still be visible, choose another place.{{ end }}</p>
+      <details class="lot-review">
+        <summary>{{ if $zh }}看各地记录和资料限制{{ else }}Local records and gaps in coverage{{ end }}</summary>
+        <ul>
+          <li><b>Terre Haute</b> · {{ if $zh }}当地警方地图仅显示近 30 天接警，本次未能逐门牌核查。附近另一家酒店曾有住客反映砸窗丢行李，店址与两家候选均不同。{{ else }}The police map covers 30 days of calls. Address-level results could not be checked. A guest reported a smashed window and stolen luggage at a different hotel nearby.{{ end }}
+            <a href="https://www.wthitv.com/2026/11/03/terre-haute-police-department-launches-online-activity-map/" target="_blank" rel="noopener noreferrer">{{ if $zh }}地图范围{{ else }}Map coverage{{ end }} ↗</a> · <a href="https://www.tripadvisor.co.uk/Hotel_Feature-g37574-d91391-zft12116-Holiday_Inn_Terre_Haute_by_IHG.html" target="_blank" rel="noopener noreferrer">{{ if $zh }}2020 年住客原文{{ else }}2020 guest account{{ end }} ↗</a>
+          </li>
+          <li><b>Troy</b> · {{ if $zh }}核对了 2026 年 1 月 1 日至 12 月 16 日的 <a href="https://troyil.us/Archive.aspx?AMID=40" target="_blank" rel="noopener noreferrer">45 份警方日志 ↗</a>。Edwardsville Rd 的车内盗窃报警在{{ else }}Checked <a href="https://troyil.us/Archive.aspx?AMID=40" target="_blank" rel="noopener noreferrer">45 police logs ↗</a> from Jan 1 to Dec 16, 2026. Calls marked “Burglary Motor Vehicle” on Edwardsville Rd were at {{ end }}<a href="https://troyil.us/ArchiveCenter/ViewFile/Item/921" target="_blank" rel="noopener noreferrer">{{ if $zh }}820 号（3 月 7 日）{{ else }}820 (Mar 7){{ end }} ↗</a>{{ if $zh }}和{{ else }} and the {{ end }}<a href="https://troyil.us/ArchiveCenter/ViewFile/Item/936" target="_blank" rel="noopener noreferrer">{{ if $zh }}600 号街段（4 月 26 日）{{ else }}600 block (Apr 26){{ end }} ↗</a>{{ if $zh }}。速八在 910 号。900 号街段另有三条盗窃报警，分别在{{ else }}. Super 8 is at 910. The 900 block has three theft calls on {{ end }}<a href="https://troyil.us/ArchiveCenter/ViewFile/Item/905" target="_blank" rel="noopener noreferrer">{{ if $zh }}1 月 1 日、5 日{{ else }}Jan 1 and 5{{ end }} ↗</a>{{ if $zh }}及{{ else }} and {{ end }}<a href="https://troyil.us/ArchiveCenter/ViewFile/Item/925" target="_blank" rel="noopener noreferrer">{{ if $zh }}3 月 20 日{{ else }}Mar 20{{ end }} ↗</a>{{ if $zh }}，未注明涉及车辆或具体门牌。{{ else }}. Those entries identify neither a vehicle nor a specific street number.{{ end }}
+            {{ if $zh }}另有一条<a href="https://troyil.us/ArchiveCenter/ViewFile/Item/913" target="_blank" rel="noopener noreferrer">2 月 17 日 ↗</a>记录归类为物品遗失或被盗，未说明地点和物品细节。{{ else }}A separate <a href="https://troyil.us/ArchiveCenter/ViewFile/Item/913" target="_blank" rel="noopener noreferrer">Feb 17 entry ↗</a> lists lost or stolen property without specifying an item or exact address.{{ end }}
+          </li>
+          <li><b>Collinsville</b> · {{ if $zh }}伊州公开地图将地址模糊到街段，无法据此认定某条记录属于备选 Hampton 的车场。{{ else }}The Illinois map masks precise addresses, so it cannot establish that an incident occurred in the Hampton lot.{{ end }} <a href="https://ccsvp.shinyapps.io/ISPspatial/" target="_blank" rel="noopener noreferrer">{{ if $zh }}数据说明{{ else }}Map notes{{ end }} ↗</a></li>
+          <li><b>Lebanon</b> · {{ if $zh }}2026 年 2 月警方提醒的车内盗窃集中在 Harris Lane、Maple Drive 和 Smith 一带。报道未提及 W Elm St 的这两家酒店。{{ else }}A February 2026 alert named the Harris Lane, Maple Drive and Smith areas. The report did not name either W Elm St hotel.{{ end }} <a href="https://www.ky3.com/2026/02/12/lebanon-police-department-investigates-spike-vehicle-break-ins/" target="_blank" rel="noopener noreferrer">KY3 ↗</a></li>
+          <li><b>Muskogee</b> · {{ if $zh }}警方要求向档案部门索取报告。本次只查了公开资料，未取得两家酒店逐案记录。{{ else }}The police direct requests for reports to their records division. This review covers public sources only. Full case histories were unavailable.{{ end }} <a href="https://www.muskogeepublicsafety.org/reports/request_a_report.php" target="_blank" rel="noopener noreferrer">{{ if $zh }}警方说明{{ else }}Police records{{ end }} ↗</a></li>
+        </ul>
+      </details>
+      <details class="lot-review">
+        <summary>{{ if $zh }}打给酒店时怎么问（英文）{{ else }}What to ask the hotel before booking{{ end }}</summary>
+        <p lang="en">Have there been any car break-ins or thefts in your lot recently? Can I park near the front desk in a well-lit space covered by a recording camera overnight? Can I get a ground-floor room facing that space, a luggage cart or secure bag storage?</p>
+      </details>
+    </section>
     <div class="stay-grid">
       {{- range $n, $stay := $stays }}
       {{- $in := printf "2027-01-%02d" .night }}
@@ -124,6 +147,10 @@
             <small>{{ if $zh }}免费取消限 1 月 {{ .before }} 日前{{ else }}Cancel refundable rate before Jan {{ .before }}{{ end }}</small>
           </div>
         </div>
+        <div class="lot-note">
+          <p><b>{{ if $zh }}过夜停车{{ else }}Parking{{ end }}</b> · {{ index .parking $i }}</p>
+          <a class="stay-call" href="tel:+1{{ replace .phone "-" "" }}" aria-label="{{ if $zh }}致电{{ else }}Call{{ end }} {{ .name }} {{ .phone }}">{{ if $zh }}致电酒店{{ else }}Call hotel{{ end }} · {{ .phone }}</a>
+        </div>
         <p>{{ index .note $i }}</p>
         <div class="stay-actions">
           <a class="reserve" href="https://www.expedia.com/{{ .property }}.Hotel-Information?{{ $params | safeURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ if $zh }}查价预订{{ else }}Check rates{{ end }} {{ .name }} · {{ $in }}">{{ if $zh }}查价预订{{ else }}See rooms{{ end }} ↗</a>
@@ -135,13 +162,18 @@
         <div class="stay-backup">
           <span>{{ if $zh }}备选{{ else }}Plan B{{ end }}</span>
           <a href="https://www.expedia.com/{{ .property }}.Hotel-Information?{{ $params | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .name }} · ${{ .price }} ↗</a>
-          <p>{{ index .detail $i }} <a href="{{ .source }}" target="_blank" rel="noopener noreferrer">{{ if $zh }}官网{{ else }}Hotel{{ end }} ↗</a></p>
+          <p>{{ index .detail $i }}</p>
+          <div class="backup-contact">
+            <a class="stay-call" href="tel:+1{{ replace .phone "-" "" }}" aria-label="{{ if $zh }}致电{{ else }}Call{{ end }} {{ .name }} {{ .phone }}">{{ .phone }}</a>
+            <a href="{{ .source }}" target="_blank" rel="noopener noreferrer">{{ if $zh }}官网{{ else }}Hotel{{ end }} ↗</a>
+            {{ with .evidence }}<a href="{{ index . 2 }}" target="_blank" rel="noopener noreferrer">{{ index . $i }} ↗</a>{{ end }}
+          </div>
         </div>
         {{ end }}
       </div>
       {{- end }}
     </div>
-    <p class="stay-safe">{{ if $zh }}<b>停车过夜</b>　自助停车没有防盗保证。选靠大堂、照明好且有人走动的位置，锁车前把行李和贵重物品带进房间。两笔已列明的押金合计 $200，另留可用额度。{{ else }}<b>Overnight parking</b> &nbsp; Self-parking does not guarantee security. Park in a well-lit spot near the lobby, take bags and valuables inside and lock the car. Allow extra credit for the two listed deposits totaling $200.{{ end }} <a href="https://slmpd.org/crimeprevention/" target="_blank" rel="noopener noreferrer">{{ if $zh }}圣路易斯警方提示{{ else }}St. Louis police tips{{ end }} ↗</a></p>
+    <p class="stay-safe">{{ if $zh }}<b>分批搬行李，每趟都锁车。</b>先拿证件、电脑、钥匙和背包，再搬大箱。白天在拱门和 City Museum 停车前，在出发地先把其余物品收进后备厢，确保从车外看不见。另留 $200 额度应付两笔已知押金。{{ else }}<b>Lock up on every trip to the room.</b> Take documents, electronics, keys and backpacks inside first, then suitcases. Before arriving at the Arch or City Museum, stow other items out of sight in the trunk. Leave $200 in available credit for the two listed deposits.{{ end }} <a href="https://www.nhtsa.gov/vehicle-safety/vehicle-theft-prevention" target="_blank" rel="noopener noreferrer">NHTSA ↗</a> · <a href="https://slmpd.org/crimeprevention/" target="_blank" rel="noopener noreferrer">{{ if $zh }}圣路易斯警方提示{{ else }}St. Louis police tips{{ end }} ↗</a></p>
     <div class="stay-budget trip-tools">
       <span>{{ if $zh }}代入全程预算{{ else }}Use in trip budget{{ end }}</span>
       <a href="#budget" data-room-total="{{ $low }}">{{ if $zh }}低价组合{{ else }}Lowest rates{{ end }} · ${{ $low }} ↓</a>

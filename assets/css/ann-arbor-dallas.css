@@ -278,6 +278,20 @@ html:has(#viewer[open]) {overflow:hidden;}
 #trip .stay-summary strong+span {padding-left:.6rem;border-left:1px solid var(--rule);}
 #trip .stay-lead {margin-top:.65rem;}
 #trip .overnights .method {margin:.4rem 0 1rem;}
+#trip #parking {scroll-margin-top:8.7rem;background:var(--sand);border-inline-start:3px solid var(--warm);border-radius:.3rem;padding:1rem 1.15rem;margin:0 0 1.25rem;font-size:.94rem;}
+#trip #parking h3,#trip .lot-note b {color:var(--warm);}
+#trip #parking p {margin:.4rem 0 .75rem;}
+#trip .lot-review {border-top:1px solid var(--rule);}
+#trip .lot-review summary {cursor:pointer;color:var(--blue);font-weight:650;padding:.55rem 0;}
+#trip .lot-review ul {margin:0 0 .85rem;padding-inline-start:1.15rem;}
+#trip .lot-review li {display:list-item;padding:0;}
+#trip .lot-review li::before {display:none;}
+#trip .lot-review li+li {margin-top:.55rem;}
+#trip .lot-review a {text-decoration:underline;}
+#trip .lot-note {margin-bottom:.65rem;}
+#trip .lot-note p {margin:0;}
+#trip .stay-call {display:inline-block;font-weight:650;font-variant-numeric:tabular-nums;font-size:.88rem;padding:.25rem 0;}
+#trip .backup-contact {display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem;margin-top:.25rem;}
 #trip .stay-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;}
 #trip .stay {display:flex;flex-direction:column;align-items:stretch;min-width:0;border:1px solid var(--rule);border-top:3px solid var(--blue);border-radius:.45rem;padding:1rem 1.25rem;scroll-margin-top:7rem;break-inside:avoid;}
 #trip .stay-top {color:var(--warm);font-size:.86rem;font-weight:650;}
@@ -303,6 +317,8 @@ html:has(#viewer[open]) {overflow:hidden;}
 @media(max-width:780px) {
   #trip .stay-grid {grid-template-columns:minmax(0,1fr);}
   #trip .stay {padding:.95rem;}
+  #trip #parking {padding:.85rem;scroll-margin-top:10rem;}
+  #trip .stay-call {padding:.55rem 0;}
   #trip .stay-price {gap:.65rem;}
   #trip .stay-actions {gap:.4rem .8rem;}
   #trip .stay-budget span {flex-basis:100%;}
@@ -315,6 +331,9 @@ html:has(#viewer[open]) {overflow:hidden;}
   #trip .stay-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
   #trip .overnights {break-before:page;}
   #trip .stay {padding:.5rem .7rem;}
+  #trip #parking {font-size:9pt;padding:.5rem .7rem;}
+  #trip .lot-review:not([open]) {display:none;}
+  #trip .stay-call {font-size:9pt;padding:0;}
   #trip .stay p,#trip .stay-sub,#trip .stay-pin,#trip .stay-top {font-size:9pt;}
   #trip .stay-actions,#trip .stay-budget,#trip .stay-shortcut {display:none!important;}
 }
