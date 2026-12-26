@@ -1,0 +1,90 @@
+<section id="apr" hidden>
+  <div class="title">
+    <div><div class="cap">03D &nbsp;/&nbsp; DALLAS–FORT WORTH　·　2026-12-25</div>
+      <h2>RS 7 在 DFW 刷 APR 一阶 91</h2>
+    </div>
+    <a class="tu-download" href="rs7-apr-dfw.pdf" download>下载两页询价单 · PDF</a>
+  </div>
+  <p class="apr-intro">2021 美规 C8 RS 7 普通版，首次购买 ECU 程序。先问 <a href="#apr/shops">Dubsquared 和 Blair Carrollton</a>，让两家按相同项目报含税总价。</p>
+  <div class="svlinks"><a href="#apr/shops">8 家门店</a><a href="#apr/message">复制英文询价</a><a href="#apr/calc">比较两份报价</a><a href="#apr/service">60K 保养</a><a href="#tuning">一至三阶费用</a></div>
+  <div class="apr-summary">
+    <div><span>常规价 · 含税估算</span><strong>$2,002.57</strong><small>软件 $1,699.95<span> ＋ 安装 $150 ＋ 税 $152.62</span></small></div>
+    <div><span>节日价 · 含税估算</span><strong>$1,634.52</strong><small>软件 $1,359.95<span> ＋ 安装 $150 ＋ 税 $124.57</span></small></div>
+    <p>按新泽西同款安装费 $150 和 8.25% 税率估算，尚未取得 DFW 实车报价。<br class="apr-mobile">活动期为 <time>2026-12-14</time> 至 <time>2026-12-27</time>。</p>
+  </div>
+  <div class="apr-explain">
+    <div><h3>经常跨州，固定 91 版更省事</h3>
+      <p>在德州可以加 93，沿途只有 91 时直接加 91。油品满足 <a href="https://www.goapr.com/support/fuel_guide/">91 AKI 程序的最低要求</a>就不用换程序。加 93 不会自动切到 93 版。已刷 93 版时，先按该版本要求规划加油。</p>
+      <p>这份预算保留原厂硬件和变速箱程序，由门店安装，无需另购 UltraLink。先查 ECU 编号、版本和已有授权。保养、故障及保障问题确认后再决定是否施工。</p>
+    </div>
+    <div><h3>拿到报价时先对这三项</h3>
+      <p><a href="https://www.goapr.com/products/software/ecu_upgrade/gasoline/8/40t_ea825/parts/ECU-40T-EA825-C8">APR 软件</a>　确认是 Stage 1、91 AKI、ECU-40T-EA825-C8，问清<a href="https://www.goapr.com/blog/post/apr_holiday_sale_offers_20_off/">优惠有效期</a>和付款后能否延期安装。</p>
+      <p><a href="https://www.kiesmotorsports.com/products/apr-ecu-upgrade-4-0t-ea825-v8-c8-rs6-rs7-stage-1-software">Kies 安装费</a>　$150 按次估算。<a href="#tuning">一至三阶对照页</a>以 $160 工时举例。两种人工选一种。</p>
+      <p><a href="https://comptroller.texas.gov/taxes/sales/city.php">Arlington 税率</a>　按<a href="https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-308">软件与安装费</a>合计预留 8.25%。另收的诊断费和杂费未计入。以门店分项发票为准。</p>
+    </div>
+  </div>
+
+  {{- $shops := slice
+    (dict "city" "Arlington" "name" "Dubsquared" "street" "1223 Colorado Ln #105" "zip" "76015" "phone" "817-277-5593" "url" "https://www.dubsquared.com/services" "note" "店方列出 APR 刷写。诊断 $170/小时，购前检查 $170，均需另询。")
+    (dict "city" "Carrollton" "name" "Blair Automotive" "street" "2125 Chenault Dr #102" "zip" "75006" "phone" "214-601-6692" "url" "https://blairautomotive.com/locations/carrollton/" "note" "适合同项比价。先问免费诊断是否包括刷前扫描及 48V 检查。")
+    (dict "city" "Fort Worth" "name" "GERSpeed" "street" "1120 Blue Mound Rd W #404" "zip" "76052" "phone" "800-997-8785" "url" "https://www.gerspeed.com/pages/contact-us" "note" "通常周六 10:00–16:00 营业，预约前确认假期安排。")
+    (dict "city" "Plano" "name" "Blair Automotive" "street" "221 Coit Rd" "zip" "75075" "phone" "972-758-7576" "url" "https://blairautomotive.com/locations/plano/" "note" "确认 Plano 店能否直接刷这款 RS 7，以及最早可约时间。")
+    (dict "city" "Grapevine" "name" "Blair Automotive" "street" "1010 W Northwest Hwy" "zip" "76051" "phone" "817-481-5665" "url" "https://blairautomotive.com/locations/grapevine/" "note" "APR 仍列 Import Car Center。地址和电话相同，先核实授权。")
+    (dict "city" "Dallas" "name" "BMP Tuning" "street" "9677 Wendell Rd" "zip" "75243" "phone" "972-677-7604" "url" "https://www.bmptuning.com/pages/installation" "note" "可在官网申请安装报价，先确认实际施工地址。")
+    (dict "city" "Dallas" "name" "Car Clinic Center LLC" "street" "10707 Shady Trail" "zip" "75220" "phone" "214-904-9595" "url" "https://www.carcliniccenter.com/" "note" "按 APR 名录联系，确认 ECU 版本及刷前扫描费用。")
+    (dict "city" "Lewisville" "name" "Clay Cooley Volkswagen" "street" "893 S Stemmons Fwy" "zip" "75067" "phone" "972-945-7089" "url" "https://www.lewisvillevw.com/contactus" "note" "APR 仍列 Bobby Beck’s Lewisville Volkswagen。向现服务部核实授权和 Audi 施工。")
+  -}}
+  <div id="apr-shops" class="apr-block">
+    <div class="line"><h3>DFW 的 8 家 APR 门店</h3><a href="https://www.goapr.com/dealers/">复查官方地图 ↗</a></div>
+    <p class="sub">2026-12-25 按 Arlington、Dallas 查询。店名打开官网，地址打开地图，电话可直接拨号。各店能否刷这台车须另行确认。</p>
+    <div class="sheet apr-list">
+      {{ range $shop := $shops }}
+        {{- $address := printf "%s, %s, TX %s" .street .city .zip -}}
+        <article>
+          <div><span class="mini">{{ .city }}</span><h4><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a></h4></div>
+          <a class="apr-map" href="https://www.google.com/maps/search/?api=1&amp;query={{ $address | urlquery }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $address }} · 地图">{{ .street }} ↗<small>{{ .city }}, TX {{ .zip }}</small></a>
+          <p>{{ .note }}</p>
+          <a class="apr-phone" href="tel:+1{{ replace .phone "-" "" }}">{{ .phone }}</a>
+        </article>
+      {{ end }}
+    </div>
+    <p class="sub"><a href="https://www.dubsquared.com/">Dubsquared 首页</a>仍列诊断 $155 起和购前检查 $155。上表采用服务页的较高价格。两项都不能当作 APR 安装费。</p>
+  </div>
+
+  <div id="apr-message" class="apr-block note">
+    <div class="line"><h3>给两家店发同一份询价</h3><button id="apr-copy" type="button">复制英文</button></div>
+    <p id="apr-letter" lang="en">Can you install APR Stage 1 for 91 AKI on a stock 2021 Audi RS 7 Sportback with the stock TCU? I only want the ECU tune. Could you send me an itemized out-the-door price including software, labor, scans, shop fees and tax? Please quote 60K service separately. If the sale is still on, can I lock in the price now and schedule the installation later?</p>
+    <p id="apr-copied" role="status"></p>
+  </div>
+
+  <div id="apr-calc" class="apr-block">
+    <div class="line"><h3>两家店的含税价差多少？</h3><button id="apr-reset" type="button">重置</button></div>
+    <p class="sub">两栏都从常规价和 $150 参考工时开始。把门店的折后软件价和安装费填进来，免工时填 0。仅在本页计算，刷新后清空。</p>
+    <div class="apr-compare">
+      {{ range slice "A" "B" }}
+      <fieldset class="sheet">
+        <legend>门店 {{ . }}</legend>
+        <button type="button" class="apr-sale">填入活动软件价 $1,359.95</button>
+        <label>软件（$）<input type="number" name="sw" value="1699.95" min="0" max="99999" step="0.01" inputmode="decimal" required></label>
+        <label>安装（$）<input type="number" name="labor" value="150" min="0" max="99999" step="0.01" inputmode="decimal" required></label>
+        <label>税率（%）<input type="number" name="rate" value="8.25" min="0" max="100" step="0.001" inputmode="decimal" required></label>
+        <label>其他已含税费用（$）<input type="number" name="extra" value="0" min="0" max="99999" step="0.01" inputmode="decimal" required></label>
+        <div class="line sub">软件及安装税额<span class="apr-tax"></span></div>
+        <div class="line apr-total">刷写含税总价<strong></strong></div>
+      </fieldset>
+      {{ end }}
+    </div>
+    <p id="apr-result" role="status"></p>
+    <p class="sub">扫描、诊断或店杂费仅在另收时填含税金额。整单已含税时，可将总价填入软件栏，安装、税率和其他费用均填 0。保养单独比较。</p>
+  </div>
+
+  <div id="apr-service" class="apr-block sheet box">
+    <div class="line"><h3>6 万英里保养单独报价</h3><a href="#service">查保养周期 →</a></div>
+    <p class="sub">独立店税前预算。先核对以往发票和<a href="https://maintenance.audiusa.com/">厂方清单</a>，下面两档选一档。</p>
+    <div class="apr-tier"><b>基础保养</b><span>机油、机滤、发动机空滤和常规检查</span><strong>$350–550</strong></div>
+    <div class="apr-tier"><b>周期件全到期</b><span>含基础保养，另换 8 支火花塞、座舱滤和制动液</span><strong>$1,050–2,000</strong></div>
+    <p>保养可再问 Plano 的 <a href="https://www.dallaseuropeanauto.com/brands/audi/s-rs/">Dallas European Auto</a>（<a href="tel:+19728672800">972-867-2800</a>）。该店承接 RS 7，本次未见于 APR 名录。</p>
+    <p class="sub">本地维修工时参考　<a href="https://dasmotorwerks.com/services">DAS Motorwerks</a> $150/小时，<a href="https://www.eurocharged-dallas.com/services">Eurocharged Dallas</a> 欧洲车 $200/小时。特殊车型可能另有费率，刷写需单独询价。</p>
+  </div>
+  <div class="svlinks"><a href="#apr">回到预算 ↑</a><a href="#apr/shops">查电话</a><a href="#apr/message">英文询价</a><a href="#ppi">二手验车</a><a href="#cost">五年养车成本</a></div>
+</section>

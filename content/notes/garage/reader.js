@@ -490,7 +490,7 @@ updateQuotes();
 
 function show(first=false){
  const [hash,question]=location.hash.slice(1).replace(/^handbook$/, "phrases").split("/");
- const id=hash==="phrases"?"english":(["start","videos","tools","shopping","tuning","service","faults","ppi","cost","insurance","scan","checks","english","library"].includes(hash)?hash:"start");
+ const id=hash==="phrases"?"english":(["start","videos","tools","shopping","tuning","apr","service","faults","ppi","cost","insurance","scan","checks","english","library"].includes(hash)?hash:"start");
  if(id!=="english")stop();
  all("main>section").forEach(el=>el.hidden=el.id!==id);
  all("nav a").forEach(el=>{if(el.hash==="#"+id)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
@@ -513,7 +513,7 @@ function show(first=false){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
  }
- if((id==="cost"||id==="insurance"||id==="tuning")&&question&&$(id+"-"+question)){
+ if((id==="cost"||id==="insurance"||id==="tuning"||id==="apr")&&question&&$(id+"-"+question)){
    const guide=$(id+"-"+question);
    if(guide.tagName==="DETAILS")guide.open=true;
    guide.scrollIntoView({block:"start"});
