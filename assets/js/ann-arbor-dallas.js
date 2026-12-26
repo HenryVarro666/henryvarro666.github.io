@@ -14,6 +14,8 @@
   });
   let active = routes[0];
   let miles = 0;
+  let flexibleStart = '';
+  const photoDays = new Map();
   const dayOfWeek = d => new Date(Date.UTC(2027, 0, d)).getUTCDay();
   for (const entry of picker.options) {
     if (entry.value) entry.text = formatted(+entry.value);
@@ -25,6 +27,8 @@
     const w = dayOfWeek(d);
     const messages = [];
     if (d === 1 || d === 18) messages.push(tr('Holiday hours may vary. Verify the venue calendar.', '节假日可能调整时间，先核实当天场次。'));
+    if (id === 'alton') messages.push(tr('Alton Eagle Ice Festival runs 10:00–16:00 CT. Leave at 12:45 for the Arch.', 'Alton 海雕冰雕节 10:00–16:00 CT，建议 12:45 离开，下午去拱门。'));
+    if (id === 'citymuseum') messages.push(tr('City Museum opens 10:00–17:00 today and closes January 11–13.', 'City Museum 当天 10:00–17:00 开放，1 月 11–13 日闭馆。'));
     if (id === 'arch' && d === 9) messages.push(tr('Eagle Ice Festival in Alton, 10:00–16:00. Swap it for Casey and use the alternate directions under Events.', 'Alton 海雕冰雕节 10:00–16:00。可用它替换 Casey，另走「一月活动」里的绕行导航。'));
     if (id === 'arch' && cityClosed(d)) messages.push(tr('City Museum is closed. Keep the Arch and its free museum.', 'City Museum 当天闭馆，保留拱门和免费地下展厅。'));
     if (id === 'arch' && w === 1) messages.push(tr('The art museum is closed. The Arch museum is the indoor pick.', '美术馆周一休，室内备选留给拱门博物馆。'));
@@ -67,13 +71,23 @@
   function render(button) {
     active = button;
     const keys = days(active);
+    if (!picker.disabled) flexibleStart = picker.value;
+    picker.disabled = Boolean(button.dataset.start);
+    picker.value = button.dataset.start || flexibleStart;
     const start = Number(picker.value);
     const route = button.dataset.route;
     for (const b of routes) b.setAttribute('aria-pressed', b === active);
     all('[data-blurb]').forEach(p => p.hidden = p.dataset.blurb !== route);
     all('[data-row], [data-day]').forEach(el => el.hidden = !keys.includes(el.dataset.day || el.dataset.row));
     all('[data-leg]').forEach(el => el.style.display = keys.includes(el.dataset.leg) ? '' : 'none');
-    all('[data-for]').forEach(el => el.style.display = (el.dataset.for === 'west' ? route !== 'south' : route === el.dataset.for) ? '' : 'none');
+    const layers = new Set([route]);
+    if (route !== 'five') layers.add('standard');
+    if (['slow', 'quick'].includes(route)) layers.add('west');
+    all('[data-for]').forEach(el => el.style.display = layers.has(el.dataset.for) ? '' : 'none');
+    photoDays.clear();
+    for (const shot of all('.drive:not([hidden]) .shot')) {
+      photoDays.set(shot.dataset.photo, shot.closest('[data-day]').dataset.day);
+    }
     const finish = one('.finish');
     finish.dataset.target = keys.at(-1);
     finish.setAttribute('href', '#' + keys.at(-1));
@@ -102,10 +116,10 @@
     });
     if (!start) {
       const a = document.createElement('a');
-      a.href = '#calendar';
+      a.href = route === 'south' ? '#calendar' : '#jan8';
       a.textContent = route === 'south'
         ? tr('Try January 5–8 for Elvis events. Quapaw is closed January 4–14. See alternatives →','1 月 5–8 日出发可赶上猫王生日庆典。Quapaw 1 月 4–14 日检修，查看泡汤备选 →')
-        : tr('Try a January 8 departure for the Eagle Ice Festival near St. Louis on day two →','想看白头海雕？试选 1 月 8 日出发，第二天可赶上 Alton 的海雕冰雕节 →');
+        : tr('See all five top stops, including the Alton Eagle Ice Festival, on the January 8 route →','想看海雕又不想错过 City Museum？打开 1 月 8 日出发的五星线 →');
       alerts.append(a);
     }
     one('#miles').textContent = '≈ ' + miles.toLocaleString('en-US') + tr(' mi',' 英里');
@@ -113,20 +127,21 @@
     one('#nights').textContent = tr((keys.length-1) + ' nights',keys.length + ' 天 ' + (keys.length-1) + ' 晚');
     calculate();
     updateScores();
+    chooseView(filters.find(b => b.getAttribute('aria-pressed') === 'true').dataset.view);
   }
 
   const ranking = one('#ratings');
   const rows = all('.rank-entry');
   const grade = one('#grade');
   const onlyActive = one('#chosen-only');
-  const dayFor = day => day === 'texas' && active.dataset.route === 'quick' ? 'direct' : day;
+  const dayFor = item => photoDays.get(item.dataset.targetPhoto) || item.dataset.legDay;
   function filterRanks() {
     const current = days(active);
     let count = 0;
     for (const item of rows) {
       const score = Number(item.dataset.stars);
       const showGrade = grade.value === 'all' || (grade.value === 'low' ? score <= 3 : score >= Number(grade.value));
-      const onRoute = current.includes(dayFor(item.dataset.legDay));
+      const onRoute = current.includes(dayFor(item));
       item.hidden = !showGrade || (onlyActive.checked && !onRoute);
       if (!item.hidden) count++;
     }
@@ -159,7 +174,7 @@
     const statuses = new Map();
     for (const item of rows) {
       const key = item.querySelector('.score').dataset.rating;
-      const day = dayFor(item.dataset.legDay);
+      const day = dayFor(item);
       const route = days(active).includes(day) ? active : routes.find(b => days(b).includes(day));
       const date = start + days(route).indexOf(day);
       const event = start && exception(key, date);
@@ -176,6 +191,7 @@
   const filters = all('[data-view]');
   const album = one('.album');
   const picks = one('.recommendations');
+  const pickCards = all('.pick');
   const viewer = one('#viewer');
   const photos = new Map();
   for (const shot of all('.journal .shot')) {
@@ -192,17 +208,28 @@
     one('.basis').hidden = !reading;
     ranking.hidden = view !== 'ratings';
     album.hidden = reading || !ranking.hidden;
-    for (const item of all('.pick')) {
-      item.hidden = !item.hasAttribute(view === 'picks' ? 'data-priority' : 'data-reviewed');
+    const five = active.dataset.route === 'five';
+    const cardPhoto = item => item.querySelector('.shot').dataset.photo;
+    const order = [...photoDays.keys()];
+    const cards = five && view === 'picks'
+      ? [...pickCards].sort((a,b) => order.indexOf(cardPhoto(a)) - order.indexOf(cardPhoto(b)))
+      : pickCards;
+    for (const item of cards) {
+      const target = five && photoDays.get(cardPhoto(item));
+      item.hidden = view === 'picks' && five ? !target : !item.hasAttribute(view === 'picks' ? 'data-priority' : 'data-reviewed');
+      const jump = item.querySelector('.pick-day');
+      jump.hash = target || jump.dataset.dayLink;
+      jump.textContent = (target ? row(target).querySelector('.when').textContent : jump.dataset.time) + ' ↘';
+      picks.append(item);
     }
     album.replaceChildren();
     if (!album.hidden) {
       for (const shot of matching(view)) {
         const copy = shot.cloneNode(true);
         const link = document.createElement('a');
-        const day = shot.closest('[data-day]').dataset.day;
+        const day = photoDays.get(shot.dataset.photo) || shot.closest('[data-day]').dataset.day;
         link.className = 'to-day';
-        link.href = '#' + (day === 'direct' && active.dataset.route !== 'quick' ? 'texas' : day);
+        link.href = '#' + day;
         link.textContent = tr('See day', '看行程') + ' ↘';
         copy.querySelector('figcaption').append(link);
         album.append(copy);
@@ -288,10 +315,14 @@
   one('#dismiss').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener('close', () => box.replaceChildren());
-  chooseView('picks');
 
   function showLinkedDay() {
     const key = location.hash.slice(1);
+    if (key === 'jan8') {
+      render(one('#jan8'));
+      one('#choose').scrollIntoView();
+      return;
+    }
     if (key.startsWith('visit-')) {
       const target = key.slice(6);
       const photo = all('.journal .shot').find(el => el.dataset.photo === target && !el.closest('[hidden]')) || photos.get(target);
@@ -311,7 +342,7 @@
     document.getElementById(key).scrollIntoView();
   }
   routes.forEach(b => b.addEventListener('click', () => {
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    history.replaceState(null, '', location.pathname + location.search + (b.id ? '#' + b.id : ''));
     render(b);
   }));
   picker.addEventListener('change', () => render(active));
@@ -331,7 +362,7 @@
   one('.lang-switch a')?.addEventListener('click', e => {
     try {
       sessionStorage.setItem(storageKey, JSON.stringify({
-        at: Date.now(), to: e.currentTarget.pathname, route: active.dataset.route, start: picker.value
+        at: Date.now(), to: e.currentTarget.pathname, route: active.dataset.route, start: flexibleStart
       }));
     } catch {}
   });

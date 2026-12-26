@@ -20,7 +20,7 @@ body:has(#trip) .mainnav { margin:0; }
 #trip [hidden] {display:none!important;}
 #trip.ready .trip-tools { display:flex; }
 #trip :is(h1,h2,h3,p,figure,ol) {margin:0;}
-#trip :is(h2,#choose) {scroll-margin-top:8.7rem;}
+#trip :is(h2,#choose,#jan8) {scroll-margin-top:8.7rem;}
 #trip h1,#trip h2,#trip h3 { text-wrap:balance; }
 #trip h1 {font-size:clamp(1.85rem,3.2vw,2.8rem);letter-spacing:-.04em;line-height:1.25;font-weight:750;}
 #trip h2 {font-size:clamp(1.32rem,2.2vw,1.7rem);line-height:1.42;letter-spacing:-.02em;}
@@ -38,6 +38,8 @@ body:has(#trip) .mainnav { margin:0; }
 #trip .picker button {border:0;border-radius:.4rem;background:var(--wash);padding:.6rem 1.2rem;font-weight:600;color:var(--ink);}
 #trip .picker button[aria-pressed=true],#trip .navigate {background:var(--blue);color:var(--paper);}
 #trip .picker button[aria-pressed=false]:hover {background:var(--snow);color:var(--blue);}
+#trip #jan8[aria-pressed=false] {color:var(--warm);box-shadow:inset 0 0 0 1px currentColor;}
+#trip #start-day:disabled {color:var(--ink);opacity:1;cursor:default;}
 #trip .picker label {display:flex;align-items:center;gap:.75rem;color:var(--quiet);font-size:.9rem;}
 #trip select,#trip input {padding:.5rem .65rem;min-height:44px;border-radius:.4rem;border:1px solid var(--rule);color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;}
 #trip .overview {display:grid;grid-template-columns: 1fr 1.12fr;gap:clamp(1.35rem,3.3vw,3.75rem);align-items:center;padding-block:1.5rem 1rem;}
@@ -96,6 +98,9 @@ body:has(#trip) .mainnav { margin:0; }
 #trip input {display:block;width:100%;margin-top:.3rem;font-size:1rem;}
 #trip .total {display:flex;gap:.65rem 1.1rem;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--snow);padding:.8rem 1rem;border-radius:.4rem;font-size:.94rem;}
 #trip output {font-size:1.4rem;color:var(--blue);font-weight:700;}
+@media(min-width:921px){
+  #trip :is(#choose,#jan8) {scroll-margin-top:15rem;}
+}
 @media(max-width:920px){
   #trip .overview {grid-template-columns:1fr;}
   #trip figure {max-width:38rem;margin-inline:auto;}
@@ -110,7 +115,7 @@ body:has(#trip) .mainnav { margin:0; }
   #trip h1 span {display:block;}
   #trip .trip-title {padding-bottom:1rem;gap:.5rem;}
   #trip .trip-title nav {font-size:.86rem;}
-  #trip .picker [role=group] {width:100%;display:grid;grid-template-columns:1.2fr 1fr 1fr;font-size:.83rem;}
+  #trip .picker [role=group] {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.83rem;}
   #trip .picker button {padding:.5rem .18rem;min-height:44px;line-height:1.45;}
   #trip select {font-size:1rem;}
   #trip .overview {padding-top:1rem;}
