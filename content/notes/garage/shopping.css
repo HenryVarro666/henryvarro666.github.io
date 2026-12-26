@@ -1,7 +1,7 @@
 /* Garage shopping guide */
 .buy-ref{font-weight:600;margin:0 0 12px}
 #shopping .title{flex-wrap:wrap;gap:12px;margin-bottom:12px}
-.buy-download,.buy-actions #buy-first{background:var(--active);border:1px solid var(--active);color:white;font-size:15px;font-weight:650;text-decoration:none;padding:9px 15px;border-radius:8px}
+.buy-download,.buy-download:hover,.buy-actions #buy-first{background:var(--active);border:1px solid var(--active);color:white;font-size:15px;font-weight:650;text-decoration:none;padding:9px 15px;border-radius:8px}
 .buy-download:hover,.buy-actions #buy-first:hover{border-color:var(--accent);text-decoration:underline}
 .buy-lead{max-width:62em;color:var(--muted)}
 .buy-budget{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 22px}
