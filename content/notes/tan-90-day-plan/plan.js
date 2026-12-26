@@ -171,6 +171,17 @@
     const button = event.target.closest('button');
     if (button && Number(button.dataset.days) !== duration) choosePlan(Number(button.dataset.days), '');
   });
+  // The training shortcut switches the whole plan without losing the meal log.
+  // Delegate here because the bilingual reader can replace translated blocks.
+  document.querySelector('.prose').addEventListener('click', event => {
+    const button = event.target.closest('[data-train-plan]');
+    if (!button) return;
+    choosePlan(Number(button.dataset.trainPlan), 'training');
+    const section = document.getElementById('training');
+    section.scrollIntoView();
+    section.tabIndex = -1;
+    section.focus({preventScroll:true});
+  });
   compare.addEventListener('change', () => {
     const before = log.getBoundingClientRect().top;
     const choice = compare.selectedIndex;
@@ -180,7 +191,7 @@
   });
   function showEarlier() {
     if (location.hash !== '#earlier' || duration !== 40) return;
-    document.querySelectorAll('.tan-version details').forEach(details => { details.open = true; });
+    document.getElementById('earlier').open = true;
   }
   window.addEventListener('hashchange', showEarlier);
   window.addEventListener('popstate', switchPlan);

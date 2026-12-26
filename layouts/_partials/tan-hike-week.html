@@ -1,0 +1,29 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $group := printf "hike-week-%s" .Page.Language.Lang -}}
+{{- $days := cond $zh (slice "周二、周四" "周三" "周五" "周日") (slice "Tue & Thu" "Wed" "Fri" "Sun") -}}
+{{- $sessions := cond $zh (slice "全身力量" "跑步机坡走" "爬楼机或骑车" "户外长走") (slice "Full-body strength" "Incline walking" "Stairs or cycling" "Long outdoor walk") -}}
+<fieldset class="tt-week">
+  <legend>{{ if $zh }}徒步训练周 · 本站示例{{ else }}Hiking week · Sample schedule{{ end }}</legend>
+  <div class="tt-level">
+    <label><input type="radio" name="{{ $group }}" value="start" checked>{{ if $zh }}刚开始{{ else }}Starting out{{ end }}</label>
+    <label><input type="radio" name="{{ $group }}" value="steady">{{ if $zh }}已有耐力基础{{ else }}Regular walker{{ end }}</label>
+  </div>
+  <div aria-live="polite">
+  {{ range $i, $mins := slice (slice 30 20 10 30) (slice 45 35 25 90) }}
+    {{ $strength := mul 2 (index $mins 0) }}
+    {{ $cardio := add (index $mins 1) (index $mins 2) (index $mins 3) }}
+    <div class="tt-stage">
+      <div class="tt-total">{{ if $zh }}有氧 {{ $cardio }} 分钟　·　力量 {{ $strength }} 分钟{{ else }}{{ $cardio }} min cardio · {{ $strength }} min strength{{ end }}</div>
+      {{ range $j, $day := $days }}
+      <div class="tt-session">
+        <span>{{ $day }}</span>
+        <strong>{{ index $sessions $j }}</strong>
+        <span>{{ if eq $j 0 }}{{ if $zh }}各 {{ else }}2 × {{ end }}{{ end }}{{ index $mins $j }} {{ if $zh }}分钟{{ else }}min{{ end }}</span>
+      </div>
+      {{ end }}
+      <p>{{ if eq $i 0 }}{{ if $zh }}先走平路或缓坡。连续走 30 分钟吃力时，拆成两次 15 分钟，爬楼也可换平路。{{ else }}Start on level ground or gentle slopes. Split the long walk into two 15-minute walks if needed. Swap stairs for flat walking when tired.{{ end }}{{ else }}{{ if $zh }}适合已能轻松走一小时、次日恢复良好的人。逐步延长到 90 分钟。周日的起伏山路已计入有氧。{{ else }}For walkers comfortable with an hour on foot who recover by the next day. Build up to 90 minutes gradually. Sunday’s rolling trail counts toward the total.{{ end }}{{ end }}</p>
+    </div>
+  {{ end }}
+  </div>
+  <small>{{ if $zh }}周一、周六休息或轻松散步。选择示例只改变这张表，饮食参考量不变。{{ else }}Rest or stroll on Monday and Saturday. Changing this example leaves the food estimates unchanged.{{ end }}</small>
+</fieldset>

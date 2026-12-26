@@ -83,7 +83,65 @@ Here’s one way to combine foods from the video. The portions are examples and 
 On a higher-carb day, spread extra grains or potatoes across meals while keeping track of protein and fat. Return to the regular pattern the following day. There’s no need to fast to compensate.
 {{< /tan-plan >}}
 
-## Training and check-ins {#review}
+## Strength and cardio {#training}
+
+{{< tan-plan "90" "training" >}}
+**How to choose a range.** At [01:45](https://www.bilibili.com/video/BV1g2A7zdENX/?t=105), Tan uses weekly exercise hours to estimate a starting food intake. Choose the hours you consistently manage in the [calculator](#calculator). The session counts below are approximate. You can do strength and cardio separately.
+
+| Hours per week | 2–3 | 4–5 | 6–7 | 8–9 |
+| --- | --- | --- | --- | --- |
+| Sessions per week, approx. | 2 | 3 | 4 | 5 |
+
+[The three-month plan](https://www.bilibili.com/video/BV1g2A7zdENX/?t=264) leaves the split between lifting and cardio open. The six stair sessions belong to the sprint. The schedule below is our example. Adjust the exercises and sets to your level.
+
+**Strength · Two full-body days.** Train on Tuesday and Thursday. Warm up with five minutes of easy walking. Start with one set of 8–12 repetitions per exercise on each side as applicable. Build to two sets. Choose a load that leaves two or three good repetitions in reserve and rest until you can repeat the movement with control.
+
+- **Tuesday** · Chair squats, incline push-ups, dumbbell rows, glute bridges and dead bugs.
+- **Thursday** · Low step-ups, dumbbell hip hinges, chest presses, lat pulldowns and standing calf raises. Try leg exercises with body weight first.
+
+**Cardio · A sample week.** Walk briskly for 20 minutes on Wednesday, Friday and Sunday. With two 30-minute strength sessions that adds up to two hours. Start with shorter walks if needed. Over time aim for the [general adult guideline](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html) of 150 minutes of moderate aerobic activity or the equivalent each week, plus at least two strength days. For a trail goal, try the [hiking week](#hiking) below.
+
+**Every 7–10 days**, compare your average weight, waist and training performance. If progress feels steady, hold the routine. If strength keeps falling, check food and sleep before adding training or cutting intake further.
+{{< /tan-plan >}}
+
+{{< tan-plan "40" "training" >}}
+**Strength · Rotate three sessions.** [At 21:20](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1280), Tan groups chest, shoulders and arms into A, back, shoulders and arms into B, and legs and abs into C. Train three days before resting if well recovered, or take a day off after two or even one. Resume the sequence where you left off, even across weeks.
+
+| Rhythm | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 on, 1 off | A | – | B | – | C | – | A |
+| 2 on, 1 off | A | B | – | C | A | – | B |
+| 3 on, 1 off | A | B | C | – | A | B | C |
+
+Choose one row based on recovery. Numbers count days from the first workout. A dash means a break from lifting. The [80-minute example](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1380) illustrates time spent resting between sets. Session length is flexible.
+
+**Our exercise examples.** Start with 1–2 sets of 8–12 reps per exercise, stopping before failure. Skip extra shoulder or arm work if those muscles are still tired.
+
+- **A · Chest, shoulders and arms.** Chest presses, lateral raises and triceps pressdowns.
+- **B · Back, shoulders and arms.** Pulldowns, rows, reverse flyes and curls.
+- **C · Legs and abs.** Squats, hip hinges, calf raises and dead bugs.
+
+**Cardio · Six sessions of 30–40 minutes each week**
+
+That adds up to **180–240 minutes**. Tan discusses a stair machine or ordinary stairs [at 23:42](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1422). See the [board at 24:51](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1491). Forty minutes is the top of the range. Beginners can start well below this demanding schedule.
+
+- **Timing.** [Separate cardio and lifting](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1452) or lift first when pairing them. Our example for someone used to this workload on the two-on, one-off rotation puts cardio on days 1–5 and 7, leaving day 6 free. Shorten or skip a session if legs feel heavy.
+- **Adjustments.** [Start with gentle incline walks](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1495) if stairs are too hard. [Brisk walks and easy jogs](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1594) are options too. The video sets no universal machine speed or heart rate. Count a long hike toward the week’s cardio and skip the extra stair session.
+{{< /tan-plan >}}
+
+## Hiking and aerobic endurance {#hiking}
+
+**Stairs train sustained climbing.** To keep walking for hours and feel steady on the descent, make incline walking and long outdoor walks the core of training. Use stairs as a supplement. This sample week can replace the training schedule in either plan. Count each session only once.
+
+{{< tan-plan "hiking" >}}
+**Find your uphill pace.** Begin and finish with a few easy minutes on level ground. Adjust the incline or speed so you can [talk comfortably but singing would be hard](https://www.cdc.gov/physical-activity-basics/measuring/index.html). If you need a breath after a few words, slow down or reduce the grade. A bike or elliptical can keep the effort easy when your thighs tire on stairs.
+
+**Practise controlled descents.** A stair machine leaves out the slow lowering work of walking downhill. On Thursday, replace one leg exercise with low step-downs. Hold a rail, stand on one foot and slowly tap the other heel to the floor before standing tall. Try five per side. Start with short, gentle descents outside before adding rocks, roots and turns. [Exercise demonstrations](https://www.rei.com/learn/expert-advice/hiking-training.html) · [Downhill walking study](https://pubmed.ncbi.nlm.nih.gov/28288187/)
+
+**Change one thing at a time.** If you finish with energy left and stairs feel normal the next day, add 5–10 minutes to the next long walk. Build duration first, elevation gain next and pack weight last. Every two weeks, compare time, breathing and next-day leg fatigue on the same stretch. Stop if a joint hurts.
+{{< /tan-plan >}}
+
+## Progress and recovery {#review}
 
 {{< tan-plan "90" >}}
 Keep portions consistent for 7–10 days. Weigh yourself and take comparison photos under similar conditions. To put daily fluctuations in context, the log also includes average weight, waist measurement, daily carb average, training, hunger and sleep. Here’s how the video’s approach might play out.
@@ -98,10 +156,6 @@ Take the same example at 83 kg instead of 85 kg. Keeping the factor at 2.2 gives
 {{< /tan-plan >}}
 
 {{< tan-plan "40" >}}
-[Strength training](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1280) rotates through chest, shoulders and arms, then back, shoulders and arms, then legs and abs. Tan gives examples of one, two or three training days followed by a rest day, depending on recovery. If you miss a session, pick up the rotation next time.
-
-[For cardio](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1415), Tan describes climbing stairs six times a week for 30–40 minutes. He separates cardio from lifting or puts it after lifting when done together. That is a demanding example. Beginners should start with less.
-
 [At each review](https://www.bilibili.com/video/BV1HCU2zgE6t/?t=1075), compare weight trends, photos taken from the same angle and how training feels. Keep regular portions steady when progress is appropriate. Pause and seek professional advice for persistent fatigue, declining performance or menstrual changes. The [International Olympic Committee consensus on relative energy deficiency in sport](https://bjsm.bmj.com/content/57/17/1073) describes the risks of sustained underfueling for health and performance.
 {{< /tan-plan >}}
 

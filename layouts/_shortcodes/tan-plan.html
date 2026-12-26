@@ -17,11 +17,25 @@
     <a href="#calculator">{{ if $zh }}算每日参考量{{ else }}Daily estimates{{ end }}</a>
     <a href="#food">{{ if $zh }}算食物碳水和热量{{ else }}Food calculator{{ end }}</a>
     <a href="#portions">{{ if $zh }}肉眼估份量{{ else }}Portion guide{{ end }}</a>
+    <a href="#training">{{ if $zh }}力量与有氧{{ else }}Training{{ end }}</a>
+    <a href="#hiking">{{ if $zh }}徒步准备{{ else }}Hiking{{ end }}</a>
   </div>
 </figure>
 {{- else if or (eq $part "90") (eq $part "40") -}}
-<div class="tan-version" data-version="{{ $part }}">
+<div class="tan-version{{ if eq (.Get 1) "training" }} tan-training{{ end }}" data-version="{{ $part }}">
+  {{ if eq (.Get 1) "training" }}
+  <div class="tt-head">
+    <strong>{{ if eq $part "90" }}{{ if $zh }}90 天 · 按每周运动量安排{{ else }}90 days · Weekly volume{{ end }}{{ else }}{{ if $zh }}40 天 · 分部位轮换{{ else }}40 days · Split routine{{ end }}{{ end }}</strong>
+    <button type="button" data-train-plan="{{ if eq $part "90" }}40{{ else }}90{{ end }}">{{ if $zh }}看{{ if eq $part "90" }} 40 {{ else }} 90 {{ end }}天版{{ else }}Show {{ if eq $part "90" }}40{{ else }}90{{ end }} days{{ end }}</button>
+  </div>
+  {{ else }}
   <strong class="tan-label">{{ $part }} {{ if $zh }}天版{{ else }}days{{ end }}</strong>
+  {{ end }}
+  {{ .Page.RenderString (dict "display" "block") .Inner }}
+</div>
+{{- else if eq $part "hiking" -}}
+<div class="tan-hiking">
+  {{ partial "tan-hike-week.html" . }}
   {{ .Page.RenderString (dict "display" "block") .Inner }}
 </div>
 {{- else if eq $part "older" -}}
