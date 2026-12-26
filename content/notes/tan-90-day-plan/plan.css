@@ -258,3 +258,60 @@
   .tf-guide-head { gap:.2rem .4rem; }
   .tf-volume { order:3; flex:1 1 100%; }
 }
+
+/* Training and trail schedules share the plan switch and keep a usable print layout. */
+.tan-training, .tan-hiking { container-type:inline-size; color:var(--text); }
+.tan-training strong, .tan-hiking strong { color:var(--ink); }
+.tt-head, .tt-session, .tt-level { display:flex; gap:.5rem; align-items:center; }
+.tt-head {
+  justify-content:space-between; flex-wrap:wrap; margin:0 0 1rem;
+  border-bottom:1px solid var(--rule); padding-bottom:.65rem;
+}
+.tt-head strong, .tt-total { color:var(--fig-hl); font-weight:650; }
+.tt-head button {
+  display:none; cursor:pointer; color:var(--fig-hl); font:inherit; font-size:var(--step--1);
+  border:1px solid currentColor; border-radius:2rem; background:var(--paper);
+  min-height:2.5rem; padding:.3rem .85rem;
+}
+@media screen { [data-tan-plan] .tt-head button { display:block; } }
+.tt-head button:hover { background:var(--fig-hl-soft); }
+.tan-training .table-wrap { border-radius:.45rem; overflow:hidden; }
+.tan-training table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.tan-training table :is(th,td) {
+  text-align:center; min-width:0; padding:.64rem .14rem;
+  vertical-align:middle; border-bottom:1px solid var(--rule);
+}
+.tan-training table :is(th,td):first-child { text-align:left; padding-left:.65rem; }
+.tan-training table thead { background:var(--wash); }
+.tan-training tbody td:not(:first-child) { color:var(--fig-hl); font-weight:600; }
+.tan-training[data-version="40"] table :is(th,td):not(:first-child) { width:10%; }
+.tt-week {
+  min-width:0; margin:1.7rem 0 1.25rem; padding:.85rem 1rem 1rem;
+  border:1px solid var(--rule); border-radius:.65rem; font-size:var(--step--1);
+}
+.tt-week legend { padding:0 .45rem; color:var(--ink); font-size:1rem; font-weight:650; }
+.tt-level { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; }
+.tt-level label {
+  cursor:pointer; display:flex; justify-content:center; align-items:center;
+  gap:.4rem; color:var(--text); border-radius:.4rem; background:var(--wash);
+  min-height:2.7rem; padding:.2rem .4rem; text-align:center; line-height:1.4;
+}
+.tt-level input { accent-color:var(--fig-hl); margin:0; }
+.tt-level label:has(:checked) { background:var(--fig-hl-soft); color:var(--fig-hl); font-weight:650; box-shadow:inset 0 0 0 1px currentColor; }
+.tt-week:has([value=start]:checked) .tt-stage:last-child,
+.tt-week:has([value=steady]:checked) .tt-stage:first-child { display:none; }
+.tt-total { margin:.95rem 0 .5rem; font-size:1rem; font-variant-numeric:tabular-nums; }
+.tt-session { display:grid; grid-template-columns:25% 1fr auto; padding:.55rem 0; border-top:1px solid var(--rule); }
+.tt-session span:last-child { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tt-week .tt-stage p { margin:.6rem 0 .35rem; }
+.tt-week small { color:var(--muted); font-size:.82rem; }
+@container (max-width:27rem) {
+  .tan-training table { font-size:.82rem; }
+  .tan-training table :is(th,td):first-child { padding-left:.32rem; }
+  .tan-training[data-version="90"] table :is(th,td):first-child { width:31%; }
+  .tt-week { padding:.65rem; }
+  .tt-week legend, .tt-total { font-size:.92rem; }
+  .tt-session { grid-template-columns:minmax(4.4rem,auto) 1fr auto; gap:.28rem; }
+  .tt-level input { flex:none; }
+}
+@media print { .tt-week, .tan-training table { break-inside:avoid; } }

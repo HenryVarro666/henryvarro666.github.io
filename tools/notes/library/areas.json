@@ -35,7 +35,7 @@
     "auto-repair-english":["auto","guide","Calling a U.S. repair shop","给美国修理厂打电话 · 汽修英语","听力 汽修英语 对话 维修店 口语 RS7 情景对话","languages"],
     "texas-california-salary":["money","tool","Compare pay across U.S. cities","美国城市等价薪资换算","工资 西雅图 纽约 加州 得州 德州 薪水 税后 收入 年薪 offer rent 租房"],
     "spx-butterfly":["money","case","An SPX call butterfly before expiration","SPX 蝶式期权到期前的盈亏","期权 options 蝴蝶 交易"],
-    "tan-90-day-plan":["nutrition","guide","Tan Chengyi’s 90-day and 40-day plans","谭成义减脂计划 · 90 天渐降与 40 天冲刺","探成义 谭成义 40 天 40天冲刺 40 day sprint 四十天 减脂大决战 90天 3个月 三个月 碳水渐降 减脂 三倍碳水 饮食 食谱 营养素 计算器 肉眼估算 反向换算 一碗米饭 手掌 鸡胸肉 餐单 饭碗 拳头 掌心 份量 portion size bowls palms meal log 米饭 燕麦 热量 食物 碳水计算器 food calories 复盘 减肥 训练 carbohydrate taper macros fat loss nutrition calculator"],
+    "tan-90-day-plan":["nutrition","guide","Tan Chengyi’s 90-day and 40-day plans","谭成义减脂计划 · 90 天渐降与 40 天冲刺","探成义 谭成义 40 天 40天冲刺 40 day sprint 四十天 减脂大决战 90天 3个月 三个月 碳水渐降 减脂 三倍碳水 饮食 食谱 营养素 计算器 肉眼估算 反向换算 一碗米饭 手掌 鸡胸肉 餐单 饭碗 拳头 掌心 份量 portion size bowls palms meal log 米饭 燕麦 热量 食物 碳水计算器 food calories 复盘 减肥 训练 力量 三分化 爬楼机 有氧 心肺 徒步 登山 坡走 hiking stairs endurance cardio strength carbohydrate taper macros fat loss nutrition calculator"],
     "synology-media-library":["devices","guide","Stream from a Synology NAS","群晖 NAS 远程媒体库","影音 网络 远程 服务器 Infuse Jellyfin Finamp"],
     "herman-miller-embody":["devices","reference","Adjust a Herman Miller Embody chair","Herman Miller Embody 座椅调节","椅子 办公椅 人体工学 坐垫"],
     "dualsense-edge-guide":["devices","reference","PS5 DualSense Edge controller","PS5 DualSense Edge 手柄指南","索尼 游戏 手柄 controller"]
@@ -82,6 +82,8 @@
       ["tan-90-day-plan","calculator","Macro calculator","三大营养素换算"],
       ["tan-90-day-plan","food","Food calculator","食物热量计算器"],
       ["tan-90-day-plan","meals","Meal examples","三餐搭配"],
+      ["tan-90-day-plan","training","Strength and cardio","力量训练与有氧"],
+      ["tan-90-day-plan","hiking","Hiking and endurance","徒步准备与心肺耐力"],
       ["tan-90-day-plan","calendar","Check-in dates","复盘日历"]
     ],
     "devices": [
