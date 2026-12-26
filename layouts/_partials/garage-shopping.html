@@ -1,12 +1,13 @@
 {{- $items := (.Resources.Get "shopping.json") | transform.Unmarshal -}}
+{{- $mods := (.Resources.Get "mods.json") | transform.Unmarshal -}}
 <section id="shopping" hidden>
   <div class="title">
     <div><div class="cap">03B &nbsp;/&nbsp; C8 RS 7　·　CN / US</div><h2>淘宝购物清单与中美比价</h2></div>
-    <a class="buy-download" href="{{ (.Resources.Get "rs7-shopping.xlsx").RelPermalink }}" download="奥迪 C8 RS7 淘宝购物清单.xlsx">下载工具耗材 Excel ↓</a>
+    <a class="buy-download" href="{{ (.Resources.Get "rs7-shopping.xlsx").RelPermalink }}" download="奥迪 C8 RS7 淘宝购物清单.xlsx" aria-label="下载完整 Excel，3 张工作表，工具与耗材 {{ len $items }} 项、改装件 {{ len $mods }} 项">下载完整 Excel · 3 张表 ↓</a>
   </div>
   <div class="buy-switch" role="group" aria-label="淘宝清单">
     <a href="#shopping" aria-current="page">工具与耗材 <span>{{ len $items }} 项</span></a>
-    <a href="#shopping/mods">改装件 <span>{{ len ((.Resources.Get "mods.json") | transform.Unmarshal) }} 项</span></a>
+    <a href="#shopping/mods">改装件 <span>{{ len $mods }} 项</span></a>
   </div>
   <div id="shopping-tools">
   <p class="buy-lead">按 2021 美规 RS 7 举例。三件小工具缺哪件带哪件，空调滤芯核对旧件号后只选一个。发动机空滤、油液、刹车件和举升设备优先在美国买。</p>
