@@ -1,0 +1,80 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- if eq (.Get 0) "calculator" -}}
+{{- $script := .Page.Resources.Get "plan.js" | minify | fingerprint -}}
+{{- $style := .Page.Resources.Get "plan.css" | minify | fingerprint -}}
+{{- /* Each row lists hours, carbs (men, women), protein, fat (men, women).
+       Use the same values in the static table and the live calculation. */ -}}
+{{- $rows := slice
+  (slice "2–3" "2.2" "2.0" "1.4" "0.8" "1.0")
+  (slice "4–5" "2.5" "2.2" "1.6" "0.9" "1.1")
+  (slice "6–7" "3.0" "2.5" "1.7" "1.0" "1.1")
+  (slice "8–9" "3.5" "3.0" "1.8" "1.0" "1.2") -}}
+<figure class="tan-plan tan-calc" lang="{{ .Page.Language.Locale }}">
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  <script defer src="{{ $script.RelPermalink }}"></script>
+  <div class="table-wrap">
+    <table>
+      <caption>{{ if $zh }}每天每公斤体重的克数（男 / 女）{{ else }}Daily grams per kg · Pairs show men / women{{ end }}</caption>
+      <thead><tr>
+        <th scope="col">{{ if $zh }}小时/周{{ else }}h/week{{ end }}</th>
+        <th scope="col">{{ if $zh }}碳水{{ else }}Carbs{{ end }}</th>
+        <th scope="col">{{ if $zh }}蛋白质{{ else }}Protein{{ end }}</th>
+        <th scope="col">{{ if $zh }}脂肪{{ else }}Fat{{ end }}</th>
+      </tr></thead>
+      <tbody>
+      {{ range $r := $rows }}
+        <tr>
+          <th scope="row">{{ index $r 0 }}</th>
+          <td><span>{{ index $r 1 }}</span> / <span>{{ index $r 2 }}</span></td>
+          <td><span>{{ index $r 3 }}</span></td>
+          <td><span>{{ index $r 4 }}</span> / <span>{{ index $r 5 }}</span></td>
+        </tr>
+      {{ end }}
+      </tbody>
+    </table>
+  </div>
+  <div class="tan-panel" hidden>
+    <div class="tan-fields">
+      <label>{{ if $zh }}体重（kg）{{ else }}Weight (kg){{ end }}
+        <input name="weight" type="number" value="85" step="any" inputmode="decimal" autocomplete="off" required>
+      </label>
+      <label>{{ if $zh }}性别{{ else }}Sex{{ end }}
+        <select name="sex">
+          <option>{{ if $zh }}男{{ else }}Men{{ end }}</option>
+          <option>{{ if $zh }}女{{ else }}Women{{ end }}</option>
+        </select>
+      </label>
+      <label>{{ if $zh }}每周运动{{ else }}Exercise / week{{ end }}
+        <select name="hours">
+          {{ range $r := $rows }}<option>{{ index $r 0 }} {{ if $zh }}小时{{ else }}hours{{ end }}</option>{{ end }}
+        </select>
+      </label>
+    </div>
+    <output aria-live="polite" aria-atomic="true">
+      <span class="tan-stats">
+        {{ range (cond $zh (slice "碳水" "蛋白质" "脂肪") (slice "Carbs" "Protein" "Fat")) }}
+          <span>{{ . }}<strong></strong></span>
+        {{ end }}
+      </span>
+      <span class="tan-energy"></span>
+    </output>
+    <div class="tan-foot">
+      <span>{{ if $zh }}在浏览器内计算，不保存体重。{{ else }}Calculated here. Weight is never saved.{{ end }}</span>
+      <button type="button">{{ if $zh }}恢复示例{{ else }}Reset example{{ end }}</button>
+    </div>
+  </div>
+</figure>
+{{- else if eq (.Get 0) "calendar" -}}
+<figure class="tan-plan tan-calendar" lang="{{ .Page.Language.Locale }}">
+  <div class="tan-panel" hidden>
+    <div class="tan-date">
+      <label>{{ if $zh }}第 1 天{{ else }}Day 1{{ end }}
+        <input type="date" name="start" min="1900-01-01" max="9999-10-03" required autocomplete="off">
+      </label>
+      <a download="90-day-review-{{ .Page.Language.Lang }}.csv">{{ if $zh }}下载复盘表（CSV）{{ else }}Download log (CSV){{ end }}</a>
+    </div>
+    <div class="tan-dates" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <noscript>{{ if $zh }}复盘日为第 10、20、30、40、50、60、70、80、90 天。{{ else }}Review on days 10, 20, 30, 40, 50, 60, 70, 80 and 90.{{ end }}</noscript>
+</figure>
+{{- end -}}
