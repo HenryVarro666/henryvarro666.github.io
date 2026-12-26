@@ -199,3 +199,49 @@
   .tf-presets, .tf-pick, .tf-package, .tf-app .tan-foot { display:none; }
   .tf-meals button[aria-pressed="true"] { display:block; }
 }
+
+/* Portion illustrations use the site's figure colors in light and dark modes. */
+.tf-pick { scroll-margin-top:var(--contents-top, 9rem); }
+.tf-quantity { min-width:0; }
+.tf-quantity > div { display:flex; align-items:center; flex-wrap:wrap; gap:0 .5rem; margin-bottom:.3rem; }
+.tf-quantity .tf-convert { font-size:.82rem; padding:0; border:none; text-decoration:underline; color:var(--fig-hl); background:none; min-height:1.65rem; }
+.tf-guide {
+  --tf-shade:color-mix(in srgb, var(--fig-hl) 45%,var(--fig-hl-soft));
+  background:var(--wash);
+  font-size:.84rem;
+  margin-top:.8rem;
+  padding:.85rem;
+  border-radius:.55rem;
+}
+.tf-guide-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .65rem; }
+.tf-guide-head strong { color:var(--ink); font-size:1rem; }
+.tf-guide-head a { margin-left:auto; }
+.tf-pictures { display:flex; flex-wrap:wrap; gap:.55rem; }
+.tf-pictures:not(:empty) { margin:.6rem 0; }
+.tf-pictures > div {
+  min-width:0; flex:1 1 9rem; padding:.6rem .45rem;
+  background:var(--paper); border-radius:.45rem;
+  display:grid; gap:0 .6rem; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center; color:var(--text); overflow-wrap:anywhere;
+}
+.tf-pictures strong { font-size:1.15rem; line-height:1.4; color:var(--ink); align-self:end; font-weight:650; }
+.tf-pictures span:last-child { align-self:start; }
+.tf-icons { display:flex; justify-content:center; align-items:center; grid-row:1/3; min-height:4rem; color:var(--fig-hl); }
+.tf-icons svg { flex:0 1 4.5rem; width:100%; min-width:0; max-width:4.5rem; }
+.tf-guide-note a { white-space:nowrap; }
+.tan-food .tf-row-est { color:var(--fig-hl); }
+.tan-food details.tf-calibrate { margin:.35rem 0 0; }
+.tan-food .tf-calibrate summary { color:var(--fig-hl); padding:.25rem 0; font-size:inherit; }
+.tf-calibrate > div { display:flex; align-items:end; gap:.55rem; flex-wrap:wrap; margin:.25rem 0 .5rem; }
+.tf-calibrate label { flex:1 1 7rem; }
+.tf-calibrate button { min-height:2.65rem; }
+@container (max-width: 34rem) {
+  .tf-guide { padding:.65rem; }
+  .tf-pictures { gap:.4rem; }
+  .tf-pictures > div { grid-template-columns:minmax(0,1fr); justify-items:center; text-align:center; flex-basis:6.3rem; padding:.5rem .25rem; }
+  .tf-icons { width:100%; grid-row:1; min-height:3.4rem; }
+  .tf-icons svg { max-width:3.7rem; }
+  .tf-pictures strong { font-size:1.02rem; }
+  .tf-guide-head { gap:.2rem .4rem; }
+  .tf-volume { order:3; flex:1 1 100%; }
+}
