@@ -96,3 +96,69 @@
   nav div.wrap{overflow-x:auto;gap:10px;scrollbar-width:none;justify-content:flex-start}
   nav div.wrap a{min-width:31px;flex:none}
 }
+
+/* The two lists share a currency rate, but keep separate budgets. */
+.buy-switch{display:flex;width:fit-content;max-width:100%;padding:4px;border-radius:11px;border:1px solid var(--edge);background:var(--paper);margin-bottom:16px}
+.buy-switch a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;font-size:15px;font-weight:650;text-decoration:none;padding:8px 18px;min-height:42px}
+.buy-switch span{font-size:13px;font-weight:500;white-space:nowrap}
+.buy-switch a[aria-current]{background:var(--active);color:#fff}
+.mod-heading,.mod-heading label,.mod-list button,.mod-meta{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.mod-heading{margin-bottom:8px}
+.mod-heading label,.mod-meta,.mod-offers small,.mod-check,.mod-calc,.mod-source,#mod-freight p{font-size:14px;color:var(--muted)}
+.mod-heading h4{color:var(--ink)}
+.mod-heading button{color:var(--tone);padding:5px 9px;min-height:38px;font-size:14px}
+.mod-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:18px;margin:17px 0;align-items:start}
+.mod-list{overflow:hidden}
+.mod-list button{width:100%;text-align:left;border:0;border-radius:0;line-height:1.5;padding:13px 15px;gap:4px}
+.mod-list button+button{border-top:1px solid var(--edge)}
+.mod-list button:hover,.mod-list button[aria-pressed=true]{background:var(--soft);color:var(--tone)}
+.mod-list button[aria-pressed=true]{box-shadow:inset 4px 0 var(--tone)}
+.mod-list button:focus-visible{outline-offset:-3px}
+.mod-list small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+#mod-picker{display:none}
+.mod-card{padding:19px 22px}
+.mod-meta{justify-content:flex-start}
+.mod-card>h4{font-size:21px;margin:7px 0 4px}
+.mod-offers,.mod-fields,.mod-figures{display:grid;gap:10px;font-variant-numeric:tabular-nums}
+.mod-offers{grid-template-columns:1fr 1fr;margin:13px 0}
+.mod-offers>div{display:flex;flex-wrap:wrap;gap:0 12px;border:1px solid var(--edge);border-radius:9px;padding:12px 15px;align-content:end}
+.mod-offers small,.mod-offers b{width:100%}
+.mod-offers b{font-size:21px}
+.mod-offers a{font-size:14px;font-weight:600;line-height:2.3}
+.mod-check{border-left:3px solid var(--edge);padding-left:12px}
+.mod-ask{font-size:15px;margin-top:5px;color:var(--tone)}
+.mod-ask p{background:var(--bg);color:var(--ink);padding:12px 14px;margin-bottom:14px;user-select:all}
+.mod-calc{border-top:1px solid var(--edge);padding-top:10px}
+.mod-fields{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+.mod-fields label{font-size:13px;min-width:0}
+#shopping .mod-fields input{display:block;width:100%;margin-top:4px}
+.mod-figures{background:var(--soft);color:var(--tone);border-radius:9px;grid-template-columns:repeat(3,1fr);padding:11px 15px;margin-bottom:8px}
+.mod-figures b{display:block;font-size:clamp(16px,2vw,21px)}
+#mod-freight{margin-top:14px}
+#mod-freight .mod-fields{grid-template-columns:repeat(5,minmax(0,1fr))}
+#mod-freight output{display:block;font-weight:650;color:var(--tone)}
+#mod-freight button{margin:8px 0 12px}
+@media(max-width:960px){
+  .mod-layout{grid-template-columns:227px minmax(0,1fr);gap:12px}
+  .mod-list button{padding:11px 10px;font-size:14px}
+  .mod-card{padding:15px}
+  .mod-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mod-freight .mod-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:790px){
+  .mod-layout{display:block}
+  .mod-list{display:none}
+  #mod-picker{display:block;width:100%;font-size:16px;margin-bottom:12px}
+}
+@media(max-width:530px){
+  .buy-switch{width:100%;display:grid;grid-template-columns:auto auto}
+  .buy-switch a{font-size:14px;gap:5px;padding:7px 3px}
+  .buy-switch span{font-size:12px}
+  .mod-card{padding:12px;font-size:15px}
+  .mod-heading h3{font-size:18px}
+  .mod-offers{gap:7px}
+  .mod-offers>div{padding:9px;gap:0 8px}
+  .mod-offers a,.mod-offers small,.mod-check,.mod-meta,.mod-figures{font-size:13px}
+  .mod-figures{padding:10px;gap:6px}
+  .mod-figures b{font-size:clamp(13px,4.1vw,17px)}
+}
