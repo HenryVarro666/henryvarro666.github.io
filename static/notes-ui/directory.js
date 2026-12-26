@@ -15,6 +15,7 @@
     languages:'<path d="M3 5h11M8 2v3m4 0c-1 6-5 10-9 12m2-9c1 3 3 5 6 7m1 6 5-12 5 12m-8-4h6"/>',
     auto:'<path d="m3 11 3-6h12l3 6v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2"/>',
     money:'<path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M20 12h-5v4h5"/>',
+    nutrition:'<path d="M3 12h18a9 9 0 0 1-18 0Zm6 9h6M12 12c0-5-3-7-8-7 0 4 2 7 8 7Zm0-2c0-4 3-7 8-7 0 4-2 7-8 7Z"/>',
     devices:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
     next:'<path d="m9 5 7 7-7 7"/>',
     star:'<path d="M12 2.8 15 9l6.8.9-4.9 4.7 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.7L9 9Z"/>',
