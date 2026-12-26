@@ -2,6 +2,15 @@
 {{- $zh := eq site.Language.Lang "zh" -}}
 {{- $i := cond $zh 1 0 -}}
 {{- $trip := .Resources.Get "trip.yaml" | transform.Unmarshal -}}
+{{- $stays := .Resources.Get "stays.yaml" | transform.Unmarshal -}}
+{{- $addresses := newScratch -}}
+{{- $low := 0 -}}
+{{- $flex := 0 -}}
+{{- range $stays -}}
+  {{- $addresses.Set (printf "stay-%s" .day) .address -}}
+  {{- $low = add $low .low -}}
+  {{- $flex = add $flex .flex -}}
+{{- end -}}
 {{- $db := .Resources.Get "photos.yaml" | transform.Unmarshal -}}
 {{- $picks := .Resources.Get "picks.yaml" | transform.Unmarshal -}}
 {{- $ratings := .Resources.Get "ratings.yaml" | transform.Unmarshal -}}
@@ -36,6 +45,7 @@
       <a href="#ratings">{{ if $zh }}一月星级{{ else }}January ratings{{ end }}</a>
       <a href="#photos">{{ if $zh }}看图选景点{{ else }}Photos{{ end }}</a>
       <a href="#rednote">{{ if $zh }}小红书口碑{{ else }}Rednote{{ end }}</a>
+      <a href="#hotels">{{ if $zh }}五星线住宿{{ else }}Jan 8 hotels{{ end }}</a>
       <a href="#calendar">{{ if $zh }}一月活动{{ else }}Events{{ end }}</a>
       <a href="#winter">{{ if $zh }}查路况{{ else }}Roads{{ end }}</a>
       <a href="#budget" class="trip-tools">{{ if $zh }}算预算{{ else }}Budget{{ end }}</a>
@@ -71,6 +81,7 @@
         </a>
         {{ end }}
       </nav>
+      <a data-blurb="five" class="stay-shortcut" href="#hotels">{{ if $zh }}四晚住宿 · 含税 ${{ $low }} 起 · 含停车{{ else }}Four nights from ${{ $low }} with tax and parking{{ end }} ↓</a>
     </div>
     <figure>
       {{ (.Resources.Get "map.svg").Content | safeHTML }}
@@ -79,6 +90,64 @@
   </div>
   <div class="trip-notice" id="alerts" role="status"></div>
   <p class="method">{{ if $zh }}城市名为当天终点，点击查看沿途各站。按当地时间规划。ET 为东部时间，CT 为中部时间。里程与纯车程按沿线节点估算，未计停留、拥堵与雨雪。票价为美元成人参考价，出发前复核官网。{{ else }}Select a day’s destination to see the stops. Times are local. ET means Eastern, CT means Central. Rounded driving estimates exclude stops, traffic and weather. Check current hours and adult prices in USD before leaving.{{ end }}</p>
+  <section class="overnights" data-blurb="five" aria-labelledby="hotels">
+    <div class="stay-intro">
+      <div>
+        <span class="kicker">8–12 JAN 2027 &nbsp; / &nbsp; {{ if $zh }}五星线 · 一人一间{{ else }}Five-star route · solo{{ end }}</span>
+        <h2 id="hotels">{{ if $zh }}四晚住哪里{{ else }}Where to stay each night{{ end }}</h2>
+      </div>
+      <div class="stay-summary">
+        <span>{{ if $zh }}四晚含税{{ else }}Four nights with tax{{ end }}</span>
+        <strong>${{ $low }}</strong>
+        <span>{{ if $zh }}全选可退{{ else }}All refundable{{ end }}</span>
+        <strong>${{ $flex }}</strong>
+      </div>
+    </div>
+    <p class="stay-lead">{{ if $zh }}四家首选都能免费自助停车，前三晚含早餐。冬季路况多变，我会多花 ${{ sub $flex $low }} 选可取消的房价。第三晚同价可退，第四晚的取消期限比入住日早两天。{{ else }}All four picks include self-parking. The first three include breakfast. For a winter drive I’d spend the extra ${{ sub $flex $low }} for refundable rates. Night three already includes cancellation. Night four has an earlier cutoff.{{ end }}</p>
+    <p class="method">{{ if $zh }}2026-12-26 查阅 Expedia，1 名成人、1 间房、每站 1 晚。美元总价已含税费，已知押金另列。房价随库存变化，预订前核对房型、含税总价和当地退订截止时间。备选不计入合计，改住时请替换导航地址。{{ else }}Expedia rates checked Dec 26, 2026 for one adult and one room per night. USD totals include taxes and fees. Deposits and alternatives are excluded. Rates can change. Confirm the room type, price and local deadline. Update directions if switching hotels.{{ end }}</p>
+    <div class="stay-grid">
+      {{- range $n, $stay := $stays }}
+      {{- $in := printf "2027-01-%02d" .night }}
+      {{- $out := printf "2027-01-%02d" (add .night 1) }}
+      {{- $params := querify "chkin" $in "chkout" $out "rm1" "a1" }}
+      <div class="stay" id="stay-{{ .day }}">
+        <div class="stay-top">
+          <a href="#{{ .day }}">{{ if $zh }}第 {{ add $n 1 }} 晚{{ else }}Night {{ add $n 1 }}{{ end }} · {{ if $zh }}1/{{ .night }} → 1/{{ add .night 1 }}{{ else }}Jan {{ .night }} → {{ add .night 1 }}{{ end }} ↗</a>
+          <span>{{ .city }}</span>
+        </div>
+        <h3>{{ .name }}</h3>
+        <div class="stay-sub">{{ .score }}/10 &nbsp;·&nbsp; {{ index .room $i }}</div>
+        <a class="stay-pin" href="https://www.google.com/maps/search/?api=1&amp;query={{ .address | urlquery }}" target="_blank" rel="noopener noreferrer">{{ .address }} ↗</a>
+        <div class="stay-price">
+          <strong>${{ .low }}</strong>
+          <div>{{ if ne .low .flex }}{{ if $zh }}低价不可退 · 可退 ${{ .flex }}{{ else }}Nonrefundable · ${{ .flex }} refundable{{ end }}{{ else }}{{ if $zh }}已含免费取消{{ else }}Free cancellation included{{ end }}{{ end }}
+            <small>{{ if $zh }}免费取消限 1 月 {{ .before }} 日前{{ else }}Cancel refundable rate before Jan {{ .before }}{{ end }}</small>
+          </div>
+        </div>
+        <p>{{ index .note $i }}</p>
+        <div class="stay-actions">
+          <a class="reserve" href="https://www.expedia.com/{{ .property }}.Hotel-Information?{{ $params | safeURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ if $zh }}查价预订{{ else }}Check rates{{ end }} {{ .name }} · {{ $in }}">{{ if $zh }}查价预订{{ else }}See rooms{{ end }} ↗</a>
+          {{- range .sources }}
+          <a href="{{ index . 2 }}" target="_blank" rel="noopener noreferrer">{{ index . $i }} ↗</a>
+          {{- end }}
+        </div>
+        {{ with .backup }}
+        <div class="stay-backup">
+          <span>{{ if $zh }}备选{{ else }}Plan B{{ end }}</span>
+          <a href="https://www.expedia.com/{{ .property }}.Hotel-Information?{{ $params | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .name }} · ${{ .price }} ↗</a>
+          <p>{{ index .detail $i }} <a href="{{ .source }}" target="_blank" rel="noopener noreferrer">{{ if $zh }}官网{{ else }}Hotel{{ end }} ↗</a></p>
+        </div>
+        {{ end }}
+      </div>
+      {{- end }}
+    </div>
+    <p class="stay-safe">{{ if $zh }}<b>停车过夜</b>　自助停车没有防盗保证。选靠大堂、照明好且有人走动的位置，锁车前把行李和贵重物品带进房间。两笔已列明的押金合计 $200，另留可用额度。{{ else }}<b>Overnight parking</b> &nbsp; Self-parking does not guarantee security. Park in a well-lit spot near the lobby, take bags and valuables inside and lock the car. Allow extra credit for the two listed deposits totaling $200.{{ end }} <a href="https://slmpd.org/crimeprevention/" target="_blank" rel="noopener noreferrer">{{ if $zh }}圣路易斯警方提示{{ else }}St. Louis police tips{{ end }} ↗</a></p>
+    <div class="stay-budget trip-tools">
+      <span>{{ if $zh }}代入全程预算{{ else }}Use in trip budget{{ end }}</span>
+      <a href="#budget" data-room-total="{{ $low }}">{{ if $zh }}低价组合{{ else }}Lowest rates{{ end }} · ${{ $low }} ↓</a>
+      <a href="#budget" data-room-total="{{ $flex }}">{{ if $zh }}四晚可退{{ else }}Refundable rates{{ end }} · ${{ $flex }} ↓</a>
+    </div>
+  </section>
   <section id="rednote" class="photo-guide" aria-labelledby="photos">
     <span class="kicker">January 2027 &nbsp; / &nbsp; {{ if $zh }}四条路线实景对照{{ else }}Across all routes{{ end }}</span>
     <h2 id="photos">{{ if $zh }}一月看图选景点{{ else }}What’s worth a stop in January?{{ end }}</h2>
@@ -156,9 +225,11 @@
   </dialog>
   <div class="journal">
     {{ range $trip.days }}
-    {{- $n := len .drive }}
-    {{- $args := dict "api" "1" "origin" (index .drive 0) "destination" (index .drive (sub $n 1)) "travelmode" "driving" }}
-    {{- if gt $n 2 }}{{ $args = merge $args (dict "waypoints" (delimit (first (sub $n 2) (after 1 .drive)) "|")) }}{{ end }}
+    {{- $drive := slice }}
+    {{- range .drive }}{{ $drive = $drive | append ($addresses.Get . | default .) }}{{ end }}
+    {{- $n := len $drive }}
+    {{- $args := dict "api" "1" "origin" (index $drive 0) "destination" (index $drive (sub $n 1)) "travelmode" "driving" }}
+    {{- if gt $n 2 }}{{ $args = merge $args (dict "waypoints" (delimit (first (sub $n 2) (after 1 $drive)) "|")) }}{{ end }}
     <section class="drive" data-day="{{ .key }}">
       <div class="day-title">
         <div>
@@ -182,6 +253,10 @@
         </div></li>
       {{ end }}
       </ol>
+      {{- $day := .key }}
+      {{- range where $stays "day" $day }}
+      <a class="night-link" href="#stay-{{ .day }}">{{ if $zh }}今晚住{{ else }}Tonight{{ end }} · {{ .name }} · ${{ .low }} {{ if $zh }}含税，查看预订{{ else }}with tax, see rates{{ end }} ↑</a>
+      {{- end }}
       <p class="aside">{{ index .tip $i }} {{ with .extra }}<a href="{{ index . 2 }}">{{ index . $i }} ↗</a>{{ end }}</p>
       {{ with .tipPhotos }}{{ partial "drive-photos.html" (dict "ids" . "db" $db "i" $i "stars" $stars) }}{{ end }}
       <a class="back-up" href="#ratings">{{ if $zh }}回到星级总览{{ else }}Back to ratings{{ end }} ↑</a>
@@ -205,9 +280,10 @@
   <section class="cost trip-tools">
     <h2 id="budget">{{ if $zh }}一个人开自己的车要花多少{{ else }}One person, one car{{ end }}</h2>
     <p>{{ if $zh }}以下都是试算值，按一人一车一间房。门票、停车与通行费合并预留，可以按实际项目改。未含租车、车辆损耗或天气多住一晚的费用。{{ else }}Illustrative amounts for a solo driver sharing no costs. Adjust the allowance for tickets, parking and tolls. Excludes rentals, wear and an extra night for weather.{{ end }}</p>
+    <p class="budget-stays" data-blurb="five">{{ if $zh }}五星线按四晚合计计算。<a href="#hotels">回到酒店比价</a>，切换低价或可退组合，也可直接改下方住宿总额。{{ else }}Enter the total for all four nights or <a href="#hotels">compare hotels</a> to use the lowest or refundable rates.{{ end }}</p>
     <div class="inputs">
       {{- range slice (slice "mpg" "Fuel economy · mpg" "油耗 · 英里/加仑" 28) (slice "gas" "Gas · $/gal" "油价 · 美元/加仑" 3) (slice "room" "Room with tax · $/night" "含税住宿 · 美元/晚" 105) (slice "food" "Food · $/day" "吃饭 · 美元/天" 40) (slice "other" "Tickets & road fees · $" "门票停车通行费 · 美元" 150) }}
-      <label>{{ index . (add 1 $i) }}<input id="{{ index . 0 }}" type="number" inputmode="decimal" min="{{ if eq (index . 0) "mpg" }}1{{ else }}0{{ end }}" value="{{ index . 3 }}" step="any" required></label>
+      <label><span>{{ index . (add 1 $i) }}</span><input id="{{ index . 0 }}" type="number" inputmode="decimal" min="{{ if eq (index . 0) "mpg" }}1{{ else }}0{{ end }}" value="{{ index . 3 }}" step="any" required></label>
       {{ end }}
     </div>
     <div class="total" aria-live="polite"><span id="breakdown"></span><output id="sum"></output></div>

@@ -29,8 +29,8 @@
 <path data-leg="springs" d="M331.9,337.8 326.6,336.5 315.8,338.1 308.5,342.1 281.5,350.8 256.5,352.4 254.6,356.3 243.6,361.9 236.7,361.4 232.8,363.4 229.3,363.1"/>
 <path data-leg="bath" d="M229.3,363.1 228.1,367.5 224.9,369.7 228.8,376.4 226.3,382.5 213.3,394.6 203.3,400 197.8,404.9 193.6,406.1 182.1,405.2 173,412.3 162,418 149.9,417.7 143,419.7 126.7,418.9 120.4,424.9 102.1,433.5"/>
 <path data-leg="speedway" d="M545.9,48.6 513.5,49.3 510.1,48.4 505.3,48.5 504.2,47.9 504,47.9 503.7,47.9 503.5,47.9 503.3,47.9 503.3,47.9 503.3,47.9 503.2,47.8 503.6,69.4 501.6,74.4 499.7,93.6 495.6,97 491.4,107.1 484.5,116.9 483.8,137.2 476.6,141.2 469.2,142.3 464.3,148.6 461.2,149.2 460.3,152.5 451.1,157.3 431.3,163.2"/>
-<path data-leg="alton" d="M431.3,163.2 411.1,164.5 388.8,174.5 382.4,175.7 367.9,182.4 349.5,184 337,181 325,182 326.8,196.7"/>
-<path data-leg="citymuseum" d="M326.8,196.7 314.2,201.4 304.5,202.4 291.7,215.2 285.5,219.4 272,224.3 266.9,224.3 264.3,227.4 256.6,230.6 245.5,232.1"/>
+<path data-leg="alton" d="M431.3,163.2 411.1,164.5 388.8,174.5 382.4,175.7 367.9,182.4 349.5,184 337,181 325,182 326.8,196.7 341,191"/>
+<path data-leg="citymuseum" d="M341,191 326.8,196.7 314.2,201.4 304.5,202.4 291.7,215.2 285.5,219.4 272,224.3 266.9,224.3 264.3,227.4 256.6,230.6 245.5,232.1"/>
 <path data-leg="caverns" d="M245.5,232.1 237,241.1 234.2,247.9 229.4,251.3 220.7,252.3 218.8,249.8 217.7,251.2 219.3,252.5 217.9,254 209.4,254.8 203.4,258.9 180.9,260.2 168.9,266.8 166.1,273.3 155.7,280 151.9,291.8 149.5,306.6"/>
 <path data-leg="redriver" d="M149.5,306.6 149.5,315.3 146.6,319.6 143.3,333.6 139.6,339.1 138.5,345.6 133.4,352 120,378.4 109.4,392.9 108.1,404.3 109.5,408.1 109,413.3 102.1,433.5"/>
 </g>
@@ -57,7 +57,8 @@
 <a href="#speedway" data-target="speedway" tabindex="-1" transform="translate(461 149)"><circle r="4"/><text x="13" y="10" text-anchor="start">Indianapolis</text></a>
 <a href="#speedway" data-target="speedway" tabindex="-1" transform="translate(431 163)"><circle r="6"/><text x="9" y="25" text-anchor="start">Terre Haute</text></a>
 <a href="#alton" data-target="alton" tabindex="-1" transform="translate(325 182)"><circle r="4"/><text x="-10" y="-8" text-anchor="end">Alton</text></a>
-<a href="#alton" data-target="alton" tabindex="-1" transform="translate(327 197)"><circle r="6"/><text x="12" y="19" text-anchor="start">St. Louis</text></a>
+<a href="#alton" data-target="alton" tabindex="-1" transform="translate(327 197)"><circle r="4"/><text x="10" y="31" text-anchor="start">St. Louis</text></a>
+<a href="#alton" data-target="alton" tabindex="-1" transform="translate(341 191)"><circle r="6"/><text x="12" y="12" text-anchor="start">Troy</text></a>
 <a href="#citymuseum" data-target="citymuseum" tabindex="-1" transform="translate(245 232)"><circle r="6"/><text x="-9" y="-14" text-anchor="end">Lebanon</text></a>
 <a href="#caverns" data-target="caverns" tabindex="-1" transform="translate(219 250)"><circle r="4"/><text x="14" y="15" text-anchor="start">Springfield</text></a>
 <a href="#caverns" data-target="caverns" tabindex="-1" transform="translate(150 307)"><circle r="6"/><text x="-14" y="7" text-anchor="end">Muskogee</text></a>
