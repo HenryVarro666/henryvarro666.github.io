@@ -15,7 +15,11 @@
   const energy = calc.querySelector('.tan-energy');
   const log = document.querySelector('.tan-food');
   const compare = log.querySelector('[name="compare"]');
+  const modes = document.querySelector('.tp-modes');
+  const panel = document.getElementById('tp-panel');
+  const personal = createPersonalPlan(log, tr);
   function updateLog(estimate) {
+    if (!panel.hidden) return;
     compare.options[0].textContent = tr('90 days · ', '90 天 · ') + hours.selectedOptions[0].text
       + tr('/week', '/周');
     compare.selectedIndex = duration === 90 ? 0 : dayType.selectedIndex + 1;
@@ -144,7 +148,19 @@
   keepFragments();
 
   function switchPlan() {
-    duration = new URL(location.href).searchParams.get('plan') === '40' ? 40 : 90;
+    const url = new URL(location.href);
+    // The notes library links directly to #personal. Keep this view on later jumps.
+    if ((url.hash === '#personal' || url.hash.startsWith('#tp-')) && !url.searchParams.has('mode')) {
+      url.searchParams.set('mode', 'personal');
+      history.replaceState(history.state, '', url);
+    }
+    const isPersonal = url.searchParams.get('mode') === 'personal';
+    panel.hidden = !isPersonal;
+    document.documentElement.dataset.tanMode = isPersonal ? 'personal' : 'guide';
+    modes.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String((button.dataset.mode === 'personal') === isPersonal));
+    });
+    duration = url.searchParams.get('plan') === '40' ? 40 : 90;
     const days = String(duration);
     if (!editedWeight) weight.value = sampleWeight();
     document.documentElement.dataset.tanPlan = days;
@@ -154,11 +170,25 @@
     const alternate = new URL(language.href);
     if (duration === 40) alternate.searchParams.set('plan', days);
     else alternate.searchParams.delete('plan');
+    if (isPersonal) alternate.searchParams.set('mode', 'personal');
+    else alternate.searchParams.delete('mode');
     language.href = alternate.href;
     download.download = days + '-day-review-' + (zh ? 'zh' : 'en') + '.csv';
     calculate();
     updateDates();
+    if (isPersonal) personal.setPlan(duration);
   }
+  modes.addEventListener('click', event => {
+    const button = event.target.closest('[data-mode]');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    const mine = button.dataset.mode === 'personal';
+    if (mine) url.searchParams.set('mode', 'personal');
+    else url.searchParams.delete('mode');
+    url.hash = mine ? 'personal' : '';
+    history.pushState(null, '', url);
+    switchPlan();
+  });
   function choosePlan(days, hash) {
     const target = new URL(location.href);
     target.hash = hash;
@@ -189,13 +219,14 @@
     choosePlan(choice ? 40 : 90, 'food');
     window.scrollBy(0, log.getBoundingClientRect().top - before);
   });
-  function showEarlier() {
-    if (location.hash !== '#earlier' || duration !== 40) return;
-    document.getElementById('earlier').open = true;
+  function openLinkedSection() {
+    if (location.hash === '#earlier' && duration === 40) document.getElementById('earlier').open = true;
+    if (location.hash === '#tp-review' && !panel.hidden) document.getElementById('tp-review').open = true;
   }
-  window.addEventListener('hashchange', showEarlier);
+  window.addEventListener('hashchange', openLinkedSection);
   window.addEventListener('popstate', switchPlan);
   switchPlan();
-  showEarlier();
+  openLinkedSection();
+  modes.hidden = false;
   switcher.hidden = false;
 })();

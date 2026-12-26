@@ -362,6 +362,24 @@
       note.textContent = guide.brief(row.food, row.qty);
     });
   });
+  let previous;
+  function replaceMeals(lists, index) {
+    lists.forEach((list, i) => { meals[i] = list; });
+    active = index;
+    lastRemoved = null;
+    undo.hidden = notice.hidden = true;
+    renderMeal();
+  }
+  root.addEventListener('sample', event => {
+    const lists = event.detail.map(meal => meal.map(([id, qty]) => ({food: byId.get(id), qty})));
+    previous = {lists: meals.slice(), active};
+    replaceMeals(lists, 0);
+  });
+  root.addEventListener('restore', () => {
+    if (!previous) return;
+    replaceMeals(previous.lists, previous.active);
+    previous = null;
+  });
   filterFoods();
   renderMeal();
   find('.tf-app').hidden = false;

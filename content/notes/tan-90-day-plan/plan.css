@@ -315,3 +315,78 @@
   .tt-level input { flex:none; }
 }
 @media print { .tt-week, .tan-training table { break-inside:avoid; } }
+
+/* One food log can follow either the video calculator or the author's schedule. */
+html:not([data-tan-mode="personal"]) .tp-only,
+[data-tan-mode="personal"] .tp-source,
+#tp-panel[hidden], .tp-modes[hidden] { display:none; }
+.tp-modes { display:flex; gap:1rem; border-bottom:1px solid var(--rule); margin:0 0 .75rem; }
+.tp-modes button {
+  font:inherit; font-weight:550; line-height:1.35; background:none; color:var(--text);
+  padding:.55rem .15rem; cursor:pointer; border:0; border-bottom:3px solid transparent;
+}
+.tp-modes button:hover, .tp-modes [aria-pressed=true] { color:var(--fig-hl); border-bottom-color:currentColor; }
+.tan-switch + .tan-personal { margin-top:.8rem; }
+.tan-personal :is(section,details,[id]), #tp-log { scroll-margin-top:var(--contents-top,9rem); }
+.tan-personal :is(p,small) { display:block; font-size:inherit; margin:.55rem 0; line-height:1.6; }
+.tan-personal small, .tan-personal #tp-agenda, .tan-personal #tp-end, .tan-personal #tp-menuDay { font-size:.84rem; }
+.tan-personal :is(section,.tp-reminder) { margin-top:1.45rem; }
+.tan-personal .tp-title { font-size:1.16rem; color:var(--ink); line-height:1.35; }
+.tp-intro { margin-bottom:.95rem; }
+.tp-intro .tp-row > span { color:var(--fig-hl); font-weight:650; }
+.tp-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.35rem .75rem; }
+.tp-fields, .tp-figures { display:grid; gap:.55rem .8rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tp-stats { margin:.95rem 0 .65rem; padding:.75rem 0 .25rem; border-block:1px solid var(--rule); }
+.tp-figures { grid-template-columns:1.25fr 1fr 1fr .8fr; margin:.6rem 0; line-height:1.25; }
+.tp-figures > div { font-size:.82rem; }
+.tp-figures b { display:block; font-size:clamp(1.15rem,4.75vw,1.65rem); color:var(--fig-hl); font-weight:650; margin:.1rem 0; }
+#tp-plan > .tp-row + .tp-row { margin-top:.55rem; }
+#tp-weekPicker { width:auto; max-width:100%; }
+#tp-weekTotal { color:var(--fig-hl); margin:.6rem 0; font-weight:600; }
+.tan-personal details { margin:.9rem 0 0; border-top:1px solid var(--rule); padding:.7rem 0 0; }
+.tan-personal summary { cursor:pointer; font-weight:600; color:var(--ink); }
+.tan-personal details[open] > summary { margin-bottom:.6rem; }
+#tp-sessions { margin:.85rem 0; padding:0; list-style:none; display:grid; gap:.35rem; }
+#tp-sessions li { margin:0; list-style:none; padding:0; min-width:0; }
+#tp-weeks { display:grid; gap:.3rem; }
+.tan-personal :is(#tp-weeks,#tp-sessions) button {
+  width:100%; text-align:left; padding:.48rem .6rem .6rem; display:grid; align-items:center;
+  grid-template-columns:1fr 1.1fr 1fr; gap:.3rem; border-color:var(--rule);
+  position:relative; overflow:hidden; line-height:1.35; min-height:2.65rem;
+}
+.tan-personal #tp-weeks button { grid-template-columns:.9fr 1fr 1fr 1.1fr; font-size:.84rem; }
+.tan-personal :is(#tp-weeks,#tp-sessions) button::after {
+  content:""; position:absolute; bottom:0; left:0; height:3px; width:var(--time); background:var(--fig-hl);
+}
+.tan-personal #tp-sessions [data-type=lift]::after { background:var(--muted,var(--text)); }
+#tp-sessions span:nth-child(2) { font-weight:600; }
+:is(#tp-weeks,#tp-sessions) span:last-child { text-align:right; }
+.tan-personal :is(#tp-weeks,#tp-sessions) :is(button:hover,button[aria-current=true]), #tp-hold[aria-pressed=true] {
+  background:var(--fig-hl-soft); border-color:var(--fig-hl);
+}
+.tp-session, .tp-reminder { padding:.8rem 1rem; background:var(--wash); border-left:3px solid var(--fig-hl); }
+.tp-reminder { margin:0 0 .9rem; }
+#tp-menu { margin:.75rem 0 .4rem; }
+#tp-menu > div { display:grid; grid-template-columns:5.3em minmax(0,1fr); padding:.55rem 0; border-block-start:1px solid var(--rule); }
+#tp-panel:lang(zh) #tp-menu > div { grid-template-columns:3em minmax(0,1fr); }
+#tp-sum { font-weight:550; }
+#tp-load { color:var(--fig-on-hl); background:var(--fig-hl); padding:.55rem .85rem; border:0; line-height:1.35; }
+#tp-load:hover { text-decoration:underline; }
+#tp-plan a, .tan-personal a { text-underline-offset:.18em; }
+#tp-msg:not(:empty) { color:var(--fig-hl); font-weight:600; margin-top:.35rem; }
+@media(max-width:32rem) {
+  .tp-modes { gap:.6rem; }
+  .tp-modes button { font-size:.9rem; }
+  .tp-fields,.tp-figures { gap:.55rem .45rem; }
+  .tan-personal :is(#tp-sessions,#tp-weeks) button { font-size:.82rem; padding-inline:.4rem; }
+  .tan-personal #tp-weeks button { grid-template-columns:1fr 1fr; }
+  .tan-personal #tp-weeks span:nth-child(2) { text-align:right; }
+  .tan-personal #tp-sessions button { grid-template-columns:1fr 1.15fr 1fr; }
+  #tp-weekPicker { width:100%; }
+}
+@media(max-width:23rem) {
+  .tp-fields { grid-template-columns:minmax(0,1fr); }
+  .tp-figures { grid-template-columns:1.25fr 1fr 1fr .85fr; gap:.3rem; }
+  .tp-figures > div { font-size:.75rem; }
+  #tp-menu > div { grid-template-columns:minmax(0,1fr); }
+}
