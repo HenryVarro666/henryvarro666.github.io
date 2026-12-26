@@ -61,3 +61,54 @@
   .tan-plan button, .tan-date a { display:none; }
   .tan-plan { break-inside:avoid; }
 }
+
+/* Without JavaScript each section shows both versions with explicit labels. */
+.tan-switch { margin:0 0 1.2rem; }
+.tan-options:not([hidden]) {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--rule);
+  background:var(--wash);
+  padding:.25rem;
+  gap:.3rem;
+  border-radius:.55rem;
+}
+.tan-options button {
+  min-height:2.8rem;
+  padding:.45rem .25rem;
+  color:var(--text);
+  font:inherit;
+  font-weight:550;
+  background:transparent;
+  border:0;
+  border-radius:.35rem;
+  line-height:1.35;
+  cursor:pointer;
+}
+.tan-options button:hover { color:var(--fig-hl); }
+.tan-options [aria-pressed="true"], .tan-options [aria-pressed="true"]:hover {
+  background:var(--fig-hl);
+  color:var(--fig-on-hl);
+  font-weight:650;
+}
+.tan-label { display:inline-block; color:var(--fig-hl); }
+[data-tan-plan] .tan-label,
+[data-tan-plan="90"] [data-version="40"],
+[data-tan-plan="40"] [data-version="90"],
+[data-tan-plan="90"] .both-row:has(.tan-version[data-version="40"]),
+[data-tan-plan="40"] .both-row:has(.tan-version[data-version="90"]) { display:none; }
+[data-tan-plan="40"] .tan-dates { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tan-version details { margin:1rem 0; scroll-margin-top:var(--contents-top, 9rem); }
+.tan-version summary { font-weight:600; cursor:pointer; color:var(--ink); }
+.tan-version details[open] summary { margin-bottom:.8rem; }
+@media print {
+  .tan-options button[aria-pressed="false"] { display:none; }
+  .tan-options [aria-pressed="true"] { color:var(--ink); }
+}
+.tan-calc small { display:block; margin-top:.45rem; font-size:.82rem; }
+[data-tan-plan="40"] .tan-stats strong { font-size:1.16rem; }
+@media (max-width: 36rem) {
+  [data-tan-plan="40"] .tan-stats { grid-template-columns:1fr; gap:.2rem; }
+  [data-tan-plan="40"] .tan-stats > span { display:flex; justify-content:space-between; gap:.4rem; align-items:baseline; }
+  .tan-switch button { font-size:.94rem; }
+}

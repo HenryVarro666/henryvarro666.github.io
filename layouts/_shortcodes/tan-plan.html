@@ -1,7 +1,30 @@
 {{- $zh := eq .Page.Language.Lang "zh" -}}
-{{- if eq (.Get 0) "calculator" -}}
+{{- $part := .Get 0 -}}
+{{- if eq $part "switch" -}}
 {{- $script := .Page.Resources.Get "plan.js" | minify | fingerprint -}}
-{{- $style := .Page.Resources.Get "plan.css" | minify | fingerprint -}}
+{{- $style := .Page.Resources.Get "plan.css" | minify -}}
+<figure class="tan-switch" lang="{{ .Page.Language.Locale }}">
+  {{/* Paired reading moves this figure. Keep its styles active immediately on reattachment. */}}
+  <style>{{ $style.Content | safeCSS }}</style>
+  <script defer src="{{ $script.RelPermalink }}"></script>
+  <div class="tan-options" role="group" aria-label="{{ if $zh }}选择减脂计划{{ else }}Choose a plan{{ end }}" hidden>
+    <button type="button" data-days="90" aria-pressed="true">{{ if $zh }}90 天渐降{{ else }}90-day taper{{ end }}</button>
+    <button type="button" data-days="40" aria-pressed="false">{{ if $zh }}40 天冲刺{{ else }}40-day sprint{{ end }}</button>
+  </div>
+</figure>
+{{- else if or (eq $part "90") (eq $part "40") -}}
+<div class="tan-version" data-version="{{ $part }}">
+  <strong class="tan-label">{{ $part }} {{ if $zh }}天版{{ else }}days{{ end }}</strong>
+  {{ .Page.RenderString (dict "display" "block") .Inner }}
+</div>
+{{- else if eq $part "older" -}}
+<div class="tan-version" data-version="40">
+  <details id="earlier">
+    <summary>{{ if $zh }}早期的「3 → 2.5 → 2」怎么排？查看 1 月版{{ else }}Earlier version · January’s 3 → 2.5 → 2 schedule{{ end }}</summary>
+    {{ .Page.RenderString (dict "display" "block") .Inner }}
+  </details>
+</div>
+{{- else if eq $part "calculator" -}}
 {{- /* Each row lists hours, carbs (men, women), protein, fat (men, women).
        Use the same values in the static table and the live calculation. */ -}}
 {{- $rows := slice
@@ -10,11 +33,9 @@
   (slice "6–7" "3.0" "2.5" "1.7" "1.0" "1.1")
   (slice "8–9" "3.5" "3.0" "1.8" "1.0" "1.2") -}}
 <figure class="tan-plan tan-calc" lang="{{ .Page.Language.Locale }}">
-  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
-  <script defer src="{{ $script.RelPermalink }}"></script>
-  <div class="table-wrap">
+  <div class="table-wrap" data-version="90">
     <table>
-      <caption>{{ if $zh }}每天每公斤体重的克数（男 / 女）{{ else }}Daily grams per kg · Pairs show men / women{{ end }}</caption>
+      <caption><strong class="tan-label">90 · </strong>{{ if $zh }}每天每公斤体重的克数（男 / 女）{{ else }}Daily grams per kg · Pairs show men / women{{ end }}</caption>
       <thead><tr>
         <th scope="col">{{ if $zh }}小时/周{{ else }}h/week{{ end }}</th>
         <th scope="col">{{ if $zh }}碳水{{ else }}Carbs{{ end }}</th>
@@ -33,6 +54,32 @@
       </tbody>
     </table>
   </div>
+  <div class="table-wrap" data-version="40">
+    <table>
+      <caption><strong class="tan-label">40 · </strong>{{ if $zh }}每天每公斤体重的克数（男 / 女）{{ else }}Daily grams per kg · Pairs show men / women{{ end }}</caption>
+      <thead><tr>
+        <th scope="col">{{ if $zh }}安排{{ else }}Day{{ end }}</th>
+        <th scope="col">{{ if $zh }}碳水{{ else }}Carbs{{ end }}</th>
+        <th scope="col">{{ if $zh }}蛋白质{{ else }}Protein{{ end }}</th>
+        <th scope="col">{{ if $zh }}脂肪{{ else }}Fat{{ end }}</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">{{ if $zh }}普通日{{ else }}Regular{{ end }}</th>
+          <td><span>2.5</span> / <span>2.0</span></td>
+          <td><span>1.5–1.8</span></td>
+          <td><span>0.6</span> / <span>0.8</span></td>
+        </tr>
+        <tr>
+          <th scope="row">{{ if $zh }}高碳日{{ else }}High carb{{ end }}</th>
+          <td><span>5–7</span></td>
+          <td><span>1.3–1.4</span>*</td>
+          <td><span>0.6</span> / <span>0.8</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <small>{{ if $zh }}* 高碳日蛋白质可略减，1.3 和 1.4 是视频举例。{{ else }}* Tan gives 1.3 and 1.4 as examples of slightly lower protein intake.{{ end }}</small>
+  </div>
   <div class="tan-panel" hidden>
     <div class="tan-fields">
       <label>{{ if $zh }}体重（kg）{{ else }}Weight (kg){{ end }}
@@ -44,9 +91,15 @@
           <option>{{ if $zh }}女{{ else }}Women{{ end }}</option>
         </select>
       </label>
-      <label>{{ if $zh }}每周运动{{ else }}Exercise / week{{ end }}
+      <label data-version="90">{{ if $zh }}每周运动{{ else }}Exercise / week{{ end }}
         <select name="hours">
           {{ range $r := $rows }}<option>{{ index $r 0 }} {{ if $zh }}小时{{ else }}hours{{ end }}</option>{{ end }}
+        </select>
+      </label>
+      <label data-version="40">{{ if $zh }}饮食安排{{ else }}Day type{{ end }}
+        <select name="dayType">
+          <option>{{ if $zh }}普通日{{ else }}Regular{{ end }}</option>
+          <option>{{ if $zh }}高碳日{{ else }}High carb{{ end }}</option>
         </select>
       </label>
     </div>
@@ -64,17 +117,17 @@
     </div>
   </div>
 </figure>
-{{- else if eq (.Get 0) "calendar" -}}
+{{- else if eq $part "calendar" -}}
 <figure class="tan-plan tan-calendar" lang="{{ .Page.Language.Locale }}">
   <div class="tan-panel" hidden>
     <div class="tan-date">
       <label>{{ if $zh }}第 1 天{{ else }}Day 1{{ end }}
         <input type="date" name="start" min="1900-01-01" max="9999-10-03" required autocomplete="off">
       </label>
-      <a download="90-day-review-{{ .Page.Language.Lang }}.csv">{{ if $zh }}下载复盘表（CSV）{{ else }}Download log (CSV){{ end }}</a>
+      <a download="90-day-review-{{ .Page.Language.Lang }}.csv"><span data-version="90">{{ if $zh }}下载复盘表（CSV）{{ else }}Download log (CSV){{ end }}</span><span data-version="40">{{ if $zh }}下载 40 天记录表（CSV）{{ else }}Download 40-day log (CSV){{ end }}</span></a>
     </div>
     <div class="tan-dates" aria-live="polite" aria-atomic="true"></div>
   </div>
-  <noscript>{{ if $zh }}复盘日为第 10、20、30、40、50、60、70、80、90 天。{{ else }}Review on days 10, 20, 30, 40, 50, 60, 70, 80 and 90.{{ end }}</noscript>
+  <noscript>{{ if $zh }}每 10 天复盘一次。40 天版共 4 次，90 天版共 9 次。{{ else }}Review every ten days, four times for the sprint or nine for the taper.{{ end }}</noscript>
 </figure>
 {{- end -}}
