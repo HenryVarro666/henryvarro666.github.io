@@ -1,0 +1,97 @@
+<section id="tuning" hidden>
+  <div class="title">
+    <div><div class="cap">03C &nbsp;/&nbsp; DALLAS–FORT WORTH　·　2026-12-25</div>
+      <h2>RS 7 刷一至三阶要花多少钱？</h2>
+    </div>
+    <button class="tu-download" type="button" id="tu-print">打印基准费用表</button>
+  </div>
+  <p class="tu-intro">2021 美规 C8 RS 7 普通版 · Unitronic · 从原厂直接升级。每一行都是整套费用，三个阶段不用相加。</p>
+
+  <div class="tu-board">
+    <div class="tu-row tu-head" aria-hidden="true"><span>方案与最低油号</span><span>程序</span><span>硬件</span><span>人工</span><span>耗材预留</span><span>销售税</span><span>含税总计</span></div>
+    {{- $plans := slice
+      (dict "id" "1" "name" "一阶" "fuel" 91 "sw" 1600 "parts" 0 "hours" 1 "supplies" 0 "sale" 240)
+      (dict "id" "2" "name" "二阶" "fuel" 93 "sw" 1800 "parts" 12289.98 "hours" 16.5 "supplies" 0 "sale" 270)
+      (dict "id" "3" "name" "三阶" "fuel" 93 "sw" 3100 "parts" 21425.63 "hours" 30.5 "supplies" 500 "sale" 390) -}}
+    {{- range $p := $plans }}
+      {{- $labor := mul $p.hours 160 }}
+      {{- $subtotal := add $p.sw $p.parts $labor $p.supplies }}
+      {{- $tax := div (math.Round (mul $subtotal 8.25)) 100.0 }}
+      <div class="tu-row tu-plan" data-plan="{{ $p.id }}" data-sw="{{ $p.sw }}" data-parts="{{ $p.parts }}" data-hours="{{ $p.hours }}" data-supplies="{{ $p.supplies }}" data-sale="{{ $p.sale }}">
+        <div><b>{{ $p.name }}</b><small>{{ $p.fuel }} AKI</small></div>
+        <span><em>程序</em>${{ lang.FormatNumber 0 $p.sw }}</span>
+        <span><em>硬件</em>${{ lang.FormatNumber 2 $p.parts }}</span>
+        <span><em>人工</em>${{ lang.FormatNumber 0 $labor }}</span>
+        <span><em>耗材预留</em>${{ lang.FormatNumber 0 $p.supplies }}</span>
+        <span><em>销售税</em>${{ lang.FormatNumber 2 $tax }}</span>
+        <strong><em>含税</em>${{ lang.FormatNumber 2 (add $subtotal $tax) }}</strong>
+      </div>
+    {{- end }}
+    <p>按 Dallas 每小时 $160 和 8.25% 销售税计算。一阶、二阶取门店分项价，三阶含估算工时。未减限时优惠。</p>
+  </div>
+  <div class="tu-caution"><strong>公路用车先看这里。</strong> <a href="https://gbmotorsstore.com/kits/rs6-stage-2">GB Motors 的二阶套装</a>明确仅供非公路或竞赛使用。下文三阶沿用相同头段，两个预算都不能当作美国公路合规方案。保留催化器也要核对程序和零件的适用证明。<a href="https://www.tceq.texas.gov/airquality/mobilesource/vetech/tampering.html">德州排放规定</a></div>
+
+  <div class="tu-grid">
+    <article class="tu-guide text">
+      <h3>逐项看 Dallas 门店的账单</h3>
+      <p>GB Motors 公布了单件售价和预计安装工时。下表按独立项目相加。点项目名可核对原价，店家确认车型后可能调整工时。</p>
+      <div class="tu-lines">
+        <div><span>项目</span><span>材料或软件</span><span>工时</span><span>人工</span></div>
+        <div><a href="https://gbmotorsstore.com/product/unitronic-stage-1-ecu-for-audi-rs6-4-0tfsi-c8-ea825">一阶 ECU</a><span>$1,600</span><span>1 h</span><span>$160</span></div>
+        <div><a href="https://gbmotorsstore.com/product/unitronic-stage-2-ecu-for-audi-rs6-rs7-4-0tfsi-c8-ea825">二阶 ECU</a><span>$1,800</span><span>1 h</span><span>$160</span></div>
+        <div><a href="https://gbmotorsstore.com/product/unitronic-carbon-fiber-intake-turbo-inlets-matte-carbon-for-audi-rs6-rs7-c8">进气与涡轮入口管</a><span>$3,549.99</span><span>1.5 h</span><span>$240</span></div>
+        <div><a href="https://gbmotorsstore.com/product/unitronic-csf-intercooler-upgrade-raw-billet-alumiunum-for-audi-c8-rs6-rs7">CSF 中冷器</a><span>$3,890</span><span>4 h</span><span>$640</span></div>
+        <div><a href="https://gbmotorsstore.com/product/unitronic-performance-downpipes-for-audi-rs-6-rs-7-c8">带催化排气头段</a><span>$4,849.99</span><span>10 h</span><span>$1,600</span></div>
+      </div>
+      <h4>一阶只刷程序，进气可以省下</h4>
+      <p><a href="https://www.getunitronic.com/ecu-tuning/audi-rs7-40tt-2020-2021-stage1/">Unitronic 一阶</a>允许保留原厂硬件。单刷发动机电脑（ECU）税前 $1,760。<a href="https://gbmotorsstore.com/kits/rs6-stage-1">店家的一阶套装</a>含碳纤进气、入口管及打折人工，税前 $5,653.99，含税约 $6,120。想保留原厂进气时，可直接问软件单项。</p>
+      <p>也可对照 <a href="https://www.goapr.com/products/software/ecu_upgrade/gasoline/8/40t_ea825/parts/ECU-40T-EA825-C8">APR 一阶</a>。91 或 93 AKI 版本的软件常规价 $1,699.95，查价时页面为 $1,359.95。若另收一小时 $160，含税分别约 <b>$2,013 和 $1,645</b>。这里借用同城工时，APR 经销商费用另询。</p>
+      <p class="tu-promo"><a href="https://www.getunitronic.com/news/hs-26">新购 Unitronic 程序促销</a>　按 2026-12-25 所列优惠，一、二、三阶分别省 $240、$270、$390。门店若执行，按分项价计算，含税约 <b>$1,645、$17,818、$31,951</b>。活动标至 2027-01-08，已有程序升阶不适用。</p>
+      <h4 class="tu-second">二阶套装少了哪一项？</h4>
+      <p><a href="https://gbmotorsstore.com/kits/rs6-stage-2">套装</a>含程序、头段和中冷，税前 $10,539.99，另计 16 小时九折人工 $2,304。<a href="https://www.getunitronic.com/ecu-tuning/audi-rs7-40tt-2020-2021-stage2/">厂家还要求进气和入口管</a>。原厂车补上这项含安装 $3,789.99，整套税前 $16,633.98，含税 <b>$18,006.28</b>。若已经有兼容进气，只算店家三件套，含税约 $13,904。</p>
+      <p>套装给出的 16 小时比三件分项合计多 1 小时。两种算法各用店家对应的工时，九折只算套装内的人工。</p>
+      <h4>三阶的差价主要在双涡轮</h4>
+      <p>保留二阶三项硬件，程序换成<a href="https://www.getunitronic.com/ecu-tuning/audi-rs7-40tt-2020-2021-stage3bt/">三阶 ECU</a> $2,600 和<a href="https://www.getunitronic.com/tcu-tuning/audi-rs7-40tt-2020-2021-stage3tcu/">变速箱电脑（TCU）程序</a> $650。按<a href="https://www.getunitronic.com/news/hs-26">全年组合优惠</a>减 $150，共 $3,100。若店里不适用，含税多约 $162。</p>
+      <ul>
+        <li><a href="https://www.getunitronic.com/parts/turbos-pulley-kits/tte1020turbos">TTE1020 双涡轮</a>一对 $8,475.66，加 <a href="https://www.getunitronic.com/parts/accessories/uni-4bar-tmap-sensor-8cyl">4 bar TMAP 温压传感器套件</a> $659.99。</li>
+        <li>新购<a href="https://www.getunitronic.com/parts/intakes/c8-rs6-rs7-intake-system-matte-carbon">进气套件</a>时按含 60 mm 环估算。已有 54 mm 环要换，<a href="https://www.getunitronic.com/parts/intakes/60mm-adapter-rings-c8-inlets">单买一套</a> $174.99。</li>
+      </ul>
+      <p>没有查到 DFW 的 TTE1020 整套安装价。以 16.5 小时为基础，双涡轮、传感器、TCU 刷写与复检试算净增 10–18 小时，另留 $300–800 给油液、密封件和紧固件。表中用 30.5 小时和 $500 耗材。若工时与预留都取上下限，费率按 $160–200 计算，含税约 <b>$31,464–34,884</b>。实际报价可能超出这个范围。</p>
+    </article>
+    <aside id="tuning-calc" class="tu-calc sheet">
+      <div class="line"><h3>用店家报价重算</h3><button id="tu-reset" type="button">重置本阶</button></div>
+      <div class="tu-pick" role="group" aria-label="选择计算方案">
+        {{ range $plans }}<button type="button" data-pick="{{ .id }}" aria-pressed="{{ eq .id "2" }}">{{ .name }}</button>{{ end }}
+      </div>
+      <div class="tu-fields">
+        <label>程序合计（$）<input id="tu-sw" type="number" min="0" max="99999" required step="0.01" inputmode="decimal"></label>
+        <label>硬件合计（$）<input id="tu-parts" type="number" min="0" max="999999" required step="0.01" inputmode="decimal"></label>
+        <label>总工时（h）<input id="tu-hours" type="number" min="0" max="999" required step="0.01" inputmode="decimal"></label>
+        <label>每小时（$）<input id="tu-rate" type="number" min="0" max="5000" value="160" required step="0.01" inputmode="decimal"></label>
+        <label>耗材及其他（$）<input id="tu-supplies" type="number" min="0" max="99999" required step="0.01" inputmode="decimal"></label>
+        <label>销售税（%）<input id="tu-tax" type="number" min="0" max="100" value="8.25" required step="0.001" inputmode="decimal"></label>
+      </div>
+      <label class="tu-off">税前优惠（$）<input id="tu-saving" type="number" required step="0.01" min="0" max="999999" value="0" inputmode="decimal"></label>
+      <button class="tu-sale" id="tu-sale" type="button"></button>
+      <div class="tu-out" role="status" aria-live="polite">
+        <div><span>人工</span><b id="tu-labor"></b></div>
+        <div><span>税前合计</span><b id="tu-before"></b></div>
+        <div><span>销售税</span><b id="tu-sales"></b></div>
+        <div><span>含税总计</span><strong id="tu-total"></strong></div>
+        <p id="tu-error"></p>
+      </div>
+      <p class="sub">试算只影响本栏。切换保留各阶输入，刷新后清空。已用折后价时，优惠填 0。</p>
+      <p class="sub"><a href="https://www.getunitronic.com/news/hs-26">2026-12-25 促销快照</a>适用于新购 ECU，厂商标至 2027-01-08。先确认门店是否参加。三阶程序价已含一次 $150 组合优惠。</p>
+    </aside>
+  </div>
+
+  <div class="tu-foot text">
+    <h3>把同一份清单发给不同店家</h3>
+    <p>请店里读出 ECU 和 TCU 软件编号及版本，写清燃油标号、硬件型号、合并工时和税费。已有 Unitronic 授权时，先查<a href="https://www.getunitronic.com/ecu-tuning/audi-rs7-40tt-2020-2021-stage3bt/">升级表</a>。一升二的 ECU 差价 $250，二升三 $1,000，另计硬件、TCU 和施工。换品牌要重新报价。</p>
+    <p lang="en">Hi, could you quote a stock US-spec 2021 Audi RS 7 for Unitronic Stage ___? Please itemize the ECU and TCU files, required hardware, labor hours and rate, shop supplies, discounts and tax. Please account for shared labor and confirm fuel requirements, road-use restrictions and the installed total in writing.</p>
+    <p class="sub">费率参考 <a href="https://gbmotorsstore.com/product/unitronic-stage-2-ecu-for-audi-rs6-rs7-4-0tfsi-c8-ea825">GB Motors · Dallas</a> 每小时 $160，<a href="https://www.eurocharged-dallas.com/services">Eurocharged · Wylie</a> 欧系车 $200、特殊车型 $300。RS 7 适用档位需问店家。按<a href="https://comptroller.texas.gov/taxes/publications/94-113.php">德州性能改装规则</a>对程序、配件、耗材和人工一起预留税费，<a href="https://comptroller.texas.gov/taxes/sales/city.php">Dallas 示例税率 8.25%</a>。实付看施工地点与发票。</p>
+    <p class="sub">未计车况整备、额外运费、控制器解锁、单独测功、保险变化或意外维修。施工前先查失火、冷却与增压泄漏、换挡异常及火花塞记录。本文依据公开价试算，尚未取得针对实车的书面报价。</p>
+  </div>
+  <div class="tu-printonly"><b>核价记录</b>　门店 ____________________　日期 ______________　阶段 ________<br>零件与程序 $ __________　人工 ____ h × $ ______　耗材 $ ______　含税总额 $ __________</div>
+  <div class="svlinks"><a href="#tuning">回到三阶对照 ↑</a><a href="#tuning/calc">按工单重算</a><a href="#shopping/mods">改装件比价</a><a href="#ppi">购前验车</a><a href="#cost">五年养车成本</a></div>
+</section>
