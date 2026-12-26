@@ -51,7 +51,7 @@ This illustrates the arithmetic in the video. Training intensity, daily activity
 
 Enter your weight in the [macro calculator](#calculator). Pick weekly exercise hours for the taper or a day type for the sprint. Add your foods by meal. Switching plans updates the daily estimates and keeps your entries.
 
-**Estimate by eye.** Select a food and enter its weight. Shading shows approximate portions. Compare rice with a bowl or fist and whole cuts with your palm. Adjust your bowl size to update the entries below as well.
+**Estimate by eye.** Try “1 bowl of rice, 1 palm of chicken” in the search box. Check the weights, carbs and calories, then add both to the selected meal. You can also choose a food and enter bowls, fists or palms. Use 0.5 for half a portion. Enter grams to see the equivalent portions illustrated below.
 
 {{< tan-food >}}
 
