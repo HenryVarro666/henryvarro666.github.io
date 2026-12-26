@@ -1,0 +1,81 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $data := .Page.Resources.Get "foods.json" | transform.Unmarshal -}}
+<figure class="tan-plan tan-food" lang="{{ .Page.Language.Locale }}">
+  <script type="application/json">{{ $data | jsonify | safeJS }}</script>
+  <div class="tf-app" hidden>
+    <div class="tan-panel">
+      <div class="tf-top">
+        <label>{{ if $zh }}对照计划{{ else }}Compare with{{ end }}
+          <select name="compare">
+            <option>90</option>
+            <option>{{ if $zh }}40 天 · 普通日{{ else }}40 days · Regular{{ end }}</option>
+            <option>{{ if $zh }}40 天 · 高碳日{{ else }}40 days · High carb{{ end }}</option>
+          </select>
+        </label>
+        <div><span class="tf-profile"></span><br>
+          <a href="#calculator">{{ if $zh }}调整计划参数{{ else }}Edit plan inputs{{ end }}</a>
+        </div>
+      </div>
+      <div class="tf-totals" aria-live="polite" aria-atomic="true">
+        {{ range $metric := slice "carb" "kcal" }}
+          <div data-metric="{{ $metric }}">
+            <span>{{ if eq $metric "carb" }}{{ if $zh }}全天碳水{{ else }}Daily carbs{{ end }}{{ else }}{{ if $zh }}全天热量{{ else }}Daily energy{{ end }}{{ end }}</span>
+            <div class="tf-current"><strong></strong> {{ if eq $metric "carb" }}g{{ else }}kcal{{ end }}</div>
+            <div class="tf-track" aria-hidden="true"><div></div></div>
+            <div class="tf-ref"></div>
+            <div class="tf-diff"></div>
+          </div>
+        {{ end }}
+      </div>
+      <div class="tf-note">{{ if $zh }}参考量来自视频示例，仅供对照。区间内的数值无需补到上限。{{ else }}These are video estimates. There’s no need to aim for the top of a range.{{ end }}</div>
+    </div>
+    <div class="tf-meals" role="group" aria-label="{{ if $zh }}选择餐次{{ else }}Choose a meal{{ end }}">
+      {{ range (cond $zh (slice "早餐" "午餐" "晚餐" "加餐") (slice "Breakfast" "Lunch" "Dinner" "Snacks")) }}
+        <button type="button"><b>{{ . }}</b><span></span></button>
+      {{ end }}
+    </div>
+    <form class="tf-pick" autocomplete="off">
+      <div class="tf-search">
+        <label>{{ if $zh }}查找食物{{ else }}Find a food{{ end }}
+          <input type="search" name="searchFood" placeholder="{{ if $zh }}中英文搜索 · {{ len $data.foods }} 种{{ else }}Search {{ len $data.foods }} foods{{ end }}">
+        </label>
+        <label>{{ if $zh }}食物和做法{{ else }}Food and preparation{{ end }}<select name="food"></select></label>
+      </div>
+      <div class="tf-portion">
+        <label><span class="tf-unit"></span>
+          <input type="number" name="amount" step="any" min="0.01" required inputmode="decimal">
+        </label>
+        <div class="tf-preview" aria-live="polite">
+          <span></span>
+          <a target="_blank" rel="noopener noreferrer">{{ if $zh }}数据来源{{ else }}Source{{ end }} ↗</a>
+        </div>
+        <button class="tf-add" type="submit"></button>
+      </div>
+      <div class="tf-swap"></div>
+    </form>
+    <details class="tf-package">
+      <summary>{{ if $zh }}按包装营养标签自填{{ else }}Add from a nutrition label{{ end }}</summary>
+      <form autocomplete="off">
+        <div class="tf-custom">
+          <label>{{ if $zh }}食品名{{ else }}Food name{{ end }}<input name="product" type="text" required maxlength="48" pattern=".*\S.*"></label>
+          <label>{{ if $zh }}吃了几份{{ else }}Servings eaten{{ end }}<input name="servings" type="number" min="0.01" step="any" required value="1" inputmode="decimal"></label>
+          <label>{{ if $zh }}每份碳水（g）{{ else }}Carbs per serving (g){{ end }}<input name="carbs" type="number" required step="any" min="0" inputmode="decimal"></label>
+          <label>{{ if $zh }}每份热量（kcal）{{ else }}Energy per serving (kcal){{ end }}<input name="calories" type="number" required step="any" min="0" inputmode="decimal"></label>
+        </div>
+        <button type="submit" class="tf-add"></button>
+      </form>
+    </details>
+    <div class="tf-presets">
+      <span>{{ if $zh }}加入示例餐{{ else }}Add a sample meal{{ end }}</span>
+      <button type="button" data-preset="oats">{{ if $zh }}＋ 牛奶香蕉燕麦{{ else }}+ Banana oats with milk{{ end }}</button>
+      <button type="button" data-preset="rice">{{ if $zh }}＋ 鸡胸西兰花饭{{ else }}+ Chicken, broccoli & rice{{ end }}</button>
+    </div>
+    <div class="tf-subtotal" role="status"></div>
+    <div class="tf-items"></div>
+    <div class="tan-foot">
+      <span>{{ if $zh }}食物只在本页计算，刷新后清空。{{ else }}Entries stay on this page and clear on reload.{{ end }}</span>
+      <button type="button" class="tf-undo" hidden>{{ if $zh }}撤销移除{{ else }}Undo removal{{ end }}</button>
+    </div>
+  </div>
+  <noscript>{{ if $zh }}启用 JavaScript 后可按餐记录食物，查看全天合计。{{ else }}Enable JavaScript to add foods and see daily totals.{{ end }}</noscript>
+</figure>
