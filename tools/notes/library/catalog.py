@@ -61,6 +61,8 @@ ALIASES = {
         "videos": "视频课程 video lessons", "tools": "工具清单 tools",
         "shopping": "淘宝 天猫 中美比价 工具 易损件 保养耗材 空调滤芯 购物清单 RS7 Taobao shopping list parts tools Excel",
         "shopping/mods": "淘宝 RS7 改装件 换挡拨片 迎宾灯 中控膜 后四环 记录仪 风刀 前唇 进气 运费 体积重 到手价 改装件清单 Excel 下载 Taobao upgrades mods shipping spreadsheet",
+        "tuning": "RS7 达拉斯 DFW 调校 一阶 二阶 三阶 程序 人工 费用 改装 tuning",
+        "tuning/apr": "RS7 APR UltraLink 一阶 自刷 店刷 门店 风险 比价 故障 91 93 ECU DIY flash shop",
         "service": "RS7 保养周期 换油 maintenance service cost",
         "faults": "故障排查 故障码 维修费用 Audi troubleshooting faults repair costs",
         "ppi": "验车清单 购前检查 二手车 预购检查 6万英里 60K pre purchase inspection checklist pdf",
@@ -182,6 +184,8 @@ class Page(HTMLParser):
             self.pending = ("h3", ident.replace("-", "/"), label + " · ", ident.split("-")[0])
         elif tag == "div" and (m := re.fullmatch(r"kit([1-5])", ident)):
             self.pending = ("h3", "tools/" + m[1], "工具 · ", "tools")
+        elif ident == "tu-apr":
+            self.pending = ("h2", "tuning/apr", "", "")
         elif ident == "shopping-mods":
             self.pending = ("h3", "shopping/mods", "", "")
         elif ident == "phrases":
