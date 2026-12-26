@@ -1,0 +1,380 @@
+indy:
+  title: ['1911 Indy 500 winner, Marmon Wasp', 1911 年冠军车 Marmon Wasp]
+  date: '2026-05-09'
+  author: Michael Barera
+  url: https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Museum_May_2026_29_(Ray_Harroun%27s_1911_Marmon_Wasp).jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0
+track:
+  title: [Main straight and Pagoda, 主直道与计时塔]
+  date: '2019-05-30'
+  author: Zach Catanzareti Photo
+  url: https://commons.wikimedia.org/wiki/File:Pagoda_(47966303762).jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0
+dallara:
+  title: ['Main Street, Speedway', Speedway 的 Main Street 街景]
+  date: '2017-05-28'
+  author: NaBUru38
+  url: https://commons.wikimedia.org/wiki/File:Dallara_IndyCar_Factory_in_2017.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
+dawson:
+  title: [Inside Dawson’s on Main, Dawson’s 餐厅内景]
+  date: '2023-11-02'
+  author: Sarah Stierch (Missvain)
+  url: https://commons.wikimedia.org/wiki/File:Dawson%27s_on_Main_-_November_2023_-_Sarah_Stierch_01.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+tenderloin:
+  title: ['Breaded tenderloin at Mug-n-Bun, dish example', 炸猪里脊堡参考图，摄于 Mug-n-Bun]
+  date: '2025-10-11'
+  author: Sarah Stierch (Missvain)
+  url: https://commons.wikimedia.org/wiki/File:Mug-n-Bun_-_October_2025_-_Sarah_Stierch_02.jpg
+  license: CC0 1.0
+  terms: https://creativecommons.org/publicdomain/zero/1.0/
+mailbox:
+  title: [Casey’s giant mailbox, Casey 巨型邮筒]
+  date: '2023-07-13'
+  author: Joseph Gage (Joe K Gage)
+  url: https://www.flickr.com/photos/181920661@N03/53058448657/
+  license: CC BY-SA 2.0
+  terms: https://creativecommons.org/licenses/by-sa/2.0/
+chime:
+  title: [Wind chime on Main Street, Main Street 巨型风铃]
+  date: '2023-07-13'
+  author: Joseph Gage (Joe K Gage)
+  url: https://www.flickr.com/photos/181920661@N03/53059035866/
+  license: CC BY-SA 2.0
+  terms: https://creativecommons.org/licenses/by-sa/2.0/
+chair2:
+  title: [Giant rocking chair, 巨型摇椅]
+  date: '2023-07-13'
+  author: Joseph Gage
+  url: https://commons.wikimedia.org/wiki/File:World%27s_largest_rocking_chair_(53059035376).jpg
+  license: CC BY-SA 2.0
+  terms: https://creativecommons.org/licenses/by-sa/2.0
+court:
+  title: ['The Old Courthouse framed by the Arch, Kiener Plaza', 从 Kiener Plaza 看拱门与旧法院]
+  date: '2019-02-08'
+  winter: true
+  author: Ajay Suresh
+  url: https://commons.wikimedia.org/wiki/File:Downtown-STL-10_(33198159648).jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+sunrise:
+  title: [January sunrise at the Gateway Arch, 拱门的一月清晨]
+  date: '2015-01-15'
+  winter: true
+  author: Jefferson National Expansion Memorial, NPS
+  url: https://commons.wikimedia.org/wiki/File:Winter_sunrise_at_the_Gateway_Arch._(17936717049).jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0
+archfield:
+  title: [Snowy grounds from the top of the Arch, 从拱顶俯瞰雪地]
+  date: '2011-01-25'
+  winter: true
+  author: Jefferson National Expansion Memorial, NPS
+  url: https://commons.wikimedia.org/wiki/File:Arch_Snow_Field_(5396153484).jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0
+arch:
+  title: [The Arch disappears into low cloud, 低云遮住拱顶]
+  date: '2005-01-29'
+  winter: true
+  author: Jefferson National Expansion Memorial, NPS
+  url: https://commons.wikimedia.org/wiki/File:Mist_and_snow_at_the_Gateway_Arch_(5264016908).jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0
+archinside:
+  title: [Inside the museum under the Arch, 拱门地下博物馆]
+  date: '2025-02-20'
+  winter: true
+  author: Antony-22
+  url: https://commons.wikimedia.org/wiki/File:Gateway_Arch_interior_2025e.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0
+artwide:
+  title: [Saint Louis Art Museum at dusk, 圣路易斯美术馆暮色]
+  date: '2008-09-27'
+  author: Kitz000 – Matt Kitces
+  url: https://commons.wikimedia.org/wiki/File:StLouisArtMuseum.jpg
+  license: CC BY-SA 3.0
+  terms: https://creativecommons.org/licenses/by-sa/3.0
+cityslide:
+  title: ['City Museum, looking up from the caves', City Museum 洞穴与螺旋滑道]
+  date: '2026-03-14'
+  author: Catboy69
+  url: https://commons.wikimedia.org/wiki/File:City_Museum_10-Story_Slide.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+citymaze:
+  title: ['MonstroCity outside, weather permitting', 室外攀爬区，开放看天气]
+  date: '2018-01-07'
+  winter: true
+  author: FoxyRoxyk424
+  url: https://commons.wikimedia.org/wiki/File:City_Museum_Monstrosity.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
+dam:
+  title: [Frozen Mississippi from Melvin Price Locks and Dam, 从 Melvin Price 船闸看河面浮冰]
+  date: '2014-02-16'
+  winter: true
+  author: Kbh3rd
+  url: https://commons.wikimedia.org/wiki/File:Alton_Lake_from_Lock_and_Dam_26_in_winter_-_pano1.jpg
+  license: CC BY 3.0
+  terms: https://creativecommons.org/licenses/by/3.0
+eagle:
+  title: ['Illinois River eagle, regional view from Alton CVB', 伊利诺伊河沿岸的海雕，区域冬景]
+  date: winter
+  winter: true
+  author: Alton CVB / U.S. National Archives (NARA 7720333)
+  url: https://commons.wikimedia.org/wiki/File:Meeting_of_the_Great_Rivers_Scenic_Route_-_Eagle_Surveying_the_Illinois_River_-_NARA_-_7720333.jpg
+  license: Public domain
+  terms: https://commons.wikimedia.org/wiki/File:Meeting_of_the_Great_Rivers_Scenic_Route_-_Eagle_Surveying_the_Illinois_River_-_NARA_-_7720333.jpg#Licensing
+gitto:
+  title: [Charlie Gitto’s on The Hill, The Hill 的 Charlie Gitto’s]
+  date: '2010-09-23'
+  author: Adriel Hampton
+  url: https://www.flickr.com/photos/9128236@N03/5018741739
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+gitto2:
+  title: ['Toasted ravioli at Charlie Gitto’s, branch unknown', 炸意式馅饺，分店未核实]
+  date: '2009-07-10'
+  author: Steve Krause
+  url: https://www.flickr.com/photos/10294594@N00/3734651741
+  license: CC BY-SA 2.0
+  terms: https://creativecommons.org/licenses/by-sa/2.0/
+cuba:
+  title: ['A Route 66 mural in Cuba, Missouri', Cuba 的 66 号公路壁画]
+  date: '2009-09-10'
+  author: Carol M. Highsmith’s America, Library of Congress, Prints and Photographs Division
+  url: https://commons.wikimedia.org/wiki/File:Cuba,_Missouri,_known_as_the_Route_66_Mural_City_LCCN2010630490.tif
+  license: Public domain
+  terms: https://commons.wikimedia.org/wiki/Template:PD-Highsmith
+hick:
+  title: [Missouri Hick Bar-B-Q in Cuba, Cuba 的烟熏烧烤店]
+  date: '2010-09-12'
+  author: Mathieu BROSSAIS
+  url: https://commons.wikimedia.org/wiki/File:Devanture_du_restaurant_Missouri_Hick_Bar-B-Q_%C3%A0_Cuba.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
+cave:
+  title: [Limestone formations in Fantastic Caverns, Fantastic Caverns 的石幔与钟乳石]
+  date: '2010-05-31'
+  author: Matt Howry
+  url: https://commons.wikimedia.org/wiki/File:Fantastic_Caverns.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+galena:
+  title: [Old Kan-O-Tex station in Galena, Galena 老加油站]
+  date: '2017'
+  author: Gorup de Besanez
+  url: https://commons.wikimedia.org/wiki/File:Cars_on_the_route_01.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
+truck:
+  title: [Tow truck beside the original sign, 老招牌旁的原型拖车]
+  date: '2010-09-13'
+  author: Mathieu BROSSAIS
+  url: https://commons.wikimedia.org/wiki/File:4_Women_on_the_Route_%C3%A0_Galena.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+tile:
+  title: [Greetings from Galena tile mural, Greetings from Galena 瓷砖壁画]
+  date: '2022-06-06'
+  author: Brent Moore / SeeMidTN.com (aka Brent)
+  url: https://www.flickr.com/photos/brent_nashville/52215390904/
+  license: CC BY-NC 2.0
+  terms: https://creativecommons.org/licenses/by-nc/2.0/
+winterwhale:
+  title: [Blue Whale of Catoosa before park renovations, 翻修前的 Catoosa 蓝鲸]
+  date: '2012-02-20'
+  winter: true
+  author: The Erica Chang
+  url: https://commons.wikimedia.org/wiki/File:Big_Blue_Whale,_Catoosa_USA_-_panoramio.jpg
+  license: CC BY 3.0
+  terms: https://creativecommons.org/licenses/by/3.0/
+whale:
+  title: [The whale and pond in May, 同一处池塘的五月景色]
+  date: '2026-05-24'
+  author: G. Edward Johnson
+  url: https://commons.wikimedia.org/wiki/File:Catoosa_OK_Blue_Whale_2026-05-24_10-40-30.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+market:
+  title: [Mother Road Market entrance, Mother Road Market 入口]
+  date: '2025-07-21'
+  author: G. Edward Johnson
+  url: https://commons.wikimedia.org/wiki/File:Mother_Road_Market_Tulsa_OK_2025-07-21_08-42-15_1.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+philbrook:
+  title: [Philbrook’s villa façade, Philbrook 别墅正面]
+  date: '2012-10-17'
+  author: Adavyd
+  url: https://commons.wikimedia.org/wiki/File:Philbrook_Museum_of_Art_entrance_Tulsa_Oklahoma_DSC_0897.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+gallery:
+  title: [Philbrook’s carved staircase, Philbrook 室内雕花楼梯]
+  date: 2008-04
+  author: Wolfgang Sauber
+  url: https://commons.wikimedia.org/wiki/File:Philbrook_-_Treppenhaus_1.jpg
+  license: CC BY-SA 3.0
+  terms: https://creativecommons.org/licenses/by-sa/3.0/
+park:
+  title: [Bare trees at Gathering Place, Gathering Place 冬日水岸]
+  date: '2018-12-21'
+  winter: true
+  author: Paul Sableman
+  url: https://commons.wikimedia.org/wiki/File:Tulsa%27s_Gathering_Place.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+meadow:
+  title: [Meadow Gold at dusk, 傍晚的 Meadow Gold 招牌]
+  date: '2026-05-22'
+  author: G. Edward Johnson
+  url: https://commons.wikimedia.org/wiki/File:Meadow_Gold_sign_at_night_Tulsa_OK_2026-05-22_21-06-32.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+rancho:
+  title: [El Rancho Grande neon, El Rancho Grande 霓虹灯]
+  date: '2026-05-22'
+  author: G. Edward Johnson
+  url: https://commons.wikimedia.org/wiki/File:Rancho_Grande_sign_at_night_Tulsa_OK_2026-05-22_20-51-26.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+sun:
+  title: [Sun Studio on Union Avenue, 街角的 Sun Studio]
+  date: '2006-08-17'
+  author: David Jones
+  url: https://commons.wikimedia.org/wiki/File:Sun_Studio,_Memphis.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+ducks:
+  title: [Peabody ducks by the lobby fountain, 大堂喷泉旁的 Peabody 小鸭]
+  date: '2008-10-15'
+  author: Roger Schultz
+  url: https://commons.wikimedia.org/wiki/File:Peabody_Hotel_Ducks.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+beale:
+  title: [Neon on Beale Street, Beale Street 冬夜霓虹]
+  date: '2006-02-11'
+  winter: true
+  author: Curt Hart
+  url: https://commons.wikimedia.org/wiki/File:Beale_Street_at_night.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+rendezvous:
+  title: [Memphis ribs at Rendezvous, 孟菲斯 Rendezvous 烤肋排]
+  date: '2008-07-02'
+  author: Southern Foodways Alliance
+  url: https://www.flickr.com/photos/25257922@N07/4309395188
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+graceland:
+  title: [Graceland mansion in winter, Graceland 冬日正门]
+  date: '2005-02-19'
+  winter: true
+  author: JLHJets
+  url: https://commons.wikimedia.org/wiki/File:Graceland_in_Memphis.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
+pyramid:
+  title: [Cypress trees inside the Memphis Pyramid, 金字塔里的柏树林和水塘]
+  date: '2025-10-11'
+  author: Rhododendrites
+  url: https://commons.wikimedia.org/wiki/File:Memphis_Pyramid_Bass_Pro_Shops_panorama_(13228).jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
+pyramidsnow:
+  title: [Snow on the Memphis Pyramid, 雪后的孟菲斯金字塔]
+  date: '2021'
+  winter: true
+  author: Shemondpierce
+  url: https://commons.wikimedia.org/wiki/File:Big_Bass_Pro_Shop_Memphis.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
+junction:
+  title: [Junction Bridge at Little Rock’s riverfront, 小石城河滨的 Junction Bridge]
+  date: '2008-12-03'
+  winter: true
+  author: Cliff
+  url: https://commons.wikimedia.org/wiki/File:The_Junction_Bridge_Project.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+rock:
+  title: [The rock that gave Little Rock its name, 小石城得名的岩块与铭牌]
+  date: '2014-09-17'
+  author: Eringrapejuice
+  url: https://commons.wikimedia.org/wiki/File:The_Little_Rock.jpg
+  license: CC BY-SA 3.0
+  terms: https://creativecommons.org/licenses/by-sa/3.0/
+fordyce:
+  title: [Stained glass and piano at Fordyce, Fordyce 三楼彩窗与钢琴]
+  date: '2020-09-02'
+  author: Mitch Smith / National Park Service
+  url: https://www.nps.gov/hosp/planyourvisit/fordyce-bathhouse.htm
+  license: Public domain
+  terms: https://www.nps.gov/aboutus/disclaimer.htm
+steam:
+  title: [Steam over a spring in Hot Springs, 温泉城一月的泉眼蒸汽]
+  date: '2014-01-08'
+  winter: true
+  author: Yinan Chen
+  url: https://commons.wikimedia.org/wiki/File:Gfp-arkansas-hot-springs-steam-from-spring.jpg
+  license: Public domain
+  terms: https://commons.wikimedia.org/wiki/File:Gfp-arkansas-hot-springs-steam-from-spring.jpg
+centralave:
+  title: [A January walk through Hot Springs, 一月的温泉城街景]
+  date: '2014-01-08'
+  winter: true
+  author: Yinan Chen
+  url: https://commons.wikimedia.org/wiki/File:Gfp-arkansas-hot-springs-street-view.jpg
+  license: Public domain
+  terms: https://commons.wikimedia.org/wiki/File:Gfp-arkansas-hot-springs-street-view.jpg
+promenade:
+  title: [Red brick path on Grand Promenade, Grand Promenade 红砖步道]
+  date: '2015-10-22'
+  author: Eric Friedebach
+  url: https://commons.wikimedia.org/wiki/File:The_Grand_Promenade,_Hot_Springs,_Arkansas_-_51133031547.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+cascade:
+  title: [Hot Water Cascade in summer, 夏天的 Hot Water Cascade 热泉瀑布]
+  date: '2020-07-05'
+  author: Calvin Smith / National Park Service
+  url: https://npgallery.nps.gov/AssetDetail/aeaa859d-08e6-4b4b-bb8e-fcb78a118aca
+  license: Public domain
+  terms: https://npgallery.nps.gov/AssetDetail/aeaa859d-08e6-4b4b-bb8e-fcb78a118aca
+coleman:
+  title: ['Ron Coleman main pit, separate from the visitor dig', Ron Coleman 主矿坑，游客另在矿土区寻晶]
+  date: '2012-12-20'
+  winter: true
+  author: James St. John
+  url: https://commons.wikimedia.org/wiki/File:Coleman_Quartz_Mine_(Ouachita_Mountains,_Arkansas,_USA)_2.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
+arlington:
+  title: [The twin towers of The Arlington, The Arlington 酒店双塔]
+  date: '2023-05-14'
+  author: Larry D. Moore
+  url: https://commons.wikimedia.org/wiki/File:Arlington_Hotel_Hot_Springs_Arkansas_2023.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+quapaw:
+  title: [The tiled dome at Quapaw Baths, Quapaw 浴场的穹顶]
+  date: '2023-05-14'
+  author: Larry D. Moore
+  url: https://commons.wikimedia.org/wiki/File:Quapaw_Bathhouse_Hot_Springs_NP_2023.jpg
+  license: CC BY 4.0
+  terms: https://creativecommons.org/licenses/by/4.0/
+choctaw:
+  title: [Choctaw Cultural Center entrance · video still, 乔克托文化中心入口 · 馆方视频封面]
+  date: video
+  author: Choctaw Nation of Oklahoma
+  url: https://vimeo.com/889282068
+  preview: https://i.vimeocdn.com/video/1761977725-6a28b7a235bcf14c22ab7da8f41b557e708a2e00756bb50c8d842a28e0a4d266-d_960?region=us

@@ -13,7 +13,7 @@
     "guide":["Guide","教程"], "lab":["Lab","实验"], "course":["Course","课程"], "reference":["Reference","速查"], "concept":["Concept","原理"], "tool":["Tool","工具"], "case":["Case study","案例"]
   },
   "notes": {
-    "ann-arbor-dallas":["travel","guide","A winter drive from Ann Arbor to Dallas","安娜堡到达拉斯冬季自驾","密歇根 德州 Michigan Texas 66号公路 Route 66 Tulsa 温泉 一月 圣路易斯 孟菲斯 Hot Springs Dallas"],
+    "ann-arbor-dallas":["travel","guide","A winter drive from Ann Arbor to Dallas","安娜堡到达拉斯冬季自驾","密歇根 德州 Michigan Texas 66号公路 Route 66 Tulsa 温泉 一月 冬季实拍 小红书 Rednote 圣路易斯 孟菲斯 Hot Springs Dallas"],
     "ml-ai-interview-prep":["ml","guide","ML & AI interview study guide","机器学习与 AI 面试准备","手写面试题 系统设计 机器学习 面试题库 刷题 Transformer NumPy"],
     "precision-vs-recall":["ml","concept","Precision, recall and the confusion matrix","混淆矩阵、精确率与召回率","precision recall 精准率 查全率 查准率 敏感性 specificity"],
     "roc-auc-vs-pr-auc":["ml","concept","ROC-AUC versus PR-AUC","ROC-AUC 与 PR-AUC","模型评估 不平衡 分类指标 曲线下面积 average precision"],
@@ -42,6 +42,7 @@
   },
   "quick": {
     "travel": [
+      ["ann-arbor-dallas","photos","January photos","一月实景与小红书口碑"],
       ["ann-arbor-dallas","calendar","January events","一月活动"],
       ["ann-arbor-dallas","winter","Winter road maps","冬季路况"]
     ],

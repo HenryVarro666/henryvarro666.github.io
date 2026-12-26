@@ -2,6 +2,8 @@
 {{- $zh := eq site.Language.Lang "zh" -}}
 {{- $i := cond $zh 1 0 -}}
 {{- $trip := .Resources.Get "trip.yaml" | transform.Unmarshal -}}
+{{- $db := .Resources.Get "photos.yaml" | transform.Unmarshal -}}
+{{- $picks := .Resources.Get "picks.yaml" | transform.Unmarshal -}}
 {{- $css := resources.Get "css/ann-arbor-dallas.css" | minify | fingerprint -}}
 {{- $js := resources.Get "js/ann-arbor-dallas.js" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
@@ -20,6 +22,8 @@
       <h1>{{ if $zh }}从安娜堡到达拉斯<span> 冬季自驾攻略</span>{{ else }}{{ .Title }}{{ end }}</h1>
     </div>
     <nav>
+      <a href="#photos">{{ if $zh }}看图选景点{{ else }}Photos{{ end }}</a>
+      <a href="#rednote">{{ if $zh }}小红书口碑{{ else }}Rednote{{ end }}</a>
       <a href="#calendar">{{ if $zh }}一月活动{{ else }}Events{{ end }}</a>
       <a href="#winter">{{ if $zh }}查路况{{ else }}Roads{{ end }}</a>
       <a href="#budget" class="trip-tools">{{ if $zh }}算预算{{ else }}Budget{{ end }}</a>
@@ -63,6 +67,46 @@
   </div>
   <div class="trip-notice" id="alerts" role="status"></div>
   <p class="method">{{ if $zh }}城市名为当天终点，点击查看沿途各站。按当地时间规划。ET 为东部时间，CT 为中部时间。里程与纯车程按沿线节点估算，未计停留、拥堵与雨雪。票价为美元成人参考价，出发前复核官网。{{ else }}Select a day’s destination to see the stops. Times are local. ET means Eastern, CT means Central. Rounded driving estimates exclude stops, traffic and weather. Check current hours and adult prices in USD before leaving.{{ end }}</p>
+  <section id="rednote" class="photo-guide" aria-labelledby="photos">
+    <span class="kicker">January 2027 &nbsp; / &nbsp; {{ if $zh }}三条路线实景对照{{ else }}Across all routes{{ end }}</span>
+    <h2 id="photos">{{ if $zh }}一月看图选景点{{ else }}What’s worth a stop in January?{{ end }}</h2>
+    <p class="method">{{ if $zh }}点图放大，左右翻看。想看雪景和落叶后的样子，选「冬季实拍」。历史照片按来源标注时间，积雪因天气而异。点行程链接可切到相应路线。{{ else }}Select a photo to see it in full. The winter filter includes December to February and documented winter scenes. Snow varies year to year. Day links switch routes when needed.{{ end }}</p>
+    <div class="filters trip-tools" role="group" aria-label="{{ if $zh }}筛选实景{{ else }}Photo filters{{ end }}">
+      {{- range slice (slice "picks" "January picks" "一月首选") (slice "rednote" "Rednote visits" "小红书实访") (slice "jan" "Shot in January" "一月实拍") (slice "winter" "Winter photos" "冬季实拍") (slice "all" "All photos" "全部实景") }}
+      <button type="button" data-view="{{ index . 0 }}" aria-pressed="{{ eq (index . 0) "picks" }}">{{ index . (add 1 $i) }}</button>
+      {{- end }}
+    </div>
+    <p class="basis">{{ if $zh }}小红书样本查于 2026-12-25。按游客具体体验和一月开放情况取舍。赞、收藏都属于整篇笔记，不能当作景点评分。游记跨季节，照片另有来源。点互动数按原帖标题搜索，可能需要登录。{{ else }}Rednote posts checked Dec 25, 2026. Likes and saves describe whole posts across seasons. Picks weigh actual visits and January hours. Photos are credited separately. Links search by post title and may require sign-in.{{ end }}</p>
+    <div class="recommendations">
+    {{- range $picks }}
+      <div class="pick" {{ if .priority }}data-priority{{ end }} {{ with .posts }}data-reviewed{{ end }}>
+        {{ partial "drive-photos.html" (dict "ids" (slice .photo) "db" $db "i" $i) }}
+        <a href="#{{ .day }}" class="pick-day">{{ index .time $i }} ↘</a>
+        <h3>{{ index .name $i }}</h3>
+        <p>{{ index .note $i }}</p>
+        <div class="citations">
+          {{- range .posts }}
+          {{- $query := replace (urlquery (index . 0)) "+" "%20" -}}
+          <a href="https://www.rednote.com/search_result?keyword={{ $query }}&amp;source=web_search_result_notes" title="{{ index . 0 }}" target="_blank" rel="noopener noreferrer">{{ index . (add 1 $i) }} · {{ index . 3 }} {{ if $zh }}赞{{ else }}likes{{ end }}{{ if gt (len .) 4 }} / {{ index . 4 }} {{ if $zh }}藏{{ else }}saves{{ end }}{{ end }} ↗</a>
+          {{- end }}
+          {{ with .site }}<a href="{{ index . 2 }}">{{ index . $i }} ↗</a>{{ end }}
+        </div>
+      </div>
+    {{- end }}
+    </div>
+    <div class="album" hidden></div>
+    <p class="method">{{ if $zh }}照片保留原作者与许可，缩放并转为 WebP。缩略图只显示局部，点开可看完整画面。乔克托文化中心使用馆方视频封面，需联网。{{ else }}Photos resized and converted to WebP under the linked terms. Open for full framing. The Choctaw center uses a linked film preview and needs internet access.{{ end }}</p>
+  </section>
+  <dialog id="viewer" aria-labelledby="scene-name">
+    <div class="view-nav">
+      <button type="button" data-move="-1">{{ if $zh }}← 上一张{{ else }}← Prev{{ end }}</button>
+      <span aria-live="polite"></span>
+      <button type="button" data-move="1">{{ if $zh }}下一张 →{{ else }}Next →{{ end }}</button>
+      <button type="button" id="dismiss">{{ if $zh }}关闭 ×{{ else }}Close ×{{ end }}</button>
+    </div>
+    <div class="lightbox-image"></div>
+    <div class="view-label"><strong id="scene-name"></strong><div class="credit"></div></div>
+  </dialog>
   <div class="journal">
     {{ range $trip.days }}
     {{- $n := len .drive }}
@@ -79,18 +123,21 @@
       </div>
       <div class="trip-notice note"></div>
       <ol>
-      {{- range .stops }}
-        <li><time>{{ .time }}</time><div>
+      {{- range (.stops | append (.options | default slice)) }}
+        <li{{ if not .time }} class="alternative"{{ end }}><time>{{ with .time }}{{ . }}{{ else }}{{ if $zh }}备选{{ else }}Option{{ end }}{{ end }}</time><div>
           <h3>{{ index .name $i }}</h3>
           <p>{{ index .detail $i }}</p>
           {{ if or .place .links }}<div class="refs">
             {{ with .place }}<a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query={{ . | urlquery }}">{{ . }} ↗</a>{{ end }}
             {{ range .links }}<a href="{{ index . 2 }}">{{ index . $i }}</a>{{ end }}
           </div>{{ end }}
+          {{ with .photos }}{{ partial "drive-photos.html" (dict "ids" . "db" $db "i" $i) }}{{ end }}
         </div></li>
       {{ end }}
       </ol>
       <p class="aside">{{ index .tip $i }} {{ with .extra }}<a href="{{ index . 2 }}">{{ index . $i }} ↗</a>{{ end }}</p>
+      {{ with .tipPhotos }}{{ partial "drive-photos.html" (dict "ids" . "db" $db "i" $i) }}{{ end }}
+      <a class="back-up" href="#photos">{{ if $zh }}回到实景对照{{ else }}Back to photos{{ end }} ↑</a>
       <a class="back-up" href="#choose">{{ if $zh }}回到路线选择{{ else }}Back to routes{{ end }} ↑</a>
     </section>
     {{ end }}
@@ -117,7 +164,7 @@
     </div>
     <div class="total" aria-live="polite"><span id="breakdown"></span><output id="sum"></output></div>
   </section>
-  <p class="method">{{ if $zh }}查阅于 2026-12-25。链接指向各场馆或当地旅游机构。日期提醒按已公布的活动和常规休息日推算，未实时查询余票、临时闭馆和天气。{{ else }}Checked December 25, 2026. Links lead to venues and local visitor resources. Date hints use announced events and regular hours. Ticket inventory, weather and exceptional closures are not monitored live.{{ end }}</p>
+  <p class="method">{{ if $zh }}查阅于 2026-12-25。开放时间以各场馆公告为准。日期提醒按已公布的活动和常规休息日推算，未实时查询余票、临时闭馆和天气。{{ else }}Checked December 25, 2026. Check venues for updates. Date hints use announced events and regular hours. Ticket inventory, weather and exceptional closures are not monitored live.{{ end }}</p>
   <a class="back-up" href="#choose">{{ if $zh }}回到路线选择{{ else }}Back to routes{{ end }} ↑</a>
 </article>
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

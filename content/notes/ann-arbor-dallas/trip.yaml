@@ -36,6 +36,7 @@ days:
           - "Follow I-94 west to I-69 south near Marshall. Break around Fort Wayne, eat a quick lunch and aim for the museum by 14:00. Allow at least 45 minutes beyond driving time."
           - "沿 I-94 西行，在 Marshall 附近转 I-69 南下。Fort Wayne 一带休息，午餐从简。路上至少留 45 分钟停车和吃饭，争取 14:00 前进馆。"
       - time: "14:00"
+        photos: [indy, track]
         name: ["Indy 500 winners up close", "看第一届 Indy 500 冠军车"]
         place: "4750 W 16th St, Speedway, IN"
         detail:
@@ -46,6 +47,7 @@ days:
           - ["Galleries", "展厅", "https://imsmuseum.org/visit/galleries/"]
           - ["Track tours", "赛道游", "https://imsmuseum.org/visit/track-tours/"]
       - time: "16:15"
+        photos: [dawson, tenderloin, dallara]
         name: ["Dawson’s on Main", "Dawson’s 炸猪里脊堡"]
         place: "1464 Main St, Speedway, IN"
         detail:
@@ -73,6 +75,7 @@ days:
           - "Leave Indianapolis on Eastern time. Casey and every stop after it use Central time. There’s no need to rush a timed ticket."
           - "从印第安纳波利斯按东部时间出发。进入伊利诺伊州后用中部时间，后面一直到达拉斯都不用再换。"
       - time: "09:15 CT"
+        photos: [mailbox, chime, chair2]
         name: ["Mail a postcard in Casey", "在 Casey 寄一张明信片"]
         place: "19 W Main St, Casey, IL"
         detail:
@@ -82,6 +85,7 @@ days:
           - ["Mailbox", "巨型邮筒", "https://www.bigthingssmalltown.com/mailbox"]
           - ["Town guide", "小镇地图与看点", "https://www.enjoyillinois.com/explore/listing/big-things-in-a-small-town/"]
       - time: "13:30 CT"
+        photos: [court, sunrise, archfield, archinside, arch]
         name: ["Gateway Arch National Park", "圣路易斯拱门国家公园"]
         place: "Stadium East Garage, 200 S Broadway, St Louis, MO"
         detail:
@@ -92,6 +96,7 @@ days:
           - ["Park hours", "开放时间", "https://www.nps.gov/jeff/planyourvisit/hours.htm"]
           - ["Parking", "停车优惠", "https://www.nps.gov/jeff/planyourvisit/parking.htm"]
       - time: "17:30 CT"
+        photos: [gitto, gitto2]
         name: ["Toasted ravioli on The Hill", "去 The Hill 吃炸意式馅饺"]
         place: "Charlie Gitto's, 5226 Shaw Ave, St Louis, MO"
         detail:
@@ -99,6 +104,25 @@ days:
           - "Charlie Gitto’s 的 Toasted Ravioli 外皮酥脆，趁热蘸番茄酱。建议先订位，留意餐厅的休闲正装要求。"
         links:
           - ["Restaurant", "餐厅", "https://www.charliegittos.com/toasted-raviolis"]
+    options:
+      - name: ["Climb through City Museum", "爱玩滑梯就选 City Museum"]
+        photos: [cityslide, citymaze]
+        place: "750 N 16th St, St. Louis, MO"
+        detail:
+          - "Trade the tram for 2–3 hours inside an old shoe factory. Wear closed shoes for caves and slides. Outdoor features depend on the weather. Closed Jan 11–13, 19–20 and 25–27. Check the ticket year."
+          - "用登顶的时间换 2–3 小时逛老鞋厂，穿包脚运动鞋钻洞、玩滑梯。室外项目看天气。1 月 11–13 日、19–20 日、25–27 日闭馆，购票时确认适用年份。"
+        links:
+          - ["January calendar", "一月日历", "https://citymuseum.org/plan-your-visit/things-to-know/hours/"]
+          - ["Slides", "滑道项目", "https://citymuseum.org/accordion/rides-and-slides/"]
+      - name: ["Eagles in Alton", "一月绕行去 Alton 观鹰"]
+        photos: [dam, eagle]
+        detail:
+          - "Replace Casey with the Jan 9 festival, 10:00–16:00. At other times, watch the river from Melvin Price Locks and Dam. These photos show the dam and an eagle on the Illinois River. Sightings vary."
+          - "赶上 1 月 9 日 10:00–16:00 的海雕冰雕节，就用它替换 Casey。其他日子可去船闸看河面。图为船闸景色和伊利诺伊河沿岸的海雕，节庆现场和野外能见到的景象会不同。"
+        links:
+          - ["Festival", "活动详情", "https://www.riversandroutes.com/events/eagle-ice-festival/"]
+          - ["Alternate directions", "查看绕行导航", "#calendar"]
+    tipPhotos: [artwide]
     tip:
       - "Low cloud? Stay at ground level. The Saint Louis Art Museum has free general admission, closes Mondays and normally stays open until 21:00 on Fridays."
       - "低云遮住拱顶就不登顶。想继续逛室内，圣路易斯美术馆常设展免费，周一休，周五通常开到 21:00。"
@@ -115,6 +139,7 @@ days:
     drive: ["St Louis, MO", "100 Washington St, Cuba, MO", "Fantastic Caverns, Springfield, MO", "Joplin, MO"]
     stops:
       - time: "08:30"
+        photos: [cuba, hick]
         name: ["Cuba, Missouri · arrive around 10:10", "从圣路易斯出发，约 10:10 到 Cuba"]
         place: "100 Washington St, Cuba, MO"
         detail:
@@ -124,6 +149,7 @@ days:
           - ["Murals", "壁画导览", "https://www.visitmo.com/things-to-do/cuba-missouris-historical-murals"]
           - ["BBQ", "烟熏烤肉", "https://missourihick.com/"]
       - time: "14:00"
+        photos: [cave]
         name: ["Fantastic Caverns · Springfield, MO", "Fantastic Caverns 地下河道探洞"]
         place: "4872 N Farm Rd 125, Springfield, MO"
         detail:
@@ -156,6 +182,7 @@ days:
           - "Use the Will Rogers Turnpike to Big Cabin, then follow US-69 south. Break around Muskogee. This day bypasses Tulsa, so skip the Blue Whale."
           - "走 Will Rogers Turnpike 收费段到 Big Cabin，转 US-69。可在 Muskogee 一带休息。这天不经过 Tulsa，蓝鲸也留到下次。"
       - time: "13:30"
+        photos: [choctaw]
         name: ["Choctaw Cultural Center · optional", "有余力再去乔克托文化中心"]
         place: "1919 Hina Hanta Way, Calera, OK"
         detail:
@@ -179,6 +206,7 @@ days:
     drive: ["Joplin, MO", "Cars on the Route, Galena, KS", "Blue Whale of Catoosa, OK", "Meadow Gold Sign, Tulsa, OK"]
     stops:
       - time: "09:30"
+        photos: [galena, truck, tile]
         name: ["Cars on the Route · Galena, Kansas", "到堪萨斯州 Galena 找老拖车"]
         place: "Cars on the Route, 119 N Main St, Galena, KS"
         detail:
@@ -187,6 +215,7 @@ days:
         links:
           - ["Kansas stops", "堪萨斯老公路", "https://www.travelks.com/blog/stories/post/happy-100th-route-66-celebrate-along-the-13-mile-kansas-stretch-of-the-mother-road/"]
       - time: "12:15"
+        photos: [winterwhale, whale]
         name: ["Blue Whale of Catoosa", "湖边的蓝鲸"]
         place: "2600 N State Hwy 66, Catoosa, OK"
         detail:
@@ -195,16 +224,18 @@ days:
         links:
           - ["City updates", "市政府公告", "https://www.cityofcatoosa.org/page/blue-whale-of-catoosa"]
       - time: "13:00"
+        photos: [market, gallery, philbrook, park]
         name: ["Mother Road Market & Philbrook", "美食市场和石油大亨的别墅"]
         place: "1124 S Lewis Ave, Tulsa, OK"
         detail:
-          - "Try the food hall (Tue–Sun 11:00–21:00), then spend 90 minutes at Philbrook, 2727 S Rockford Rd. Look for Native American art and the view from the terrace. Normally Wed–Sun from 09:00, adults $22. In fine weather, swap in a free walk from Williams Lodge to the boathouse at Gathering Place."
-          - "在 Mother Road Market 吃午饭，周二至日 11:00–21:00。再去 2727 S Rockford Rd 的 Philbrook，花 90 分钟看原住民艺术和露台花园。通常周三至日 09:00 起开馆，成人 $22。晴天也可改去免费河滨公园 Gathering Place，从 Williams Lodge 散步到船屋。"
+          - "Try the food hall (Tue–Sun 11:00–21:00), then spend 90 minutes at Philbrook, 2727 S Rockford Rd. Look for Native American art and the carved staircase. Step onto the terrace only if dry. Normally Wed–Sun from 09:00, adults $22. In fine weather, swap in a free walk from Williams Lodge to the boathouse at Gathering Place."
+          - "在 Mother Road Market 吃午饭，周二至日 11:00–21:00。再去 2727 S Rockford Rd 的 Philbrook，花 90 分钟看原住民艺术和别墅内景，路面干燥再去露台。通常周三至日 09:00 起开馆，成人 $22。晴天也可改去免费河滨公园 Gathering Place，从 Williams Lodge 散步到船屋。"
         links:
           - ["Market", "美食市场", "https://www.motherroadmarket.com/"]
           - ["Philbrook", "美术馆", "https://www.philbrook.org/visit"]
           - ["Gathering Place", "河滨公园", "https://www.gatheringplace.org/faqs"]
       - time: "17:30"
+        photos: [meadow, rancho]
         name: ["Meadow Gold at dusk", "趁天色还蓝，拍 Meadow Gold"]
         place: "Meadow Gold Sign, 1306 E 11th St, Tulsa, OK"
         detail:
@@ -231,6 +262,7 @@ days:
           - "Head south via Okmulgee. With a short break, you should reach the Durant area around noon. If the center is closed, take lunch in town."
           - "往南经 Okmulgee，途中短休一次，约中午到 Durant 一带。如果文化中心闭馆，就在市区吃午餐。"
       - time: "12:15"
+        photos: [choctaw]
         name: ["Choctaw Cultural Center", "乔克托文化中心"]
         place: "1919 Hina Hanta Way, Calera, OK"
         detail:
@@ -266,6 +298,7 @@ days:
           - "Take I-55 south. With fuel and lunch, allow six hours to the studio. Enter the free rear lot from Monroe Avenue."
           - "走 I-55 南下。含加油、午餐留 6 小时到录音棚。从 Monroe Avenue 进楼后免费停车场，别从正门找车位。"
       - time: "14:30"
+        photos: [sun]
         name: ["Sun Studio", "Sun Studio 录音室导览"]
         place: "706 Union Ave, Memphis, TN"
         detail:
@@ -274,6 +307,7 @@ days:
         links:
           - ["Studio tours", "导览时间", "https://www.sunstudio.com/visit"]
       - time: "16:30"
+        photos: [ducks, beale, rendezvous]
         name: ["The Peabody’s red carpet", "等小鸭子走红毯"]
         place: "The Peabody, 149 Union Ave, Memphis, TN"
         detail:
@@ -281,6 +315,17 @@ days:
           - "提前半小时在 Peabody 酒店大堂找位置。17:00 看鸭子从喷泉走红毯回电梯。饭后想逛街，可到 Beale Street 看霓虹灯，附近找一家店尝干擦香料烤肋排。"
         links:
           - ["Duck march", "巡游安排", "https://peabodymemphis.com/peabody-ducks/"]
+    options:
+      - name: ["A forest inside the Memphis Pyramid", "下雨降温就去金字塔看室内森林"]
+        photos: [pyramid, pyramidsnow]
+        place: "1 Bass Pro Dr, Memphis, TN"
+        detail:
+          - "Missed the studio tour? Spend 45–60 minutes at Bass Pro Shops among cypress trees and fish ponds. If the sky clears, the observation deck above the Mississippi is $8 for adults."
+          - "没赶上录音棚导览，可改用 45–60 分钟逛 Bass Pro Shops 的室内柏树林和鱼塘。天晴想俯瞰密西西比河，再买 $8 成人观景电梯票。"
+        links:
+          - ["Store hours", "门店时间", "https://stores.basspro.com/us/tn/memphis/1-bass-pro-dr.html"]
+          - ["Observation deck", "观景台", "https://big-cypress.com/sky-high-ride-observation-deck/"]
+    tipPhotos: [graceland]
     tip:
       - "January 7–10, 2027 is Elvis’ birthday celebration at Graceland. For an event or mansion tour, check the actual slot and replace the studio or add a night."
       - "2027 年 1 月 7–10 日，Graceland 有猫王生日庆典。想看专场或逛故居先查票，用它替换录音棚，或在孟菲斯加住一晚。"
@@ -302,6 +347,7 @@ days:
           - "Follow I-40 to Little Rock. Take a warm lunch break near River Market if the riverfront is wet."
           - "沿 I-40 向西到 Little Rock。河岸湿滑就不走远，在 River Market 一带吃顿热午饭。"
       - time: "11:15"
+        photos: [rock, junction]
         name: ["Riverfront Park · Little Rock", "找一找小石城的那块石头"]
         place: "La Petite Roche Plaza, Little Rock, AR"
         detail:
@@ -310,6 +356,7 @@ days:
         links:
           - ["Park map", "公园导览", "https://www.littlerock.com/river-market/play/riverfront-park/"]
       - time: "14:30"
+        photos: [fordyce, steam, centralave, promenade, cascade]
         name: ["Fordyce Bathhouse", "Fordyce 旧浴场博物馆"]
         place: "128 Exchange St, Hot Springs, AR"
         detail:
@@ -320,6 +367,15 @@ days:
           - ["Fordyce", "旧浴场", "https://www.nps.gov/hosp/planyourvisit/fordyce-bathhouse.htm"]
           - ["Promenade", "红砖步道", "https://www.nps.gov/places/grand-promenade.htm"]
           - ["Cascade", "泉水瀑布", "https://www.nps.gov/thingstodo/visit-the-hot-water-cascade.htm"]
+    options:
+      - name: ["An extra half-day for quartz", "多出半天再去 Ron Coleman 挖水晶"]
+        photos: [coleman]
+        place: "211 Crystal Ridge Ln, Jessieville, AR"
+        detail:
+          - "Go only on a dry day. Add a half-day or replace the river walk and move Fordyce to the next morning. Dig in the visitor soil area. The photo shows the main pit. Winter hours 08:00–16:30, last entry 16:00, adults $25. Bring gloves, old shoes and tools. Call ahead after snow."
+          - "一月只选干燥的日子。另加半天，或跳过小石城散步、把 Fordyce 挪到次日上午。游客在矿土区找晶体，图中主矿坑不对游客开放挖掘。冬季 08:00–16:30，16:00 停止入场，成人 $25。带手套、旧鞋和小铲，雪后先电话确认。"
+        links:
+          - ["Hours and snow closures", "价格与雪天停业规则", "https://www.roncolemanmining.com/faq"]
     tip:
       - "The outdoor springs are for viewing. To soak, book a bathhouse. If you have an afternoon reservation, swap today’s museum with tomorrow’s bath."
       - "户外泉眼只能观赏，泡汤要去浴场。若只约到下午的矿泉浴，就把旧浴场博物馆换到次日早上。"
@@ -334,6 +390,7 @@ days:
     drive: ["Hot Springs, AR", "Texarkana, TX", "Dallas, TX"]
     stops:
       - time: "09:00"
+        photos: [arlington]
         name: ["The Arlington · reserve ahead", "提前约 The Arlington 矿泉浴"]
         place: "239 Central Ave, Hot Springs, AR"
         detail:
@@ -342,6 +399,7 @@ days:
         links:
           - ["Bath menu", "项目与预约", "https://www.arlingtonhotel.com/pamper-relax/thermal-bathhouse"]
       - time: "10:00"
+        photos: [quapaw]
         name: ["Alternative · Quapaw public pools", "二选一，Quapaw 公共池"]
         place: "413 Central Ave, Hot Springs, AR"
         detail:

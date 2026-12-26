@@ -1,0 +1,26 @@
+{{- $db := .db -}}
+{{- $i := .i -}}
+{{- $zh := eq $i 1 -}}
+<div class="shots">
+{{- range .ids }}
+  {{- $p := index $db . -}}
+  {{- $title := index $p.title $i -}}
+  {{- $label := $p.date -}}
+  {{- if $p.preview }}{{ $label = cond $zh "官方影像" "Official film" }}
+  {{- else if eq $label "winter" }}{{ $label = cond $zh "冬季" "Winter" }}
+  {{- else if $p.winter }}{{ $label = printf "%s · %s" (cond $zh "冬季" "Winter") $label }}
+  {{- end }}
+  <figure class="shot" data-photo="{{ . }}" data-season="{{ if and $p.winter (in $p.date "-01-") }}jan{{ else if $p.winter }}winter{{ else }}other{{ end }}">
+    <a class="enlarge" href="{{ $p.preview | default (printf "/media/ann-arbor-dallas/%s.webp" .) }}" aria-label="{{ if $zh }}放大查看{{ else }}Enlarge{{ end }} {{ $title }}">
+      <img loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="420" src="{{ $p.preview | default (printf "/media/ann-arbor-dallas/%s-sm.webp" .) }}" alt="{{ $title }}">
+      <span>{{ $label }}</span>
+    </a>
+    <figcaption>
+      <span class="scene">{{ $title }}</span>
+      <small><a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer">{{ $p.author }} ↗</a>
+        {{ with $p.terms }} · <a href="{{ . }}" rel="license noopener noreferrer" target="_blank">{{ $p.license }}</a>{{ else }} · <a href="{{ $p.url }}">{{ if $zh }}看 19 秒短片{{ else }}19 s film{{ end }} ↗</a>{{ end }}
+      </small>
+    </figcaption>
+  </figure>
+{{- end }}
+</div>
