@@ -1,0 +1,114 @@
+# Post counters refer to entire notes. Link by searchable title. Direct links require temporary access parameters.
+- photo: court
+  day: arch
+  priority: true
+  name: ["Gateway Arch", "圣路易斯拱门"]
+  time: ["All routes · 2 h", "三线都有 · 2 小时"]
+  note:
+    - "Two road trips single out the view from below. One visitor skipped an hour-long tram wait. Start at Kiener Plaza. If cloud hides the top, head into the free museum."
+    - "多篇自驾游记都推荐拱门，有人看到排队要等一小时以上就放弃了登顶。先在 Kiener Plaza 拍旧法院，拱顶被云遮住就逛免费展厅。"
+  posts:
+    - ["普渡周边玩什么 圣路易斯一日速游记", "Day trip", "一日游", 190, 67]
+    - ["芝加哥自驾达拉斯第1站 St. Louis", "Dallas drive", "自驾去达拉斯", 44, 15]
+- photo: indy
+  day: indy
+  priority: true
+  name: ["Indy 500 museum", "印城赛车博物馆"]
+  time: ["All routes · 90–120 min", "三线都有 · 90–120 分钟"]
+  note:
+    - "Both visitors liked the simulator and seeing the cars up close. The museum closes at 16:00 in winter. Give the galleries first claim on your time, then check track tours."
+    - "两位游客都喜欢近距离看赛车、上模拟器。冬天 16:00 就关馆，14:00 到的话先看冠军车和换胎挑战。绕场巴士看天气和余票。"
+  posts:
+    - ["印第安纳赛车博物馆攻略 赛车迷冲", "Museum guide", "馆内体验", 73, 98]
+    - ["Indianapolis 赛车博物馆深度游", "Track tour", "赛道深度游", 12]
+- photo: cave
+  day: ozarks
+  priority: true
+  name: ["Fantastic Caverns", "吉普车溶洞"]
+  time: ["Route 66 & Express · 90–120 min", "66 号公路及精简线 · 90–120 分钟"]
+  note:
+    - "My winter pick for a break from the highway. Ride through limestone formations at about 16°C. Check the last tour before setting off. I found too few Rednote reports to rate it."
+    - "我会把这段时间留给洞穴。洞里约 16°C，坐车就能穿过石柱群。小红书实访样本有限，推荐依据是冬季体验。先查末班车。"
+  site: ["Tour hours", "洞穴官网", "https://www.missouriscave.com/"]
+- photo: cityslide
+  day: arch
+  name: ["City Museum", "City Museum 洞穴滑道"]
+  time: ["St. Louis · 2–3 h", "圣路易斯 · 2–3 小时"]
+  note:
+    - "Two accounts highlight the tunnels and slides. One family spent six hours here. For a shorter visit, swap the Arch tram for the indoor caves. Closed Jan 11–13 and 19–20."
+    - "两篇都提到钻洞和滑梯，一家人玩了六小时。喜欢动手攀爬就把登顶时间换给这里，冬天以室内为主。1 月 11–13 日、19–20 日闭馆。"
+  posts:
+    - ["圣路易斯 世界上最疯狂的博物馆游乐场", "Family visit", "亲子实访", 175, 155]
+    - ["圣路易斯的游玩全集 StLouis", "City guide", "全城游记", 24, 15]
+  site: ["Hours", "开馆日历", "https://citymuseum.org/plan-your-visit/things-to-know/hours/"]
+- photo: artwide
+  day: arch
+  name: ["Saint Louis Art Museum", "圣路易斯美术馆"]
+  time: ["St. Louis · 60–90 min", "圣路易斯 · 60–90 分钟"]
+  note:
+    - "Forest Park and the view down Art Hill come up twice. In January, try the free permanent collection and step outside for the view if the paths are clear. Closed Mondays."
+    - "两篇都推荐森林公园的 Art Hill。喜欢安静逛展就选这里，先看免费常设展，路面干燥再到台阶上看湖。周一闭馆。"
+  posts:
+    - ["芝加哥出发周末游 圣路易斯原来这么好玩", "Art Hill", "看湖机位", 135, 102]
+    - ["圣路易斯的游玩全集 StLouis", "City guide", "全城游记", 24, 15]
+- photo: winterwhale
+  day: tulsa
+  name: ["Blue Whale of Catoosa", "Catoosa 蓝鲸"]
+  time: ["Route 66 · 15 min", "66 号公路 · 15 分钟"]
+  note:
+    - "The popular write-up covers the whole road trip. This is a quick pond-side photo. Skip the stop if access is limited or icy. The winter photo predates renovations."
+    - "高赞游记推荐的是整段公路。蓝鲸适合在池塘对岸拍张照，别专程绕路。冬景摄于翻修前，遇施工或结冰就跳过。"
+  posts:
+    - ["66号公路之旅 俄克拉荷马州段", "Route 66 drive", "公路全程", 171, 192]
+- photo: gallery
+  day: tulsa
+  name: ["Philbrook or Gathering Place", "Philbrook 和河滨公园"]
+  time: ["Tulsa · choose one", "Tulsa · 二选一"]
+  note:
+    - "Visitors praise the villa garden and the park’s slides. Flowers are seasonal. Give the galleries 90 minutes in January, or try the free waterfront on a mild day."
+    - "有人专程去看花园，也有人喜欢河滨公园的滑梯。花期照片不能代表一月，天冷优先看别墅里的展厅，晴暖时再去免费公园。"
+  posts:
+    - ["不起眼的小城Tulsa居然这么好玩", "Park", "河滨公园", 28, 20]
+    - ["美到让人失语 Philbrook Museum of Art", "Garden", "别墅花园", 12]
+- photo: pyramid
+  day: memphis
+  name: ["Memphis Pyramid", "孟菲斯金字塔"]
+  time: ["Hot Springs route · 45–60 min", "温泉线 · 45–60 分钟"]
+  note:
+    - "One popular post features a giant outdoor store with its own indoor swamp. Worth a look if Sun Studio sells out. Save the observation deck for clear skies."
+    - "一篇高赞帖拍的是金字塔里的户外店。室内有柏树林和池塘，没赶上录音棚导览可以改来逛。能见度好再花钱上观景台。"
+  posts:
+    - ["孟菲斯还是让我开了眼了", "Store visit", "金字塔探店", 587, 163]
+- photo: beale
+  day: memphis
+  name: ["Ducks, blues or Elvis?", "小鸭子、蓝调还是猫王？"]
+  time: ["Memphis · afternoon to evening", "孟菲斯 · 傍晚"]
+  note:
+    - "One visitor loved the Peabody ducks and live music on Beale Street. Another felt Graceland was expensive. Pick the mansion if you follow Elvis, especially during Jan 7–10 events."
+    - "有游客喜欢酒店的鸭子巡游和 Beale Street 现场演唱，也有人觉得猫王故居票价偏高。更喜欢猫王，再为 1 月 7–10 日的庆典留时间。"
+  posts:
+    - ["美国南部小众旅行地 孟菲斯能玩些啥", "Ducks & music", "巡游与音乐", 109, 123]
+    - ["孟菲斯半日游 避雷攻略", "Cost concerns", "故居体验", 9, 1]
+- photo: steam
+  day: springs
+  name: ["Bathhouse Row", "温泉城浴场街"]
+  time: ["Hot Springs route · half a day", "温泉线 · 半天"]
+  note:
+    - "A walk and the historic baths won praise. Reactions to paid baths vary by visitor and venue. Start at Fordyce and see the steam. Quapaw closes Jan 4–14."
+    - "逛老浴场和看泉眼就能玩半天。付费泡汤的评价因人、因店而异。先看 Fordyce 彩窗和山坡热气，Quapaw 在 1 月 4–14 日检修。"
+  posts:
+    - ["温泉国家公园一日游攻略", "Walk", "街区散步", 73, 59]
+    - ["达拉斯四天三晚 road trip AR 温泉小镇", "Skipped baths", "没泡汤", 176, 256]
+    - ["阿肯色泡澡初体验 45美元的温泉 物价真香", "Other spa", "他店泡汤", 93, 116]
+  site: ["Spa notice", "检修公告", "https://quapawbaths.com/"]
+- photo: coleman
+  day: springs
+  name: ["Ron Coleman Mining", "Ron Coleman 挖水晶"]
+  time: ["Hot Springs route · extra half-day", "温泉线 · 另留半天"]
+  note:
+    - "Two reports recommend searching through mine soil. The more popular trip was in fall. In January, go only on a dry day with time to spare. Visitors dig away from the main pit shown."
+    - "两篇都喜欢自己从矿土里找晶体，热度更高的那篇是秋游。一月只建议在干燥天气另留半天。图为主矿坑，游客在另一片矿土区挖。"
+  posts:
+    - ["Arkansas Hot Springs秋假三日游", "Fall trip", "秋季自驾", 373, 465]
+    - ["Hot Spring 国家公园因挖水晶泡澡而有趣", "Digging", "挖矿体验", 117, 144]
+  site: ["Weather policy", "矿场天气规则", "https://www.roncolemanmining.com/faq"]

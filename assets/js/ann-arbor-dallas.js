@@ -23,8 +23,10 @@
     const messages = [];
     if (d === 1 || d === 18) messages.push(tr('Holiday hours may vary. Verify the venue calendar.', '节假日可能调整时间，先核实当天场次。'));
     if (id === 'arch' && d === 9) messages.push(tr('Eagle Ice Festival in Alton, 10:00–16:00. Swap it for Casey and use the alternate directions under Events.', 'Alton 海雕冰雕节 10:00–16:00。可用它替换 Casey，另走「一月活动」里的绕行导航。'));
+    if (id === 'arch' && [11,12,13,19,20,25,26,27].includes(d)) messages.push(tr('City Museum is closed. Keep the Arch and its free museum.', 'City Museum 当天闭馆，保留拱门和免费地下展厅。'));
     if (id === 'arch' && w === 1) messages.push(tr('The art museum is closed. The Arch museum is the indoor pick.', '美术馆周一休，室内备选留给拱门博物馆。'));
     if (id === 'tulsa' && w === 1) messages.push(tr('Both Mother Road Market and Philbrook close on Mondays. Have lunch downtown and try Gathering Place if paths are dry.', '周一美食市场和 Philbrook 都休息。午餐改在市区吃，路干再去河滨公园。'));
+    if (id === 'texas' && w === 2) messages.push(tr('Philbrook is still closed Tuesday. Continue to Calera.', '周二 Philbrook 仍闭馆，直接南下去 Calera。'));
     if (id === 'tulsa' && w === 2) messages.push(tr('Philbrook is closed on Tuesdays. Try Gathering Place or visit the museum tomorrow morning.', 'Philbrook 周二休。可去河滨公园，或改到明早进馆。'));
     if ((id === 'direct' || id === 'texas') && w <= 1) messages.push(tr('The Choctaw center is closed Sunday and Monday. Plan lunch in Durant.', '乔克托文化中心周日、周一休。直接在 Durant 午餐。'));
     if (id === 'memphis' && d >= 7 && d <= 10) messages.push(tr('Graceland birthday events today. Check the time before replacing Sun Studio.', '今天有 Graceland 猫王生日活动。核实场次后可替换录音棚。'));
@@ -109,6 +111,112 @@
     calculate();
   }
 
+  const filters = all('[data-view]');
+  const album = one('.album');
+  const picks = one('.recommendations');
+  const viewer = one('#viewer');
+  const photos = new Map();
+  for (const shot of all('.journal .shot')) {
+    if (!photos.has(shot.dataset.photo)) photos.set(shot.dataset.photo, shot);
+  }
+  const matching = view => [...photos.values()].filter(el => {
+    const season = el.dataset.season;
+    return view === 'all' || (view === 'winter' && season !== 'other') || season === view;
+  });
+  function chooseView(view) {
+    for (const btn of filters) btn.setAttribute('aria-pressed', btn.dataset.view === view);
+    const reading = view === 'picks' || view === 'rednote';
+    picks.hidden = !reading;
+    one('.basis').hidden = !reading;
+    album.hidden = reading;
+    for (const item of all('.pick')) {
+      item.hidden = !item.hasAttribute(view === 'picks' ? 'data-priority' : 'data-reviewed');
+    }
+    album.replaceChildren();
+    if (!reading) {
+      for (const shot of matching(view)) {
+        const copy = shot.cloneNode(true);
+        const link = document.createElement('a');
+        const day = shot.closest('[data-day]').dataset.day;
+        link.className = 'to-day';
+        link.href = '#' + (day === 'direct' && active.dataset.route !== 'quick' ? 'texas' : day);
+        link.textContent = tr('See day', '看行程') + ' ↘';
+        copy.querySelector('figcaption').append(link);
+        album.append(copy);
+      }
+    }
+  }
+  const viewHash = {picks:'photos', rednote:'rednote', jan:'january', winter:'winter-photos', all:'all-photos'};
+  function openGalleryLink() {
+    const request = Object.keys(viewHash).find(k => viewHash[k] === location.hash.slice(1));
+    if (!request) return;
+    chooseView(request);
+    one('#photos').scrollIntoView();
+  }
+  for (const btn of filters) {
+    const key = btn.dataset.view;
+    if (!['picks','rednote'].includes(key)) btn.textContent += ' · ' + matching(key).length;
+    btn.addEventListener('click', () => {
+      chooseView(key);
+      history.replaceState(null, '', '#' + viewHash[key]);
+    });
+  }
+  window.addEventListener('hashchange', openGalleryLink);
+  one('.trip-title a[href="#photos"]').addEventListener('click', () => chooseView('picks'));
+
+  // Follow the active photo filter or the visible itinerary, including alternate stops.
+  let slides = [], position = 0;
+  function displaySlide(index) {
+    position = (index + slides.length) % slides.length;
+    const link = slides[position];
+    const shot = link.closest('.shot');
+    const image = new Image();
+    image.referrerPolicy = 'no-referrer';
+    image.alt = link.querySelector('img').alt;
+    image.src = link.href;
+    const box = one('.lightbox-image');
+    box.replaceChildren(image);
+    image.onerror = () => {
+      if (image.src !== link.querySelector('img').src) image.src = link.querySelector('img').src;
+      else box.textContent = tr('Photo unavailable. See the source below.', '暂时无法加载图片，请看下方原图链接。');
+    };
+    one('.view-nav span').textContent = (position + 1) + ' / ' + slides.length;
+    one('#scene-name').textContent = image.alt + ' · ' + link.querySelector('span').textContent;
+    one('.credit').replaceChildren(shot.querySelector('small').cloneNode(true));
+  }
+  root.addEventListener('click', e => {
+    const link = e.target.closest('a.enlarge');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || !viewer.showModal) return;
+    e.preventDefault();
+    const group = link.closest('.recommendations, .album, .journal');
+    slides = [...group.querySelectorAll('.enlarge')].filter(a => !a.closest('[hidden]'));
+    displaySlide(slides.indexOf(link));
+    viewer.showModal();
+  });
+  for (const btn of all('[data-move]')) {
+    btn.addEventListener('click', () => displaySlide(position + Number(btn.dataset.move)));
+  }
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      displaySlide(position + (e.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  let touch;
+  const box = one('.lightbox-image');
+  box.addEventListener('touchstart', e => touch = e.touches.length === 1 ? e.touches[0] : null, { passive:true });
+  box.addEventListener('touchend', e => {
+    if (!touch || e.touches.length) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX;
+    const dy = e.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > Math.max(60, 2 * Math.abs(dy))) displaySlide(position + (dx < 0 ? 1 : -1));
+    touch = null;
+  });
+  one('#dismiss').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => box.replaceChildren());
+  chooseView('picks');
+
   function showLinkedDay() {
     const key = location.hash.slice(1);
     if (!key || days(active).includes(key)) return;
@@ -153,4 +261,5 @@
   render(active);
   root.classList.add('ready');
   showLinkedDay();
+  openGalleryLink();
 })();
