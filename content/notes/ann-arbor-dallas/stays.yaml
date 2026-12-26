@@ -11,17 +11,20 @@
   flex: 84
   before: 7
   property: Terre-Haute-Hotels-Sleep-Inn.h34864403
-  note:
-    - "Near I-70 and US-41. Guests mention good lot lighting. One June 2026 review reported a loose door latch. Test the lock and latch before unpacking and change rooms if needed."
-    - "靠近 I-70 和 US-41，有住客说车场照明好。2026 年 6 月有一条评价提到房门搭扣松动。先试门锁和搭扣，有问题就换房。"
+  phone: "812-231-2039"
+  note: ["Near I-70 and US-41. A June 2026 guest reported a loose door latch. Test the lock and latch before unpacking and switch rooms if needed.", "靠近 I-70 和 US-41。2026 年 6 月一位住客提到房门搭扣松动。搬行李前先试门锁和搭扣，有问题就换房。"]
+  parking: ["Travel Weekly lists a lit lot and cameras on site. Ask which spaces near the lobby are in view and whether a luggage cart is available.", "酒店资料列有车场照明和场内摄像头。先问大堂附近哪些车位拍得到，能否借行李车。"]
   sources:
     - ["Lot lighting", "停车反馈", "https://www.tripadvisor.com/Hotel_Feature-g37574-d91381-zft12116-Sleep_Inn_Terre_Haute_University_Area.html"]
     - ["Door latch review", "门锁反馈", "https://www.tripadvisor.com/Hotel_Review-g37574-d91381-Reviews-Sleep_Inn_Terre_Haute_University_Area-Terre_Haute_Indiana.html"]
+    - ["Lighting & cameras", "照明与监控", "https://www.travelweekly.com/Hotels/Terre-Haute-IN/Sleep-Inn-Terre-Haute-p56210317"]
   backup:
     name: Drury Inn & Suites Terre Haute
     property: Terre-Haute-Hotels-Drury-Inn-Suites-Terre-Haute.h14944
     price: 122
-    detail: ["9.4/10, breakfast and hot food from 17:30 to 19:00. My pick if the latch report puts you off.", "9.4 分，含早餐和 17:30–19:00 热食。介意门锁反馈，首晚优先换这家。"]
+    phone: "812-238-1206"
+    detail: ["3040 S US Hwy 41 · 9.4/10, breakfast and hot food 17:30–19:00. Expedia lists luggage storage. Confirm bag limits and overnight hours. A September 2025 guest reported a hit-and-run in the lot and no footage.", "3040 S US Hwy 41 · 9.4 分，含早餐和 17:30–19:00 热食。Expedia 列有行李寄存，先确认件数和能否过夜。2025 年 9 月一位住客称车在场内被撞，对方离开，未拿到录像。"]
+    evidence: ["Guest account", "住客原文", "https://www.tripadvisor.co.uk/Hotel_Review-g37574-d91401-Reviews-or10-Drury_Inn_Suites_Terre_Haute-Terre_Haute_Indiana.html"]
     source: https://www.druryhotels.com/locations/terre-haute-in/drury-inn-and-suites-terre-haute
 - day: alton
   night: 9
@@ -34,17 +37,20 @@
   flex: 83
   before: 8
   property: St-Louis-Hotels-Super-8-By-Wyndham-Troy-ILSt-Louis-Area.h1090603
-  note:
-    - "A guest described a well-lit lot. The entrance can be easy to miss beside the restaurant. From the Arch, allow 30–40 minutes each way including the Sunday return to City Museum."
-    - "有住客提到停车场灯光明亮，入口在餐厅旁，容易错过。从拱门过去和周日返回 City Museum，单程各留 30–40 分钟。"
+  phone: "618-505-1189"
+  note: ["The entrance beside the restaurant is easy to miss. Allow 30–40 minutes from the Arch and the same for the Sunday drive to City Museum.", "入口在餐厅旁，容易错过。从拱门过来和周日返回 City Museum，单程各留 30–40 分钟。"]
+  parking: ["The lot has lighting and the property lists outdoor cameras. Given vehicle break-in calls elsewhere on this road, unload before settling in. Ask for a spot in view of the desk.", "有照明及室外摄像头资料。同路其他地址有车内盗窃报警。优先在前台看得到的位置停车，到店先把箱包搬进房。"]
   sources:
     - ["Hotel", "酒店官网", "https://www.wyndhamhotels.com/super-8/troy-illinois/super-8-troy-il-st-louis-area/overview"]
     - ["Parking reviews", "停车反馈", "https://www.tripadvisor.com/Hotel_Review-g36797-d273354-Reviews-Super_8_by_Wyndham_Troy_IL_St_Louis_Area-Troy_Illinois.html"]
+    - ["Lighting & cameras", "照明与监控", "https://www.travelweekly.com/Hotels/Troy-IL/Super-8-Troy-IL-St-Louis-Area-p50466651"]
+    - ["Outdoor cameras", "室外摄像头", "https://www.momondo.com/hotels/troy-illinois/Super-8-by-Wyndham-Troy-IL-St-Louis-Area.mhd42193.ksp"]
   backup:
     name: Hampton Inn Collinsville
     property: Collinsville-Hotels-Hampton-Inn-St-LouisCollinsville.h74335
     price: 102
-    detail: ["Closer to downtown, with hot breakfast. The uncovered lot is not secured.", "离市区更近，含热早餐。露天车场不提供安保停车。"]
+    phone: "618-346-4400"
+    detail: ["7 Commerce Dr · Closer to downtown, hot breakfast. Hilton lists uncovered parking without a security service. The extra $31 buys a shorter drive.", "7 Commerce Dr · 离市区更近，含热早餐。Hilton 标明露天停车，无安保停车服务。多花 $31 的好处是车程更短。"]
     source: https://www.hilton.com/en/hotels/stlcvhx-hampton-collinsville/
 - day: citymuseum
   night: 10
@@ -57,17 +63,20 @@
   flex: 90
   before: 9
   property: Lebanon-Hotels-Americas-Best-Value-Inn-Lebanon.h903412
-  note:
-    - "Off I-44 with exterior corridors and a 24-hour desk. Ask for a room near the office with your car in sight. Allow for a $50 deposit. The smoking room is the same price."
-    - "靠 I-44，外廊式客房，前台 24 小时值班。可要求靠前台、能看见车的房间。另备 $50 押金。吸烟房同价，记得选 Non Smoking。"
+  phone: "417-532-3133"
+  note: ["Off I-44, exterior corridors and a 24-hour desk. Allow for a $50 deposit. The smoking room costs the same, so check your selection.", "靠 I-44，外廊式客房，前台 24 小时值班。另备 $50 押金。吸烟房同价，记得选 Non Smoking。"]
+  parking: ["The lot has lighting. Outdoor camera coverage is unclear. Ask for a ground-floor room near the office with a parking space right outside.", "查到停车场照明，室外监控覆盖待确认。先问能否安排靠前台的一楼房，车停门口，方便分批搬箱子。"]
   sources:
     - ["Hotel", "酒店官网", "https://www.sonesta.com/hotels/mo1932-americas-best-value-inn-lebanon-mo"]
     - ["Parking & deposit", "停车与押金", "https://www.hotels.com/ho276352/americas-best-value-inn-lebanon-mo-lebanon-united-states-of-america/"]
+    - ["Lot lighting", "车场照明", "https://www.travelweekly.com/Hotels/Lebanon-MO/Americas-Best-Value-Inn-Lebanon-p51826344"]
   backup:
     name: Super 8 by Wyndham Lebanon
     property: Lebanon-Hotels-Super-8-By-Wyndham-Lebanon.h897853
     price: 95
-    detail: ["Across W Elm St, with a simple breakfast. Check for a non-smoking queen.", "在 W Elm 街对面，含简早，确认还有无烟 Queen 房。"]
+    phone: "417-588-2574"
+    detail: ["1831 W Elm St · Outdoor cameras listed. Spend the extra $5 if only this desk can confirm a lit spot with overnight recording. Ask for a non-smoking queen and test the door lock.", "1831 W Elm St · 平台列有室外摄像头。若只有这家能确认当晚有照明且有录像覆盖的空位，值得多花 $5。选无烟 Queen 房，先试门锁。"]
+    evidence: ["Outdoor cameras", "室外摄像头", "https://www.momondo.com/hotels/lebanon-missouri/Super-8-by-Wyndham-Lebanon.mhd42508.ksp"]
     source: https://www.wyndhamhotels.com/super-8/lebanon-missouri/super-8-lebanon-mo/overview
 - day: caverns
   night: 11
@@ -80,14 +89,18 @@
   flex: 88
   before: 9
   property: Muskogee-Hotels-Budget-Inn-Muskogee.h94547749
-  note:
-    - "Some guests parked outside their room. Check in before midnight. The $81 listing is a smoking room. Allow for a $150 damage deposit and confirm when it will be released."
-    - "有住客把车停在房门前。午夜前入住，$81 起的房型是吸烟房。另备 $150 损坏押金，入住时问清退还时间。"
+  phone: "918-683-3393"
+  note: ["The $81 listing is a smoking room. Allow for a $150 damage deposit and confirm when it will be released.", "$81 起的房型是吸烟房。另备 $150 损坏押金，入住时问清退还时间。"]
+  parking: ["KAYAK lists exterior cameras. Some guests parked outside their room. Ask for that setup when you arrive around 4 pm. Check in before midnight.", "KAYAK 列有室外摄像头，有住客停在房门前。按行程约下午 4 点抵达，趁天亮选方便卸行李的车位。请在午夜前办好入住。"]
   sources:
     - ["Guest parking & desk hours", "停车与前台时间", "https://www.hotels.com/ho3026527968/budget-inn-muskogee-muskogee-united-states-of-america/"]
+    - ["Outdoor cameras", "室外摄像头", "https://www.kayak.com/Muskogee-Hotels-Budget-Inn-Muskogee.285008.ksp"]
+    - ["TravelOK", "旅游局资料", "https://www.travelok.com/listings/view.profile/id.895"]
   backup:
     name: Rodeway Inn Muskogee
     property: Muskogee-Hotels-Super-Stay-Inn-Suites.h39889
     price: 87
-    detail: ["Non-smoking king, $100 damage deposit. A smaller hold for $5 more.", "无烟 King 房，损坏押金 $100。房费多 $5，押金少 $50。"]
+    phone: "918-683-8888"
+    detail: ["2240 S 32nd St · Non-smoking king, $100 damage deposit. The extra $5 reduces the deposit by $50. Night security is unverified. Older listings use Super Stay Inn & Suites.", "2240 S 32nd St · 无烟 King 房，损坏押金 $100。房费多 $5，押金少 $50，未核实夜间看守。旧资料也用 Super Stay Inn & Suites 这个店名。"]
+    evidence: ["Property listing", "酒店资料", "https://www.hotels.com/ho224297/super-stay-inn-suites-muskogee-united-states-of-america/"]
     source: https://www.choicehotels.com/oklahoma/muskogee/rodeway-inn-hotels/ok439
