@@ -4,7 +4,7 @@
   day: arch
   priority: true
   name: ["Gateway Arch", "圣路易斯拱门"]
-  time: ["All routes · 2 h", "三线都有 · 2 小时"]
+  time: ["All routes · 2 h", "四线都有 · 2 小时"]
   note:
     - "Two road trips single out the view from below. One visitor skipped an hour-long tram wait. Start at Kiener Plaza. If cloud hides the top, head into the free museum."
     - "多篇自驾游记都推荐拱门，有人看到排队要等一小时以上就放弃了登顶。先在 Kiener Plaza 拍旧法院，拱顶被云遮住就逛免费展厅。"
@@ -15,7 +15,7 @@
   day: indy
   priority: true
   name: ["Indy 500 museum", "印城赛车博物馆"]
-  time: ["All routes · 90–120 min", "三线都有 · 90–120 分钟"]
+  time: ["All routes · 90–120 min", "四线都有 · 90–120 分钟"]
   note:
     - "Both visitors liked the simulator and seeing the cars up close. The museum closes at 16:00 in winter. Give the galleries first claim on your time, then check track tours."
     - "两位游客都喜欢近距离看赛车、上模拟器。冬天 16:00 就关馆，14:00 到的话先看冠军车和换胎挑战。绕场巴士看天气和余票。"
@@ -26,18 +26,26 @@
   day: ozarks
   priority: true
   name: ["Fantastic Caverns", "吉普车溶洞"]
-  time: ["Route 66 & Express · 90–120 min", "66 号公路及精简线 · 90–120 分钟"]
+  time: ["Route 66, Express & Jan 8 · 90–120 min", "66 号、精简及五星线 · 90–120 分钟"]
   note:
     - "My winter pick for a break from the highway. Ride through limestone formations at about 16°C. Check the last tour before setting off. Few Rednote posts covered this stop. The rating reflects its winter appeal."
     - "我会把这段时间留给洞穴。洞里约 16°C，坐车就能穿过石柱群。小红书实访样本有限，推荐依据是冬季体验。先查末班车。"
   site: ["Tour hours", "洞穴官网", "https://www.missouriscave.com/"]
+- photo: eagle
+  day: arch
+  name: ["Alton Eagle Ice Festival", "Alton 海雕冰雕节"]
+  time: ["Alton · Jan 9 only", "Alton · 仅 1 月 9 日"]
+  note:
+    - "Meet a live bald eagle and see ice carvers at work in Lincoln-Douglas Square. The photo shows a nearby river in winter. Wild sightings vary."
+    - "在 Lincoln-Douglas Square 近距离看白头海雕和现场冰雕，主场免费。配图是附近河岸的冬景，野外能否看到海雕要看运气。"
+  site: ["Festival details", "节庆日程", "https://www.riversandroutes.com/events/eagle-ice-festival/"]
 - photo: cityslide
   day: arch
   name: ["City Museum", "City Museum 洞穴滑道"]
   time: ["St. Louis · 2–3 h", "圣路易斯 · 2–3 小时"]
   note:
-    - "Two accounts highlight the tunnels and slides. One family spent six hours here. For a shorter visit, swap the Arch tram for the indoor caves. Closed Jan 11–13, 19–20 and 25–27."
-    - "两篇都提到钻洞和滑梯，一家人玩了六小时。喜欢动手攀爬就把登顶时间换给这里，冬天以室内为主。1 月 11–13 日、19–20 日、25–27 日闭馆。"
+    - "Two accounts highlight the tunnels and slides. One family spent six hours here. On a one-day visit to St. Louis, prioritize indoor caves over the Arch tram. Closed Jan 11–13, 19–20 and 25–27."
+    - "两篇都提到钻洞和滑梯，一家人玩了六小时。冬天以室内为主。只留一天给圣路易斯时，喜欢攀爬就把登顶时间换给这里。1 月 11–13 日、19–20 日、25–27 日闭馆。"
   posts:
     - ["圣路易斯 世界上最疯狂的博物馆游乐场", "Family visit", "亲子实访", 175, 155]
     - ["圣路易斯的游玩全集 StLouis", "City guide", "全城游记", 24, 15]

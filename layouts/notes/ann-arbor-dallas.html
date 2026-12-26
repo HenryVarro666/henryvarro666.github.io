@@ -45,7 +45,7 @@
   <div id="choose" class="picker trip-tools">
     <div role="group" aria-label="{{ if $zh }}选择路线{{ else }}Itinerary{{ end }}">
       {{- range $trip.routes }}
-      <button type="button" data-route="{{ .key }}" data-days="{{ delimit .days " " }}" aria-pressed="{{ eq .key "slow" }}">{{ index .label $i }}</button>
+      <button type="button" data-route="{{ .key }}"{{ with .start }} id="jan8" data-start="{{ . }}"{{ end }} data-days="{{ delimit .days " " }}" aria-pressed="{{ eq .key "slow" }}">{{ index .label $i }}</button>
       {{- end }}
     </div>
     <label>{{ if $zh }}2027 年 1 月出发{{ else }}Start in January 2027{{ end }}
@@ -56,7 +56,7 @@
       </select>
     </label>
   </div>
-  <noscript>{{ if $zh }}以下列出全部路线。前两天相同，第三天起选择经 Joplin 或 Memphis 的路线。{{ else }}All variants are listed. After St. Louis choose Joplin or Memphis.{{ end }}</noscript>
+  <noscript>{{ if $zh }}以下列出全部路线，最后五天为 1 月 8 日出发的五星线。{{ else }}All variants are listed. The last five entries form the January 8 itinerary.{{ end }}</noscript>
   <div class="overview">
     <div class="plan">
       <div aria-live="polite">
@@ -80,7 +80,7 @@
   <div class="trip-notice" id="alerts" role="status"></div>
   <p class="method">{{ if $zh }}城市名为当天终点，点击查看沿途各站。按当地时间规划。ET 为东部时间，CT 为中部时间。里程与纯车程按沿线节点估算，未计停留、拥堵与雨雪。票价为美元成人参考价，出发前复核官网。{{ else }}Select a day’s destination to see the stops. Times are local. ET means Eastern, CT means Central. Rounded driving estimates exclude stops, traffic and weather. Check current hours and adult prices in USD before leaving.{{ end }}</p>
   <section id="rednote" class="photo-guide" aria-labelledby="photos">
-    <span class="kicker">January 2027 &nbsp; / &nbsp; {{ if $zh }}三条路线实景对照{{ else }}Across all routes{{ end }}</span>
+    <span class="kicker">January 2027 &nbsp; / &nbsp; {{ if $zh }}四条路线实景对照{{ else }}Across all routes{{ end }}</span>
     <h2 id="photos">{{ if $zh }}一月看图选景点{{ else }}What’s worth a stop in January?{{ end }}</h2>
     <p class="method">{{ if $zh }}星级表示一月自驾的推荐程度，与小红书点赞量分开。点图可放大，点景点名可看当天行程。冬季实拍含 12 月至 2 月和已标明的冬景，积雪随天气而变。{{ else }}Stars reflect January trip recommendations, independent of Rednote likes. Select a photo to enlarge. The winter filter includes December to February and documented winter scenes. Snow varies year to year. Day links switch routes when needed.{{ end }}</p>
     <div class="filters trip-tools" role="group" aria-label="{{ if $zh }}筛选实景{{ else }}Photo filters{{ end }}">
@@ -122,7 +122,7 @@
     {{- range $picks }}
       <div class="pick" {{ if .priority }}data-priority{{ end }} {{ with .posts }}data-reviewed{{ end }}>
         {{ partial "drive-photos.html" (dict "ids" (slice .photo) "db" $db "i" $i "stars" $stars) }}
-        <a href="#{{ .day }}" class="pick-day">{{ index .time $i }} ↘</a>
+        <a href="#{{ .day }}" class="pick-day" data-day-link="{{ .day }}" data-time="{{ index .time $i }}">{{ index .time $i }} ↘</a>
         <h3>{{ index .name $i }}</h3>
         <div class="pick-scores">
           {{- $keys := .rates | default (slice .photo) }}

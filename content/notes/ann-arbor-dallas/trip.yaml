@@ -18,6 +18,13 @@ routes:
       - "Turn south in St. Louis for a Memphis recording studio and the bathhouses of Hot Springs. Confirm a bath before committing to this detour. Quapaw closes January 4–14."
       - "从圣路易斯转向南，去孟菲斯听录音棚里的故事，再去阿肯色州泡温泉。Quapaw 1 月 4–14 日检修，建议先约到矿泉浴再决定绕行。"
     days: [indy, arch, memphis, springs, bath]
+  - key: five
+    label: ["Jan 8 · Five stars", "1 月 8 日 · 五星线"]
+    start: 8
+    intro:
+      - "All five January favorites in five days, Jan 8–12. Stay in Terre Haute after the speedway to reach Alton on Saturday morning. Give the Arch the afternoon and City Museum its own morning on Sunday. After the cave, head straight south at Big Cabin."
+      - "1 月 8–12 日，串起全部 5 个五星景点。看完赛车多开一段，首晚住 Terre Haute。周六上午看海雕，下午逛拱门，周日单留半天玩 City Museum。周一坐车游溶洞，再从 Big Cabin 南下。"
+    days: [speedway, alton, citymuseum, caverns, redriver]
 days:
   - key: indy
     city: Indianapolis
@@ -416,3 +423,175 @@ days:
     tip:
       - "If a mineral bath is the reason for this route, confirm a reservation first. Without one, the historic interiors and steaming hillside still make a good half-day."
       - "专程为泡汤绕路，先拿到预约再定住宿。没有预约，旧浴场、红砖路和冒着热气的山坡也够逛半天。"
+  - key: speedway
+    city: Terre Haute
+    title: ["Race cars in Indianapolis, then west on I-70", "先看印城赛车，再往西开一段"]
+    highlight: ["Indianapolis Motor Speedway Museum", "印城赛车博物馆"]
+    roads: I-94 · I-69 · I-70
+    zone: ET
+    miles: 348
+    minutes: 403
+    lodging: Terre Haute, IN · I-70 / US-41
+    drive: ["Ann Arbor, MI", "42.282913,-84.89698", "Indianapolis Motor Speedway Museum, Speedway, IN", "I-70 & US-41, Terre Haute, IN"]
+    stops:
+      - time: "07:30"
+        name: ["Leave Ann Arbor at first light", "安娜堡出发，经 Marshall 转 I-69"]
+        detail:
+          - "This is the longest driving day. Allow 5 h 15 min to the speedway, plus 45 min for fuel, a break and a quick lunch near Fort Wayne. Both Indiana stops are on Eastern time."
+          - "今天车程最长。到赛道约 5 小时 15 分钟，另留 45 分钟在 Fort Wayne 一带加油、休息、吃简餐。印城和 Terre Haute 都用东部时间。"
+      - time: "13:30"
+        name: ["Indianapolis Motor Speedway Museum", "印城赛车博物馆 · 留近两小时"]
+        photos: [indy]
+        place: "4750 W 16th St, Speedway, IN"
+        detail:
+          - "Drive in through Gate 2. Look for the mirror on the 1911 Marmon Wasp and try changing a tire against the clock. Winter hours are 10:00–16:00. Skip the track tour and head back to the car by 15:20."
+          - "从 Gate 2 开进去。先找 1911 年冠军车 Marmon Wasp 上的后视镜，再挑战计时换胎。冬季 10:00–16:00 开放，今天不排绕场巴士，15:20 左右回车上。"
+        links:
+          - ["Hours, tickets & parking", "开放时间、门票和停车", "https://imsmuseum.org/visit/plan-your-visit/"]
+      - time: "15:30"
+        name: ["Stay near I-70 in Terre Haute", "沿 I-70 到 Terre Haute 过夜"]
+        detail:
+          - "Allow another 1 h 30 min to the US-41 exit. Aim to check in around 17:00. This puts the same stretch of driving behind you before Saturday’s festival."
+          - "再开约 1 小时 30 分钟，17:00 左右在 US-41 出口附近入住。这样明早去观鹰节就能少开约 73 英里。"
+    tip:
+      - "Delayed by snow? Stay in west Indianapolis if needed. Tomorrow, shorten the festival visit and drop the tram reservation before cutting into the museum time."
+      - "如果雨雪耽误了进度，可以住印城西侧。周六缩短逛节时间，取消登顶计划，仍能去拱门拍照、看免费展厅。"
+  - key: alton
+    city: St. Louis
+    title: ["Eagles in Alton and an afternoon at the Arch", "上午看海雕，下午看圣路易斯拱门"]
+    highlight: ["Alton Eagle Ice Festival + Gateway Arch", "Alton 海雕冰雕节与圣路易斯拱门"]
+    roads: I-70 · I-270 · IL-3
+    zone: ET → CT
+    miles: 195
+    minutes: 227
+    lodging: Downtown St. Louis, MO
+    drive: ["I-70 & US-41, Terre Haute, IN", "Lincoln-Douglas Square, Alton, IL", "Stadium East Garage, 200 S Broadway, St. Louis, MO"]
+    stops:
+      - time: "07:45 ET"
+        name: ["Turn clocks back one hour", "从 Terre Haute 出发，进伊州拨慢一小时"]
+        detail:
+          - "Drive about 3 h 10 min to Alton. With a short break and parking, aim to be on the square at 10:30 Central. All remaining times are Central."
+          - "到 Alton 纯开车约 3 小时 10 分钟。计入途中小休、找车位和步行，约 10:30 到广场。从这里一直到 Dallas 都按中部时间。"
+      - time: "10:30 CT"
+        name: ["Alton Eagle Ice Festival · free main square", "Alton 海雕冰雕节 · 免费主会场"]
+        photos: [eagle]
+        place: "Lincoln-Douglas Square, 100 Market St, Alton, IL"
+        detail:
+          - "Start with the live bald eagle presentation, then watch ice carving and grab lunch at the food trucks. Try Riverfront Park parking and the pedestrian bridge if open. Skip the ticketed satellite programs. The photo shows a regional winter sighting."
+          - "先看训导员带来的白头海雕，再看现场冰雕、吃餐车午饭。可先找 Riverfront Park 的车位，按现场指引走天桥进城。不必赶付费分会场。配图是附近河岸冬景，野外遇见海雕要靠运气。"
+        links:
+          - ["Jan 9 program", "1 月 9 日活动", "https://www.riversandroutes.com/events/eagle-ice-festival/"]
+          - ["Parking & footbridge", "停车和天桥", "https://www.riversandroutes.com/directory/riverfront-park-routes/"]
+      - time: "12:45 CT"
+        name: ["Leave Alton for downtown St. Louis", "离开 Alton，导航到拱门附近车库"]
+        place: "Stadium East Garage, 200 S Broadway, St. Louis, MO"
+        detail:
+          - "The 24-mile drive takes about 35 min. Allow an hour with city traffic and parking. Walk via Kiener Plaza for a photo of the Old Courthouse framed by the Arch."
+          - "约 24 英里、35 分钟，算上市区交通和停车留一小时。从 Kiener Plaza 一侧步行过去，能拍到拱门框住旧法院的角度。"
+        links:
+          - ["NPS parking", "国家公园停车指南", "https://www.nps.gov/jeff/planyourvisit/parking.htm"]
+      - time: "14:00 CT"
+        name: ["Gateway Arch National Park · until 17:00", "圣路易斯拱门国家公园 · 逛到 17:00"]
+        photos: [sunrise, court, archinside, archfield]
+        detail:
+          - "See the Arch from below, then go through security for the free underground museum. If skies are clear, look for a tram ticket around 15:30 and arrive at security by 14:45. Allow an hour for the ride. Finish at the river before dusk."
+          - "先在草坪仰拍拱门，过安检后看免费地下展厅。天晴又有票，可以选 15:30 左右的登顶车，14:45 前到安检口，乘车往返留一小时。傍晚可再去河边看天色。"
+        links:
+          - ["Park hours", "国家公园开放时间", "https://www.nps.gov/jeff/planyourvisit/hours.htm"]
+          - ["Check tram tickets", "查登顶余票", "https://www.gatewayarch.com/buy-tickets/"]
+    tip:
+      - "The five-star stop is the park itself. If clouds hide the top or you arrive late, skip the tram. Stay downtown and save City Museum for the morning."
+      - "五星给的是拱门公园本身。低云遮顶或到得晚就舍掉登顶，别压缩观鹰时间。今晚住圣路易斯市中心，City Museum 留到明早。"
+  - key: citymuseum
+    city: Lebanon
+    title: ["A morning inside City Museum, then the Ozarks", "玩足 City Museum，再开到密苏里州 Lebanon"]
+    highlight: ["City Museum · indoor tunnels & slides", "City Museum 室内洞穴与滑道"]
+    roads: I-44
+    zone: CT
+    miles: 164
+    minutes: 188
+    lodging: Lebanon, MO · I-44
+    drive: ["City Museum, 750 N 16th St, St. Louis, MO", "Lebanon, MO"]
+    stops:
+      - time: "09:40"
+        name: ["Park before the doors open", "开门前停好车"]
+        detail:
+          - "Look for the Serpent Lot at 16th and Delmar. Buy tickets valid for January 10, 2027 or pay by card on arrival. Leave bulky coats in a locker."
+          - "先找 16th 与 Delmar 交叉口的 Serpent Lot。提前买票要确认适用 2027 年 1 月 10 日，也可现场刷卡。厚外套可以寄存。"
+        links:
+          - ["Parking", "停车", "https://citymuseum.org/plan-your-visit/"]
+          - ["Check ticket dates", "核对票的有效期", "https://citymuseum.org/tickets-memberships/"]
+      - time: "10:00"
+        name: ["City Museum · three hours to play", "City Museum · 留三小时钻洞玩滑梯"]
+        photos: [cityslide]
+        place: "750 N 16th St, St. Louis, MO"
+        detail:
+          - "Spend the morning exploring the old shoe factory’s caves, tunnels and slides. Wear shoes that stay on. Outdoor structures depend on weather. Leave around 13:00 for a quick lunch."
+          - "先钻进老鞋厂里的洞穴和隧道，再去玩滑梯。穿不容易掉的鞋，屋顶和户外设施看天气，不计入行程。13:00 左右出来吃简餐。"
+        links:
+          - ["Daily calendar", "逐日开放日历", "https://citymuseum.org/plan-your-visit/things-to-know/hours/"]
+      - time: "13:30"
+        name: ["Stop in Lebanon before dark", "沿 I-44 西行，住在 Lebanon"]
+        detail:
+          - "Allow 3 h 10 min driving and a short break, arriving around 17:00. Stopping here saves another hour of driving to the Springfield area at dusk."
+          - "纯驾驶约 3 小时 10 分钟，路上短休一次，约 17:00 到。把往 Springfield 的最后一小时留给明早，今天就能多玩一会儿。"
+    tip:
+      - "Call Fantastic Caverns at 417-833-2010 before leaving St. Louis to check Monday’s opening, tours and prices."
+      - "离开圣路易斯前给 Fantastic Caverns 打电话（417-833-2010），确认周一营业时间、发车和票价。"
+  - key: caverns
+    city: Muskogee
+    title: ["Ride through Fantastic Caverns, then turn south", "坐车穿过钟乳石洞，下午南下俄克拉何马"]
+    highlight: ["Fantastic Caverns · Springfield", "Springfield 吉普车溶洞"]
+    roads: I-44 · US-69
+    zone: CT
+    miles: 245
+    minutes: 293
+    lodging: Muskogee, OK · US-69
+    drive: ["Lebanon, MO", "Fantastic Caverns, 4872 N Farm Rd 125, Springfield, MO", "Big Cabin, OK", "Muskogee, OK"]
+    stops:
+      - time: "08:00"
+        name: ["Lebanon to the cave entrance", "从 Lebanon 出发去溶洞"]
+        detail:
+          - "Allow about 1 h 10 min on I-44 and the approach roads northwest of Springfield. Aim to arrive between 09:15 and 09:30."
+          - "沿 I-44 开往 Springfield 西北侧，约 1 小时 10 分钟，目标 09:15–09:30 到售票处。"
+      - time: "09:30"
+        name: ["Fantastic Caverns · allow until 11:15", "Fantastic Caverns 吉普车溶洞 · 预留到 11:15"]
+        photos: [cave]
+        place: "4872 N Farm Rd 125, Springfield, MO"
+        detail:
+          - "Buy tickets on site. The roughly 55-minute ride passes limestone columns at about 16°C. This window includes waiting for the next departure. Confirm the winter schedule and 2027 prices before driving over."
+          - "散客现场购票，坐吉普拖车穿过约 16°C 的石柱群，游览约 55 分钟。这里留了排队等车的时间，09:30 是到访目标，具体班次和 2027 年价格以景区为准。"
+        links:
+          - ["Operator hours & phone", "景区时间和电话", "https://www.missouriscave.com/"]
+          - ["Walk-in policy", "密苏里州旅游局购票说明", "https://www.visitmo.com/things-to-do/fantastic-caverns"]
+      - time: "11:30"
+        name: ["Lunch near Joplin, then US-69 at Big Cabin", "Joplin 附近午饭，Big Cabin 转 US-69"]
+        detail:
+          - "The remaining drive is about 3 h 40 min. Stay on I-44 into Oklahoma, including the tolled Will Rogers Turnpike. Turn south at Big Cabin instead of going to Tulsa. With stops, expect Muskogee around 16:00–16:30."
+          - "余下约 3 小时 40 分钟车程。沿 I-44 进入俄州，经收费的 Will Rogers Turnpike，在 Big Cabin 转向南，不绕 Tulsa。算上午饭和休息，预计 16:00–16:30 到 Muskogee。"
+    tip:
+      - "If weather closes the cave, stay near Springfield and try the following morning once reopening is confirmed. Move the Dallas arrival back a day."
+      - "遇天气停运，想保住这站就住 Springfield 附近，确认恢复后第二天再去。Dallas 到达日相应顺延一天。"
+  - key: redriver
+    city: Dallas
+    title: ["Cross the Red River and reach Dallas after lunch", "过红河，午后抵达 Dallas"]
+    highlight: ["McAlester · Durant · Dallas", "经 McAlester、Durant 到达"]
+    roads: US-69 · US-75
+    zone: CT
+    miles: 233
+    minutes: 261
+    drive: ["Muskogee, OK", "McAlester, OK", "Durant, OK", "Dallas, TX"]
+    stops:
+      - time: "08:30"
+        name: ["Follow US-69 south", "从 Muskogee 沿 US-69 南下"]
+        detail:
+          - "Break near McAlester and stop for lunch in Durant. Allow about an hour for breaks beyond the 4 h 20 min drive."
+          - "在 McAlester 一带休息，到 Durant 吃午饭。今天纯驾驶约 4 小时 20 分钟，另留一小时停车和用餐。"
+      - time: "14:00"
+        name: ["Reach Dallas via US-75", "沿 US-75 进入 Dallas"]
+        detail:
+          - "Cross the Red River into Texas. Aim for central Dallas between 14:00 and 15:00, depending on traffic and your final address. Keep the afternoon free."
+          - "过红河进德州，预计 14:00–15:00 到 Dallas 市区，按拥堵情况和实际目的地调整。下午不排定时活动。"
+    tip:
+      - "This short final day leaves room for weather delays. Check Oklahoma and Texas road reports before starting. Wait out ice even if it costs an extra night."
+      - "最后一天留出天气余量。出发前查俄州和德州路况，遇结冰宁可多住一晚。"
