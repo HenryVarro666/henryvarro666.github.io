@@ -59,6 +59,7 @@ ALIASES = {
     "garage": {
         "start": "修车入门 beginner workshop",
         "videos": "视频课程 video lessons", "tools": "工具清单 tools",
+        "shopping": "淘宝 天猫 中美比价 工具 易损件 保养耗材 空调滤芯 购物清单 RS7 Taobao shopping list parts tools Excel",
         "service": "RS7 保养周期 换油 maintenance service cost",
         "faults": "故障排查 故障码 维修费用 Audi troubleshooting faults repair costs",
         "ppi": "验车清单 购前检查 二手车 预购检查 6万英里 60K pre purchase inspection checklist pdf",

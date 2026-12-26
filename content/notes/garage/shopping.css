@@ -1,0 +1,98 @@
+/* Garage shopping guide */
+.buy-ref{font-weight:600;margin:0 0 12px}
+#shopping .title{flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.buy-download,.buy-actions #buy-first{background:var(--active);border:1px solid var(--active);color:white;font-size:15px;font-weight:650;text-decoration:none;padding:9px 15px;border-radius:8px}
+.buy-download:hover,.buy-actions #buy-first:hover{border-color:var(--accent);text-decoration:underline}
+.buy-lead{max-width:62em;color:var(--muted)}
+.buy-budget{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 22px}
+.buy-figures,.buy-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-variant-numeric:tabular-nums}
+.buy-figures span,.buy-prices span,.buy-inputs,.buy-edit{display:block;color:var(--muted);font-size:14px}
+.buy-figures strong{font-size:clamp(19px,2.2vw,26px);line-height:1.4}
+.buy-figures div:last-child strong,.buy-unit{color:var(--tone)}
+#shopping .buy-higher{color:var(--warm)}
+.buy-actions,.buy-inputs,.buy-edit,.buy-head,.buy-head label,.buy-links,.buy-filters{display:flex;gap:12px;align-items:center}
+.buy-inputs{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:14px;gap:22px}
+.buy-inputs label,.buy-edit label{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#shopping input:not([type=checkbox]){background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:7px;min-width:0;min-height:42px;padding:6px 10px;font-size:16px}
+#shopping input[type=number]{width:105px}
+#shopping input::placeholder{color:var(--muted);opacity:.9}
+.buy-help{font-size:14px;color:var(--muted);margin:3px 0 10px}
+.buy-help summary{width:fit-content;color:var(--tone)}
+.buy-help p{margin:0 0 9px;max-width:67em}
+.buy-filters{margin:0 0 14px}
+#buy-search{width:min(54%,380px)}
+#buy-hits{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:14px}
+.buy-row{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:4px 24px;padding:17px 22px;align-items:center}
+.buy-list{overflow:hidden}
+.buy-row+.buy-row{border-top:1px solid var(--edge)}
+.buy-row:has(input:checked){background:var(--soft)}
+.buy-head label{min-height:42px;gap:10px;line-height:1.4}
+.buy-head input{flex:none}
+.buy-number{font:600 14px var(--mono);color:var(--muted)}
+.buy-rank{font-size:12px;padding:2px 8px;border-radius:4px;color:var(--tone);background:var(--soft);white-space:nowrap}
+[data-group="美国买"] .buy-rank{background:var(--bg);color:var(--muted)}
+[data-group="优先带"] .buy-rank{color:#fff;background:var(--active)}
+[data-group="核实再带"] .buy-rank{background:var(--warn);color:var(--warm)}
+.buy-model{grid-area:2/1;margin-left:30px;font-size:15px}
+.buy-model span{color:var(--muted);display:inline-block;margin-left:14px}
+.buy-prices{grid-area:1/2/3/3}
+.buy-prices strong{font-size:17px;font-weight:650}
+.buy-links{grid-area:3/1;margin-left:30px;gap:0 16px;flex-wrap:wrap}
+.buy-links a{font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:40px}
+.buy-info{grid-area:4/1/5/3;font-size:14px;line-height:1.6;margin-left:30px;color:var(--muted)}
+.buy-info span{display:inline-block}
+.buy-edit{grid-column:1/-1;flex-wrap:wrap;margin:10px 0 0 30px;gap:8px 20px}
+#shopping .buy-edit input[type=number]{width:126px}
+#shopping .buy-edit label:first-child input{width:75px}
+.buy-total{font-size:15px;font-weight:600;color:var(--tone)}
+#buy-empty{padding:24px}#buy-empty button{margin-left:8px}
+@media(max-width:1000px){
+  .buy-inputs{flex-wrap:wrap;gap:8px 16px}
+  .buy-inputs p{flex-basis:100%}
+  .buy-prices{grid-template-columns:1fr 1fr 1.18fr}
+  .buy-links{grid-column:1/-1}
+}
+@media(max-width:820px){
+  .buy-budget{display:flex;align-items:stretch;flex-direction:column;padding:16px;gap:12px}
+  .buy-actions button{flex:1}
+  .buy-row{display:block;padding:14px 16px}
+  .buy-model,.buy-links,.buy-info,.buy-edit{margin-left:0}
+  .buy-prices{margin:10px 0 2px;padding:10px 0;border-block:1px solid var(--edge)}
+  .buy-figures,.buy-prices{gap:6px}
+  .buy-head{justify-content:space-between;gap:5px}
+  .buy-head label{gap:7px}
+  .buy-links{gap:0 12px}
+  .buy-links a{min-height:44px}
+  .buy-inputs,.buy-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .buy-inputs label,.buy-edit label{display:block}
+  #shopping .buy-budget input[type=number],#shopping .buy-edit label input[type=number]{display:block;width:100%;margin-top:4px}
+  .buy-total,.buy-inputs p{grid-column:1/-1}
+}
+@media(max-width:530px){
+  #shopping .title{align-items:flex-end;gap:8px}
+  #shopping h2{font-size:20px}
+  .buy-lead{font-size:15px}
+  .buy-download{font-size:14px;padding:7px 10px}
+  .buy-figures span,.buy-prices span,.buy-inputs,.buy-edit{font-size:13px}
+  .buy-figures strong,.buy-prices strong{font-size:clamp(14px,4.1vw,17px)}
+  .buy-model{font-size:14px}
+  .buy-filters{gap:7px}
+  #buy-search{flex:1;width:0}
+  #buy-group{font-size:14px;padding:6px}
+  #buy-hits{font-size:13px}
+  .buy-links{gap:0 10px}
+  .buy-links a{font-size:13px}
+  .buy-actions{gap:8px}
+  .buy-budget,.buy-row{padding:12px}
+}
+@media(max-width:375px){
+  .buy-prices span,.buy-figures span{font-size:12px}
+  .buy-actions button,.buy-actions #buy-first{padding:6px 7px;font-size:14px}
+  .buy-links{gap:0 9px}
+  .buy-filters{flex-wrap:wrap}
+  #buy-hits{flex-basis:100%}
+}
+@media(max-width:490px){
+  nav div.wrap{overflow-x:auto;gap:10px;scrollbar-width:none;justify-content:flex-start}
+  nav div.wrap a{min-width:31px;flex:none}
+}

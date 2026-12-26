@@ -1,0 +1,77 @@
+{{- $items := (.Resources.Get "shopping.json") | transform.Unmarshal -}}
+<section id="shopping" hidden>
+  <div class="title">
+    <div><div class="cap">03B &nbsp;/&nbsp; C8 RS 7　·　CN / US</div><h2>淘宝购物清单与中美比价</h2></div>
+    <a class="buy-download" href="{{ (.Resources.Get "rs7-shopping.xlsx").RelPermalink }}" download="奥迪 C8 RS7 淘宝购物清单.xlsx">下载 Excel ↓</a>
+  </div>
+  <p class="buy-lead">按 2021 美规 RS 7 举例。三件小工具缺哪件带哪件，空调滤芯核对旧件号后只选一个。发动机空滤、油液、刹车件和举升设备优先在美国买。</p>
+
+  <div class="buy-budget sheet">
+    <div class="buy-figures" role="status">
+      <div><span id="buy-count">已选 0 项</span><strong id="buy-cn">—</strong></div>
+      <div><span>美国税前折合</span><strong id="buy-us">—</strong></div>
+      <div><span id="buy-label">预计节省</span><strong id="buy-diff">—</strong></div>
+    </div>
+    <div class="buy-actions">
+      <button id="buy-first">选前三样</button><button id="buy-clear" disabled>清空已选</button>
+    </div>
+    <div class="buy-inputs">
+      <label>汇率（¥ / $）<input id="buy-fx" type="number" inputmode="decimal" step="any" min="0.0001" value="6.7030"></label>
+      <label>额外费用合计（¥）<input id="buy-fee" type="number" inputmode="decimal" step="any" min="0" value="0"></label>
+      <p id="buy-message">勾选后比较费用，运费和额外行李费只计一次。</p>
+    </div>
+  </div>
+  <details class="buy-help">
+    <summary>2026-12-25 查价 · 规格与计算方法</summary>
+    <p>2026-12-25 查价。19 个淘宝或天猫商品链接中，2 项是同型号，7 项按同用途估算，10 项须核对型号、包装或选项。其余 34 项仅提供淘宝搜索。跨市场件号不一定通用，购买前核对实车、保养发票和可靠渠道。</p>
+    <p>默认用 <a href="https://fred.stlouisfed.org/series/DEXCHUS" target="_blank" rel="noopener noreferrer">2026-12-18 美联储汇率</a>。美国税前价折合人民币，减去国内单价乘以数量，再减去额外费用。待核项与无报价项需补同单位实付单价。撬棒套装件数和磁吸棒长度有差异。网页价不会自动更新。</p>
+    <p>第 23–53 项列美国比价单位，建议从国内带 0 件。勾选和试算只在本页使用，不会下单。<a href="#tools">美国工具预算</a> · <a href="#service">保养周期与费用</a></p>
+  </details>
+
+  <div class="buy-filters">
+    <input id="buy-search" type="search" aria-label="搜索商品、品牌或件号" placeholder="搜索商品、品牌或件号">
+    <select id="buy-group" aria-label="按携带建议筛选">
+      <option value="">全部建议</option>
+      {{- range slice "优先带" "核实再带" "有需要再带" "美国买" }}
+      <option>{{ . }}</option>
+      {{- end }}
+      <option>已选</option>
+    </select>
+    <span id="buy-hits" role="status">{{ len $items }} 项</span>
+  </div>
+  <div class="buy-list sheet">
+    {{- range $index, $item := $items -}}
+      {{- $n := add 1 $index -}}
+      {{- $known := or (eq .comp "同型号") (eq .comp "同用途") -}}
+      <article class="buy-row" data-group="{{ .group }}" data-us="{{ .us }}" data-choice="{{ .choice | default "" }}">
+        <div class="buy-head">
+          <label>
+            <input type="checkbox" aria-label="选择{{ .title }} {{ .model }}">
+            <span class="buy-number">{{ printf "%02d" $n }}</span>
+            <strong>{{ .title }}</strong>
+          </label>
+          <span class="buy-rank">{{ .group }}</span>
+        </div>
+        <p class="buy-model">{{ .model }}<span>{{ .qty }}</span></p>
+        <div class="buy-prices">
+          <div><span>{{ if and .cn (not $known) }}国内待核{{ else }}国内展示{{ end }}</span><strong>{{ if .cn }}¥{{ printf "%.2f" (float .cn) }}{{ else }}未核价{{ end }}</strong></div>
+          <div><span>美国税前</span><strong>${{ printf "%.2f" (float .us) }}</strong></div>
+          <div><span>{{ if $known }}{{ .comp }} · 单份{{ else }}美国折合{{ end }}</span><strong class="buy-unit"></strong></div>
+        </div>
+        <div class="buy-links">
+          {{ with .product }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $item.title }} · {{ $item.label }}">{{ $item.label }} ↗</a>{{ end }}
+          <a href="{{ .search }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .title }} · 淘宝搜索">{{ if eq $n 2 }}搜五件套{{ else if .product }}搜同款{{ else }}淘宝搜索{{ end }} ↗</a>
+          <a href="{{ .usUrl }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .title }} · 美国商品 {{ .usName }}">美国商品 ↗</a>
+          {{ with .source }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $item.sourceName }} ↗</a>{{ end }}
+        </div>
+        <p class="buy-info">{{ .info }} <span>美国对照 · {{ .usName }}</span></p>
+        <div class="buy-edit" hidden>
+          <label>数量<input type="number" inputmode="numeric" min="1" step="1" value="{{ .amount | default 1 }}"></label>
+          <label>国内单价（¥）<input type="number" inputmode="decimal" min="0" step="any" placeholder="核实后填写" {{ if $known }}value="{{ printf "%.2f" (float .cn) }}"{{ end }}></label>
+          <span class="buy-total"></span><a href="#shopping">查看合计 ↑</a>
+        </div>
+      </article>
+    {{- end }}
+    <p id="buy-empty" hidden>没有匹配的商品。<button id="buy-reset">显示全部</button></p>
+  </div>
+</section>

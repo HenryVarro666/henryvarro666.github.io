@@ -59,6 +59,7 @@
     "auto": [
       ["garage","ppi","Inspection","验车清单"],
       ["garage","service","Maintenance costs","保养费用"],
+      ["garage","shopping","Taobao price comparison","淘宝比价"],
       ["garage","faults","Faults","故障排查"],
       ["garage","cost/inputs","Ownership costs","养车成本"],
       ["garage","insurance/compare","Compare insurance","车险比价"],
