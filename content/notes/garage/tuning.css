@@ -112,3 +112,59 @@
  #tuning .tu-foot{padding-top:0;margin-top:15px}
  #tuning .tu-printonly{display:block;border:1px solid var(--edge);padding:10px;border-radius:6px;margin-top:16px;line-height:2;break-inside:avoid}
 }
+
+.tu-switch{margin-top:23px}
+#tu-apr .title,#tu-budget .title{margin-top:18px}
+.ap-lead{background:#102c32;color:#f4fbf9;padding:18px 23px;border-radius:14px;margin:18px 0 26px}
+.ap-lead strong{color:#ffba8b;font-size:19px}
+.ap-lead p+p{margin-top:8px;color:#d3e6e1}
+.ap-compare{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);align-items:start;gap:clamp(21px,3vw,40px)}
+#tu-apr h3+p,.ap-choice p+p,.ap-obligations p+p{margin-top:9px}
+.ap-prices{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0;line-height:1.55}
+.ap-prices th,.ap-prices td{padding:10px;border-bottom:1px solid var(--edge);text-align:right}
+.ap-prices th:first-child{text-align:left}
+.ap-prices tbody th{font-weight:550}
+.ap-prices thead{background:var(--soft);color:var(--muted);font-size:14px}
+.ap-prices .ap-sum>*{border-top:2px solid var(--tone);font-weight:700;color:var(--tone)}
+.ap-quote .tu-pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ap-quote .tu-out{margin-top:15px}
+.ap-quote .tu-out>div:last-of-type{border:0;color:inherit;font-weight:inherit;padding-top:3px;margin-top:0}
+#diy-answer{border-top:1px solid var(--edge);padding-top:9px;margin-top:7px;color:var(--tone);font-weight:650;line-height:1.55}
+.ap-choice,.ap-obligations,.ap-risk,.ap-ask{margin-top:26px}
+.ap-choice{padding-top:21px;border-top:1px solid var(--edge)}
+.ap-risk dl{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;margin:8px 0 0}
+.ap-risk dt,.ap-risk dd{margin:0;border-bottom:1px solid var(--edge);padding:14px 0}
+.ap-risk dt{color:var(--tone);font-weight:700}
+.ap-recover{padding:13px 17px;margin-top:16px;border-radius:9px;background:var(--warn);color:var(--warm)}
+.ap-ask{padding:17px 21px;border-radius:10px;background:var(--soft);line-height:1.6}
+@media(max-width:940px){
+ .ap-compare{grid-template-columns:1fr}
+ .ap-quote .tu-out{margin-top:10px}
+}
+@media(max-width:640px){
+ .ap-lead,.ap-ask{padding:15px 16px}
+ .ap-prices{font-size:14px}
+ .ap-prices th,.ap-prices td{padding:9px 4px}
+ .ap-risk dl{display:block}
+ .ap-risk dt{border:0;padding-bottom:2px}
+ .ap-risk dd{padding-top:0}
+}
+@media(max-width:375px){
+ .ap-prices,.tu-switch a,.ap-quote .tu-out>div{font-size:13px}
+}
+@media print{
+ #tuning .tu-switch,#tu-apr .ap-quote{display:none}
+ #tu-apr .title,#tu-budget .title{margin-top:0}
+ #tu-apr{font-size:10.6pt;line-height:1.58}
+ #tu-apr .ap-choice p+p{margin-top:7px}
+ .ap-compare{display:block}
+ .ap-lead,.ap-ask{background:var(--soft);margin:13px 0;padding:10px 14px}
+ .ap-lead,.ap-lead p+p{color:var(--ink)}
+ .ap-lead strong{color:var(--tone);font-size:11pt}
+ .ap-choice,.ap-obligations{margin-top:13px;padding-top:0}
+ .ap-prices{font-size:10.5pt;margin:10px 0}
+ .ap-prices th,.ap-prices td{padding:6px}
+ .ap-risk{break-before:page;margin-top:0}
+ .ap-risk dt,.ap-risk dd{padding:12px 0}
+ #tu-apr .ap-ask h3,#tu-apr .ap-risk h3{margin-top:0}
+}

@@ -499,12 +499,21 @@ function show(first=false){
    const list=activeTab.parentElement;
    if(list.scrollWidth>list.clientWidth)list.scrollLeft+=activeTab.getBoundingClientRect().left-list.getBoundingClientRect().left+activeTab.offsetWidth/2-list.clientWidth/2;
  }
+ if(id==="tuning"){
+   const home=question==="apr";
+   $("tu-apr").hidden=!home;
+   $("tu-budget").hidden=home;
+   all(".tu-switch a").forEach(a=>{
+     if(a.hash===(home?"#tuning/apr":"#tuning"))a.setAttribute("aria-current","page");
+     else a.removeAttribute("aria-current");
+   });
+ }
  if(id==="shopping"){
    const mods=question==="mods";
    $("shopping-tools").hidden=mods;
    $("shopping-mods").hidden=!mods;
    const current=mods?"#shopping/mods":"#shopping";
-   all(".buy-switch a").forEach(a=>{
+   all("#shopping .buy-switch a").forEach(a=>{
      if(a.hash===current)a.setAttribute("aria-current","page");
      else a.removeAttribute("aria-current");
    });
