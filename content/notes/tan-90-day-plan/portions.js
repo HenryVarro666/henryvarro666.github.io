@@ -14,7 +14,6 @@ function createTanGuide(root, sources, tr) {
   const cups = new Set(['milk','skim-milk','whole-milk','soy-milk','orange-juice','yogurt','fat-free-yogurt']);
   const nuts = new Set(['peanuts','almonds','walnuts']);
   const handSource = 'https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html';
-  let current, quantity;
   const unit = (n, one, many) => n === 1 ? one : many;
   const fmt = n => {
     if (n < .01) return '<0.01';
@@ -23,7 +22,33 @@ function createTanGuide(root, sources, tr) {
     return String(Math.abs(n - quarters) < .015 ? quarters : Math.round(n * 10) / 10);
   };
   const mlLabel = n => (n < 10 ? fmt(n) : Math.round(n)) + ' mL';
-  const inGrams = f => ({...f, unit:'g', qty:measures[f.id].g});
+  const inGrams = f => f.unit === 'g' ? f : {...f, unit:'g', qty:measures[f.id].g};
+
+  // Both directions use grams per unit, before the drawing rounds any fractions.
+  function units(f) {
+    const m = measures[f.id];
+    const result = {g: {label:tr('Grams','克'), grams:1}};
+    if (!m.ml) {
+      const word = m.zh.startsWith('小束') ? '小束' : m.zh[0];
+      result.piece = {label:tr(m.en,word), word, grams:m.g};
+      return result;
+    }
+    const volume = (key,label,ml) => { result[key] = {label, grams:ml*m.g/m.ml}; };
+    if (f.unit === 'ml') volume('ml', 'mL', 1);
+    if (spoons.has(f.id)) {
+      volume('teaspoon',tr('Teaspoons','茶匙'),5);
+      volume('tablespoon',tr('Tablespoons','汤匙'),15);
+    } else {
+      if (m.palm) result.palm = {label:tr('Palms','手掌'), grams:basis(palm)};
+      if (cups.has(f.id) || nuts.has(f.id) || f.id === 'oats')
+        volume('cup',tr('Cups','量杯'),240);
+      if (nuts.has(f.id)) volume('tablespoon',tr('Tablespoons','汤匙'),15);
+      else volume('bowl',m.palm ? tr('Bowls (pieces)','碗（切散）') : tr('Bowls','碗'),basis(bowl));
+      if (!m.palm && !cups.has(f.id) && !nuts.has(f.id))
+        volume('fist',tr('Fists','拳头'),240);
+    }
+    return result;
+  }
   const basis = (el) => el.validity.valid ? el.valueAsNumber : Number(el.defaultValue);
 
   // Silhouette, interior strokes, and bounds of the part shaded as one portion.
@@ -64,6 +89,8 @@ function createTanGuide(root, sources, tr) {
     const m = measures[food.id];
     const g = food.unit === 'g' ? qty : qty * m.g / (m.ml || 1);
     const ml = m.ml ? g * m.ml / m.g : 0;
+    const factors = units(food);
+    const countOf = key => g / factors[key].grams;
     const capacity = basis(bowl), palmGrams = basis(palm);
     const prep = tr(m.prepEn, m.prepZh);
     const views = [];
@@ -74,35 +101,33 @@ function createTanGuide(root, sources, tr) {
     let help = tr('Loosely filled. Water content and packing affect the result.', '按松装估算，含水量和压实程度会影响结果。');
     if (!ml) {
       const icon = food.id.endsWith('-bread') ? 'slice' : ['egg','banana'].includes(food.id) ? food.id : 'piece';
-      const count = g / m.g;
+      const count = countOf('piece');
       const en = fmt(count)==='1' ? m.en.replace(/oes$/, 'o').replace(/ies$/, 'y').replace(/s$/, '') : m.en;
       add(icon, count, en, m.zh, tr(m.g+' g per unit', '每份可食部分约 '+m.g+' g'));
       help = tr('Sizes vary. Use the package weight per piece if available.', '大小因品种和品牌而异，包装标了单重时按包装算。');
     } else if (spoons.has(food.id)) {
-      add('spoon', ml/5, 'tsp', '茶匙', '5 mL');
-      add('spoon', ml/15, 'tbsp', '汤匙', '15 mL');
+      add('spoon', countOf('teaspoon'), 'tsp', '茶匙', '5 mL');
+      add('spoon', countOf('tablespoon'), 'tbsp', '汤匙', '15 mL');
       help = tr('Use level measuring spoons.', '按标准量勺平勺估算。');
     } else if (cups.has(food.id) || nuts.has(food.id)) {
-      add('cup',ml/240,unit(Number(fmt(ml/240)),'cup','cups'),'杯','240 mL');
-      if (nuts.has(food.id)) add('spoon',ml/15,'tbsp','汤匙','15 mL');
-      else add('bowl',ml/capacity,unit(Number(fmt(ml/capacity)),'bowl','bowls'),'碗',capacity+' mL');
+      add('cup',countOf('cup'),unit(Number(fmt(countOf('cup'))),'cup','cups'),'杯','240 mL');
+      if (nuts.has(food.id)) add('spoon',countOf('tablespoon'),'tbsp','汤匙','15 mL');
+      else add('bowl',countOf('bowl'),unit(Number(fmt(countOf('bowl'))),'bowl','bowls'),'碗',capacity+' mL');
       help = tr('Cup refers to a US label cup.', '按美式营养标签量杯估算。');
     } else {
       if (m.palm) {
-        const p = g/palmGrams;
+        const p = countOf('palm');
         add('palm',p,unit(Number(fmt(p)),'palm','palms'),'掌',tr('Whole cut · '+palmGrams+' g/palm','整块 · 每掌 '+palmGrams+' g'));
         help = tr('Compare with your palm without fingers. Thickness varies. The bowl shows pieces.', '整块看掌心，不含手指，厚薄会影响估算。碗数按切碎或拨散后计算。');
       }
-      const b = ml/capacity;
+      const b = countOf('bowl');
       add('bowl', b, unit(Number(fmt(b)),'bowl','bowls'), '碗',
         (m.palm ? tr('In pieces · ','切散 · ') : '') + capacity + ' mL');
-      if (!m.palm) add('fist',ml/240,unit(Number(fmt(ml/240)),'fist','fists'),'拳',tr('Closed fist · 240 mL','握拳约 240 mL'));
+      if (!m.palm) add('fist',countOf('fist'),unit(Number(fmt(countOf('fist'))),'fist','fists'),'拳',tr('Closed fist · 240 mL','握拳约 240 mL'));
     }
     return {views, help, m, context: [prep, ml ? '≈ '+mlLabel(ml) : '≈ '+fmt(g)+' g'].filter(Boolean).join(' · ')};
   }
   function show(food, qty) {
-    current = food;
-    quantity = qty;
     gallery.replaceChildren();
     note.replaceChildren();
     source.hidden = !food || !qty;
@@ -139,7 +164,6 @@ function createTanGuide(root, sources, tr) {
     }
   }
   function adjust() {
-    show(current, quantity);
     root.dispatchEvent(new Event('measurechange'));
   }
   for (const input of [bowl,palm]) {
@@ -159,5 +183,5 @@ function createTanGuide(root, sources, tr) {
     if (m.palm) return '≈ ' + views[0].label + tr(' whole · ', '（整块） · ') + views[1].label + tr(' chopped', '（切散）');
     return '≈ ' + views.map(v=>v.label).join(' · ');
   }
-  return {show, brief, inGrams};
+  return {show, brief, inGrams, units};
 }

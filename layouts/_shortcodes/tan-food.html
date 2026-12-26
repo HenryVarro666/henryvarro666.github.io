@@ -37,24 +37,26 @@
     </div>
     <form class="tf-pick" id="portions" autocomplete="off">
       <div class="tf-search">
-        <label>{{ if $zh }}查找食物{{ else }}Find a food{{ end }}
-          <input type="search" name="searchFood" placeholder="{{ if $zh }}中英文搜索 · {{ len $data.foods }} 种{{ else }}Search {{ len $data.foods }} foods{{ end }}">
+        <label>{{ if $zh }}查找食物 · {{ len $data.foods }} 种{{ else }}Find a food · {{ len $data.foods }} items{{ end }}
+          <input type="search" name="searchFood" maxlength="300" placeholder="{{ if $zh }}一碗米饭、半掌鸡胸肉{{ else }}1 bowl of rice, 1 palm of chicken{{ end }}">
         </label>
         <label>{{ if $zh }}食物和做法{{ else }}Food and preparation{{ end }}<select name="food"></select></label>
       </div>
+      <div class="tf-unit-options" role="group" aria-label="{{ if $zh }}选择计量单位{{ else }}Choose a unit{{ end }}"></div>
+      <div class="tf-batch" hidden></div>
       <div class="tf-portion">
         <div class="tf-quantity">
-          <div><label class="tf-unit" for="tf-grams"></label>
-            <button type="button" class="tf-convert" hidden></button>
-          </div>
+          <label class="tf-unit" for="tf-grams"></label>
           <input id="tf-grams" type="number" name="amount" step="any" min="0.01" max="100000" required inputmode="decimal">
         </div>
         <div class="tf-preview" aria-live="polite">
+          <strong class="tf-weight"></strong>
           <span></span>
           <a target="_blank" rel="noopener noreferrer">{{ if $zh }}数据来源{{ else }}Source{{ end }} ↗</a>
         </div>
         <button class="tf-add" type="submit"></button>
       </div>
+      <div class="tf-added" role="status" hidden></div>
       <div class="tf-swap"></div>
     </form>
     <div class="tf-guide">
@@ -76,7 +78,7 @@
           </label>
           <button type="button">{{ if $zh }}恢复默认{{ else }}Reset{{ end }}</button>
         </div>
-        <span>{{ if $zh }}用量杯量一平碗水。把熟肉切成平时吃的厚度，取掌心大小的一块称重。更改只影响图示和份量换算。{{ else }}Measure the water your bowl holds. Weigh a palm-sized piece of cooked meat at its usual thickness. Settings affect the guide only.{{ end }}</span>
+        <span>{{ if $zh }}用量杯量一平碗水。把熟肉切成平时吃的厚度，取掌心大小的一块称重。调整只影响新估算，已加入餐单的重量和热量保持不变。{{ else }}Measure the water your bowl holds. Weigh a palm-sized piece of cooked meat at its usual thickness. Changes update your preview and leave logged weights and calories intact.{{ end }}</span>
       </details>
     </div>
     <details class="tf-package">

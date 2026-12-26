@@ -171,7 +171,7 @@
 .tf-line label > span:first-child { overflow-wrap:anywhere; }
 .tf-line small { display:block; color:var(--text); font-size:.82rem; }
 .tf-measure { width:8rem; flex:none; gap:.35rem; font-size:.85rem; }
-.tf-measure input { max-width:5rem; }
+.tf-measure input { max-width:5.6rem; }
 .tf-line button { width:2.6rem; min-height:2.6rem; background:none; font-size:1.3rem; border:0; padding:0; }
 .tf-line button:hover { background:var(--wash); }
 @container (max-width: 32rem) {
@@ -186,7 +186,7 @@
   .tf-meals button { font-size:.83rem; }
   .tf-line, .tf-line label { gap:.25rem; }
   .tf-measure { width:6.4rem; }
-  .tf-measure input { max-width:4rem; }
+  .tf-measure input { max-width:5.15rem; }
   .tf-presets button { flex:auto; min-height:2.65rem; }
 }
 @container (max-width: 21rem) {
@@ -203,8 +203,21 @@
 /* Portion illustrations use the site's figure colors in light and dark modes. */
 .tf-pick { scroll-margin-top:var(--contents-top, 9rem); }
 .tf-quantity { min-width:0; }
-.tf-quantity > div { display:flex; align-items:center; flex-wrap:wrap; gap:0 .5rem; margin-bottom:.3rem; }
-.tf-quantity .tf-convert { font-size:.82rem; padding:0; border:none; text-decoration:underline; color:var(--fig-hl); background:none; min-height:1.65rem; }
+.tf-unit { margin-bottom:.3rem; }
+.tf-unit-options { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.7rem; }
+.tf-unit-options button { padding:.25rem .85rem; min-height:2.4rem; border-color:var(--rule); border-radius:1.5rem; font-size:.9rem; }
+.tf-unit-options [aria-pressed="true"] { color:var(--fig-hl); background:var(--fig-hl-soft); border-color:currentColor; font-weight:650; }
+.tf-weight, .tf-added { color:var(--fig-hl); font-size:1rem; overflow-wrap:anywhere; }
+.tf-added { margin-top:.55rem; font-size:.85rem; }
+.tf-pick.is-batch .tf-search { grid-template-columns:1fr; }
+.tf-pick.is-batch .tf-portion { grid-template-columns:1fr auto; align-items:center; }
+.is-batch .tf-preview { grid-column:1/-2; }
+.tf-batch > div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.15rem .65rem; padding:.55rem 0; border-bottom:1px solid var(--rule); font-size:.86rem; overflow-wrap:anywhere; }
+.tf-batch strong { color:var(--ink); font-weight:600; }
+@container (max-width:34rem) {
+  .tf-pick.is-batch .tf-portion { grid-template-columns:1fr; }
+  .tf-pick.is-batch .tf-preview { grid-column:1/-1; }
+}
 .tf-guide {
   --tf-shade:color-mix(in srgb, var(--fig-hl) 45%,var(--fig-hl-soft));
   background:var(--wash);

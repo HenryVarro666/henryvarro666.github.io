@@ -28,8 +28,10 @@
   const undo = find('.tf-undo');
   const form = find('.tf-pick');
   const {searchFood, food: menu, amount} = form.elements;
-  const convert = find('.tf-convert');
-  let selected;
+  const buttons = find('.tf-unit-options');
+  const batchList = find('.tf-batch');
+  const notice = find('.tf-added');
+  let selected, measure, query, batch, pending;
   const manual = find('.tf-package form');
   const presets = {
     oats: ['oats', 'milk', 'banana'],
@@ -86,50 +88,142 @@
     updateDay();
   });
 
+  // Use the same food-specific factors as the illustrations. A meal row stores
+  // the resolved quantity so later bowl/palm calibrations cannot change totals.
+  function resolve(food, key, count) {
+    if (!food || !key || !(count >= .01 && count <= 100000)) return null;
+    if ((key === 'bowl' || key === 'palm') && !find('[name='+key+']').validity.valid) return null;
+    if (key === food.unit) return {food, qty:count};
+    const grams = count * guide.units(food)[key].grams;
+    if (grams < .01) return null;
+    return {food:guide.inGrams(food), qty:Number(grams.toFixed(2))};
+  }
+  function weight(row) {
+    const grams = row.qty * guide.units(row.food)[row.food.unit].grams;
+    return '≈ ' + (grams < .1 ? '<0.1' : round(grams,'carb')) + ' g';
+  }
+
+  const quantities = {半:.5,一:1,两:2,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10,
+    half:.5,a:1,one:1,two:2,three:3,four:4};
+  const aliases = {
+    g:['克','g','gram','grams'], ml:['毫升','ml'],
+    bowl:['碗','平碗','bowl','bowls'], fist:['拳头','拳','fist','fists'],
+    palm:['手掌','掌心','掌','palm','palms'], cup:['量杯','杯','cup','cups'],
+    tablespoon:['汤匙','大勺','tbsp','tablespoon','tablespoons'],
+    teaspoon:['茶匙','小勺','tsp','teaspoon','teaspoons'],
+    piece:['个','根','片','颗','粒','张','小束','份','条','piece','pieces','slice','slices']
+  };
+  const unitKeys = new Map(Object.entries(aliases).flatMap(([key,words]) => words.map(w=>[w,key])));
+  const foodAliases = new Map([
+    ['饭','米饭'], ['白饭','白米饭'], ['熟米饭','熟白米饭'], ['熟鸡胸','鸡胸'], ['熟鸡胸肉','鸡胸肉']
+  ]);
+  const prefix = /^(\d*\.?\d+|[半一二两三四五六七八九十]|half|a|one|two|three|four)\s*(?:个\s*)?(平碗|碗|拳头?|手掌|掌心?|量杯|杯|茶匙|汤匙|大勺|小勺|毫升|克|小束|[个根片颗粒张份条]|[a-z]+)(半?)\s*(?:大小的?|的|of\s+)?\s*(.+)$/;
+  function parse(raw) {
+    const input = raw.trim().toLowerCase().normalize('NFKC').replace(/^1[\/⁄]2/, '0.5');
+    const match = input.match(prefix);
+    if (!match || !unitKeys.has(match[2])) return {text:foodAliases.get(input) || input};
+    const [,number,word,half,food] = match;
+    const count = (quantities[number] ?? Number(number)) + (half ? .5 : 0);
+    return {text:foodAliases.get(food) || food, key:unitKeys.get(word), word, count};
+  }
+  function matches(query) {
+    const terms = query.text.split(/\s+/);
+    return foods.filter(f => {
+      const text = [f.zh, f.en, f.id].join(' ').toLowerCase();
+      if (!terms.every(term => text.includes(term)) && categories[f.cat].toLowerCase() !== query.text) return false;
+      if (!query.key) return true;
+      const unit = guide.units(f)[query.key];
+      if (!unit || query.key !== 'piece') return !!unit;
+      return query.word.startsWith('piece') || unit.word === (query.word.startsWith('slice') ? '片' : query.word);
+    });
+  }
+
+  function previewBatch() {
+    batchList.replaceChildren();
+    const rows = [];
+    for (const {raw, food, key, count} of batch) {
+      const row = resolve(food,key,count);
+      const line = document.createElement('div');
+      const label = document.createElement('strong');
+      const detail = document.createElement('span');
+      if (row) {
+        rows.push(row);
+        label.textContent = nameOf(food) + ' ' + weight(row);
+        detail.textContent = summary(totals([row]));
+      } else {
+        label.textContent = raw || tr('Missing item','缺少食物');
+        detail.textContent = tr('Check the amount, unit and food.', '请核对数量、单位和食物名称。');
+      }
+      line.append(label,detail);
+      batchList.append(line);
+    }
+    return rows.length === batch.length ? rows : [];
+  }
   function preview() {
-    const f = selected;
+    notice.hidden = true;
     const source = find('.tf-preview a');
     const swap = find('.tf-swap');
-    const valid = f && amount.validity.valid;
-    find('.tf-preview span').textContent = '';
-    form.querySelector('.tf-add').disabled = !valid;
-    guide.show(f, valid ? amount.valueAsNumber : null);
-    source.hidden = !f;
-    if (f) source.href = sources[f.src];
-    swap.hidden = !valid || f.cat !== 'staple';
-    if (!f) {
-      find('.tf-preview span').textContent = tr('Try a different name.', '换个关键词再试。');
-    } else if (valid) {
-      const part = totals([{food: f, qty: amount.valueAsNumber}]);
-      find('.tf-preview span').textContent = summary(part);
-      if (!swap.hidden) {
-        const target = byId.get(f.id === 'rice' ? 'oats' : 'rice');
-        const alt = part.carb * target.qty / target.carb;
-        swap.textContent = tr('Same carbs as about ', '同等碳水约合 ') + round(alt, 'carb') +
-          ' g ' + nameOf(target) + ' · ' + Math.round(alt * target.kcal / target.qty) + ' kcal';
-      }
+    const row = !batch && amount.validity.valid && resolve(selected,measure,amount.valueAsNumber);
+    pending = batch ? previewBatch() : row ? [row] : [];
+    form.querySelector('.tf-add').disabled = !pending.length;
+    source.hidden = !selected;
+    if (selected) source.href = sources[selected.src];
+    find('.tf-weight').textContent = batch ? tr('Total','合计') : row && measure !== 'g' ? weight(row) : '';
+    const part = totals(pending);
+    find('.tf-preview span').textContent = pending.length ? summary(part)
+      : batch ? tr('Check the marked items first.', '请先修改未识别的食物。')
+      : selected ? '' : tr('Try another food or unit.', '换个食物名称或单位试试。');
+    for (const el of root.querySelectorAll('.tf-guide-head,.tf-pictures,.tf-guide-note')) el.hidden = !!batch;
+    if (!batch) guide.show(row?.food, row?.qty);
+    swap.hidden = !row || selected.cat !== 'staple';
+    if (!swap.hidden) {
+      const target = byId.get(selected.id === 'rice' ? 'oats' : 'rice');
+      const alt = part.carb * target.qty / target.carb;
+      swap.textContent = tr('Same carbs as about ', '同等碳水约合 ') + round(alt, 'carb') +
+        ' g ' + nameOf(target) + ' · ' + Math.round(alt * target.kcal / target.qty) + ' kcal';
     }
   }
-  function selectFood(useGrams = false) {
-    const f = byId.get(menu.value);
-    selected = useGrams && f ? guide.inGrams(f) : f;
-    convert.hidden = !f || f.unit === 'g';
-    if (!convert.hidden) convert.textContent = tr('Use ', '换成') + (useGrams ? unitOf(f) : 'g');
-    find('.tf-unit').textContent = tr('Portion', '份量') + (f ? ' (' + unitOf(selected) + ')' : '');
-    amount.disabled = !f;
-    amount.value = selected ? selected.qty : '';
+  function setMeasure(key, count) {
+    measure = key;
+    for (const button of buttons.children) button.setAttribute('aria-pressed', String(button.dataset.unit === key));
+    const unit = selected && guide.units(selected)[key];
+    find('.tf-unit').textContent = tr('Quantity', '份量') + (unit ? ' (' + unit.label + ')' : '');
+    amount.disabled = !selected;
+    amount.value = count ?? '';
     preview();
   }
+  function selectFood() {
+    selected = byId.get(menu.value);
+    buttons.replaceChildren();
+    if (selected) {
+      for (const [key,unit] of Object.entries(guide.units(selected))) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.unit = key;
+        button.textContent = unit.label;
+        buttons.append(button);
+      }
+    }
+    setMeasure(query?.key || selected?.unit, query?.count ?? selected?.qty);
+  }
   function filterFoods() {
-    const terms = searchFood.value.trim().toLowerCase().split(/\s+/);
+    const parts = searchFood.value.split(/[、,，;；+]/).map(s=>s.trim());
+    const multi = parts.length > 1;
+    batch = multi ? parts.map(raw => {
+      const q = parse(raw);
+      return {...q, raw, food:q.key && matches(q)[0]};
+    }) : null;
+    query = multi ? null : parse(parts[0]);
+    form.classList.toggle('is-batch',multi);
+    menu.closest('label').hidden = buttons.hidden = find('.tf-quantity').hidden = multi;
+    batchList.hidden = !multi;
     menu.replaceChildren();
+    const results = multi ? [] : matches(query);
     for (const [cat, title] of Object.entries(categories)) {
       const group = document.createElement('optgroup');
       group.label = title;
-      for (const f of foods) {
-        if (f.cat !== cat) continue;
-        const text = [f.zh, f.en, f.id].join(' ').toLowerCase();
-        if (terms.every(term => text.includes(term)) || title.toLowerCase() === terms.join(' ')) group.append(new Option(nameOf(f), f.id));
+      for (const f of results) {
+        if (f.cat === cat) group.append(new Option(nameOf(f), f.id));
       }
       if (group.children.length) menu.append(group);
     }
@@ -137,18 +231,29 @@
     if (menu.disabled) menu.add(new Option(tr('No match', '没有匹配项'), ''));
     selectFood();
   }
+  function clearPrefix() {
+    if (!query?.key) return;
+    searchFood.value = query.text;
+    query = {text:query.text};
+  }
   searchFood.addEventListener('input', filterFoods);
-  menu.addEventListener('change', () => selectFood());
-  convert.addEventListener('click', () => {
-    const portions = amount.validity.valid ? amount.valueAsNumber / selected.qty : 1;
-    selectFood(selected.unit !== 'g');
-    amount.value = Number((portions * selected.qty).toFixed(4));
-    preview();
+  menu.addEventListener('change', selectFood);
+  buttons.addEventListener('click', event => {
+    const key = event.target.dataset.unit;
+    if (!key || key === measure) return;
+    clearPrefix();
+    const units = guide.units(selected);
+    // A tap on a household measure starts at one. Switching back to weight
+    // or liquid volume keeps the equivalent quantity for the scale.
+    const count = amount.validity.valid && (key === 'g' || key === 'ml' || key === selected.unit)
+      ? Number((amount.valueAsNumber * units[measure].grams / units[key].grams).toFixed(4)) : 1;
+    setMeasure(key,count);
   });
-  amount.addEventListener('input', preview);
+  amount.addEventListener('input', () => { clearPrefix(); preview(); });
 
   // Each meal keeps its own rows. Editing a portion updates totals without replacing the focused input.
   function renderMeal() {
+    notice.hidden = true;
     mealButtons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === active)));
     const meal = mealButtons[active].querySelector('b').textContent;
     root.querySelectorAll('.tf-add').forEach(btn => {
@@ -189,7 +294,7 @@
         }
       }
       applyQuantity();
-      input.addEventListener('input', () => { applyQuantity(); updateDay(); });
+      input.addEventListener('input', () => { notice.hidden = true; applyQuantity(); updateDay(); });
       input.addEventListener('blur', () => {
         if (!input.validity.valid) {
           input.value = row.qty;
@@ -223,10 +328,13 @@
   mealButtons.forEach((btn, i) => btn.addEventListener('click', () => { active = i; renderMeal(); }));
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const f = selected;
-    if (!f || !amount.validity.valid) return;
-    meals[active].push({food:f, qty:amount.valueAsNumber});
+    if (!pending.length) return;
+    meals[active].push(...pending.map(row=>({...row})));
     renderMeal();
+    const meal = mealButtons[active].querySelector('b').textContent;
+    notice.textContent = tr('Added to ' + meal.toLowerCase(), '已加入' + meal) + ' · ' +
+      pending.map(row => nameOf(row.food) + ' ' + weight(row)).join(tr(', ', '、'));
+    notice.hidden = false;
   });
   root.querySelectorAll('[data-preset]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -248,6 +356,7 @@
     renderMeal();
   });
   root.addEventListener('measurechange', () => {
+    preview();
     find('.tf-items').querySelectorAll('.tf-row-est').forEach((note, i) => {
       const row = meals[active][i];
       note.textContent = guide.brief(row.food, row.qty);
