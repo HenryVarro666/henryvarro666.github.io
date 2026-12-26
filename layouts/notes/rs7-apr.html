@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="description" content="{{ .Description }}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{{ .Title }} | Chao Cao</title>
+{{- $garage := site.GetPage "/notes/garage" }}
+{{- range slice ($garage.Resources.Get "style.css") ($garage.Resources.Get "tuning.css") (.Resources.Get "guide.css") }}
+{{- $style := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+{{- end }}
+</head>
+<body>
+<header id="top">
+  <div class="top post-top wrap">
+    <a href="/notes/" class="back">‹ 全部笔记</a>
+    <a href="/notes/?area=auto&amp;lang=zh">汽车与维修 ↗</a>
+  </div>
+</header>
+<nav aria-label="文档目录"><div class="wrap">
+  <a href="#fuel">油号</a><a href="#prices">费用</a><a href="#quote">试算</a><a href="#shop">门店</a><a href="#check">检查</a><a href="#risk">风险</a><a href="#message">询价</a>
+</div></nav>
+<main class="wrap" id="tuning">
+  {{ partial "garage-apr-diy.html" (dict "single" true) }}
+</main>
+<footer class="wrap"><a href="/notes/garage/">从零学修车</a><a href="#top">回到顶部 ↑</a></footer>
+{{- $script := $garage.Resources.Get "apr-diy.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+</body>
+</html>

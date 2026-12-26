@@ -1,0 +1,27 @@
+.top .nr-actions{color:#d1e5df}
+.top .nr-actions button:hover,.top .nr-actions button[aria-pressed=true]{color:#ffbd91}
+nav .wrap{display:grid;grid-template-columns:repeat(7,1fr)}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--orange)}
+#tu-apr :is(h2,h3)[id]{scroll-margin-top:88px}
+#tu-apr h1{font-size:clamp(24px,3vw,35px);letter-spacing:0;margin:0;text-wrap:balance}
+#tu-apr h2{font-size:20px}
+#tu-apr .ap-quote h2{margin:0}
+#tu-apr h2+p{margin-top:9px}
+#tu-apr .ap-quote{grid-row:auto}
+#tu-apr .svlinks{border-top:1px solid var(--edge);margin:26px 0 10px;padding-top:18px}
+.ap-fuel{padding-left:16px;border-left:3px solid var(--tone);margin:0 0 26px}
+@media(max-width:780px){
+ #tu-apr h2{font-size:18px}
+ #tu-apr .tu-download{font-size:14px;padding:6px 12px}
+}
+@media(max-width:565px){
+ nav div.wrap{display:grid;gap:0}
+ nav div.wrap a{min-width:0;font-size:14px;white-space:nowrap}
+ #tu-apr :is(h2,h3)[id]{scroll-margin-top:70px}
+}
+@media print{
+ .ap-fuel{display:none}
+ #tu-apr h1{font-size:18pt}
+ #tu-apr h2{font-size:13pt;margin:13px 0 6px;break-after:avoid}
+ #tu-apr :is(.ap-ask,.ap-risk) h2{margin-top:0}
+}

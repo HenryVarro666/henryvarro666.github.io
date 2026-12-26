@@ -53,7 +53,7 @@
   <p class="sub" id="storage">练习进度仅保存在当前浏览器，可取消勾选。</p>
  </div><aside>
   <div class="note"><div class="mini">动手之前</div><h3>先拍照，再拆件</h3><p>查清车型年款、拆装顺序和复查方法。卡扣对不上或需要强行拆卸时，先停下来查图。</p><a href="#checks">看 RS 7 操作要点 →</a></div>
-  <div class="sheet box"><div class="mini">随手查</div><a class="jump" href="/zh/notes/auto-english-plan/">28 天汽修英语学习打卡</a><a class="jump" href="#videos">按顺序看 18 节 YouTube 修车课</a><a class="jump" href="#tools">分阶段买工具，查美国价格</a><a class="jump" href="#apr">DFW 专修店与 APR 一阶 91 询价</a><a class="jump" href="#tuning">DFW 刷一至三阶要花多少钱</a><a class="jump" href="#tuning/apr">APR 一阶自己刷还是去店里</a><a class="jump" href="#service">RS 7 保养周期、配件和费用</a><a class="jump" href="#faults">按里程、症状或故障码查维修费</a><a class="jump" href="#ppi">二手 RS 7 验车与 60K 预算</a><a class="jump" href="#cost">算五年养车费和折旧</a><a class="jump" href="#insurance">DFW 车险询价与免赔额</a><a class="jump" href="#library">Allen 实操课与免费教材</a><a class="jump" href="#scan">读懂一份全车扫描</a><a class="jump" href="#english">听 10 组汽修店对话</a></div>
+  <div class="sheet box"><div class="mini">随手查</div><a class="jump" href="/zh/notes/auto-english-plan/">28 天汽修英语学习打卡</a><a class="jump" href="#videos">按顺序看 18 节 YouTube 修车课</a><a class="jump" href="#tools">分阶段买工具，查美国价格</a><a class="jump" href="#apr">DFW 专修店与 APR 一阶 91 询价</a><a class="jump" href="#tuning">DFW 刷一至三阶要花多少钱</a><a class="jump" href="/notes/rs7-apr/">APR 一阶自己刷还是去店里</a><a class="jump" href="#service">RS 7 保养周期、配件和费用</a><a class="jump" href="#faults">按里程、症状或故障码查维修费</a><a class="jump" href="#ppi">二手 RS 7 验车与 60K 预算</a><a class="jump" href="#cost">算五年养车费和折旧</a><a class="jump" href="#insurance">DFW 车险询价与免赔额</a><a class="jump" href="#library">Allen 实操课与免费教材</a><a class="jump" href="#scan">读懂一份全车扫描</a><a class="jump" href="#english">听 10 组汽修店对话</a></div>
  </aside></div>
 </section>
 <section id="videos" hidden>
@@ -1812,6 +1812,8 @@
 <script src="{{ $modJS.RelPermalink }}" integrity="{{ $modJS.Data.Integrity }}"></script>
 {{- $tuneJS := .Resources.Get "tuning.js" | minify | fingerprint }}
 <script src="{{ $tuneJS.RelPermalink }}" integrity="{{ $tuneJS.Data.Integrity }}"></script>
+{{- $diyJS := .Resources.Get "apr-diy.js" | minify | fingerprint }}
+<script src="{{ $diyJS.RelPermalink }}" integrity="{{ $diyJS.Data.Integrity }}"></script>
 {{- $aprJS := .Resources.Get "apr.js" | minify | fingerprint }}
 <script src="{{ $aprJS.RelPermalink }}" integrity="{{ $aprJS.Data.Integrity }}"></script>
 </body>

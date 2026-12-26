@@ -1,9 +1,13 @@
-<article id="tu-apr" hidden>
+{{- $garage := cond .single "/notes/garage/" "" -}}
+<article id="tu-apr"{{ if not .single }} hidden{{ end }}>
   <div class="title">
     <div><div class="cap">C8 RS 7　/　APR STAGE 1　·　2026-12-26</div>
-      <h2>APR 一阶自己刷，还是去店里？</h2>
+      {{ if .single }}<h1>RS 7 APR 一阶自刷还是到店？</h1>{{ else }}<h2>APR 一阶自己刷，还是去店里？</h2>{{ end }}
     </div>
-    <button type="button" class="tu-download" id="diy-print">打印对照与检查表</button>
+    <div class="ap-actions">
+      {{ if not .single }}<a href="/notes/rs7-apr/">打开独立文档 ↗</a>{{ end }}
+      <button type="button" class="tu-download" id="diy-print" hidden>打印 / 存为 PDF</button>
+    </div>
   </div>
   <p class="tu-intro">2021 美规 RS 7 普通版 · 只刷发动机电脑（ECU）· 原厂硬件和变速箱程序</p>
   <div class="ap-lead">
@@ -11,9 +15,15 @@
     <p><b>长期用 91 版</b>，先问店里是否包含检查和失败恢复。<b>常切换 91 和 93</b>，又有合适的稳压电源和备用交通，直接自刷能省掉首次人工。</p>
   </div>
 
+  {{ if .single }}
+  <div class="ap-fuel">
+    <h2 id="fuel">去外州需要换程序吗？</h2>
+    <p>一直用 <b>91 AKI</b> 版，沿途加 91 或 93 都可以。用 <b>93 AKI</b> 版，预计下一段只能加 91，就在出发前、油箱里还是 93 时停车换到 91 版。加油不会自动切程序。回程先继续用 91 版，确认油箱和油路都满足 93 要求后再换回。<a href="https://www.goapr.com/support/fuel_guide/">APR 用油说明 ↗</a></p>
+  </div>
+  {{ end }}
   <div class="ap-compare">
     <div class="ap-reference">
-      <h3>第一次谁更便宜？</h3>
+      {{ if .single }}<h2 id="prices">{{ else }}<h3>{{ end }}第一次谁更便宜？{{ if .single }}</h2>{{ else }}</h3>{{ end }}
       <p><a href="https://www.goapr.com/products/software/ultralink/parts/ECU-40T-EA825-C8">一阶授权</a>买的是程序，<a href="https://www.goapr.com/products/software/ultralink/parts/EM100040">UltraLink</a>是写入设备，门店另报安装费。这里假设两边软件同价，人工 $160，按 <a href="https://comptroller.texas.gov/taxes/sales/city.php">Dallas 8.25%</a> 对<a href="https://comptroller.texas.gov/taxes/publications/94-113.php">每个方案的总额估税</a>。</p>
       <table class="ap-prices">
         <thead><tr><th scope="col">项目</th><th scope="col">常规价</th><th scope="col">促销示例</th></tr></thead>
@@ -27,10 +37,10 @@
       </table>
       <p><b>只刷一次</b>，按促销示例自刷省 $46.61。若额外支付的运费、供电设备费合计超过这个税后差额，到店更省。<b>两条路线最后都买设备</b>，同价条件下直接自刷省 $173.20，正好是含税人工。</p>
       <p class="sub">两种软件价格取自 APR 商品页。<a href="https://www.goapr.com/blog/post/apr_holiday_sale_offers_20_off/">活动至 2026-12-27</a>，设备与程序折扣不同。实际看车辆连接后的商店与经销商报价，买设备不会锁定软件价。先到店再买设备的示例按同一时期价格计算。</p>
-      <p class="sub"><a href="https://www.kiesmotorsports.com/products/apr-ecu-upgrade-4-0t-ea825-v8-c8-rs6-rs7-stage-1-software">Kies 同款安装费 $150</a>是外州参考，按此计算，<a href="#apr">门店预算</a>的促销总价为 $1,634.52，自刷省 $35.78。表中 $160 借用当地工时费率，尚无 DFW 实车报价。此前的 <a href="#tuning">$1,905 一阶</a>属于 Unitronic。</p>
+      <p class="sub"><a href="https://www.kiesmotorsports.com/products/apr-ecu-upgrade-4-0t-ea825-v8-c8-rs6-rs7-stage-1-software">Kies 同款安装费 $150</a>是外州参考，按此计算，<a href="{{ $garage }}#apr">门店预算</a>的促销总价为 $1,634.52，自刷省 $35.78。表中 $160 借用当地工时费率，尚无 DFW 实车报价。此前的 <a href="{{ $garage }}#tuning">$1,905 一阶</a>属于 Unitronic。</p>
     </div>
-    <aside class="ap-quote tu-calc sheet" aria-label="APR 首刷报价试算">
-      <div class="line"><h3>按你的报价算</h3><button type="button" id="diy-reset">重置</button></div>
+    <aside hidden class="ap-quote tu-calc sheet" aria-label="APR 首刷报价试算">
+      <div class="line">{{ if .single }}<h2 id="quote">{{ else }}<h3>{{ end }}按你的报价算{{ if .single }}</h2>{{ else }}</h3>{{ end }}<button type="button" id="diy-reset">重置</button></div>
       <div class="tu-pick" role="group" aria-label="载入软件和设备价格">
         <button type="button" data-apr-price="standard" aria-pressed="true">常规价</button>
         <button type="button" data-apr-price="sale" aria-pressed="false">促销示例</button>
@@ -55,13 +65,13 @@
   </div>
 
   <div class="ap-choice">
-    <h3>店里多收的人工，能买到什么？</h3>
+    {{ if .single }}<h2 id="shop">{{ else }}<h3>{{ end }}店里多收的人工，能买到什么？{{ if .single }}</h2>{{ else }}</h3>{{ end }}
     <p>两边都可以通过 OBD-II 接口写入 <a href="https://www.goapr.com/platform/audi/rs7-sportback/2021-present/products/software/ultralink/">ECU-40T-EA825-C8</a>。按 APR 标称，91 AKI 版 685 hp，93 AKI 版 710 hp。差别在选用的文件。刷标准程序不代表包含马力机实测或针对单车的定制。</p>
     <p>让店家把<b>全车扫描、稳定供电、刷后复检、写入失败的恢复与收费</b>逐项写明。若只负责写入，检查和故障诊断可能另收费。自己刷则要准备电脑、供电、时间和车辆无法启动时的交通方案。</p>
     <p><b>能借到设备，先借来查。</b> <a href="https://www.goapr.com/products/software/ultralink/parts/EM100040">APR 允许一台 UltraLink 用于多辆车，设备拆封后不可退</a>。用自己的账户核实程序和价格，每台车单独确认软件授权。<a href="https://www.goapr.com/products/software/ultralink/parts/ECU-40T-EA825-C8">30 天退款政策</a>只适用于符合条件的软件，不含第三方人工和服务费。</p>
   </div>
   <div class="ap-risk">
-    <h3>哪些情况要先停下来？</h3>
+    {{ if .single }}<h2 id="check">{{ else }}<h3>{{ end }}哪些情况要先停下来？{{ if .single }}</h2>{{ else }}</h3>{{ end }}
     <dl>
       <dt>付款前 · 查实车</dt><dd>请店家或用 <a href="https://ultralink.goapr.com/">UltraLink</a> 读取 <a href="https://www.goapr.com/support/boxcode/">ECU 软件编号与版本</a>。车型在清单里，具体文件仍可能缺失。二手车先核前车主程序和授权归属。若有失火、冷却液渗漏、供电警告或变速箱打滑，先诊断。保留原始故障报告。</dd>
       <dt>自刷前 · 看环境</dt><dd>车停稳，按车辆手册和刷写指引准备适用的 <a href="https://www.fcpeuro.com/products/apr-ultralink-tuning-cable-apr-em100040">12 V 编程稳压电源</a>。准备 Mac 或 Windows 10 及以上电脑、Chrome、USB 和稳定网络。电脑接电并关闭自动休眠。<a href="https://www.goapr.com/blog/post/apr_ultralink_now_supports_macos_/">早期设备在 Mac 使用前</a>可能要通过 Windows 更新固件。电源没把握、次日必须用车或即将远行时，推迟首刷。</dd>
@@ -71,14 +81,15 @@
   </div>
   <p class="ap-recover"><b>刷回原厂和中断恢复是两件事。</b> 设备正常通信时可卸载 APR 程序。写入中断后若电脑无法与 ECU 通信，常规卸载功能也可能无法使用。先确认店家能否处理这种情况，以及谁承担诊断、拖车和修复费。</p>
   <div class="ap-obligations">
-    <h3>去店里也要考虑的风险</h3>
+    {{ if .single }}<h2 id="risk">{{ else }}<h3>{{ end }}去店里也要考虑的风险{{ if .single }}</h2>{{ else }}</h3>{{ end }}
     <p>相同调校在高负荷下都会增加动力系统负担，可能加速磨损。<a href="https://static.nhtsa.gov/odi/tsbs/2023/MC-10244467-0001.pdf">Audi 技术通告</a>说明常规诊断可能识别调校并记录 TD1，影响动力总成保修。刷回原厂也不能保证消除已记录的标记。另购延保查合同，向保险公司核实改装条款，并核对<a href="https://www.tceq.texas.gov/airquality/mobilesource/vetech/tampering.html">排放合规性</a>。</p>
     <p><b>普通 Stage 1</b> 可由原购买人通过 <a href="https://www.goapr.com/products/software/ultralink/parts/EM100040">UltraLink 调用已购授权</a>。同车同阶且两个文件可用，<a href="https://www.goapr.com/products/software/ultralink/">切换油号免软件费</a>，仍需停车连接电脑刷写。<b>APR Plus</b> 不支持自刷，须另核资格。其<a href="https://documents.goapr.com/customer_warranty_booklet.pdf">有限动力总成保修</a>随原厂期限结束，购买时不会重新起算。</p>
   </div>
   <div class="ap-ask">
-    <h3>发给 APR 授权店</h3>
-    <p lang="en">Could you quote an ECU-only APR Stage 1 tune for a US 2021 RS 7? Please separate software, labor, scans, shop fees and tax. Are both 91 and 93 AKI files available for my ECU? Does installation include battery support and pre- and post-flash scans? Who handles recovery and covers the cost if flashing fails?</p>
+    {{ if .single }}<h2 id="message">{{ else }}<h3>{{ end }}发给 APR 授权店{{ if .single }}</h2>{{ else }}</h3>{{ end }}
+    <p lang="en" id="diy-message">Could you quote an ECU-only APR Stage 1 tune for a US 2021 RS 7? Please separate software, labor, scans, shop fees and tax. Are both 91 and 93 AKI files available for my ECU? Does installation include battery support and pre- and post-flash scans? Who handles recovery and covers the cost if flashing fails?</p>
+    <div class="ap-copy" hidden><button type="button" id="diy-copy">复制英文询价</button><span role="status" id="diy-status"></span></div>
   </div>
   <div class="tu-printonly"><b>首刷前逐项确认</b>　□ 版本可刷　□ 授权与油号　□ 故障已排查　□ 稳定供电　□ 恢复方案<br>店名 ____________________　含税总价 $ __________　恢复费用及条件 ______________________</div>
-  <div class="svlinks"><a href="#apr/shops">DFW 专修店与询价</a><a href="#tuning">一至三阶费用</a><a href="#ppi">购前检查</a><a href="#faults">常见故障</a><a href="https://www.goapr.com/dealers/">APR 授权店地图 ↗</a></div>
+  <div class="svlinks"><a href="{{ $garage }}#apr/shops">DFW 专修店与询价</a><a href="{{ $garage }}#tuning">一至三阶费用</a><a href="{{ $garage }}#ppi">购前检查</a><a href="{{ $garage }}#faults">常见故障</a><a href="https://www.goapr.com/dealers/">APR 授权店地图 ↗</a></div>
 </article>

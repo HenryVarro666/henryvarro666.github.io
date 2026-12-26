@@ -168,3 +168,9 @@
  .ap-risk dt,.ap-risk dd{padding:12px 0}
  #tu-apr .ap-ask h3,#tu-apr .ap-risk h3{margin-top:0}
 }
+.ap-actions,.ap-copy{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:14px}
+.ap-copy{margin-top:11px;color:var(--tone)}
+.ap-copy button{min-height:40px}
+@media print{
+ #tu-apr .ap-actions,#tu-apr .ap-copy{display:none}
+}
