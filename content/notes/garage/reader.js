@@ -503,7 +503,6 @@ function show(first=false){
    const mods=question==="mods";
    $("shopping-tools").hidden=mods;
    $("shopping-mods").hidden=!mods;
-   document.querySelector(".buy-download").hidden=mods;
    const current=mods?"#shopping/mods":"#shopping";
    all(".buy-switch a").forEach(a=>{
      if(a.hash===current)a.setAttribute("aria-current","page");
