@@ -1,7 +1,7 @@
 {{- $zh := eq .Page.Language.Lang "zh" -}}
 {{- $part := .Get 0 -}}
 {{- if eq $part "switch" -}}
-{{- $script := .Page.Resources.Get "plan.js" | minify | fingerprint -}}
+{{- $script := slice (.Page.Resources.Get "personal.js") (.Page.Resources.Get "plan.js") | resources.Concat "tan-plan.js" | minify | fingerprint -}}
 {{- $food := slice (.Page.Resources.Get "portions.js") (.Page.Resources.Get "food.js") | resources.Concat "tan-food.js" | minify | fingerprint -}}
 {{- $style := .Page.Resources.Get "plan.css" | minify -}}
 <figure class="tan-switch" lang="{{ .Page.Language.Locale }}">
@@ -9,18 +9,27 @@
   <style>{{ $style.Content | safeCSS }}</style>
   <script defer src="{{ $food.RelPermalink }}"></script>
   <script defer src="{{ $script.RelPermalink }}"></script>
+  <div class="tp-modes" role="group" aria-label="{{ if $zh }}选择参考方式{{ else }}Choose a view{{ end }}" hidden>
+    <button type="button" data-mode="guide" aria-pressed="true">{{ if $zh }}原视频笔记{{ else }}Video notes{{ end }}</button>
+    <button type="button" data-mode="personal" aria-pressed="false" aria-controls="tp-panel">{{ if $zh }}个人版 · 减脂与徒步{{ else }}My plan · Diet & hiking{{ end }}</button>
+  </div>
   <div class="tan-options" role="group" aria-label="{{ if $zh }}选择减脂计划{{ else }}Choose a plan{{ end }}" hidden>
     <button type="button" data-days="90" aria-pressed="true">{{ if $zh }}90 天渐降{{ else }}90-day taper{{ end }}</button>
     <button type="button" data-days="40" aria-pressed="false">{{ if $zh }}40 天冲刺{{ else }}40-day sprint{{ end }}</button>
   </div>
   <div class="tan-jumps">
-    <a href="#calculator">{{ if $zh }}算每日参考量{{ else }}Daily estimates{{ end }}</a>
-    <a href="#food">{{ if $zh }}算食物碳水和热量{{ else }}Food calculator{{ end }}</a>
+    <a class="tp-source" href="#calculator">{{ if $zh }}算每日参考量{{ else }}Daily estimates{{ end }}</a>
+    <a class="tp-source" href="#food">{{ if $zh }}算食物碳水和热量{{ else }}Food calculator{{ end }}</a>
+    <a class="tp-only" href="#tp-hiking">{{ if $zh }}本周训练{{ else }}Training week{{ end }}</a>
+    <a class="tp-only" href="#tp-daily">{{ if $zh }}示例餐单{{ else }}Meals{{ end }}</a>
+    <a class="tp-only" href="#tp-log">{{ if $zh }}食物计算器{{ else }}Food log{{ end }}</a>
     <a href="#portions">{{ if $zh }}肉眼估份量{{ else }}Portion guide{{ end }}</a>
-    <a href="#training">{{ if $zh }}力量与有氧{{ else }}Training{{ end }}</a>
-    <a href="#hiking">{{ if $zh }}徒步准备{{ else }}Hiking{{ end }}</a>
+    <a class="tp-source" href="#training">{{ if $zh }}力量与有氧{{ else }}Training{{ end }}</a>
+    <a class="tp-source" href="#hiking">{{ if $zh }}徒步准备{{ else }}Hiking{{ end }}</a>
+    <a class="tp-only" href="#tp-review">{{ if $zh }}两周复盘{{ else }}Review{{ end }}</a>
   </div>
 </figure>
+{{ partial "tan-personal.html" . }}
 {{- else if or (eq $part "90") (eq $part "40") -}}
 <div class="tan-version{{ if eq (.Get 1) "training" }} tan-training{{ end }}" data-version="{{ $part }}">
   {{ if eq (.Get 1) "training" }}
@@ -54,6 +63,7 @@
   (slice "6–7" "3.0" "2.5" "1.7" "1.0" "1.1")
   (slice "8–9" "3.5" "3.0" "1.8" "1.0" "1.2") -}}
 <figure class="tan-plan tan-calc" lang="{{ .Page.Language.Locale }}">
+  <div class="tp-only tp-reminder">{{ if $zh }}这里只演示视频算法。餐单仍按<a href="#tp-plan">个人版所选日</a>计算。{{ else }}This calculator illustrates the video method. The food log follows <a href="#tp-plan">my selected day</a>.{{ end }}</div>
   <div class="table-wrap" data-version="90">
     <table>
       <caption><strong class="tan-label">90 · </strong>{{ if $zh }}每天每公斤体重的克数（男 / 女）{{ else }}Daily grams per kg · Pairs show men / women{{ end }}</caption>

@@ -1,0 +1,93 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+<figure id="tp-panel" class="tan-plan tan-personal" lang="{{ .Page.Language.Locale }}" hidden>
+  <div class="tp-intro">
+    <div class="tp-row"><strong class="tp-title">{{ if $zh }}我的徒步减脂计划{{ else }}My hiking and nutrition plan{{ end }}</strong><span>177 cm · 80 kg → 73 kg</span></div>
+    <p>{{ if $zh }}我优先选 90 天，把 73 kg 当作长期目标。一次爬楼训练中，手表记录的平均心率约为 <b>166</b> 次/分，峰值 <b>175</b> 次/分。这是单次记录，不能用作目标心率或最大心率。前两周先练平路与缓坡，能完整说话就保持这个节奏。{{ else }}I’m starting with 90 days and keeping 73 kg as a longer-term goal. On one stair session my watch recorded about <b>166 bpm</b> on average and a peak of <b>175 bpm</b>. Those readings don’t establish my training zone or maximum heart rate. I’ll start with two weeks on flat paths and gentle slopes at a conversational pace.{{ end }}</p>
+    <small>{{ if $zh }}这是我按个人情况调整的试行安排。运动量按下方周表执行，原片的训练只供对照。{{ else }}These are my own starting estimates. I follow the week below and keep the video routines for reference.{{ end }}</small>
+  </div>
+  <div class="tan-panel" id="tp-plan">
+    <div class="tp-fields">
+      <label>{{ if $zh }}开始日期{{ else }}Start date{{ end }}<input type="date" required min="2000-01-01" max="2099-12-31" id="tp-start"></label>
+      <label>{{ if $zh }}查看日期{{ else }}Plan day{{ end }}<select id="tp-day"></select></label>
+      <label>{{ if $zh }}默认加碳日{{ else }}Extra carbs{{ end }}<select id="tp-cycle"></select></label>
+      <label>{{ if $zh }}当天调整{{ else }}This day{{ end }}<select id="tp-kind"></select></label>
+    </div>
+    <div class="tp-stats" aria-live="polite" aria-atomic="true">
+      <strong id="tp-period"></strong>
+      <div class="tp-figures">
+        <div>{{ if $zh }}热量{{ else }}Energy{{ end }}<b id="tp-energy"></b> kcal</div>
+        <div>{{ if $zh }}碳水{{ else }}Carbs{{ end }}<b id="tp-carbs"></b> g</div>
+        <div>{{ if $zh }}蛋白质{{ else }}Protein{{ end }}<b>130</b> g</div>
+        <div>{{ if $zh }}脂肪{{ else }}Fat{{ end }}<b>65</b> g</div>
+      </div>
+      <p id="tp-strategy"></p>
+    </div>
+    <div class="tp-row"><span id="tp-agenda"></span><span id="tp-end"></span></div>
+    <div class="tp-row"><a id="tp-export" download>{{ if $zh }}下载每日饮食和训练表（CSV）{{ else }}Download daily meals and training targets (CSV){{ end }}</a>
+      <a href="#tp-daily">{{ if $zh }}看当天吃什么 ↓{{ else }}See the menu ↓{{ end }}</a></div>
+    <details><summary>{{ if $zh }}加碳日期与记录方法{{ else }}Higher-carb days and logging{{ end }}</summary>
+      <p id="tp-datesHelp"></p>
+      <p>{{ if $zh }}默认从周一开始，可改日期。导出表包含每日参考量、训练内容和空白记录栏。每周记下步行时间、距离、累计爬升、谈话感受和第二天腿部状态。页面中的选择和餐单仅在本次打开期间有效。{{ else }}The default start is Monday. Change it to move the schedule. The export includes daily targets, workouts and space for walk time, distance, ascent, conversation and next-day recovery. Settings and meals last until you reload.{{ end }}</p>
+    </details>
+  </div>
+  <section id="tp-hiking">
+    <div class="tp-row"><strong class="tp-title">{{ if $zh }}心肺与山路耐力{{ else }}Endurance for the trail{{ end }}</strong>
+      <select id="tp-weekPicker" aria-label="{{ if $zh }}训练周{{ else }}Training week{{ end }}"></select></div>
+    <div id="tp-weekTotal" aria-live="polite"></div>
+    <p id="tp-weekNotes"></p>
+    <ul id="tp-sessions" aria-label="{{ if $zh }}选择训练日，查看训练并同步餐单参考量{{ else }}Select a workout to update session details and daily targets{{ end }}"></ul>
+    <div class="tp-session" aria-live="polite">
+      <strong id="tp-active-session"></strong>
+      <p id="tp-stage"></p>
+      <p><span id="tp-specific"></span> <span id="tp-intensity"></span></p>
+      <a href="#tp-plan">{{ if $zh }}查看当天热量 ↑{{ else }}Daily targets ↑{{ end }}</a>　<a href="#tp-daily">{{ if $zh }}查看示例餐 ↓{{ else }}Meals ↓{{ end }}</a>
+    </div>
+    <p>{{ if $zh }}点选训练日会同步当天的营养目标和示例餐。长走结束仍有余力、次日能正常下楼，再增加训练量。恢复慢就先休息，或沿用上周的量。{{ else }}Select a session to update the targets and menu. Progress when you finish the long walk with energy to spare and can walk downstairs normally the next day. Rest or repeat the previous week if recovery is slow.{{ end }}</p>
+    <button type="button" id="tp-hold" aria-pressed="false" hidden></button>
+    <details id="tp-progress"><summary>{{ if $zh }}逐周训练量与长走进度{{ else }}Weekly minutes and long walks{{ end }}</summary>
+      <p>{{ if $zh }}数字单位为分钟，色条表示长走时长。点选一周可切换。维持训练量会推迟后续进度，最后几天仍留给恢复和复测。{{ else }}Values are minutes. Bars show long walks. Pick a week to view it. Repeating a week delays later sessions and keeps the final review days in place.{{ end }}</p>
+      <div id="tp-weeks"></div>
+    </details>
+    <details><summary>{{ if $zh }}力量 A / B 动作与组数{{ else }}Strength A and B · Exercises and sets{{ end }}</summary>
+      {{ if $zh }}
+      <p><b>A · 全身基础</b>　椅子深蹲、上斜俯卧撑、哑铃划船、臀桥、站姿提踵。</p>
+      <p><b>B · 山路控制</b>　低台阶踏上、髋铰链、胸推、下拉、扶栏慢下台阶。</p>
+      <p>慢走热身。下台阶每侧先试 5 次，其他动作从 1 组 8–12 次开始，动作稳定再加到 2 组。单侧动作两边都练，每组留 2–3 次余力。肌肉仍酸痛就减少腿部组数或休息。</p>
+      {{ else }}
+      <p><b>A · Full body</b>　Chair squats, incline push-ups, dumbbell rows, glute bridges and standing calf raises.</p>
+      <p><b>B · Trail control</b>　Low step-ups, hip hinges, chest presses, pulldowns and slow supported step-downs.</p>
+      <p>Warm up with an easy walk. Try five step-downs per side. For the other moves start with one set of 8–12 reps per side where applicable, then build to two sets once steady. Leave 2–3 reps in reserve. Rest or reduce leg sets if still sore.</p>
+      {{ end }}
+    </details>
+    <details><summary>{{ if $zh }}爬楼机、上坡与下坡怎么练{{ else }}Stairs, climbs and descents{{ end }}</summary>
+      {{ if $zh }}
+      <p><b>上坡</b>　前后各留几分钟慢走，计入总时长。能说完整句子、唱歌有点难即可。只能说几个字就要换气时，先降速或减坡。适应前两个训练周后，在普通坡走日可用低挡爬楼替换中间 5–10 分钟。腿累时改走平路或轻松骑车。</p>
+      <p><b>下坡</b>　扶栏站上低台阶，单脚支撑，另一侧脚跟慢慢点地再站起。先练短缓下坡，关节痛就停。</p>
+      <p><b>长走</b>　时间、爬升和背包重量一次只加一项。先延长时间，再加爬升。出门前核对天气、路况和折返点，按行程带足水和食物。若出现异常胸闷、头晕或气短，立即停止并及时求助。</p>
+      {{ else }}
+      <p><b>Climbing</b>　Count a few easy minutes at both ends. Aim to speak in full sentences even if singing is difficult. Slow down or lower the incline if you can only say a few words. After the first two levels, easy stairs can replace 5–10 minutes in the middle of a regular incline walk. Switch to level walking or easy cycling if legs tire first.</p>
+      <p><b>Descending</b>　Hold a rail on a low step. Balance on one leg, slowly tap the other heel down, then stand up. Start with short, gentle descents. Stop for joint pain.</p>
+      <p><b>Distance</b>　Increase just one of duration, climb and pack weight at a time, starting with duration. Check the weather, trail and turnaround, and bring enough food and water. Stop and seek help for unusual chest tightness, dizziness or shortness of breath.</p>
+      {{ end }}
+      <a href="#hiking">{{ if $zh }}徒步训练参考资料{{ else }}Hiking references{{ end }}</a>
+    </details>
+  </section>
+  <section id="tp-daily">
+    <div class="tp-row"><strong class="tp-title">{{ if $zh }}米饭和燕麦怎么搭{{ else }}Meals with rice and oats{{ end }}</strong><span id="tp-menuDay"></span></div>
+    <div id="tp-menu"></div>
+    <p id="tp-sum"></p>
+    <p>{{ if $zh }}按同等碳水换算，60 g 干燕麦约合 144 g 熟白米饭。换成米饭后约少 38 千卡。牛奶和配料另算。{{ else }}For similar carbs, swap 60 g dry oats for 144 g cooked white rice. The rice has about 38 fewer kcal. Count milk and toppings separately.{{ end }}</p>
+    <div class="tp-row"><button type="button" id="tp-load">{{ if $zh }}用这份示例替换全天餐单{{ else }}Replace the day’s meals with this menu{{ end }}</button><a href="#tp-log">{{ if $zh }}自己搭配{{ else }}Build my own{{ end }}</a></div>
+    <small>{{ if $zh }}可在计算器撤销上一次填入。切换计划或日期时，已记录的餐单保持不变。{{ else }}Undo the last replacement in the food calculator. Changing days or plans keeps logged meals.{{ end }}</small>
+  </section>
+  <details id="tp-review"><summary>{{ if $zh }}两周复盘 · 比较周均体重{{ else }}Two-week review · Compare weekly averages{{ end }}</summary>
+    <p>{{ if $zh }}起床如厕后、早餐前用同一台秤称重。比较连续两个 7 天的均值，同时看腰围、力量和恢复。{{ else }}Use the same scale after the bathroom and before breakfast. Compare consecutive seven-day averages alongside waist, strength and recovery.{{ end }}</p>
+    <div class="tp-fields">
+      <label>{{ if $zh }}前一周均重{{ else }}Previous week{{ end }} (kg)<input type="number" id="tp-first" step="any" min="1" inputmode="decimal"></label>
+      <label>{{ if $zh }}后一周均重{{ else }}Following week{{ end }} (kg)<input type="number" id="tp-last" step="any" min="1" inputmode="decimal"></label>
+    </div>
+    <p role="status" id="tp-trend">{{ if $zh }}我的试行节奏是每周下降约 0.25–0.55 kg。前两周先观察，避免因某一天体重波动改变饮食。{{ else }}My trial pace is roughly 0.25–0.55 kg per week. I’ll observe the first two weeks before making adjustments.{{ end }}</p>
+    <p>{{ if $zh }}腰围缩小且力量稳定就维持。连续两三周腰围、体重都不动，先检查油、酱料、饮料和周末份量。若持续饥饿或力量明显下滑，先减少额外有氧、适当增加食物。持续疲劳或头晕时暂停减量并咨询医生。{{ else }}Maintain portions if waist shrinks and strength holds. After 2–3 flat weeks check oils, dressings, drinks and weekend portions. If hunger persists or strength falls, ease extra cardio and add food. Pause the deficit and seek medical advice for persistent fatigue or dizziness.{{ end }}</p>
+  </details>
+  <div class="tp-reminder">{{ if $zh }}下方为原视频笔记。<a href="#training">查看原片训练量</a>，或<a href="#tp-log">直接使用个人版食物计算器</a>。{{ else }}The video notes follow. <a href="#training">Compare training volumes</a> or <a href="#tp-log">go to my food log</a>.{{ end }}</div>
+</figure>

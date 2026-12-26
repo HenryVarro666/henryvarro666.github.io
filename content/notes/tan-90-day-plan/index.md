@@ -1,13 +1,15 @@
 ---
 title: "Tan Chengyi’s fat loss plans · 90-day taper and 40-day sprint"
 date: 2026-12-25
-description: "Switch between Tan Chengyi’s two plans. Compare exercise-based estimates with higher-carb days, calculate carbs and calories by meal and download a dated log."
+description: "Compare Tan Chengyi’s two videos or try my 90-day and 40-day schedules for meals, strength and hiking. Estimate portions, carbs and calories and download a daily log."
 topics: [nutrition]
 toc: true
 minimalFooter: true
 homeNote: true
 draft: false
 ---
+
+## Choose a plan {#personal}
 
 {{< tan-plan "switch" />}}
 
@@ -49,7 +51,7 @@ This illustrates the arithmetic in the video. Training intensity, daily activity
 
 ## Food, carbs and calories {#food}
 
-Enter your weight in the [macro calculator](#calculator). Pick weekly exercise hours for the taper or a day type for the sprint. Add your foods by meal. Switching plans updates the daily estimates and keeps your entries.
+My plan uses the selected day. For the video estimates, enter your weight in the [macro calculator](#calculator) and pick weekly exercise hours for the taper or a day type for the sprint. Switching plans updates the daily estimates and keeps your entries.
 
 **Estimate by eye.** Try “1 bowl of rice, 1 palm of chicken” in the search box. Check the weights, carbs and calories, then add both to the selected meal. You can also choose a food and enter bowls, fists or palms. Use 0.5 for half a portion. Enter grams to see the equivalent portions illustrated below.
 

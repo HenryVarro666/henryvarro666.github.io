@@ -1,12 +1,12 @@
 {{- $zh := eq .Page.Language.Lang "zh" -}}
 {{- $data := .Page.Resources.Get "foods.json" | transform.Unmarshal -}}
-<figure class="tan-plan tan-food" lang="{{ .Page.Language.Locale }}">
+<figure class="tan-plan tan-food" id="tp-log" lang="{{ .Page.Language.Locale }}">
   <script type="application/json">{{ $data | jsonify | safeJS }}</script>
   <script class="tf-measures" type="application/json">{{ .Page.Resources.Get "portions.json" | transform.Unmarshal | jsonify | safeJS }}</script>
   <div class="tf-app" hidden>
     <div class="tan-panel">
       <div class="tf-top">
-        <label>{{ if $zh }}对照计划{{ else }}Compare with{{ end }}
+        <label class="tp-source">{{ if $zh }}对照计划{{ else }}Compare with{{ end }}
           <select name="compare">
             <option>90</option>
             <option>{{ if $zh }}40 天 · 普通日{{ else }}40 days · Regular{{ end }}</option>
@@ -14,8 +14,11 @@
           </select>
         </label>
         <div><span class="tf-profile"></span><br>
-          <a href="#calculator">{{ if $zh }}调整计划参数{{ else }}Edit plan inputs{{ end }}</a>
+          <a class="tp-source" href="#calculator">{{ if $zh }}调整计划参数{{ else }}Edit plan inputs{{ end }}</a>
+          <a class="tp-only" href="#personal">{{ if $zh }}更换计划或日期{{ else }}Change plan or day{{ end }}</a>
+          <a class="tp-only" href="#tp-daily">{{ if $zh }}查看示例餐{{ else }}Meal ideas{{ end }}</a>
         </div>
+        <button type="button" id="tp-restore" hidden>{{ if $zh }}撤销填入{{ else }}Undo sample{{ end }}</button>
       </div>
       <div class="tf-totals" aria-live="polite" aria-atomic="true">
         {{ range $metric := slice "carb" "kcal" }}
@@ -28,7 +31,9 @@
           </div>
         {{ end }}
       </div>
-      <div class="tf-note">{{ if $zh }}参考量来自视频示例，仅供对照。区间内的数值无需补到上限。{{ else }}These are video estimates. There’s no need to aim for the top of a range.{{ end }}</div>
+      <div class="tf-note tp-source">{{ if $zh }}参考量来自视频示例，仅供对照。区间内的数值无需补到上限。{{ else }}These are video estimates. There’s no need to aim for the top of a range.{{ end }}</div>
+      <div class="tf-note tp-only">{{ if $zh }}按个人版所选日对照。换天只更新参考量，餐单保留到刷新页面。{{ else }}Changing the day updates the targets. Meals stay until this page reloads.{{ end }}</div>
+      <div id="tp-msg" class="tf-note" role="status"></div>
     </div>
     <div class="tf-meals" role="group" aria-label="{{ if $zh }}选择餐次{{ else }}Choose a meal{{ end }}">
       {{ range (cond $zh (slice "早餐" "午餐" "晚餐" "加餐") (slice "Breakfast" "Lunch" "Dinner" "Snacks")) }}
