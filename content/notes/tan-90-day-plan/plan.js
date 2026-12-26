@@ -2,10 +2,15 @@
   'use strict';
   const zh = document.documentElement.lang.startsWith('zh');
   const tr = (en, cn) => zh ? cn : en;
+  const switcher = document.querySelector('.tan-options');
+  const language = document.querySelector('.lang-switch a');
+  let duration;
+  let editedWeight = false;
   const calc = document.querySelector('.tan-calc');
   const weight = calc.querySelector('input');
   const sex = calc.querySelector('[name="sex"]');
   const hours = calc.querySelector('[name="hours"]');
+  const dayType = calc.querySelector('[name="dayType"]');
   const stats = calc.querySelector('.tan-stats');
   const energy = calc.querySelector('.tan-energy');
   const grams = new Intl.NumberFormat(zh ? 'zh-CN' : 'en-US', {maximumFractionDigits: 1});
@@ -13,40 +18,50 @@
   function calculate() {
     const kg = weight.valueAsNumber;
     calc.querySelectorAll('.factor, .selected').forEach(el => el.classList.remove('factor', 'selected'));
-    const row = calc.querySelector('tbody').rows[hours.selectedIndex];
+    const type = duration === 40 ? dayType : hours;
+    const row = calc.querySelector('[data-version="' + duration + '"] tbody').rows[type.selectedIndex];
     row.classList.add('selected');
     const [carbs, protein, fat] = Array.from(row.querySelectorAll('td'), cell => {
       const value = cell.children[sex.selectedIndex] || cell.firstElementChild;
       value.classList.add('factor');
-      return Number(value.textContent) * kg;
+      const ends = value.textContent.split('–').map(n => Number(n) * kg);
+      return [ends[0], ends.at(-1)];
     });
     stats.hidden = true;
     if (!Number.isFinite(kg) || kg <= 0 || kg >= 1000) {
       energy.textContent = tr('Check the weight in kilograms.', '请核对体重，单位为公斤。');
       return;
     }
-    const kcal = Math.round(4 * (carbs + protein) + 9 * fat);
-    if (kcal <= 1200) {
+    const kcal = [0, 1].map(i => Math.round(4 * (carbs[i] + protein[i]) + 9 * fat[i]));
+    if (kcal[0] <= 1200) {
       energy.textContent = tr(
-        'This calculation falls at or below 1,200 kcal a day. The example is hidden because this is a restrictive intake. Consult a clinician or dietitian before changing your diet.',
-        '按这组系数折算，每日能量不超过 1,200 千卡。这个结果偏低，页面不显示克数。调整饮食前请先咨询医生或注册营养师。'
+        'The low end of this estimate is at or below 1,200 kcal a day. The example is hidden because this is a restrictive intake. Consult a clinician or dietitian before changing your diet.',
+        '按这组系数折算，每日能量估算的下限不超过 1,200 千卡。这个结果偏低，页面不显示克数。调整饮食前请先咨询医生或注册营养师。'
       );
       return;
     }
+    const range = ([low, high]) => low === high
+      ? grams.format(low)
+      : grams.format(low) + '–' + grams.format(high);
     stats.querySelectorAll('strong').forEach((el, i) => {
-      el.textContent = grams.format([carbs, protein, fat][i]) + ' g';
+      el.textContent = range([carbs, protein, fat][i]) + ' g';
     });
     stats.hidden = false;
-    energy.textContent = tr('About ' + grams.format(kcal) + ' kcal/day from these amounts.',
-      '以上三项合计约 ' + grams.format(kcal) + ' 千卡／天。');
+    energy.textContent = tr('About ' + range(kcal) + ' kcal/day from these amounts.',
+      '以上三项合计约 ' + range(kcal) + ' 千卡／天。');
   }
+  function sampleWeight() {
+    return duration === 40 ? '80' : weight.defaultValue;
+  }
+  weight.addEventListener('input', () => { editedWeight = true; });
   calc.addEventListener('input', calculate);
   calc.querySelector('button').addEventListener('click', () => {
-    weight.value = weight.defaultValue;
-    sex.selectedIndex = hours.selectedIndex = 0;
+    editedWeight = false;
+    weight.value = sampleWeight();
+    sex.selectedIndex = 0;
+    (duration === 40 ? dayType : hours).selectedIndex = 0;
     calculate();
   });
-  calculate();
   calc.querySelector('.tan-panel').hidden = false;
 
   const calendar = document.querySelector('.tan-calendar');
@@ -60,29 +75,91 @@
     'Day,Review date,Average weight (kg),Waist (cm),Average daily carbs (g),Training,Hunger and sleep,Next step',
     '天数,复盘日期,平均体重（kg）,腰围（cm）,日均碳水（克）,训练表现,饥饿感和睡眠,下一步'
   );
+  const sprintColumns = tr(
+    'Day,Date,Day type,Weight (kg),Waist (cm),Carbs (g),Protein (g),Fat (g),Strength training,Cardio,Hunger and recovery,Notes',
+    '天数,日期,饮食安排,体重（kg）,腰围（cm）,碳水（克）,蛋白质（克）,脂肪（克）,力量训练,有氧运动,饥饿感和恢复,备注'
+  );
   const display = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', {
     month: 'short', day: 'numeric', timeZone: 'UTC'
   });
   function updateDates() {
     dates.replaceChildren();
     download.hidden = !start.validity.valid;
-    if (download.hidden) return;
-    const lines = [columns];
-    for (let day = 10; day <= 90; day += 10) {
+    if (download.hidden) {
+      download.removeAttribute('href');
+      return;
+    }
+    const sprint = duration === 40;
+    const lines = [sprint ? sprintColumns : columns];
+    for (let day = 1; day <= duration; day++) {
+      const review = day % 10 === 0;
+      if (!sprint && !review) continue;
       const date = start.valueAsDate;
       date.setUTCDate(date.getUTCDate() + day - 1);
       const iso = date.toISOString().slice(0, 10);
+      const fields = Array(sprint ? 12 : 8).fill('');
+      fields[0] = day;
+      fields[1] = iso;
+      if (sprint) fields[2] = review ? tr('High carb', '高碳日') : tr('Regular', '普通日');
+      lines.push(fields.join(','));
+      if (!review) continue;
       const cell = document.createElement('div');
       const time = document.createElement('time');
       time.dateTime = iso;
       time.textContent = display.format(date);
       cell.append(tr('Day ' + day, '第 ' + day + ' 天'), time);
       dates.append(cell);
-      lines.push([day, iso, '', '', '', '', '', ''].join(','));
     }
     download.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + lines.join('\r\n') + '\r\n');
   }
   start.addEventListener('input', updateDates);
-  updateDates();
   calendar.querySelector('.tan-panel').hidden = false;
+
+  // Hugo expands fragments to full paths. A fragment-only link keeps the query
+  // and stays on this page, including links inserted by the bilingual reader.
+  function keepFragments() {
+    document.querySelectorAll('.prose a[href*="#"], .toc a').forEach(a => {
+      if (a.origin === location.origin && [location.pathname, language.pathname].includes(a.pathname)) {
+        a.setAttribute('href', a.hash);
+      }
+    });
+  }
+  new MutationObserver(keepFragments).observe(document.querySelector('.prose'), {childList: true});
+  keepFragments();
+
+  function switchPlan() {
+    duration = new URL(location.href).searchParams.get('plan') === '40' ? 40 : 90;
+    const days = String(duration);
+    if (!editedWeight) weight.value = sampleWeight();
+    document.documentElement.dataset.tanPlan = days;
+    switcher.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.days === days));
+    });
+    const alternate = new URL(language.href);
+    if (duration === 40) alternate.searchParams.set('plan', days);
+    else alternate.searchParams.delete('plan');
+    language.href = alternate.href;
+    download.download = days + '-day-review-' + (zh ? 'zh' : 'en') + '.csv';
+    calculate();
+    updateDates();
+  }
+  switcher.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || Number(button.dataset.days) === duration) return;
+    const target = new URL(location.href);
+    target.hash = '';
+    if (button.dataset.days === '40') target.searchParams.set('plan', '40');
+    else target.searchParams.delete('plan');
+    history.pushState(null, '', target);
+    switchPlan();
+  });
+  function showEarlier() {
+    if (location.hash !== '#earlier' || duration !== 40) return;
+    document.querySelectorAll('.tan-version details').forEach(details => { details.open = true; });
+  }
+  window.addEventListener('hashchange', showEarlier);
+  window.addEventListener('popstate', switchPlan);
+  switchPlan();
+  showEarlier();
+  switcher.hidden = false;
 })();
