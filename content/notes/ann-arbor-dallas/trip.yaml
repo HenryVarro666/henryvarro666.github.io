@@ -432,7 +432,7 @@ days:
     miles: 348
     minutes: 403
     lodging: Terre Haute, IN · I-70 / US-41
-    drive: ["Ann Arbor, MI", "42.282913,-84.89698", "Indianapolis Motor Speedway Museum, Speedway, IN", "I-70 & US-41, Terre Haute, IN"]
+    drive: ["Ann Arbor, MI", "42.282913,-84.89698", "Indianapolis Motor Speedway Museum, Speedway, IN", "stay-speedway"]
     stops:
       - time: "07:30"
         name: ["Leave Ann Arbor at first light", "安娜堡出发，经 Marshall 转 I-69"]
@@ -457,15 +457,15 @@ days:
       - "Delayed by snow? Stay in west Indianapolis if needed. Tomorrow, shorten the festival visit and drop the tram reservation before cutting into the museum time."
       - "如果雨雪耽误了进度，可以住印城西侧。周六缩短逛节时间，取消登顶计划，仍能去拱门拍照、看免费展厅。"
   - key: alton
-    city: St. Louis
+    city: Troy, IL
     title: ["Eagles in Alton and an afternoon at the Arch", "上午看海雕，下午看圣路易斯拱门"]
     highlight: ["Alton Eagle Ice Festival + Gateway Arch", "Alton 海雕冰雕节与圣路易斯拱门"]
-    roads: I-70 · I-270 · IL-3
+    roads: I-70 · I-270 · IL-3 · I-55
     zone: ET → CT
-    miles: 195
-    minutes: 227
-    lodging: Downtown St. Louis, MO
-    drive: ["I-70 & US-41, Terre Haute, IN", "Lincoln-Douglas Square, Alton, IL", "Stadium East Garage, 200 S Broadway, St. Louis, MO"]
+    miles: 214
+    minutes: 253
+    lodging: Troy, IL · I-55 / I-70
+    drive: ["stay-speedway", "Lincoln-Douglas Square, Alton, IL", "Stadium East Garage, 200 S Broadway, St. Louis, MO", "stay-alton"]
     stops:
       - time: "07:45 ET"
         name: ["Turn clocks back one hour", "从 Terre Haute 出发，进伊州拨慢一小时"]
@@ -499,20 +499,30 @@ days:
         links:
           - ["Park hours", "国家公园开放时间", "https://www.nps.gov/jeff/planyourvisit/hours.htm"]
           - ["Check tram tickets", "查登顶余票", "https://www.gatewayarch.com/buy-tickets/"]
+      - time: "17:00 CT"
+        name: ["Across the river to Troy, Illinois", "过河去伊利诺伊州 Troy 住宿"]
+        detail:
+          - "Allow 30–40 minutes from Stadium East to the hotel. Parking at the hotel is free. Pay for the Arch garage separately. If you prefer daylight, skip the tram and leave by 16:00."
+          - "从 Stadium East 车库到酒店约 19 英里，预留 30–40 分钟。酒店停车免费，拱门车库另付。想在天黑前到，就略过登顶，16:00 前离开。"
     tip:
-      - "The five-star stop is the park itself. If clouds hide the top or you arrive late, skip the tram. Stay downtown and save City Museum for the morning."
-      - "五星给的是拱门公园本身。低云遮顶或到得晚就舍掉登顶，别压缩观鹰时间。今晚住圣路易斯市中心，City Museum 留到明早。"
+      - "Staying in Troy adds about 39 miles and 53 minutes of driving over two days. If a winter storm threatens the bridges, check road reports before committing to an overnight east of the river."
+      - "住 Troy 比留在市区多跑约 39 英里，两天合计多开约 53 分钟，已计入总里程和车程。若预报有冻雨，订房前先查跨河桥梁路况。"
   - key: citymuseum
     city: Lebanon
     title: ["A morning inside City Museum, then the Ozarks", "玩足 City Museum，再开到密苏里州 Lebanon"]
     highlight: ["City Museum · indoor tunnels & slides", "City Museum 室内洞穴与滑道"]
-    roads: I-44
+    roads: I-55 · I-70 · I-44
     zone: CT
-    miles: 164
-    minutes: 188
+    miles: 184
+    minutes: 215
     lodging: Lebanon, MO · I-44
-    drive: ["City Museum, 750 N 16th St, St. Louis, MO", "Lebanon, MO"]
+    drive: ["stay-alton", "City Museum, 750 N 16th St, St. Louis, MO", "stay-citymuseum"]
     stops:
+      - time: "09:00"
+        name: ["Return to St. Louis from Troy", "从 Troy 返回圣路易斯"]
+        detail:
+          - "Allow 40 minutes to reach the museum parking lot about 20 miles away. Road conditions permitting, this gives you time to park before the doors open."
+          - "回城到博物馆约 20 英里，留 40 分钟过桥、进市区。正常路况下，开门前还有时间停车。"
       - time: "09:40"
         name: ["Park before the doors open", "开门前停好车"]
         detail:
@@ -547,7 +557,7 @@ days:
     miles: 245
     minutes: 293
     lodging: Muskogee, OK · US-69
-    drive: ["Lebanon, MO", "Fantastic Caverns, 4872 N Farm Rd 125, Springfield, MO", "Big Cabin, OK", "Muskogee, OK"]
+    drive: ["stay-citymuseum", "Fantastic Caverns, 4872 N Farm Rd 125, Springfield, MO", "Big Cabin, OK", "stay-caverns"]
     stops:
       - time: "08:00"
         name: ["Lebanon to the cave entrance", "从 Lebanon 出发去溶洞"]
@@ -580,7 +590,7 @@ days:
     zone: CT
     miles: 233
     minutes: 261
-    drive: ["Muskogee, OK", "McAlester, OK", "Durant, OK", "Dallas, TX"]
+    drive: ["stay-caverns", "McAlester, OK", "Durant, OK", "Dallas, TX"]
     stops:
       - time: "08:30"
         name: ["Follow US-69 south", "从 Muskogee 沿 US-69 南下"]

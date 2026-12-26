@@ -267,3 +267,54 @@ html:has(#viewer[open]) {overflow:hidden;}
   #trip .journal .stars {font-size:10pt;color:#222;}
   #trip .journal .photo-scores {margin:0;}
 }
+
+/* Jan 8–12. The date link returns to the day with the matching driving directions. */
+#trip .stay-shortcut,#trip .night-link {display:block;font-weight:650;color:var(--blue);font-size:.94rem;margin:.75rem 0;}
+#trip .overnights {border-top:1px solid var(--rule);padding:1.6rem 0;}
+#trip .stay-intro,#trip .stay-summary,#trip .stay-top,#trip .stay-price,#trip .stay-actions,#trip .stay-budget {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;}
+#trip .stay-intro,#trip .stay-top {justify-content:space-between;}
+#trip .stay-summary {gap:.25rem .65rem;color:var(--quiet);font-size:.9rem;}
+#trip .stay-summary strong,#trip .stay-price strong {font-size:1.55rem;font-weight:730;line-height:1.3;letter-spacing:-.025em;color:var(--blue);}
+#trip .stay-summary strong+span {padding-left:.6rem;border-left:1px solid var(--rule);}
+#trip .stay-lead {margin-top:.65rem;}
+#trip .overnights .method {margin:.4rem 0 1rem;}
+#trip .stay-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;}
+#trip .stay {display:flex;flex-direction:column;align-items:stretch;min-width:0;border:1px solid var(--rule);border-top:3px solid var(--blue);border-radius:.45rem;padding:1rem 1.25rem;scroll-margin-top:7rem;break-inside:avoid;}
+#trip .stay-top {color:var(--warm);font-size:.86rem;font-weight:650;}
+#trip .stay-top a {color:inherit;}
+#trip .stay h3 {font-size:1.17rem;line-height:1.42;margin:.45rem 0 .25rem;text-wrap:pretty;}
+#trip .stay-sub,#trip .stay-pin {font-size:.86rem;}
+#trip .stay-sub {color:var(--quiet);}
+#trip .stay-pin {width:fit-content;}
+#trip .stay-price {background:var(--snow);padding:.55rem .8rem;border-radius:.35rem;font-weight:600;font-size:.9rem;margin:.75rem 0;line-height:1.5;}
+#trip .stay-price small {display:block;color:var(--quiet);font-weight:450;font-size:.82rem;}
+#trip .stay p {font-size:.94rem;margin:0 0 .7rem;}
+#trip .stay-actions {margin-top:auto;font-size:.86rem;}
+#trip .stay a:not(.reserve),#trip .stay-safe a,#trip .budget-stays a,#trip .night-link {text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:.17em;}
+#trip .reserve,#trip .stay-budget a {display:inline-flex;align-items:center;padding:.45rem .95rem;min-height:44px;box-sizing:border-box;border-radius:.35rem;font-weight:650;background:var(--blue);color:var(--paper);}
+#trip .stay-backup {border-top:1px solid var(--rule);padding-top:.65rem;margin-top:.85rem;font-size:.88rem;}
+#trip .stay-backup span {color:var(--warm);font-weight:650;margin-right:.35rem;}
+#trip .stay-backup p {font-size:.85rem;margin:.25rem 0 0;color:var(--quiet);}
+#trip .stay-safe {background:var(--sand);border-radius:.3rem;font-size:.92rem;padding:.8rem 1rem;margin-top:1rem;}
+#trip .stay-budget {margin:1rem 0 0;font-size:.9rem;gap:.55rem;}
+#trip .stay-budget a {background:var(--snow);color:var(--blue);}
+#trip .reserve:hover,#trip .stay-budget a:hover {text-decoration:underline;}
+#trip .budget-stays {font-size:.9rem;color:var(--quiet);margin-top:.4rem;}
+@media(max-width:780px) {
+  #trip .stay-grid {grid-template-columns:minmax(0,1fr);}
+  #trip .stay {padding:.95rem;}
+  #trip .stay-price {gap:.65rem;}
+  #trip .stay-actions {gap:.4rem .8rem;}
+  #trip .stay-budget span {flex-basis:100%;}
+  #trip .stay-budget a {padding:.5rem .7rem;}
+  #trip .stay-summary {font-size:.84rem;gap:.3rem .55rem;}
+  #trip .stay-summary strong {font-size:1.3rem;}
+  #trip .stay-top {column-gap:.6rem;}
+}
+@media print {
+  #trip .stay-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+  #trip .overnights {break-before:page;}
+  #trip .stay {padding:.5rem .7rem;}
+  #trip .stay p,#trip .stay-sub,#trip .stay-pin,#trip .stay-top {font-size:9pt;}
+  #trip .stay-actions,#trip .stay-budget,#trip .stay-shortcut {display:none!important;}
+}

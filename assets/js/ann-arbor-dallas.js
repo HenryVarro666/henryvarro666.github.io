@@ -45,6 +45,28 @@
     return messages.join(' ');
   }
 
+  // The fixed itinerary quotes four separate nights. Keep its total independent
+  // from the editable nightly rate on the flexible routes.
+  const roomField = one('#room');
+  const roomLabel = roomField.previousElementSibling;
+  const nightlyLabel = roomLabel.textContent;
+  let nightlyRate = roomField.value;
+  let stayTotal = one('[data-room-total]').dataset.roomTotal;
+  function roomMode(fixed) {
+    if (fixed === roomField.hasAttribute('data-total')) return;
+    if (fixed) nightlyRate = roomField.value;
+    else stayTotal = roomField.value;
+    roomField.toggleAttribute('data-total', fixed);
+    roomLabel.textContent = fixed ? tr('Four nights with tax · $', '四晚含税合计 · 美元') : nightlyLabel;
+    roomField.value = fixed ? stayTotal : nightlyRate;
+  }
+  for (const useRate of all('[data-room-total]')) {
+    useRate.addEventListener('click', () => {
+      roomField.value = useRate.dataset.roomTotal;
+      calculate();
+    });
+  }
+
   function calculate() {
     const fields = all('.inputs input');
     const amount = one('#sum');
@@ -56,7 +78,8 @@
     }
     const [mpg, gas, room, food, other] = fields.map(el => el.valueAsNumber);
     const n = days(active).length;
-    const values = [miles / mpg * gas, room * (n - 1), food * n, other].map(v => Math.round(v * 100) / 100);
+    const lodging = roomField.hasAttribute('data-total') ? room : room * (n - 1);
+    const values = [miles / mpg * gas, lodging, food * n, other].map(v => Math.round(v * 100) / 100);
     const cost = values.reduce((a,b) => a+b, 0);
     if (!Number.isFinite(cost)) {
       line.textContent = tr('Check amounts.', '请检查输入金额。');
@@ -76,6 +99,7 @@
     picker.value = button.dataset.start || flexibleStart;
     const start = Number(picker.value);
     const route = button.dataset.route;
+    roomMode(route === 'five');
     for (const b of routes) b.setAttribute('aria-pressed', b === active);
     all('[data-blurb]').forEach(p => p.hidden = p.dataset.blurb !== route);
     all('[data-row], [data-day]').forEach(el => el.hidden = !keys.includes(el.dataset.day || el.dataset.row));
@@ -318,9 +342,11 @@
 
   function showLinkedDay() {
     const key = location.hash.slice(1);
-    if (key === 'jan8') {
-      render(one('#jan8'));
-      one('#choose').scrollIntoView();
+    if (key === 'jan8' || key === 'hotels' || key.startsWith('stay-')) {
+      const target = key === 'jan8' ? one('#choose') : document.getElementById(key);
+      if (!target) return;
+      if (active.dataset.route !== 'five') render(one('#jan8'));
+      target.scrollIntoView();
       return;
     }
     if (key.startsWith('visit-')) {

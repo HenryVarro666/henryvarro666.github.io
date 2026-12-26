@@ -1,0 +1,93 @@
+# Expedia public room pages, checked 2026-12-26. USD for one adult, one room,
+# one night, including taxes and fees. Cancel BEFORE the date, hotel local time.
+- day: speedway
+  night: 8
+  city: Terre Haute, IN
+  name: Sleep Inn Terre Haute University Area
+  address: 3070 S 1st St, Terre Haute, IN 47802
+  room: ["Standard king · non-smoking · breakfast", "标准无烟房 · 1 张 King 床 · 含早餐"]
+  score: "7.6"
+  low: 75
+  flex: 84
+  before: 7
+  property: Terre-Haute-Hotels-Sleep-Inn.h34864403
+  note:
+    - "Near I-70 and US-41. Guests mention good lot lighting. One June 2026 review reported a loose door latch. Test the lock and latch before unpacking and change rooms if needed."
+    - "靠近 I-70 和 US-41，有住客说车场照明好。2026 年 6 月有一条评价提到房门搭扣松动。先试门锁和搭扣，有问题就换房。"
+  sources:
+    - ["Lot lighting", "停车反馈", "https://www.tripadvisor.com/Hotel_Feature-g37574-d91381-zft12116-Sleep_Inn_Terre_Haute_University_Area.html"]
+    - ["Door latch review", "门锁反馈", "https://www.tripadvisor.com/Hotel_Review-g37574-d91381-Reviews-Sleep_Inn_Terre_Haute_University_Area-Terre_Haute_Indiana.html"]
+  backup:
+    name: Drury Inn & Suites Terre Haute
+    property: Terre-Haute-Hotels-Drury-Inn-Suites-Terre-Haute.h14944
+    price: 122
+    detail: ["9.4/10, breakfast and hot food from 17:30 to 19:00. My pick if the latch report puts you off.", "9.4 分，含早餐和 17:30–19:00 热食。介意门锁反馈，首晚优先换这家。"]
+    source: https://www.druryhotels.com/locations/terre-haute-in/drury-inn-and-suites-terre-haute
+- day: alton
+  night: 9
+  city: Troy, IL
+  name: Super 8 by Wyndham Troy IL/St. Louis Area
+  address: 910 Edwardsville Rd, Troy, IL 62294
+  room: ["Standard two queens · continental breakfast", "标准房 · 2 张 Queen 床 · 含简早"]
+  score: "8.2"
+  low: 71
+  flex: 83
+  before: 8
+  property: St-Louis-Hotels-Super-8-By-Wyndham-Troy-ILSt-Louis-Area.h1090603
+  note:
+    - "A guest described a well-lit lot. The entrance can be easy to miss beside the restaurant. From the Arch, allow 30–40 minutes each way including the Sunday return to City Museum."
+    - "有住客提到停车场灯光明亮，入口在餐厅旁，容易错过。从拱门过去和周日返回 City Museum，单程各留 30–40 分钟。"
+  sources:
+    - ["Hotel", "酒店官网", "https://www.wyndhamhotels.com/super-8/troy-illinois/super-8-troy-il-st-louis-area/overview"]
+    - ["Parking reviews", "停车反馈", "https://www.tripadvisor.com/Hotel_Review-g36797-d273354-Reviews-Super_8_by_Wyndham_Troy_IL_St_Louis_Area-Troy_Illinois.html"]
+  backup:
+    name: Hampton Inn Collinsville
+    property: Collinsville-Hotels-Hampton-Inn-St-LouisCollinsville.h74335
+    price: 102
+    detail: ["Closer to downtown, with hot breakfast. The uncovered lot is not secured.", "离市区更近，含热早餐。露天车场不提供安保停车。"]
+    source: https://www.hilton.com/en/hotels/stlcvhx-hampton-collinsville/
+- day: citymuseum
+  night: 10
+  city: Lebanon, MO
+  name: Americas Best Value Inn Lebanon, MO
+  address: 1830 W Elm St, Lebanon, MO 65536
+  room: ["One queen · non-smoking · light breakfast", "无烟房 · 1 张 Queen 床 · 含简早"]
+  score: "7.6"
+  low: 90
+  flex: 90
+  before: 9
+  property: Lebanon-Hotels-Americas-Best-Value-Inn-Lebanon.h903412
+  note:
+    - "Off I-44 with exterior corridors and a 24-hour desk. Ask for a room near the office with your car in sight. Allow for a $50 deposit. The smoking room is the same price."
+    - "靠 I-44，外廊式客房，前台 24 小时值班。可要求靠前台、能看见车的房间。另备 $50 押金。吸烟房同价，记得选 Non Smoking。"
+  sources:
+    - ["Hotel", "酒店官网", "https://www.sonesta.com/hotels/mo1932-americas-best-value-inn-lebanon-mo"]
+    - ["Parking & deposit", "停车与押金", "https://www.hotels.com/ho276352/americas-best-value-inn-lebanon-mo-lebanon-united-states-of-america/"]
+  backup:
+    name: Super 8 by Wyndham Lebanon
+    property: Lebanon-Hotels-Super-8-By-Wyndham-Lebanon.h897853
+    price: 95
+    detail: ["Across W Elm St, with a simple breakfast. Check for a non-smoking queen.", "在 W Elm 街对面，含简早，确认还有无烟 Queen 房。"]
+    source: https://www.wyndhamhotels.com/super-8/lebanon-missouri/super-8-lebanon-mo/overview
+- day: caverns
+  night: 11
+  city: Muskogee, OK
+  name: Budget Inn Muskogee
+  address: 2604 W Shawnee St, Muskogee, OK 74401
+  room: ["Small queen · non-smoking · no breakfast", "紧凑无烟房 · 1 张 Queen 床 · 不含早餐"]
+  score: "8.6"
+  low: 82
+  flex: 88
+  before: 9
+  property: Muskogee-Hotels-Budget-Inn-Muskogee.h94547749
+  note:
+    - "Some guests parked outside their room. Check in before midnight. The $81 listing is a smoking room. Allow for a $150 damage deposit and confirm when it will be released."
+    - "有住客把车停在房门前。午夜前入住，$81 起的房型是吸烟房。另备 $150 损坏押金，入住时问清退还时间。"
+  sources:
+    - ["Guest parking & desk hours", "停车与前台时间", "https://www.hotels.com/ho3026527968/budget-inn-muskogee-muskogee-united-states-of-america/"]
+  backup:
+    name: Rodeway Inn Muskogee
+    property: Muskogee-Hotels-Super-Stay-Inn-Suites.h39889
+    price: 87
+    detail: ["Non-smoking king, $100 damage deposit. A smaller hold for $5 more.", "无烟 King 房，损坏押金 $100。房费多 $5，押金少 $50。"]
+    source: https://www.choicehotels.com/oklahoma/muskogee/rodeway-inn-hotels/ok439
