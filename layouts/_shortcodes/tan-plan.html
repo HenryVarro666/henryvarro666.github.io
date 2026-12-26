@@ -2,7 +2,7 @@
 {{- $part := .Get 0 -}}
 {{- if eq $part "switch" -}}
 {{- $script := .Page.Resources.Get "plan.js" | minify | fingerprint -}}
-{{- $food := .Page.Resources.Get "food.js" | minify | fingerprint -}}
+{{- $food := slice (.Page.Resources.Get "portions.js") (.Page.Resources.Get "food.js") | resources.Concat "tan-food.js" | minify | fingerprint -}}
 {{- $style := .Page.Resources.Get "plan.css" | minify -}}
 <figure class="tan-switch" lang="{{ .Page.Language.Locale }}">
   {{/* Paired reading moves this figure. Keep its styles active immediately on reattachment. */}}
@@ -16,6 +16,7 @@
   <div class="tan-jumps">
     <a href="#calculator">{{ if $zh }}算每日参考量{{ else }}Daily estimates{{ end }}</a>
     <a href="#food">{{ if $zh }}算食物碳水和热量{{ else }}Food calculator{{ end }}</a>
+    <a href="#portions">{{ if $zh }}肉眼估份量{{ else }}Portion guide{{ end }}</a>
   </div>
 </figure>
 {{- else if or (eq $part "90") (eq $part "40") -}}

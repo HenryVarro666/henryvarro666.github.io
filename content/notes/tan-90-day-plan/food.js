@@ -5,6 +5,7 @@
   const zh = document.documentElement.lang.startsWith('zh');
   const tr = (en, cn) => zh ? cn : en;
   const {foods, sources} = JSON.parse(find('script').textContent);
+  const guide = createTanGuide(root, sources, tr);
   const byId = new Map(foods.map(f => [f.id, f]));
   const categories = {
     staple: tr('Grains and starches', '主食与薯类'),
@@ -27,6 +28,8 @@
   const undo = find('.tf-undo');
   const form = find('.tf-pick');
   const {searchFood, food: menu, amount} = form.elements;
+  const convert = find('.tf-convert');
+  let selected;
   const manual = find('.tf-package form');
   const presets = {
     oats: ['oats', 'milk', 'banana'],
@@ -84,12 +87,13 @@
   });
 
   function preview() {
-    const f = byId.get(menu.value);
+    const f = selected;
     const source = find('.tf-preview a');
     const swap = find('.tf-swap');
     const valid = f && amount.validity.valid;
     find('.tf-preview span').textContent = '';
-    form.querySelector('button').disabled = !valid;
+    form.querySelector('.tf-add').disabled = !valid;
+    guide.show(f, valid ? amount.valueAsNumber : null);
     source.hidden = !f;
     if (f) source.href = sources[f.src];
     swap.hidden = !valid || f.cat !== 'staple';
@@ -106,11 +110,14 @@
       }
     }
   }
-  function selectFood() {
+  function selectFood(useGrams = false) {
     const f = byId.get(menu.value);
-    find('.tf-unit').textContent = tr('Portion', '份量') + (f ? ' (' + unitOf(f) + ')' : '');
+    selected = useGrams && f ? guide.inGrams(f) : f;
+    convert.hidden = !f || f.unit === 'g';
+    if (!convert.hidden) convert.textContent = tr('Use ', '换成') + (useGrams ? unitOf(f) : 'g');
+    find('.tf-unit').textContent = tr('Portion', '份量') + (f ? ' (' + unitOf(selected) + ')' : '');
     amount.disabled = !f;
-    amount.value = f ? f.qty : '';
+    amount.value = selected ? selected.qty : '';
     preview();
   }
   function filterFoods() {
@@ -131,7 +138,13 @@
     selectFood();
   }
   searchFood.addEventListener('input', filterFoods);
-  menu.addEventListener('change', selectFood);
+  menu.addEventListener('change', () => selectFood());
+  convert.addEventListener('click', () => {
+    const portions = amount.validity.valid ? amount.valueAsNumber / selected.qty : 1;
+    selectFood(selected.unit !== 'g');
+    amount.value = Number((portions * selected.qty).toFixed(4));
+    preview();
+  });
   amount.addEventListener('input', preview);
 
   // Each meal keeps its own rows. Editing a portion updates totals without replacing the focused input.
@@ -149,6 +162,8 @@
       const name = document.createElement('span');
       name.textContent = nameOf(row.food);
       const detail = document.createElement('small');
+      const comparison = document.createElement('small');
+      comparison.className = 'tf-row-est';
       const input = document.createElement('input');
       input.type = 'number';
       input.inputMode = 'decimal';
@@ -162,12 +177,13 @@
       const measure = document.createElement('span');
       measure.className = 'tf-measure';
       measure.append(input, unit);
-      name.append(detail);
+      name.append(detail, comparison);
       label.append(name, measure);
       function applyQuantity() {
         if (input.validity.valid) {
           row.qty = input.valueAsNumber;
           detail.textContent = summary(totals([row]));
+          comparison.textContent = guide.brief(row.food, row.qty);
         } else {
           detail.textContent = tr('Last valid portion kept', '暂按上次有效份量合计');
         }
@@ -207,7 +223,7 @@
   mealButtons.forEach((btn, i) => btn.addEventListener('click', () => { active = i; renderMeal(); }));
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const f = byId.get(menu.value);
+    const f = selected;
     if (!f || !amount.validity.valid) return;
     meals[active].push({food:f, qty:amount.valueAsNumber});
     renderMeal();
@@ -230,6 +246,12 @@
     manual.reset();
     manual.closest('details').open = false;
     renderMeal();
+  });
+  root.addEventListener('measurechange', () => {
+    find('.tf-items').querySelectorAll('.tf-row-est').forEach((note, i) => {
+      const row = meals[active][i];
+      note.textContent = guide.brief(row.food, row.qty);
+    });
   });
   filterFoods();
   renderMeal();

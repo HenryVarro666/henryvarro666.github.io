@@ -51,6 +51,8 @@ This illustrates the arithmetic in the video. Training intensity, daily activity
 
 Enter your weight in the [macro calculator](#calculator). Pick weekly exercise hours for the taper or a day type for the sprint. Add your foods by meal. Switching plans updates the daily estimates and keeps your entries.
 
+**Estimate by eye.** Select a food and enter its weight. Shading shows approximate portions. Compare rice with a bowl or fist and whole cuts with your palm. Adjust your bowl size to update the entries below as well.
+
 {{< tan-food >}}
 
 **100 g of cooked white rice and 40 g of dry rolled oats** each supply about 27–28 g of carbs, with roughly 130 and 150 kcal respectively. Tare your usual bowl and weigh a typical portion of rice once for a visual reference. Weigh oats before adding water. Count milk, toppings and cooking oil separately.

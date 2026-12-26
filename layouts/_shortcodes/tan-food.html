@@ -2,6 +2,7 @@
 {{- $data := .Page.Resources.Get "foods.json" | transform.Unmarshal -}}
 <figure class="tan-plan tan-food" lang="{{ .Page.Language.Locale }}">
   <script type="application/json">{{ $data | jsonify | safeJS }}</script>
+  <script class="tf-measures" type="application/json">{{ .Page.Resources.Get "portions.json" | transform.Unmarshal | jsonify | safeJS }}</script>
   <div class="tf-app" hidden>
     <div class="tan-panel">
       <div class="tf-top">
@@ -34,7 +35,7 @@
         <button type="button"><b>{{ . }}</b><span></span></button>
       {{ end }}
     </div>
-    <form class="tf-pick" autocomplete="off">
+    <form class="tf-pick" id="portions" autocomplete="off">
       <div class="tf-search">
         <label>{{ if $zh }}查找食物{{ else }}Find a food{{ end }}
           <input type="search" name="searchFood" placeholder="{{ if $zh }}中英文搜索 · {{ len $data.foods }} 种{{ else }}Search {{ len $data.foods }} foods{{ end }}">
@@ -42,9 +43,12 @@
         <label>{{ if $zh }}食物和做法{{ else }}Food and preparation{{ end }}<select name="food"></select></label>
       </div>
       <div class="tf-portion">
-        <label><span class="tf-unit"></span>
-          <input type="number" name="amount" step="any" min="0.01" required inputmode="decimal">
-        </label>
+        <div class="tf-quantity">
+          <div><label class="tf-unit" for="tf-grams"></label>
+            <button type="button" class="tf-convert" hidden></button>
+          </div>
+          <input id="tf-grams" type="number" name="amount" step="any" min="0.01" max="100000" required inputmode="decimal">
+        </div>
         <div class="tf-preview" aria-live="polite">
           <span></span>
           <a target="_blank" rel="noopener noreferrer">{{ if $zh }}数据来源{{ else }}Source{{ end }} ↗</a>
@@ -53,6 +57,28 @@
       </div>
       <div class="tf-swap"></div>
     </form>
+    <div class="tf-guide">
+      <div class="tf-guide-head">
+        <strong>{{ if $zh }}肉眼估算{{ else }}Portion guide{{ end }}</strong>
+        <span class="tf-volume"></span>
+        <a class="tf-source" target="_blank" rel="noopener noreferrer">{{ if $zh }}换算依据{{ else }}Measure source{{ end }} ↗</a>
+      </div>
+      <div class="tf-pictures" aria-live="polite" aria-atomic="true"></div>
+      <div class="tf-guide-note"></div>
+      <details class="tf-calibrate">
+        <summary>{{ if $zh }}按我的饭碗和手掌调整{{ else }}Adjust bowl and palm sizes{{ end }}</summary>
+        <div>
+          <label>{{ if $zh }}一平碗（mL）{{ else }}Level bowl (mL){{ end }}
+            <input name="bowl" type="number" min="1" max="10000" value="300" inputmode="numeric" autocomplete="off" required>
+          </label>
+          <label>{{ if $zh }}一掌熟肉（g）{{ else }}Palm of meat (g){{ end }}
+            <input name="palm" type="number" min="1" max="1000" value="85" inputmode="numeric" autocomplete="off" required>
+          </label>
+          <button type="button">{{ if $zh }}恢复默认{{ else }}Reset{{ end }}</button>
+        </div>
+        <span>{{ if $zh }}用量杯量一平碗水。把熟肉切成平时吃的厚度，取掌心大小的一块称重。更改只影响图示和份量换算。{{ else }}Measure the water your bowl holds. Weigh a palm-sized piece of cooked meat at its usual thickness. Settings affect the guide only.{{ end }}</span>
+      </details>
+    </div>
     <details class="tf-package">
       <summary>{{ if $zh }}按包装营养标签自填{{ else }}Add from a nutrition label{{ end }}</summary>
       <form autocomplete="off">
