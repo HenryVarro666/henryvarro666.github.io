@@ -499,6 +499,17 @@ function show(first=false){
    const list=activeTab.parentElement;
    if(list.scrollWidth>list.clientWidth)list.scrollLeft+=activeTab.getBoundingClientRect().left-list.getBoundingClientRect().left+activeTab.offsetWidth/2-list.clientWidth/2;
  }
+ if(id==="shopping"){
+   const mods=question==="mods";
+   $("shopping-tools").hidden=mods;
+   $("shopping-mods").hidden=!mods;
+   document.querySelector(".buy-download").hidden=mods;
+   const current=mods?"#shopping/mods":"#shopping";
+   all(".buy-switch a").forEach(a=>{
+     if(a.hash===current)a.setAttribute("aria-current","page");
+     else a.removeAttribute("aria-current");
+   });
+ }
  if(id==="english"){
   const n=question&&/^0[1-9]$|^10$/.test(question)?Number(question)-1:Math.max(0,cur);
   if(n!==cur)scene(n);
