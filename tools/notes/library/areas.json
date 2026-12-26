@@ -30,6 +30,7 @@
     "spanish-from-zero":["languages","guide","Conversational Spanish in eight weeks","从零学西班牙语 · 8 周日常对话","西语 Español 口语 西文 教材 拉美 西班牙文"],
     "spanish-56-days":["languages","course","56 days of Spanish practice","西班牙语 56 天打卡","西语打卡 Español 口语 视频 课表 56天 每日练习 8周 西班牙文"],
     "auto-english-plan":["languages","course","28 days of repair shop English","28 天汽修英语打卡计划","口语 打卡 每日 英语 听力 修车 汽修 课程 维修店 英文","auto"],
+    "rs7-apr":["auto","reference","RS 7 APR Stage 1 · UltraLink or a shop? 中文","RS 7 APR 一阶 · 自刷与到店","RS7 奥迪 Audi C8 ECU 调校 一阶 自刷 到店 门店 风险 91 93 达拉斯 DFW APR UltraLink DIY tuning costs quote"],
     "garage":["auto","guide","From a Camry to an Audi RS 7 · 中文","从零学修车 · 从凯美瑞到奥迪 RS 7","奥迪 RS7 Toyota Camry Audi 养车 汽车 故障码 费用"],
     "auto-parts":["auto","reference","Auto parts in English and Chinese","汽车零件中英图鉴","部件 单词 汽车配件 汽修英语 发音 看图 自测 词典 词汇","languages"],
     "auto-repair-english":["auto","guide","Calling a U.S. repair shop","给美国修理厂打电话 · 汽修英语","听力 汽修英语 对话 维修店 口语 RS7 情景对话","languages"],
@@ -64,6 +65,9 @@
       ["auto-english-plan","","Daily English","汽修英语打卡"]
     ],
     "auto": [
+      ["rs7-apr","","APR Stage 1 · DIY vs. shop","APR 一阶自刷与到店"],
+      ["garage","apr","DFW APR shops","DFW 授权店"],
+      ["garage","tuning","Stage 1–3 costs","一至三阶费用"],
       ["garage","ppi","Inspection","验车清单"],
       ["garage","service","Maintenance costs","保养费用"],
       ["garage","shopping","Taobao price comparison","淘宝比价"],
@@ -98,6 +102,7 @@
     ["airflow","dbt-learning-guide","snowflake-learning-guide"],
     ["causal-inference","ab-testing","spark-pyspark"],
     ["databricks-guide","mlops-learning-guide","spark-pyspark"],
+    ["rs7-apr","garage"],
     ["garage","auto-parts","auto-repair-english","auto-english-plan"],
     ["spanish-from-zero","spanish-56-days"],
     ["japanese-from-zero","spanish-from-zero","auto-english-plan","spanish-56-days"],

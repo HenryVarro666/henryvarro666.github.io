@@ -20,7 +20,8 @@ CENTRAL = ZoneInfo("America/Chicago")
 PARTS = ["data/autoParts.json", "static/media/auto-parts"]
 CALLS = ["content/notes/garage/dialogs.json", "static/media/auto-repair-english/[0-9]*.mp3"]
 EXTRAS = {
-    "garage": CALLS,
+    "garage": [*CALLS, "layouts/_partials/garage-apr-diy.html"],
+    "rs7-apr": ["layouts/_partials/garage-apr-diy.html", "content/notes/garage/apr-diy.js"],
     "auto-parts": PARTS,
     "auto-english-plan": PARTS + CALLS + ["assets/js/repair-progress.js"],
     "auto-repair-english": ["content/notes/garage/dialogs.json", "layouts/_shortcodes/repair-call.html"],
