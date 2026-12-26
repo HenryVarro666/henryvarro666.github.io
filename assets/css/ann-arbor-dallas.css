@@ -219,5 +219,46 @@ html:has(#viewer[open]) {overflow:hidden;}
   #trip .view-nav {gap:.3rem;}
 }
 @media print {
-  #trip :is(.photo-guide,.shots,#viewer) {display:none!important;}
+  #trip :is(.photo-guide,#viewer) {display:none!important;}
+}
+
+/* January recommendations share one scale across photos, trip days and the comparison. */
+#trip .score {display:flex;gap:.18rem .5rem;align-items:baseline;flex-wrap:wrap;font-size:.85rem;line-height:1.5;font-weight:550;color:var(--ink);}
+#trip .stars {color:light-dark(#98500b,#ffc480);font-family:system-ui,sans-serif;font-size:1.05rem;line-height:1.4;letter-spacing:.055em;white-space:nowrap;}
+#trip .availability {padding:.12rem .45rem;background:var(--sand);color:var(--warm);border-radius:.24rem;font-size:.8rem;font-weight:650;}
+#trip :is(.photo-scores,.pick-scores) {display:grid;margin-top:.3rem;gap:.22rem;}
+#trip .pick .photo-scores {display:none;}
+#trip .photo-scores .score {font-size:.8rem;}
+#trip .shot small {margin-top:.45rem;}
+#trip .view-score {margin-top:.35rem;font-size:.88rem;color:var(--quiet);}
+#trip .view-score .photo-scores {margin-bottom:.25rem;}
+#trip .view-score .explanation {flex-basis:100%;font-weight:400;color:var(--quiet);font-size:.85rem;}
+#trip :is(#ratings,.journal li,.journal .aside) {scroll-margin-top:8rem;}
+#trip .rank-tools {margin:1rem 0 .55rem;align-items:center;gap:.4rem 1.3rem;flex-wrap:wrap;font-size:.94rem;}
+#trip .rank-tools label {display:flex;align-items:center;gap:.6rem;cursor:pointer;}
+#trip .rank-tools input {min-height:0;margin:0;width:1.15rem;height:1.15rem;accent-color:var(--blue);cursor:pointer;}
+#trip .rank-count {color:var(--blue);font-weight:650;margin-left:auto;}
+#trip .rating-help {font-size:.875rem;color:var(--quiet);margin-block:.55rem 1rem;}
+#trip .rank-list {border-bottom:1px solid var(--rule);}
+#trip .rank-entry {border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) 9rem minmax(0,2fr);align-items:center;column-gap:1.3rem;padding:.9rem .4rem;}
+#trip .rank-entry:hover {background:var(--snow);}
+#trip .rank-entry p {font-size:.95rem;line-height:1.65;}
+#trip .rank-destination a {font-weight:660;text-decoration:underline;text-decoration-color:var(--rule);line-height:1.45;}
+#trip .rank-destination span {display:block;color:var(--quiet);font-size:.8rem;margin-top:.18rem;}
+@media(max-width:780px) {
+  #trip .rank-entry {grid-template-columns:minmax(0,1fr) auto;gap:.4rem .6rem;align-items:start;padding-inline:0;}
+  #trip .rank-entry p {grid-column:1/-1;}
+  #trip .rank-entry .score {display:grid;justify-items:end;max-width:8.3rem;text-align:right;}
+  #trip .rank-entry .availability {font-size:.72rem;}
+  #trip .rank-tools {gap:.7rem 1rem;}
+  #trip .rank-tools label:first-child {flex-basis:100%;justify-content:space-between;}
+  #trip .rank-tools label:first-child select {flex:1 1 auto;}
+  #trip .rank-tools label:nth-child(2) {min-height:40px;}
+}
+@media print {
+  #trip .journal .shots {display:flex!important;flex-wrap:wrap;gap:.1rem .7rem;margin:0;}
+  #trip .journal .shots .shot {width:auto;max-width:100%;margin:0;}
+  #trip .journal .shot :is(.scene,.enlarge,small),#trip .journal .shot:is([data-photo="tenderloin"],[data-photo="arch"],[data-photo="gitto2"],[data-photo="truck"],[data-photo="whale"],[data-photo="pyramidsnow"]) {display:none;}
+  #trip .journal .stars {font-size:10pt;color:#222;}
+  #trip .journal .photo-scores {margin:0;}
 }

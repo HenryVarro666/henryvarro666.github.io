@@ -1,7 +1,7 @@
 ---
 title: "从安娜堡到达拉斯，冬季自驾攻略"
 date: 2026-12-25
-description: "一月从安娜堡自驾去达拉斯。按冬季实拍和小红书游记选择景点，比较 66 号公路、精简线与孟菲斯温泉线，按出发日查闭馆提醒。"
+description: "一月从安娜堡自驾去达拉斯。按一月推荐星级、冬季实拍和小红书游记选择景点，比较 66 号公路、精简线与孟菲斯温泉线，按出发日查闭馆提醒。"
 homeNote: true
 minimalFooter: true
 layout: ann-arbor-dallas

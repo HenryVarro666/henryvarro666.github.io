@@ -4,6 +4,17 @@
 {{- $trip := .Resources.Get "trip.yaml" | transform.Unmarshal -}}
 {{- $db := .Resources.Get "photos.yaml" | transform.Unmarshal -}}
 {{- $picks := .Resources.Get "picks.yaml" | transform.Unmarshal -}}
+{{- $ratings := .Resources.Get "ratings.yaml" | transform.Unmarshal -}}
+{{- $stars := newScratch -}}
+{{- range $ratings -}}
+  {{- $r := . -}}
+  {{- $stars.Set (printf "key-%s" .key) $r -}}
+  {{- if .near -}}
+    {{- $stars.Set (printf "extra-%s" .near) $r -}}
+  {{- else -}}
+    {{- range .photos }}{{ $stars.Set (printf "photo-%s" .) $r }}{{ end -}}
+  {{- end -}}
+{{- end -}}
 {{- $css := resources.Get "css/ann-arbor-dallas.css" | minify | fingerprint -}}
 {{- $js := resources.Get "js/ann-arbor-dallas.js" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
@@ -22,6 +33,7 @@
       <h1>{{ if $zh }}从安娜堡到达拉斯<span> 冬季自驾攻略</span>{{ else }}{{ .Title }}{{ end }}</h1>
     </div>
     <nav>
+      <a href="#ratings">{{ if $zh }}一月星级{{ else }}January ratings{{ end }}</a>
       <a href="#photos">{{ if $zh }}看图选景点{{ else }}Photos{{ end }}</a>
       <a href="#rednote">{{ if $zh }}小红书口碑{{ else }}Rednote{{ end }}</a>
       <a href="#calendar">{{ if $zh }}一月活动{{ else }}Events{{ end }}</a>
@@ -70,19 +82,54 @@
   <section id="rednote" class="photo-guide" aria-labelledby="photos">
     <span class="kicker">January 2027 &nbsp; / &nbsp; {{ if $zh }}三条路线实景对照{{ else }}Across all routes{{ end }}</span>
     <h2 id="photos">{{ if $zh }}一月看图选景点{{ else }}What’s worth a stop in January?{{ end }}</h2>
-    <p class="method">{{ if $zh }}点图放大，左右翻看。想看雪景和落叶后的样子，选「冬季实拍」。历史照片按来源标注时间，积雪因天气而异。点行程链接可切到相应路线。{{ else }}Select a photo to see it in full. The winter filter includes December to February and documented winter scenes. Snow varies year to year. Day links switch routes when needed.{{ end }}</p>
+    <p class="method">{{ if $zh }}星级表示一月自驾的推荐程度，与小红书点赞量分开。点图可放大，点景点名可看当天行程。冬季实拍含 12 月至 2 月和已标明的冬景，积雪随天气而变。{{ else }}Stars reflect January trip recommendations, independent of Rednote likes. Select a photo to enlarge. The winter filter includes December to February and documented winter scenes. Snow varies year to year. Day links switch routes when needed.{{ end }}</p>
     <div class="filters trip-tools" role="group" aria-label="{{ if $zh }}筛选实景{{ else }}Photo filters{{ end }}">
-      {{- range slice (slice "picks" "January picks" "一月首选") (slice "rednote" "Rednote visits" "小红书实访") (slice "jan" "Shot in January" "一月实拍") (slice "winter" "Winter photos" "冬季实拍") (slice "all" "All photos" "全部实景") }}
+      {{- range slice (slice "picks" "January picks" "一月首选") (slice "ratings" "Stop ratings" "星级总览") (slice "rednote" "Rednote visits" "小红书实访") (slice "jan" "Shot in January" "一月实拍") (slice "winter" "Winter photos" "冬季实拍") (slice "all" "All photos" "全部实景") }}
       <button type="button" data-view="{{ index . 0 }}" aria-pressed="{{ eq (index . 0) "picks" }}">{{ index . (add 1 $i) }}</button>
       {{- end }}
     </div>
     <p class="basis">{{ if $zh }}小红书样本查于 2026-12-25。按游客具体体验和一月开放情况取舍。赞、收藏都属于整篇笔记，不能当作景点评分。游记跨季节，照片另有来源。点互动数按原帖标题搜索，可能需要登录。{{ else }}Rednote posts checked Dec 25, 2026. Likes and saves describe whole posts across seasons. Picks weigh actual visits and January hours. Photos are credited separately. Links search by post title and may require sign-in.{{ end }}</p>
+    <div id="ratings">
+      <div class="rank-tools trip-tools">
+        <label>{{ if $zh }}推荐程度{{ else }}Priority{{ end }}
+          <select id="grade">
+            <option value="all">{{ if $zh }}全部星级{{ else }}All ratings{{ end }}</option>
+            <option value="5">{{ if $zh }}只看五星{{ else }}5 stars only{{ end }}</option>
+            <option value="4">{{ if $zh }}四星及以上{{ else }}4 stars & up{{ end }}</option>
+            <option value="low">{{ if $zh }}三星及以下{{ else }}3 stars & under{{ end }}</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="chosen-only"> {{ if $zh }}只看所选路线{{ else }}Selected route only{{ end }}</label>
+        <span class="rank-count" role="status"></span>
+      </div>
+      <p class="rating-help">{{ if $zh }}按一月正常开放时的体验、天气影响和绕路时间打分。五星值得专程留时间，四星建议去，三星顺路停，二星有空再看，一星可略过。选出发日后，遇到已知闭馆或限定活动会标明日期。{{ else }}Rated for January when open, weighing weather, time and detours. Five stars merit a special stop, four are recommended, three fit a quick stop, two are optional and one can be skipped. Choose a departure date for known closures and limited events.{{ end }}</p>
+      <div class="rank-list">
+      {{- range sort $ratings "stars" "desc" }}
+        {{- $target := .near | default .key }}
+        <div class="rank-entry" data-leg-day="{{ .day }}" data-stars="{{ .stars }}" data-target-photo="{{ $target }}">
+          <div class="rank-destination">
+            <a href="#{{ .day }}" data-jump="{{ $target }}">{{ index .name $i }} ↘</a>
+            <span>{{ .city }}</span>
+          </div>
+          {{ partial "drive-stars.html" (dict "rating" . "i" $i) }}
+          <p>{{ index .why $i }}</p>
+        </div>
+      {{- end }}
+      </div>
+      <a class="back-up" href="#ratings">{{ if $zh }}回到星级筛选{{ else }}Filter ratings{{ end }} ↑</a>
+    </div>
     <div class="recommendations">
     {{- range $picks }}
       <div class="pick" {{ if .priority }}data-priority{{ end }} {{ with .posts }}data-reviewed{{ end }}>
-        {{ partial "drive-photos.html" (dict "ids" (slice .photo) "db" $db "i" $i) }}
+        {{ partial "drive-photos.html" (dict "ids" (slice .photo) "db" $db "i" $i "stars" $stars) }}
         <a href="#{{ .day }}" class="pick-day">{{ index .time $i }} ↘</a>
         <h3>{{ index .name $i }}</h3>
+        <div class="pick-scores">
+          {{- $keys := .rates | default (slice .photo) }}
+          {{- range $keys }}
+            {{ partial "drive-stars.html" (dict "rating" ($stars.Get (printf "key-%s" .)) "i" $i "named" (gt (len $keys) 1)) }}
+          {{- end }}
+        </div>
         <p>{{ index .note $i }}</p>
         <div class="citations">
           {{- range .posts }}
@@ -105,7 +152,7 @@
       <button type="button" id="dismiss">{{ if $zh }}关闭 ×{{ else }}Close ×{{ end }}</button>
     </div>
     <div class="lightbox-image"></div>
-    <div class="view-label"><strong id="scene-name"></strong><div class="credit"></div></div>
+    <div class="view-label"><strong id="scene-name"></strong><div class="view-score"></div><div class="credit"></div></div>
   </dialog>
   <div class="journal">
     {{ range $trip.days }}
@@ -131,12 +178,13 @@
             {{ with .place }}<a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query={{ . | urlquery }}">{{ . }} ↗</a>{{ end }}
             {{ range .links }}<a href="{{ index . 2 }}">{{ index . $i }}</a>{{ end }}
           </div>{{ end }}
-          {{ with .photos }}{{ partial "drive-photos.html" (dict "ids" . "db" $db "i" $i) }}{{ end }}
+          {{ with .photos }}{{ partial "drive-photos.html" (dict "ids" . "db" $db "i" $i "stars" $stars) }}{{ end }}
         </div></li>
       {{ end }}
       </ol>
       <p class="aside">{{ index .tip $i }} {{ with .extra }}<a href="{{ index . 2 }}">{{ index . $i }} ↗</a>{{ end }}</p>
-      {{ with .tipPhotos }}{{ partial "drive-photos.html" (dict "ids" . "db" $db "i" $i) }}{{ end }}
+      {{ with .tipPhotos }}{{ partial "drive-photos.html" (dict "ids" . "db" $db "i" $i "stars" $stars) }}{{ end }}
+      <a class="back-up" href="#ratings">{{ if $zh }}回到星级总览{{ else }}Back to ratings{{ end }} ↑</a>
       <a class="back-up" href="#photos">{{ if $zh }}回到实景对照{{ else }}Back to photos{{ end }} ↑</a>
       <a class="back-up" href="#choose">{{ if $zh }}回到路线选择{{ else }}Back to routes{{ end }} ↑</a>
     </section>

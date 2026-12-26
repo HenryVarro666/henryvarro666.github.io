@@ -1,5 +1,6 @@
 # Post counters refer to entire notes. Link by searchable title. Direct links require temporary access parameters.
 - photo: court
+  rates: [sunrise, archfield]
   day: arch
   priority: true
   name: ["Gateway Arch", "圣路易斯拱门"]
@@ -27,7 +28,7 @@
   name: ["Fantastic Caverns", "吉普车溶洞"]
   time: ["Route 66 & Express · 90–120 min", "66 号公路及精简线 · 90–120 分钟"]
   note:
-    - "My winter pick for a break from the highway. Ride through limestone formations at about 16°C. Check the last tour before setting off. I found too few Rednote reports to rate it."
+    - "My winter pick for a break from the highway. Ride through limestone formations at about 16°C. Check the last tour before setting off. Few Rednote posts covered this stop. The rating reflects its winter appeal."
     - "我会把这段时间留给洞穴。洞里约 16°C，坐车就能穿过石柱群。小红书实访样本有限，推荐依据是冬季体验。先查末班车。"
   site: ["Tour hours", "洞穴官网", "https://www.missouriscave.com/"]
 - photo: cityslide
@@ -35,8 +36,8 @@
   name: ["City Museum", "City Museum 洞穴滑道"]
   time: ["St. Louis · 2–3 h", "圣路易斯 · 2–3 小时"]
   note:
-    - "Two accounts highlight the tunnels and slides. One family spent six hours here. For a shorter visit, swap the Arch tram for the indoor caves. Closed Jan 11–13 and 19–20."
-    - "两篇都提到钻洞和滑梯，一家人玩了六小时。喜欢动手攀爬就把登顶时间换给这里，冬天以室内为主。1 月 11–13 日、19–20 日闭馆。"
+    - "Two accounts highlight the tunnels and slides. One family spent six hours here. For a shorter visit, swap the Arch tram for the indoor caves. Closed Jan 11–13, 19–20 and 25–27."
+    - "两篇都提到钻洞和滑梯，一家人玩了六小时。喜欢动手攀爬就把登顶时间换给这里，冬天以室内为主。1 月 11–13 日、19–20 日、25–27 日闭馆。"
   posts:
     - ["圣路易斯 世界上最疯狂的博物馆游乐场", "Family visit", "亲子实访", 175, 155]
     - ["圣路易斯的游玩全集 StLouis", "City guide", "全城游记", 24, 15]
@@ -61,6 +62,7 @@
   posts:
     - ["66号公路之旅 俄克拉荷马州段", "Route 66 drive", "公路全程", 171, 192]
 - photo: gallery
+  rates: [gallery, park]
   day: tulsa
   name: ["Philbrook or Gathering Place", "Philbrook 和河滨公园"]
   time: ["Tulsa · choose one", "Tulsa · 二选一"]
@@ -80,6 +82,7 @@
   posts:
     - ["孟菲斯还是让我开了眼了", "Store visit", "金字塔探店", 587, 163]
 - photo: beale
+  rates: [ducks, beale, graceland]
   day: memphis
   name: ["Ducks, blues or Elvis?", "小鸭子、蓝调还是猫王？"]
   time: ["Memphis · afternoon to evening", "孟菲斯 · 傍晚"]
@@ -90,6 +93,7 @@
     - ["美国南部小众旅行地 孟菲斯能玩些啥", "Ducks & music", "巡游与音乐", 109, 123]
     - ["孟菲斯半日游 避雷攻略", "Cost concerns", "故居体验", 9, 1]
 - photo: steam
+  rates: [steam, fordyce]
   day: springs
   name: ["Bathhouse Row", "温泉城浴场街"]
   time: ["Hot Springs route · half a day", "温泉线 · 半天"]

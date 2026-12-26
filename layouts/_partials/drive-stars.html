@@ -1,0 +1,9 @@
+{{- $r := .rating -}}
+{{- $name := index $r.name .i -}}
+{{- $label := printf "January recommendation %d out of 5" $r.stars -}}
+{{- if eq .i 1 }}{{ $label = printf "一月推荐 %d 星，满分 5 星" $r.stars }}{{ end -}}
+<span class="score" data-rating="{{ $r.key }}" title="{{ index $r.why .i }}">
+  <span class="stars" role="img" aria-label="{{ $label }}">{{ strings.Repeat $r.stars "★" }}{{ strings.Repeat (sub 5 $r.stars) "☆" }}</span>
+  {{- if .named }}<span class="rated-name">{{ $name }}</span>{{ end -}}
+  <span class="availability" hidden></span>
+</span>
