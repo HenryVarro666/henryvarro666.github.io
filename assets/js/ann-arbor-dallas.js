@@ -18,20 +18,23 @@
   for (const entry of picker.options) {
     if (entry.value) entry.text = formatted(+entry.value);
   }
+  const cityClosed = d => [11,12,13,19,20,25,26,27].includes(d);
+  const spaMaintenance = d => d >= 4 && d <= 14;
+  const elvisEvent = d => d >= 7 && d <= 10;
   function notices(id, d) {
     const w = dayOfWeek(d);
     const messages = [];
     if (d === 1 || d === 18) messages.push(tr('Holiday hours may vary. Verify the venue calendar.', '节假日可能调整时间，先核实当天场次。'));
     if (id === 'arch' && d === 9) messages.push(tr('Eagle Ice Festival in Alton, 10:00–16:00. Swap it for Casey and use the alternate directions under Events.', 'Alton 海雕冰雕节 10:00–16:00。可用它替换 Casey，另走「一月活动」里的绕行导航。'));
-    if (id === 'arch' && [11,12,13,19,20,25,26,27].includes(d)) messages.push(tr('City Museum is closed. Keep the Arch and its free museum.', 'City Museum 当天闭馆，保留拱门和免费地下展厅。'));
+    if (id === 'arch' && cityClosed(d)) messages.push(tr('City Museum is closed. Keep the Arch and its free museum.', 'City Museum 当天闭馆，保留拱门和免费地下展厅。'));
     if (id === 'arch' && w === 1) messages.push(tr('The art museum is closed. The Arch museum is the indoor pick.', '美术馆周一休，室内备选留给拱门博物馆。'));
     if (id === 'tulsa' && w === 1) messages.push(tr('Both Mother Road Market and Philbrook close on Mondays. Have lunch downtown and try Gathering Place if paths are dry.', '周一美食市场和 Philbrook 都休息。午餐改在市区吃，路干再去河滨公园。'));
     if (id === 'texas' && w === 2) messages.push(tr('Philbrook is still closed Tuesday. Continue to Calera.', '周二 Philbrook 仍闭馆，直接南下去 Calera。'));
     if (id === 'tulsa' && w === 2) messages.push(tr('Philbrook is closed on Tuesdays. Try Gathering Place or visit the museum tomorrow morning.', 'Philbrook 周二休。可去河滨公园，或改到明早进馆。'));
     if ((id === 'direct' || id === 'texas') && w <= 1) messages.push(tr('The Choctaw center is closed Sunday and Monday. Plan lunch in Durant.', '乔克托文化中心周日、周一休。直接在 Durant 午餐。'));
-    if (id === 'memphis' && d >= 7 && d <= 10) messages.push(tr('Graceland birthday events today. Check the time before replacing Sun Studio.', '今天有 Graceland 猫王生日活动。核实场次后可替换录音棚。'));
+    if (id === 'memphis' && elvisEvent(d)) messages.push(tr('Graceland birthday events today. Check the time before replacing Sun Studio.', '今天有 Graceland 猫王生日活动。核实场次后可替换录音棚。'));
     if (id === 'bath' || id === 'springs') {
-      if (d >= 4 && d <= 14) messages.push(tr('Quapaw is closed for maintenance. Reserve at The Arlington or stick to the historic baths walk.', 'Quapaw 整馆检修。改约 The Arlington，或只逛历史浴场街。'));
+      if (spaMaintenance(d)) messages.push(tr('Quapaw is closed for maintenance. Reserve at The Arlington or stick to the historic baths walk.', 'Quapaw 整馆检修。改约 The Arlington，或只逛历史浴场街。'));
       else if (w === 2) messages.push(tr('Quapaw closes on Tuesdays. Check The Arlington instead.', 'Quapaw 周二休，改查 The Arlington。'));
       else if (d === 15) messages.push(tr('Quapaw plans to reopen today. Confirm before going.', 'Quapaw 预计今天复业，先确认再去。'));
     }
@@ -109,7 +112,66 @@
     one('#duration').textContent = tr('Driving ','纯驾驶 ') + Math.floor(time/60) + 'h ' + time%60 + 'm';
     one('#nights').textContent = tr((keys.length-1) + ' nights',keys.length + ' 天 ' + (keys.length-1) + ' 晚');
     calculate();
+    updateScores();
   }
+
+  const ranking = one('#ratings');
+  const rows = all('.rank-entry');
+  const grade = one('#grade');
+  const onlyActive = one('#chosen-only');
+  const dayFor = day => day === 'texas' && active.dataset.route === 'quick' ? 'direct' : day;
+  function filterRanks() {
+    const current = days(active);
+    let count = 0;
+    for (const item of rows) {
+      const score = Number(item.dataset.stars);
+      const showGrade = grade.value === 'all' || (grade.value === 'low' ? score <= 3 : score >= Number(grade.value));
+      const onRoute = current.includes(dayFor(item.dataset.legDay));
+      item.hidden = !showGrade || (onlyActive.checked && !onRoute);
+      if (!item.hidden) count++;
+    }
+    one('.rank-count').textContent = tr(count + ' stops & activities', '共 ' + count + ' 项');
+  }
+  grade.addEventListener('change', filterRanks);
+  onlyActive.addEventListener('change', filterRanks);
+
+  // Keep an open-day recommendation distinct from a closure on the planned date.
+  function exception(key, d) {
+    const w = dayOfWeek(d);
+    const closed = tr('Closed','闭馆');
+    if (['cityslide','citymaze'].includes(key) && cityClosed(d)) return closed;
+    if (key === 'artwide' && w === 1) return closed;
+    if (key === 'market' && w === 1) return tr('Closed','休市');
+    if (['gallery','garden'].includes(key) && (w === 1 || w === 2)) return closed;
+    if (['choctaw','cafe'].includes(key) && w <= 1) return closed;
+    if (key === 'quapaw') {
+      if (spaMaintenance(d)) return tr('Maintenance','检修停业');
+      if (w === 2) return tr('Closed','休息');
+      if (d === 15) return tr('Confirm reopening','需确认复业');
+    }
+    if (key === 'eagle') return d === 9 ? tr('Festival day','正逢观鹰节') : tr('No festival','无节庆活动');
+    if (key === 'birthday') return elvisEvent(d) ? tr('Birthday program','庆典期间') : tr('Outside event dates','不在庆典期间');
+    return '';
+  }
+  function updateScores() {
+    filterRanks();
+    const start = Number(picker.value);
+    const statuses = new Map();
+    for (const item of rows) {
+      const key = item.querySelector('.score').dataset.rating;
+      const day = dayFor(item.dataset.legDay);
+      const route = days(active).includes(day) ? active : routes.find(b => days(b).includes(day));
+      const date = start + days(route).indexOf(day);
+      const event = start && exception(key, date);
+      statuses.set(key, event ? tr('Jan ', '1 月 ') + date + tr(' · ', ' 日 · ') + event : '');
+    }
+    for (const badge of all('.score')) {
+      const status = badge.querySelector('.availability');
+      status.textContent = statuses.get(badge.dataset.rating);
+      status.hidden = !status.textContent;
+    }
+  }
+  for (const jump of all('[data-jump]')) jump.hash = 'visit-' + jump.dataset.jump;
 
   const filters = all('[data-view]');
   const album = one('.album');
@@ -128,12 +190,13 @@
     const reading = view === 'picks' || view === 'rednote';
     picks.hidden = !reading;
     one('.basis').hidden = !reading;
-    album.hidden = reading;
+    ranking.hidden = view !== 'ratings';
+    album.hidden = reading || !ranking.hidden;
     for (const item of all('.pick')) {
       item.hidden = !item.hasAttribute(view === 'picks' ? 'data-priority' : 'data-reviewed');
     }
     album.replaceChildren();
-    if (!reading) {
+    if (!album.hidden) {
       for (const shot of matching(view)) {
         const copy = shot.cloneNode(true);
         const link = document.createElement('a');
@@ -146,7 +209,7 @@
       }
     }
   }
-  const viewHash = {picks:'photos', rednote:'rednote', jan:'january', winter:'winter-photos', all:'all-photos'};
+  const viewHash = {picks:'photos', ratings:'ratings', rednote:'rednote', jan:'january', winter:'winter-photos', all:'all-photos'};
   function openGalleryLink() {
     const request = Object.keys(viewHash).find(k => viewHash[k] === location.hash.slice(1));
     if (!request) return;
@@ -155,7 +218,8 @@
   }
   for (const btn of filters) {
     const key = btn.dataset.view;
-    if (!['picks','rednote'].includes(key)) btn.textContent += ' · ' + matching(key).length;
+    if (key === 'ratings') btn.textContent += ' · ' + rows.length;
+    else if (!['picks','rednote'].includes(key)) btn.textContent += ' · ' + matching(key).length;
     btn.addEventListener('click', () => {
       chooseView(key);
       history.replaceState(null, '', '#' + viewHash[key]);
@@ -182,6 +246,15 @@
     };
     one('.view-nav span').textContent = (position + 1) + ' / ' + slides.length;
     one('#scene-name').textContent = image.alt + ' · ' + link.querySelector('span').textContent;
+    const summary = shot.querySelector('.photo-scores').cloneNode(true);
+    for (const item of summary.querySelectorAll('.score')) {
+      const why = document.createElement('span');
+      why.className = 'explanation';
+      why.textContent = item.title;
+      item.append(why);
+    }
+    one('.view-score').replaceChildren(summary);
+    viewer.scrollTop = 0;
     one('.credit').replaceChildren(shot.querySelector('small').cloneNode(true));
   }
   root.addEventListener('click', e => {
@@ -219,6 +292,18 @@
 
   function showLinkedDay() {
     const key = location.hash.slice(1);
+    if (key.startsWith('visit-')) {
+      const target = key.slice(6);
+      const photo = all('.journal .shot').find(el => el.dataset.photo === target && !el.closest('[hidden]')) || photos.get(target);
+      if (!photo) return;
+      const day = photo.closest('[data-day]').dataset.day;
+      if (!days(active).includes(day)) render(routes.find(b => days(b).includes(day)));
+      const block = photo.closest('li') || photo.closest('.shots').previousElementSibling;
+      if (photo.getBoundingClientRect().top - block.getBoundingClientRect().top > window.innerHeight / 2) {
+        photo.scrollIntoView({block: 'center'});
+      } else block.scrollIntoView();
+      return;
+    }
     if (!key || days(active).includes(key)) return;
     const match = routes.find(b => days(b).includes(key));
     if (!match) return;

@@ -1,7 +1,7 @@
 ---
 title: "A winter drive from Ann Arbor to Dallas"
 date: 2026-12-25
-description: "Compare three January drives from Michigan to Texas with winter photographs, first-hand Rednote reports, daily maps and date-specific closures."
+description: "Compare three January drives from Michigan to Texas with stop-by-stop ratings, winter photographs, first-hand Rednote reports, daily maps and date-specific closures."
 homeNote: true
 minimalFooter: true
 layout: ann-arbor-dallas

@@ -1,0 +1,388 @@
+# In driving order. Photos identify a stop in the itinerary. "near" adds a related activity.
+
+# Speedway, IN
+- key: indy
+  day: indy
+  city: Speedway, IN
+  stars: 5
+  photos: [indy]
+  name: ["Indianapolis Motor Speedway Museum", "印城赛车博物馆"]
+  why: ["See the winning cars and try a pit stop indoors. Allow two hours before the winter closing time of 16:00.", "冠军车、模拟驾驶和换胎挑战都在室内。冬季 16:00 关馆，留足两小时。"]
+- key: track
+  day: indy
+  city: Speedway, IN
+  stars: 3
+  photos: [track]
+  name: ["Kiss the Bricks track tour", "Kiss the Bricks 赛道巴士"]
+  why: ["Standing on the finish line is a treat. Weather can interrupt tours, so save time for the museum first.", "亲自站上起终点很有意思。天气影响发车，下午到先保留看展时间。"]
+- key: dallara
+  day: indy
+  city: Speedway, IN
+  stars: 2
+  photos: [dallara]
+  name: ["Speedway Main Street", "Speedway 主街"]
+  why: ["Catch a glimpse of the racing factory if the museum has closed. Skip a separate trip after dark.", "没赶上博物馆就沿街看一眼赛车工厂外观，天黑后不用专程来。"]
+- key: dawson
+  day: indy
+  city: Speedway, IN
+  stars: 3
+  photos: [dawson, tenderloin]
+  name: ["Dawson’s on Main", "Dawson’s 炸猪里脊堡"]
+  why: ["A hearty Indiana sandwich close to the track. Skip a long wait if you are behind schedule.", "赛道旁吃一顿印州特色热餐，赶路不用特地排队。"]
+
+# Casey, IL
+- key: mailbox
+  day: arch
+  city: Casey, IL
+  stars: 4
+  photos: [mailbox]
+  name: ["Casey giant mailbox", "Casey 巨型邮筒"]
+  why: ["Mailing a real postcard makes this the best oversized stop in town. Avoid icy steps.", "能把明信片真的寄出去，最值得停的一件巨物。结冰别上楼。"]
+- key: chime
+  day: arch
+  city: Casey, IL
+  stars: 3
+  photos: [chime]
+  name: ["Giant wind chime", "巨型风铃"]
+  why: ["An easy walk from the mailbox. Keep it brief on a windy day.", "从邮筒走过来顺路，风大时拍完就走。"]
+- key: chair2
+  day: arch
+  city: Casey, IL
+  stars: 3
+  photos: [chair2]
+  name: ["Giant rocking chair", "巨型摇椅"]
+  why: ["Stand beside a chair leg for scale. A few minutes will do.", "人站在椅脚旁才看得出比例，几分钟就够。"]
+
+# St. Louis, MO
+- key: sunrise
+  day: arch
+  city: St. Louis, MO
+  stars: 5
+  photos: [sunrise, arch]
+  name: ["Gateway Arch National Park", "圣路易斯拱门国家公园"]
+  why: ["Morning light and bare branches frame the Arch. The view from the ground alone merits a stop.", "一月晨光和冬树衬出拱门的轮廓。即使不上顶，也值得专门停一站。"]
+- key: court
+  day: arch
+  city: St. Louis, MO
+  stars: 4
+  photos: [court]
+  name: ["Kiener Plaza & Old Courthouse", "Kiener 广场与旧法院"]
+  why: ["Frame the courthouse dome inside the Arch. Ten minutes outside can be enough on a clear, cold day.", "用拱门框住旧法院穹顶。晴冷天花十分钟就能拍到全景。"]
+- key: archinside
+  day: arch
+  city: St. Louis, MO
+  stars: 4
+  photos: [archinside]
+  name: ["Museum at the Gateway Arch", "拱门地下博物馆"]
+  why: ["Explore free exhibits sheltered from the river wind. Spend longer here when low clouds hide the top.", "免费展厅能避风，低云遮住拱顶时把登顶时间留给它。"]
+- key: archfield
+  day: arch
+  city: St. Louis, MO
+  stars: 3
+  photos: [archfield]
+  name: ["Tram to the top", "拱门登顶"]
+  why: ["Pay for the river and skyline views on a clear day. If the top disappears into cloud, save the fare and the wait.", "晴天能俯瞰河道和市区。看不清拱顶就省下票钱和排队时间。"]
+- key: cityslide
+  day: arch
+  city: St. Louis, MO
+  stars: 5
+  photos: [cityslide]
+  name: ["City Museum indoor caves & slides", "City Museum 室内洞穴和滑道"]
+  why: ["Trade the Arch tram for two to three hours inside the old shoe factory if you enjoy tunnels, climbs and slides.", "喜欢钻洞、爬高和滑梯就留 2–3 小时。冬季优先玩室内，和拱门登顶二选一。"]
+- key: citymaze
+  day: arch
+  city: St. Louis, MO
+  stars: 2
+  photos: [citymaze]
+  name: ["MonstroCity outdoor climbing", "MonstroCity 室外攀爬区"]
+  why: ["Try the outdoor tunnels if conditions allow. Do not count on winter access when buying tickets.", "网道很特别，开放受天气影响。当天能玩再加，不为它单独买票。"]
+- key: artwide
+  day: arch
+  city: St. Louis, MO
+  stars: 4
+  photos: [artwide]
+  name: ["Saint Louis Art Museum", "圣路易斯美术馆"]
+  why: ["A quiet afternoon indoors with a free permanent collection. Closed Mondays.", "免费常设展适合慢逛，想安静地在室内过一下午就选这里。周一休。"]
+- key: arthill
+  day: arch
+  city: St. Louis, MO
+  stars: 2
+  near: artwide
+  name: ["Art Hill in Forest Park", "森林公园 Art Hill"]
+  why: ["Enjoy the lake view from the museum steps if dry. Skip the full circuit in the cold.", "走出美术馆就能看湖，路干再去。冬天不用刻意绕湖。"]
+- key: gitto
+  day: arch
+  city: St. Louis, MO
+  stars: 4
+  photos: [gitto, gitto2]
+  name: ["Charlie Gitto’s on The Hill", "Charlie Gitto’s 炸意式馅饺"]
+  why: ["Warm up over toasted ravioli after the Arch. Reserve ahead for an early dinner.", "逛完拱门正好坐下吃热馅饺。想按时吃上晚饭，先订位。"]
+
+# Alton, IL
+- key: eagle
+  day: arch
+  city: Alton, IL
+  stars: 5
+  photos: [eagle]
+  name: ["Alton Eagle Ice Festival", "Alton 海雕冰雕节"]
+  why: ["January 9 only. Close-up eagle encounters and live ice carving are worth trading the Casey stop for.", "仅 1 月 9 日。看海雕展示和现场冰雕，值得用它替换 Casey。"]
+- key: dam
+  day: arch
+  city: Alton, IL
+  stars: 3
+  photos: [dam]
+  name: ["Melvin Price Locks and Dam", "Melvin Price 船闸观野鹰"]
+  why: ["Bring binoculars for winter eagles on the river. Expect wind and no guarantee of a midday sighting.", "一月有机会看野生海雕，河面风大，午间能否看到靠运气。带望远镜。"]
+
+# Cuba, MO
+- key: cuba
+  day: ozarks
+  city: Cuba, MO
+  stars: 3
+  photos: [cuba]
+  name: ["Cuba Route 66 murals", "Cuba 的 66 号公路壁画"]
+  why: ["Pick two or three murals just off the highway for a 25-minute walk. Cut it short in bad weather.", "下高速就能看，选两三幅走 25 分钟。天气差就缩短步行。"]
+- key: hick
+  day: ozarks
+  city: Cuba, MO
+  stars: 3
+  photos: [hick]
+  name: ["Missouri Hick Bar-B-Q", "Missouri Hick 烟熏烧烤"]
+  why: ["Smoked pulled pork makes a good lunch. Take it to go if the cave tour is coming up.", "炉火烟熏的手撕猪肉适合午餐。要赶洞穴团就打包。"]
+
+# Springfield, MO
+- key: cave
+  day: ozarks
+  city: Springfield, MO
+  stars: 5
+  photos: [cave]
+  name: ["Fantastic Caverns", "Fantastic Caverns 吉普车溶洞"]
+  why: ["Ride past limestone formations at about 16°C. A comfortable winter break from the highway.", "洞内约 16°C，坐车就能穿过石柱群。冬天很适合在长途驾驶中停一站。"]
+
+# Galena, KS
+- key: galena
+  day: tulsa
+  city: Galena, KS
+  stars: 4
+  photos: [galena, truck]
+  name: ["Cars on the Route & tow truck", "Cars on the Route 老加油站与拖车"]
+  why: ["Vintage pumps and a rusty tow truck capture old Route 66 even if the shop is closed.", "路边的老油泵和锈拖车很有年代感，冬季即使商店没开也能看外景。"]
+- key: tile
+  day: tulsa
+  city: Galena, KS
+  stars: 3
+  photos: [tile]
+  name: ["Greetings from Galena mural", "Greetings from Galena 瓷砖壁画"]
+  why: ["A quick look at the tilework near the old filling station. Allow a few more minutes for photos.", "加油站附近顺路看瓷砖拼贴，喜欢公路摄影再多留几分钟。"]
+
+# Catoosa, OK
+- key: winterwhale
+  day: tulsa
+  city: Catoosa, OK
+  stars: 3
+  photos: [winterwhale, whale]
+  name: ["Blue Whale of Catoosa", "Catoosa 蓝鲸"]
+  why: ["Bare trees make a clear backdrop. Allow 15 minutes for the reflection if paths are dry.", "冬天岸边落叶后轮廓很清楚。停 15 分钟拍倒影就好，结冰就跳过。"]
+
+# Tulsa, OK
+- key: market
+  day: tulsa
+  city: Tulsa, OK
+  stars: 4
+  photos: [market]
+  name: ["Mother Road Market", "Mother Road Market 美食市场"]
+  why: ["A warm indoor lunch after several outdoor stops, with local dishes under one roof. Closed Mondays.", "几站户外拍照后，适合进室内暖身、一次尝几种本地菜。周一休。"]
+- key: gallery
+  day: tulsa
+  city: Tulsa, OK
+  stars: 4
+  photos: [gallery, philbrook]
+  name: ["Philbrook Museum of Art", "Philbrook 美术馆"]
+  why: ["Allow 90 minutes for the villa staircase and galleries. Closed Mondays and Tuesdays.", "一月看别墅楼梯和室内藏品，留 90 分钟。周一、周二闭馆。"]
+- key: garden
+  day: tulsa
+  city: Tulsa, OK
+  stars: 2
+  near: philbrook
+  name: ["Philbrook gardens & terrace", "Philbrook 花园与露台"]
+  why: ["Expect a winter garden. On dry days, the terrace gives a good view of its layout.", "花期照片不能代表一月。地面干燥就到露台看看花园格局。"]
+- key: park
+  day: tulsa
+  city: Tulsa, OK
+  stars: 3
+  photos: [park]
+  name: ["Gathering Place", "Gathering Place 河滨公园"]
+  why: ["Walk from Williams Lodge to the boathouse in mild weather. Try the museum on a blustery day.", "晴暖时从 Williams Lodge 走到船屋，舒展一下腿脚。刮风降温就改逛馆。"]
+- key: meadow
+  day: tulsa
+  city: Tulsa, OK
+  stars: 4
+  photos: [meadow]
+  name: ["Meadow Gold neon sign", "Meadow Gold 霓虹招牌"]
+  why: ["Early winter dusk puts the red neon against a blue sky before dinner.", "冬季天黑早，晚餐前就能拍到蓝色天空和亮起的红色霓虹。"]
+- key: rancho
+  day: tulsa
+  city: Tulsa, OK
+  stars: 3
+  photos: [rancho]
+  name: ["El Rancho Grande neon sign", "El Rancho Grande 霓虹招牌"]
+  why: ["A second neon photo on the same stretch of road. Pair it with Meadow Gold.", "同一段老公路上的第二个夜景机位，和 Meadow Gold 一起拍最省时。"]
+
+# Calera, OK
+- key: choctaw
+  day: texas
+  city: Calera, OK
+  stars: 4
+  photos: [choctaw]
+  name: ["Choctaw Cultural Center", "乔克托文化中心"]
+  why: ["Two families bring the history of forced removal into focus. Allow 60–90 minutes. Closed Sundays and Mondays.", "室内常设展从两个家庭讲迁徙史。进德州前留 60–90 分钟，周日、周一休。"]
+- key: cafe
+  day: texas
+  city: Calera, OK
+  stars: 3
+  near: choctaw
+  name: ["Choctaw center café", "文化中心咖啡厅"]
+  why: ["Look for frybread tacos or grape dumplings. Check kitchen hours before planning a lunch stop.", "顺便尝炸面饼塔可或葡萄汁面团甜点，专程来吃先确认供餐时间。"]
+
+# Memphis, TN
+- key: sun
+  day: memphis
+  city: Memphis, TN
+  stars: 4
+  photos: [sun]
+  name: ["Sun Studio", "Sun Studio 录音棚"]
+  why: ["An hour indoors hearing early recordings where they were made. Get a tour slot before planning the afternoon.", "在原址听早期录音，冬日室内一小时很充实。先拿导览票再安排下午。"]
+- key: ducks
+  day: memphis
+  city: Memphis, TN
+  stars: 3
+  photos: [ducks]
+  name: ["Peabody Duck March", "Peabody 鸭子巡游"]
+  why: ["A charming indoor spectacle with a longer wait than the parade. Skip it if the timing is tight.", "在暖和的大堂看鸭子走红毯很有趣，但等候比巡游长。错过就不用追。"]
+- key: beale
+  day: memphis
+  city: Memphis, TN
+  stars: 4
+  photos: [beale]
+  name: ["Beale Street blues & neon", "Beale Street 蓝调与夜景"]
+  why: ["Photograph the neon at dusk, then warm up inside a club. The live blues are the reason to linger.", "冬天傍晚拍完霓虹，进店听一场现场蓝调才值得多留。"]
+- key: rendezvous
+  day: memphis
+  city: Memphis, TN
+  stars: 4
+  photos: [rendezvous]
+  name: ["Memphis barbecue ribs", "孟菲斯烤肋排"]
+  why: ["Try Memphis ribs before an evening of blues. Check the restaurant’s hours for your day.", "冬夜听歌前吃热烤肋排，先确认想去的店当天营业。"]
+- key: pyramid
+  day: memphis
+  city: Memphis, TN
+  stars: 4
+  photos: [pyramid, pyramidsnow]
+  name: ["Memphis Pyramid", "孟菲斯金字塔"]
+  why: ["The indoor cypress trees and ponds make a distinctive 45–60 minute stop in wet weather.", "室内柏树林和鱼塘很特别，下雨或错过录音棚导览时留 45–60 分钟。"]
+- key: deck
+  day: memphis
+  city: Memphis, TN
+  stars: 3
+  near: pyramid
+  name: ["Pyramid observation deck", "金字塔观景台"]
+  why: ["Pay for the elevator when the river is visible. In low cloud, enjoy the indoor forest instead.", "想看密西西比河再买观景电梯票。低云天留在楼下更划算。"]
+- key: graceland
+  day: memphis
+  city: Memphis, TN
+  stars: 3
+  photos: [graceland]
+  name: ["Graceland mansion", "Graceland 猫王故居"]
+  why: ["The mansion takes time and a bigger budget. Reserve half a day for Elvis history or try Sun Studio instead.", "门票和时间成本都高。喜欢猫王生平再留半天，普通路过优先选录音棚。"]
+- key: birthday
+  day: memphis
+  city: Memphis, TN
+  stars: 4
+  near: graceland
+  name: ["Elvis birthday celebration", "猫王生日庆典"]
+  why: ["January 7–10 only. Check the program and availability before moving your drive for a special event.", "仅 1 月 7–10 日。喜欢猫王的可以为专场改行程，先看节目和余票。"]
+
+# Little Rock, AR
+- key: junction
+  day: springs
+  city: Little Rock, AR
+  stars: 3
+  photos: [junction]
+  name: ["Riverfront Park & Junction Bridge", "小石城河滨公园和 Junction Bridge"]
+  why: ["Stretch your legs for half an hour by the Arkansas River. Head to lunch if the path is slick.", "午间沿阿肯色河散步半小时就够，路面湿滑就改去吃午餐。"]
+- key: rock
+  day: springs
+  city: Little Rock, AR
+  stars: 2
+  photos: [rock]
+  name: ["La Petite Roche Plaza", "La Petite Roche 岩块和铭牌"]
+  why: ["See the namesake rock while you are by the bridge. It is a quick curiosity.", "走到桥边再看城市得名的石头，单为它绕路不划算。"]
+- key: riverfood
+  day: springs
+  city: Little Rock, AR
+  stars: 3
+  near: junction
+  name: ["River Market lunch", "River Market 午餐"]
+  why: ["An easy lunch break from Memphis. Head straight for a hot meal when the riverfront is cold.", "从孟菲斯开来正好在这里歇脚，河边太冷就直接找热餐。"]
+
+# Hot Springs, AR
+- key: steam
+  day: springs
+  city: Hot Springs, AR
+  stars: 4
+  photos: [steam]
+  name: ["Hot Springs National Park", "温泉国家公园"]
+  why: ["See steam in the cold air and explore historic bathhouses. Confirm a bath before driving the detour.", "冷空气里泉眼蒸汽很醒目，老浴场也能避寒。为泡汤绕行前先确认时段。"]
+- key: centralave
+  day: springs
+  city: Hot Springs, AR
+  stars: 4
+  photos: [centralave]
+  name: ["Bathhouse Row & Central Avenue", "浴场街与 Central Avenue"]
+  why: ["A compact half-hour walk past historic façades and domes, with easy indoor breaks.", "老建筑集中，半小时就能看门面和圆顶，随时可以转进室内。"]
+- key: fordyce
+  day: springs
+  city: Hot Springs, AR
+  stars: 4
+  photos: [fordyce]
+  name: ["Fordyce Bathhouse Museum", "Fordyce 旧浴场博物馆"]
+  why: ["Allow an hour for stained glass, the piano and a vintage gym, even without a spa booking. Free entry.", "免费参观彩窗、钢琴和老式健身房。即使没约到泡汤也值得留一小时。"]
+- key: promenade
+  day: springs
+  city: Hot Springs, AR
+  stars: 3
+  photos: [promenade]
+  name: ["Grand Promenade", "Grand Promenade 红砖步道"]
+  why: ["See the hillside behind Bathhouse Row on dry days. Skip the brick path after rain or snow.", "从浴场背面看冬日山坡。红砖路干燥再走，雨雪后直接略过。"]
+- key: cascade
+  day: springs
+  city: Hot Springs, AR
+  stars: 4
+  photos: [cascade]
+  name: ["Hot Water Cascade", "Hot Water Cascade 热泉瀑布"]
+  why: ["Steam is striking in cold air. View from the path and use a bathhouse for bathing.", "寒天更容易看见岩石间的水汽。只在步道旁观赏，泡汤要进浴场。"]
+
+# Jessieville, AR
+- key: coleman
+  day: springs
+  city: Jessieville, AR
+  stars: 3
+  photos: [coleman]
+  name: ["Ron Coleman Mining", "Ron Coleman 挖水晶"]
+  why: ["Set aside half a dry day if you enjoy searching through mine soil. Check access after snow.", "喜欢寻宝再另留半天。一月选干燥天气，在游客矿土区翻找，雪后先确认开放。"]
+
+# Hot Springs, AR
+- key: arlington
+  day: bath
+  city: Hot Springs, AR
+  stars: 4
+  photos: [arlington]
+  name: ["The Arlington thermal bath", "The Arlington 矿泉浴"]
+  why: ["A private mineral bath and warm towels make a relaxing winter morning. Reserve to keep the drive on schedule.", "冬天泡独立浴缸、裹热毛巾很舒服。预约后比较好控制返程时间。"]
+- key: quapaw
+  day: bath
+  city: Hot Springs, AR
+  stars: 4
+  photos: [quapaw]
+  name: ["Quapaw public pools", "Quapaw 公共温泉池"]
+  why: ["A warm start to the drive when open. Maintenance Jan 4–14, reopening planned Jan 15. Closed Tuesdays.", "开放日适合泡完再上路。1 月 4–14 日检修，预计 15 日恢复，周二休。"]

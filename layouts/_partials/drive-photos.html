@@ -1,5 +1,6 @@
 {{- $db := .db -}}
 {{- $i := .i -}}
+{{- $stars := .stars -}}
 {{- $zh := eq $i 1 -}}
 <div class="shots">
 {{- range .ids }}
@@ -17,6 +18,14 @@
     </a>
     <figcaption>
       <span class="scene">{{ $title }}</span>
+      {{- $rating := $stars.Get (printf "photo-%s" .) -}}
+      {{- if not $rating }}{{ errorf "Missing January rating for %s" . }}{{ end }}
+      <span class="photo-scores">
+        {{ partial "drive-stars.html" (dict "rating" $rating "i" $i "named" true) }}
+        {{- with ($stars.Get (printf "extra-%s" .)) }}
+          {{ partial "drive-stars.html" (dict "rating" . "i" $i "named" true) }}
+        {{- end }}
+      </span>
       <small><a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer">{{ $p.author }} ↗</a>
         {{ with $p.terms }} · <a href="{{ . }}" rel="license noopener noreferrer" target="_blank">{{ $p.license }}</a>{{ else }} · <a href="{{ $p.url }}">{{ if $zh }}看 19 秒短片{{ else }}19 s film{{ end }} ↗</a>{{ end }}
       </small>
