@@ -1,0 +1,45 @@
+<svg class="fig-svg" viewBox="0 0 780 403" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The low at 49 stands three dollars above the previous close of 46. The high at 51 makes the day range two dollars and true range five dollars. These are inputs for one day.">
+<rect x="0" y="0" width="780" height="403" rx="8" class="f-bg"/>
+<text x="24" y="37" font-size="22" class="f-t" font-weight="650" text-anchor="start">One session, two range inputs</text>
+<text x="755" y="36" font-size="16" class="f-t" font-weight="500" text-anchor="end">Price per share  ·  USD</text>
+<path d="M23 55 L756 55" class="f-lnrule" stroke-width="1"/>
+<path d="M90 121 L90 237" class="f-lnrule" stroke-width="1"/>
+<text x="90" y="181" font-size="18" class="f-t" font-weight="650" text-anchor="middle">$46</text>
+<path d="M210 121 L210 237" class="f-lnrule" stroke-width="1"/>
+<text x="210" y="181" font-size="18" class="f-t" font-weight="400" text-anchor="middle">$47</text>
+<path d="M330 121 L330 237" class="f-lnrule" stroke-width="1"/>
+<text x="330" y="181" font-size="18" class="f-t" font-weight="400" text-anchor="middle">$48</text>
+<path d="M450 121 L450 237" class="f-lnrule" stroke-width="1"/>
+<text x="450" y="181" font-size="18" class="f-h" font-weight="650" text-anchor="middle">$49</text>
+<path d="M570 121 L570 237" class="f-lnrule" stroke-width="1"/>
+<text x="570" y="181" font-size="18" class="f-h" font-weight="400" text-anchor="middle">$50</text>
+<path d="M690 121 L690 237" class="f-lnrule" stroke-width="1"/>
+<text x="690" y="181" font-size="18" class="f-h" font-weight="650" text-anchor="middle">$51</text>
+<text x="90" y="211" font-size="16" class="f-t" font-weight="550" text-anchor="middle">Prior close</text>
+<text x="450" y="211" font-size="16" class="f-t" font-weight="550" text-anchor="middle">Today’s low</text>
+<text x="690" y="211" font-size="16" class="f-t" font-weight="550" text-anchor="middle">Today’s high</text>
+<path d="M90 144 L690 144" class="f-ln" stroke-width="2"/>
+<path d="M450 144 L690 144" class="f-lnhl" stroke-width="7"/>
+<path d="M90 144 H450" class="f-lnalt" stroke-dasharray="7 6" stroke-width="4"/>
+<circle cx="90" cy="144" r="6.5" class="f-dotink"/>
+<circle cx="450" cy="144" r="6.5" class="f-fillhl"/>
+<circle cx="690" cy="144" r="6.5" class="f-fillhl"/>
+<path d="M90 104 L450 104" class="f-ln" stroke-width="1.7"/>
+<path d="M90 104 L90 121" class="f-ln" stroke-width="1.7"/>
+<path d="M450 104 L450 121" class="f-ln" stroke-width="1.7"/>
+<path d="M450 104 L690 104" class="f-lnhl" stroke-width="1.7"/>
+<path d="M450 104 L450 121" class="f-lnhl" stroke-width="1.7"/>
+<path d="M690 104 L690 121" class="f-lnhl" stroke-width="1.7"/>
+<text x="270" y="89" font-size="17" class="f-t" font-weight="550" text-anchor="middle">Gap from prior close to low   $3</text>
+<text x="570" y="89" font-size="17" class="f-h" font-weight="650" text-anchor="middle">Day range   $2</text>
+<path d="M90 237 L690 237" class="f-lnink" stroke-width="1.9"/>
+<path d="M90 220 L90 237" class="f-lnink" stroke-width="1.9"/>
+<path d="M690 220 L690 237" class="f-lnink" stroke-width="1.9"/>
+<text x="390" y="265" font-size="18" class="f-t" font-weight="650" text-anchor="middle">True range (TR)   $5</text>
+<rect x="23" y="288" width="355" height="93" rx="7" class="f-node"/>
+<rect x="394" y="288" width="362" height="93" rx="7" class="f-node"/>
+<text x="200" y="321" font-size="16" class="f-t" font-weight="500" text-anchor="middle">One input for ADR</text>
+<text x="574" y="321" font-size="16" class="f-t" font-weight="500" text-anchor="middle">One input for ATR</text>
+<text x="200" y="356" font-size="21" class="f-h" font-weight="650" text-anchor="middle">$51 − $49 = $2</text>
+<text x="574" y="356" font-size="21" class="f-t" font-weight="650" text-anchor="middle">$51 − $46 = $5</text>
+</svg>

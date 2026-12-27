@@ -19,6 +19,8 @@ topics: [trading, personal-finance]
 
 交易时段内，买卖报价可以多次变化，最近一笔成交可能停留在很久以前。若正股盘后还在交易，而这份期权已休市，屏幕上可能同时显示新股价和旧期权价。等合约恢复报价时，市场已经有了新的消息和更短的剩余时间。[期权报价字段](https://robinhood.com/us/en/support/articles/options-chain-metrics/) · [不同合约的交易时段](/zh/notes/trading-orders/#option-hours)
 
+若次日开盘估值变成 1.90，三张市值 570 美元，**隔夜亏了 60 美元，从买入算仍赚 30 美元**。次日按开盘报价算出的市值也可能低于这两个数。可以把[行情和持仓两栏放在一起核对](/zh/notes/option-chain/#profit)。
+
 ## Theta 每天几点扣，三张会损耗多少 {#greeks}
 
 102 Call 在股价 100 时没有内在价值，2.10 全是时间价值。把市场价格代回定价模型，在其余假设给定时反推出的年化波动率叫隐含波动率（IV）。这里约为 38%。期权详情页里的希腊字母描述各项输入单独变化一点时，理论价会怎样变。[定价因素](https://www.optionseducation.org/optionsoverview/options-pricing) · [希腊字母](https://www.optionseducation.org/advancedconcepts/understanding-options-greeks)
@@ -31,6 +33,20 @@ topics: [trading, personal-finance]
 | Vega | 0.076 | IV 从 38% 升到 39%，理论价约多 0.076 美元 |
 
 三张的单日时间损耗估计是 **−0.103 × 100 × 3 ≈ −30.90 美元**。账户里找不到一笔定时扣款，因为 Theta 衡量的是时间推移对估值的影响。临近平值、接近到期时，时间价值常会加速衰减。模型对周末的处理也有差别，把周五的 Theta 直接乘三，很难据此解释周一的开盘价。[时间损耗与周末](https://www.optionseducation.org/advancedconcepts/theta)
+
+若卖出两张，只剩一张，且每股 Theta 暂时没变，单日估计影响就变成 **−10.30 美元**。先确认页面显示的是单价指标还是整仓合计，避免重复乘张数。在 Robinhood 可展开合约的[期权链指标](https://robinhood.com/us/en/support/articles/options-chain-metrics/)，选择 Greeks。想比较时间损耗的相对大小，本例这一刻可以用 0.103 ÷ 2.10 ≈ 4.9%。换成单价 10 美元的合约，同样的 Theta 占比就小得多。
+
+若 52 周 IV 百分位为 80，意思是这段样本中有 80% 的交易日收盘 IV 低于当前读数。历史波动率（HV）衡量过去价格的波动。字段显示横杠时先查数据是否可用，按零值计算会扭曲比较。[盈透证券对波动率百分位的定义](https://www.interactivebrokers.com/en/general/tws-notes-975.php)
+
+## 两张 Call 的行权价和到期日都不同，怎么比 {#compare}
+
+同一只股票的自选列表里，一行写着 **104 Call，剩 7 天**，另一行写着 **102 Call，剩 14 天**。行权价和期限同时变了。把缺少的两种组合补齐，每次就能只改一个条件。下面用 [Black–Scholes 模型](https://www.optionseducation.org/advancedconcepts/black-scholes-formula)，假设股价 100，四格 IV 都为 38%，利率和股息为零，一年按 365 天计。
+
+![剩七天的 104 Call 理论价为 0.71，换成 102 Call 为 1.27，再多一周为 2.10。](compare.svg "图 1。底色标出自选列表中的两张合约。每格回本价都假设按该格理论价买入。")
+
+先**横看**剩 7 天的一行。行权价从 104 降到 102，每股多付 0.56。再**竖看** 102 这一列，多一周又要多付 0.83。两项合计每张多付 139 美元。若有一场发布会在十天后，只有第二张能覆盖它。比较时还要核实真实买卖价差、事件日期和各自回本所需的涨幅。
+
+假如到期股价是 103，102 Call 已是实值，按 2.10 买入却仍亏 1.10 美元一股。模型的**盈利概率**取决于假设的权利金和回本价。到期实值概率只问股价届时是否高于 102。原来按 1.80 买入的那笔持仓，又有自己的回本价 103.80。[盈利概率和实值概率的区别](https://robinhood.com/us/en/support/articles/options-chain-metrics/)
 
 ## 明天股价都涨到 101，结果差多少 {#scenarios}
 
@@ -45,11 +61,24 @@ topics: [trading, personal-finance]
 | 101 | 30% | 1.83 | 549 | −81 | +9 |
 | 102 | 30% | 2.30 | 690 | +60 | +150 |
 
-![股价同为 101 美元时，隐含波动率 38% 的曲线在 2.43，30% 的曲线在 1.83，分居今天 2.10 的两侧。](iv.svg "图 1。固定剩余 13 天，只改股价和隐含波动率。水平虚线标出今天的估值。")
+![股价同为 101 美元时，隐含波动率 38% 的曲线在 2.43，30% 的曲线在 1.83，分居今天 2.10 的两侧。](iv.svg "图 2。固定剩余 13 天，只改股价和隐含波动率。水平虚线标出今天的估值。")
 
 第三行最容易看错。股票上涨，期权当日跌了 81 美元，但从买入至今仍有 9 美元浮盈。财报公布后，市场对未来波动的定价可能大幅回落，常称为 IV crush。若幅度很大，或合约即将到期，希腊字母本身也在变，需要重新定价。模型算出的数还要和能成交的盘口分开看。[期权行业委员会对波动率下降的解释](https://www.optionseducation.org/news/february-office-hours-faqs-option-pricing-strategies-and-market-mechanics)
 
+## 持仓行写着 Call，下方是谁的分时图 {#stock-chart}
+
+持仓行选中了期权，下方仍可能显示正股。先核对图表标题、价格轴和每根 K 线的时长。1D 可以表示看一天，其中每根 K 线只占 5 分钟。下面按每根 K 线的**结束时间**对齐，另算一条 102 Call 理论价格线。
+
+![最后三根正股 K 线从 99.50 回升至 100，IV 从 42% 降至 38%，102 Call 理论价反从 2.21 降至 2.10。](tape.svg "图 3。上图模拟正股成交，量柱单位为股，下图为期权理论价。底色标出美东 15:45 至 16:00。")
+
+- **上图看股票。** 最后五分钟开盘 99.90，最高 100.20，最低 99.75，收盘 100.00。成交量 48 K 代表 48,000 股。随后更新的实时报价可能与这根 K 线的收盘价不同。低点反弹仍没越过早先的峰值，可以把前高标为[待验证的压力区](/zh/notes/reading-charts/#levels)，和合约行权价分开记录。
+- **下图看期权。** 16:00 时还剩 14 天。15:45 多出 15 分钟，假设当时 IV 为 42%，到 16:00 降为 38%。股价涨了 0.50 美元，期权理论价却从 2.21 降至 2.10。复盘真实行情要另查期权自己的报价，正股 K 线无法单独证明 IV 走了这条路。
+
+回看实盘图时，再记下时区、行情是否延迟、合约图按成交价还是估值价绘制。成交稀少时，Last 可能长时间停在原地，买卖盘却一直变化。合约图里出现一根大阳线，也不能保证整仓都能在高点附近卖出。[期权的报价量和价差](https://www.optionseducation.org/news/understanding-the-bid-and-ask-prices-for-options)
+
 ## 滚仓会把旧合约的亏损带走吗 {#roll}
+
+先看订单里有几笔交易。只有一笔[卖出平仓](/zh/notes/option-chain/#ticket)，没有新的买入，原来的多头仓位只会减少。看涨期权多头滚仓应同时看到旧合约卖出和另一份合约买入，两边的成交都要核对，才能算出净支出或净收入。
 
 换一个时间点，单独追踪原来的**一张**。假设它后来跌到 1.20。滚仓（Roll）是把旧合约平仓，同时开一份新合约。换到更晚的到期日叫 Roll Out，换到更高或更低的行权价叫 Roll Up 或 Roll Down。能否用一张组合单完成，取决于账户和券商。[Robinhood 滚仓说明](https://robinhood.com/us/en/support/articles/options-rolling/)
 
@@ -64,6 +93,8 @@ topics: [trading, personal-finance]
 ## 末日期权还剩哪些风险 {#zero-dte}
 
 当日到期的期权简称 0DTE（zero days to expiration）。同一天到期的合约可能早已挂牌。接近平值时，Gamma 可能很高，股价小幅跨过行权价就能让 Delta 快速改变。虚值合约若保持虚值到期，买方损失全部权利金。[Gamma 与到期日](https://www.optionseducation.org/advancedconcepts/gamma)
+
+再单独设一个例子。让股价始终停在 102 美元，IV 固定在 38%，沿用上面的模型和 365 天计时。剩 6 小时时，102 Call 每股理论价约 0.40。剩 1 小时约 0.17，剩 15 分钟约 0.08，到期为零。即使正股一分钱没跌，买方也可能损失全部权利金。
 
 对实物交割的 102 Call，行权一张就要按 102 美元买入 100 股，需 **10,200 美元**。到期前查清最后交易时间、券商的行权或放弃行权指令截止时间、账户购买力。资金不足时，券商可能在收盘前尝试平仓，成交与价格都存在不确定性。部分指数期权采用现金结算，规则不同。[美国金融业监管局的 0DTE 风险说明](https://www.finra.org/investors/insights/zeroing-in-options-trading-strategy) · [行权与交割](https://www.optionseducation.org/optionsoverview/exercising-options)
 

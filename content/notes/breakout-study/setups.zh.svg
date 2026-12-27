@@ -1,0 +1,116 @@
+<svg class="fig-svg" viewBox="0 0 780 518" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三个示例分别画出收窄后突破、消息后放量跳空，以及加速上涨后回落和反抽。后续走势未定。">
+<rect x="0" y="0" width="780" height="518" rx="8" class="f-bg"/>
+<text x="24" y="36" font-size="22" class="f-t" font-weight="650" text-anchor="start">三种形态，观察到哪一步？</text>
+<text x="755" y="36" font-size="16" class="f-t" font-weight="500" text-anchor="end">示意图</text>
+<rect x="18" y="58" width="240" height="400" rx="8" class="f-node"/>
+<text x="138" y="90" font-size="19" class="f-t" font-weight="650" text-anchor="middle">平台突破</text>
+<path d="M32 144 L244 144" class="f-lnrule" stroke-width="1"/>
+<path d="M32 197 L244 197" class="f-lnrule" stroke-width="1"/>
+<path d="M32 250 L244 250" class="f-lnrule" stroke-width="1"/>
+<path class="f-ln" stroke-width="1.7" stroke-dasharray="5 4" d="M78 155 L242 155"/>
+<path class="f-ln" stroke-width="1.7" stroke-dasharray="5 4" d="M118 219 L198 174"/>
+<text x="36" y="138" font-size="15" class="f-t" font-weight="600" text-anchor="start">平台上沿</text>
+<path d="M38 253 L58 236" class="f-lnhl" stroke-width="3.2"/>
+<path d="M58 236 L78 205" class="f-lnhl" stroke-width="3.2"/>
+<path d="M78 205 L98 155" class="f-lnhl" stroke-width="3.2"/>
+<path d="M98 155 L118 219" class="f-lnhl" stroke-width="3.2"/>
+<path d="M118 219 L138 157" class="f-lnhl" stroke-width="3.2"/>
+<path d="M138 157 L158 192" class="f-lnhl" stroke-width="3.2"/>
+<path d="M158 192 L178 158" class="f-lnhl" stroke-width="3.2"/>
+<path d="M178 158 L198 174" class="f-lnhl" stroke-width="3.2"/>
+<path d="M198 174 L218 165" class="f-lnhl" stroke-width="3.2"/>
+<path d="M218 165 L238 129" class="f-lnhl" stroke-width="3.2"/>
+<circle class="f-fillhl" cx="238" cy="129" r="5.5"/>
+<path d="M32 269 L244 269" class="f-lnrule" stroke-width="1"/>
+<rect x="32" y="310" width="12" height="13" rx="1" class="f-bar"/>
+<rect x="52" y="306" width="12" height="17" rx="1" class="f-bar"/>
+<rect x="72" y="299" width="12" height="24" rx="1" class="f-bar"/>
+<rect x="92" y="294" width="12" height="29" rx="1" class="f-bar"/>
+<rect x="112" y="302" width="12" height="21" rx="1" class="f-bar"/>
+<rect x="132" y="305" width="12" height="18" rx="1" class="f-bar"/>
+<rect x="152" y="310" width="12" height="13" rx="1" class="f-bar"/>
+<rect x="172" y="305" width="12" height="18" rx="1" class="f-bar"/>
+<rect x="192" y="314" width="12" height="9" rx="1" class="f-bar"/>
+<rect x="212" y="310" width="12" height="13" rx="1" class="f-bar"/>
+<rect x="232" y="288" width="12" height="35" rx="1" class="f-fillhl"/>
+<path d="M32 324 L244 324" class="f-lnrule" stroke-width="1"/>
+<text x="35" y="357" font-size="16" class="f-t" font-weight="600" text-anchor="start">低点逐步抬升</text>
+<text x="35" y="385" font-size="16" class="f-t" font-weight="400" text-anchor="start">价格越过平台</text>
+<path d="M35 403 L241 403" class="f-lnrule" stroke-width="1"/>
+<text x="35" y="436" font-size="16" class="f-h" font-weight="600" text-anchor="start">会回到平台内吗？</text>
+<rect x="270" y="58" width="240" height="400" rx="8" class="f-node"/>
+<text x="390" y="90" font-size="19" class="f-t" font-weight="650" text-anchor="middle">事件驱动跳空</text>
+<path d="M284 144 L496 144" class="f-lnrule" stroke-width="1"/>
+<path d="M284 197 L496 197" class="f-lnrule" stroke-width="1"/>
+<path d="M284 250 L496 250" class="f-lnrule" stroke-width="1"/>
+<path class="f-ln" stroke-width="1.7" stroke-dasharray="5 4" d="M430 211 L482 211"/>
+<path class="f-lnalt" stroke-width="1.7" stroke-dasharray="5 4" d="M450 143 L450 211"/>
+<text x="284" y="136" font-size="15" class="f-t" font-weight="600" text-anchor="start">消息后跳空</text>
+<path d="M388 148 L442 164" class="f-ln" stroke-width="1.3"/>
+<circle class="f-dotink" cx="430" cy="211" r="4.7"/>
+<circle class="f-alt" cx="450" cy="143" r="4.7"/>
+<path d="M290 236 L310 226" class="f-lnhl" stroke-width="3.2"/>
+<path d="M310 226 L330 237" class="f-lnhl" stroke-width="3.2"/>
+<path d="M330 237 L350 210" class="f-lnhl" stroke-width="3.2"/>
+<path d="M350 210 L370 222" class="f-lnhl" stroke-width="3.2"/>
+<path d="M370 222 L390 201" class="f-lnhl" stroke-width="3.2"/>
+<path d="M390 201 L410 216" class="f-lnhl" stroke-width="3.2"/>
+<path d="M410 216 L430 211" class="f-lnhl" stroke-width="3.2"/>
+<path d="M450 143 L470 158" class="f-lnhl" stroke-width="3.2"/>
+<path d="M470 158 L490 136" class="f-lnhl" stroke-width="3.2"/>
+<circle class="f-fillhl" cx="490" cy="136" r="5.5"/>
+<path d="M284 269 L496 269" class="f-lnrule" stroke-width="1"/>
+<rect x="284" y="312" width="12" height="11" rx="1" class="f-bar"/>
+<rect x="304" y="308" width="12" height="15" rx="1" class="f-bar"/>
+<rect x="324" y="310" width="12" height="13" rx="1" class="f-bar"/>
+<rect x="344" y="308" width="12" height="15" rx="1" class="f-bar"/>
+<rect x="364" y="309" width="12" height="14" rx="1" class="f-bar"/>
+<rect x="384" y="304" width="12" height="19" rx="1" class="f-bar"/>
+<rect x="404" y="312" width="12" height="11" rx="1" class="f-bar"/>
+<rect x="424" y="310" width="12" height="13" rx="1" class="f-bar"/>
+<rect x="444" y="279" width="12" height="44" rx="1" class="f-fillhl"/>
+<rect x="464" y="293" width="12" height="30" rx="1" class="f-bar"/>
+<rect x="484" y="301" width="12" height="22" rx="1" class="f-bar"/>
+<path d="M284 324 L496 324" class="f-lnrule" stroke-width="1"/>
+<text x="287" y="357" font-size="16" class="f-t" font-weight="600" text-anchor="start">开盘高于前收</text>
+<text x="287" y="385" font-size="16" class="f-t" font-weight="400" text-anchor="start">开盘成交量放大</text>
+<path d="M287 403 L493 403" class="f-lnrule" stroke-width="1"/>
+<text x="287" y="436" font-size="16" class="f-h" font-weight="600" text-anchor="start">跳空缺口会回补吗？</text>
+<rect x="522" y="58" width="240" height="400" rx="8" class="f-node"/>
+<text x="642" y="90" font-size="19" class="f-t" font-weight="650" text-anchor="middle">抛物线反转观察</text>
+<path d="M536 144 L748 144" class="f-lnrule" stroke-width="1"/>
+<path d="M536 197 L748 197" class="f-lnrule" stroke-width="1"/>
+<path d="M536 250 L748 250" class="f-lnrule" stroke-width="1"/>
+<circle class="f-alt" cx="662" cy="111" r="4.7"/>
+<text x="537" y="124" font-size="15" class="f-t" font-weight="600" text-anchor="start">局部高点</text>
+<path d="M603 121 L653 111" class="f-ln" stroke-width="1.2"/>
+<path d="M542 252 L562 246" class="f-lnhl" stroke-width="3.2"/>
+<path d="M562 246 L582 237" class="f-lnhl" stroke-width="3.2"/>
+<path d="M582 237 L602 219" class="f-lnhl" stroke-width="3.2"/>
+<path d="M602 219 L622 194" class="f-lnhl" stroke-width="3.2"/>
+<path d="M622 194 L642 159" class="f-lnhl" stroke-width="3.2"/>
+<path d="M642 159 L662 111" class="f-lnhl" stroke-width="3.2"/>
+<path d="M662 111 L682 165" class="f-lnhl" stroke-width="3.2"/>
+<path d="M682 165 L702 192" class="f-lnhl" stroke-width="3.2"/>
+<path d="M702 192 L722 174" class="f-lnhl" stroke-width="3.2"/>
+<path d="M722 174 L742 160" class="f-lnhl" stroke-width="3.2"/>
+<circle class="f-fillhl" cx="742" cy="160" r="5.5"/>
+<path d="M536 269 L748 269" class="f-lnrule" stroke-width="1"/>
+<rect x="536" y="315" width="12" height="8" rx="1" class="f-bar"/>
+<rect x="556" y="311" width="12" height="12" rx="1" class="f-bar"/>
+<rect x="576" y="309" width="12" height="14" rx="1" class="f-bar"/>
+<rect x="596" y="306" width="12" height="17" rx="1" class="f-bar"/>
+<rect x="616" y="302" width="12" height="21" rx="1" class="f-bar"/>
+<rect x="636" y="296" width="12" height="27" rx="1" class="f-bar"/>
+<rect x="656" y="278" width="12" height="45" rx="1" class="f-fillhl"/>
+<rect x="676" y="288" width="12" height="35" rx="1" class="f-bar"/>
+<rect x="696" y="300" width="12" height="23" rx="1" class="f-bar"/>
+<rect x="716" y="310" width="12" height="13" rx="1" class="f-bar"/>
+<rect x="736" y="308" width="12" height="15" rx="1" class="f-bar"/>
+<path d="M536 324 L748 324" class="f-lnrule" stroke-width="1"/>
+<text x="539" y="357" font-size="16" class="f-t" font-weight="600" text-anchor="start">连续上涨加速</text>
+<text x="539" y="385" font-size="16" class="f-t" font-weight="400" text-anchor="start">急跌后首次反抽</text>
+<path d="M539 403 L745 403" class="f-lnrule" stroke-width="1"/>
+<text x="539" y="436" font-size="16" class="f-h" font-weight="600" text-anchor="start">会再创新高吗？</text>
+<text x="22" y="493" font-size="16" class="f-t" font-weight="500" text-anchor="start">折线表示价格，柱子表示成交量，最右侧圆点为观察终点。</text>
+</svg>

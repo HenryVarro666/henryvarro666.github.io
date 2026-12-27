@@ -1,0 +1,47 @@
+<svg class="fig-svg" viewBox="0 0 780 443" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 当日亏 40 美元，累计浮盈 40 美元。B 当日赚 5.50 美元，累计浮亏 5.50 美元。">
+<rect x="0" y="0" width="780" height="443" rx="8" class="f-bg"/>
+<text x="24" y="39" font-size="22" class="f-t" font-weight="650" text-anchor="start">Positions  ·  从左到右核对持仓</text>
+<text x="754" y="37" font-size="16" class="f-t" font-weight="500" text-anchor="end">持仓数量不变</text>
+<rect x="22" y="62" width="736" height="178" rx="8" class="f-node"/>
+<text x="39" y="94" font-size="16" class="f-t" font-weight="600" text-anchor="start">ID</text>
+<text x="105" y="94" font-size="16" class="f-t" font-weight="600" text-anchor="start">Qty</text>
+<text x="174" y="94" font-size="16" class="f-t" font-weight="600" text-anchor="start">Mkt val</text>
+<text x="289" y="94" font-size="16" class="f-t" font-weight="600" text-anchor="start">Avg px</text>
+<text x="386" y="94" font-size="16" class="f-t" font-weight="600" text-anchor="start">Mark</text>
+<text x="482" y="94" font-size="16" class="f-t" font-weight="600" text-anchor="start">1D open P&amp;L</text>
+<text x="620" y="94" font-size="16" class="f-t" font-weight="600" text-anchor="start">Open P&amp;L</text>
+<path d="M39 107 L740 107" class="f-lnrule" stroke-width="1"/>
+<rect x="33" y="116" width="711" height="54" rx="6" class="f-fillsoft"/>
+<text x="39" y="142" font-size="17" class="f-h" font-weight="650" text-anchor="start">A</text>
+<text x="105" y="142" font-size="17" class="f-h" font-weight="650" text-anchor="start">20</text>
+<text x="174" y="142" font-size="17" class="f-h" font-weight="650" text-anchor="start">$1,040</text>
+<text x="289" y="142" font-size="17" class="f-h" font-weight="650" text-anchor="start">$50.00</text>
+<text x="386" y="142" font-size="17" class="f-h" font-weight="650" text-anchor="start">$52.00</text>
+<text x="482" y="142" font-size="17" class="f-h" font-weight="650" text-anchor="start">−$40.00</text>
+<text x="620" y="142" font-size="17" class="f-h" font-weight="650" text-anchor="start">+$40.00</text>
+<text x="482" y="162" font-size="15" class="f-t" font-weight="500" text-anchor="start">−3.70%</text>
+<text x="620" y="162" font-size="15" class="f-t" font-weight="500" text-anchor="start">+4.00%</text>
+<text x="39" y="202" font-size="17" class="f-t" font-weight="600" text-anchor="start">B</text>
+<text x="105" y="202" font-size="17" class="f-t" font-weight="600" text-anchor="start">5.5</text>
+<text x="174" y="202" font-size="17" class="f-t" font-weight="600" text-anchor="start">$104.50</text>
+<text x="289" y="202" font-size="17" class="f-t" font-weight="600" text-anchor="start">$20.00</text>
+<text x="386" y="202" font-size="17" class="f-t" font-weight="600" text-anchor="start">$19.00</text>
+<text x="482" y="202" font-size="17" class="f-t" font-weight="600" text-anchor="start">+$5.50</text>
+<text x="620" y="202" font-size="17" class="f-t" font-weight="600" text-anchor="start">−$5.50</text>
+<text x="482" y="224" font-size="15" class="f-t" font-weight="500" text-anchor="start">+5.56%</text>
+<text x="620" y="224" font-size="15" class="f-t" font-weight="500" text-anchor="start">−5.00%</text>
+<text x="26" y="278" font-size="18" class="f-h" font-weight="650" text-anchor="start">A  ·  展开报价列</text>
+<rect x="22" y="295" width="736" height="86" rx="8" class="f-node"/>
+<text x="43" y="326" font-size="16" class="f-t" font-weight="500" text-anchor="start">Bid</text>
+<text x="189" y="326" font-size="16" class="f-t" font-weight="500" text-anchor="start">Bid size</text>
+<text x="335" y="326" font-size="16" class="f-t" font-weight="500" text-anchor="start">Ask</text>
+<text x="483" y="326" font-size="16" class="f-t" font-weight="500" text-anchor="start">Ask size</text>
+<text x="622" y="326" font-size="16" class="f-t" font-weight="500" text-anchor="start">Last</text>
+<text x="43" y="360" font-size="19" class="f-t" font-weight="650" text-anchor="start">$51.90</text>
+<text x="189" y="360" font-size="19" class="f-t" font-weight="650" text-anchor="start">8</text>
+<text x="335" y="360" font-size="19" class="f-t" font-weight="650" text-anchor="start">$52.10</text>
+<text x="483" y="360" font-size="19" class="f-t" font-weight="650" text-anchor="start">40</text>
+<text x="622" y="360" font-size="19" class="f-t" font-weight="650" text-anchor="start">$52.02</text>
+<text x="25" y="416" font-size="16" class="f-t" font-weight="400" text-anchor="start">昨日收盘价   A  54.00 美元   ·   B  18.00 美元</text>
+<text x="755" y="416" font-size="16" class="f-t" font-weight="500" text-anchor="end">挂单量单位为股</text>
+</svg>

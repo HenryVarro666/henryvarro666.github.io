@@ -1,0 +1,27 @@
+<svg class="fig-svg" viewBox="0 0 780 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两个相邻时段先涨 40 美元后跌 20 美元，合计增加 20 美元，即 1%。">
+<rect x="0" y="0" width="780" height="338" rx="8" class="f-bg"/>
+<text x="24" y="38" font-size="22" class="f-t" font-weight="650" text-anchor="start">同一账户，两个时段</text>
+<text x="754" y="37" font-size="16" class="f-t" font-weight="500" text-anchor="end">无出入金</text>
+<rect x="22" y="59" width="736" height="208" rx="8" class="f-node"/>
+<text x="45" y="102" font-size="17" class="f-t" font-weight="500" text-anchor="start">昨收</text>
+<text x="45" y="144" font-size="27" class="f-t" font-weight="650" text-anchor="start">$2,000</text>
+<text x="337" y="102" font-size="17" class="f-t" font-weight="500" text-anchor="start">今日收盘</text>
+<text x="337" y="144" font-size="27" class="f-t" font-weight="650" text-anchor="start">$2,040</text>
+<text x="595" y="102" font-size="17" class="f-t" font-weight="500" text-anchor="start">盘后</text>
+<text x="595" y="144" font-size="27" class="f-h" font-weight="650" text-anchor="start">$2,020</text>
+<path d="M171 135 L314 135" class="f-lnhl" stroke-width="2"/>
+<path d="M306 128 L314 135" class="f-lnhl" stroke-width="2"/>
+<path d="M306 142 L314 135" class="f-lnhl" stroke-width="2"/>
+<path d="M458 135 L572 135" class="f-lnhl" stroke-width="2"/>
+<path d="M564 128 L572 135" class="f-lnhl" stroke-width="2"/>
+<path d="M564 142 L572 135" class="f-lnhl" stroke-width="2"/>
+<text x="242" y="122" font-size="18" class="f-h" font-weight="650" text-anchor="middle">+$40</text>
+<text x="514" y="122" font-size="18" class="f-t" font-weight="650" text-anchor="middle">−$20</text>
+<path d="M46 175 L735 175" class="f-lnrule" stroke-width="1"/>
+<text x="46" y="207" font-size="16" class="f-t" font-weight="400" text-anchor="start">Today  ·  昨收到今日收盘</text>
+<text x="46" y="239" font-size="18" class="f-h" font-weight="600" text-anchor="start">+$40 ÷ $2,000 = +2.00%</text>
+<text x="398" y="207" font-size="16" class="f-t" font-weight="400" text-anchor="start">After-hours  ·  今日收盘至当前</text>
+<text x="398" y="239" font-size="18" class="f-t" font-weight="600" text-anchor="start">−$20 ÷ $2,040 ≈ −0.98%</text>
+<text x="26" y="306" font-size="18" class="f-t" font-weight="600" text-anchor="start">从昨收 2,000 美元到当前 2,020 美元</text>
+<text x="750" y="308" font-size="21" class="f-h" font-weight="650" text-anchor="end">+$20  ·  +1.00%</text>
+</svg>

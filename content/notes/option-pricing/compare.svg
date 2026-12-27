@@ -1,0 +1,31 @@
+<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Compare strikes across each row and days left down each column. The 102 call goes from 1.27 at seven days to 2.10 at fourteen days." viewBox="0 0 720 349">
+ <rect class="f-bg" x="0" y="0" width="720" height="349" rx="8" />
+ <text class="f-t" x="24" y="36" font-size="22" text-anchor="start" font-weight="600">Change one input at a time</text>
+ <text class="f-m" x="696" y="35" font-size="15" text-anchor="end" font-weight="400">Stock 100   ·   IV 38%</text>
+ <text class="f-m" x="25" y="84" font-size="16" text-anchor="start" font-weight="400">Time left</text>
+ <text class="f-t" x="289" y="84" font-size="19" text-anchor="middle" font-weight="600">102 Call</text>
+ <text class="f-t" x="564" y="84" font-size="19" text-anchor="middle" font-weight="600">104 Call</text>
+ <text class="f-t" x="25" y="152" font-size="19" text-anchor="start" font-weight="600">7 days</text>
+ <rect class="f-node" x="158" y="100" width="262" height="90" rx="7" />
+ <text class="f-t" x="176" y="135" font-size="23" text-anchor="start" font-weight="600">1.27</text>
+ <rect class="f-bar2" x="252" y="120" width="86.36" height="13" rx="3" />
+ <text class="f-m" x="176" y="169" font-size="15" text-anchor="start" font-weight="400">Break-even</text>
+ <text class="f-t" x="401" y="169" font-size="17" text-anchor="end" font-weight="600">103.27</text>
+ <rect class="f-hl" x="433" y="100" width="262" height="90" rx="7" />
+ <text class="f-h" x="451" y="135" font-size="23" text-anchor="start" font-weight="600">0.71</text>
+ <rect class="f-fillhl" x="527" y="120" width="48.28" height="13" rx="3" />
+ <text class="f-m" x="451" y="169" font-size="15" text-anchor="start" font-weight="400">Break-even</text>
+ <text class="f-t" x="676" y="169" font-size="17" text-anchor="end" font-weight="600">104.71</text>
+ <text class="f-t" x="25" y="257" font-size="19" text-anchor="start" font-weight="600">14 days</text>
+ <rect class="f-hl" x="158" y="205" width="262" height="90" rx="7" />
+ <text class="f-h" x="176" y="240" font-size="23" text-anchor="start" font-weight="600">2.10</text>
+ <rect class="f-fillhl" x="252" y="225" width="142.8" height="13" rx="3" />
+ <text class="f-m" x="176" y="274" font-size="15" text-anchor="start" font-weight="400">Break-even</text>
+ <text class="f-t" x="401" y="274" font-size="17" text-anchor="end" font-weight="600">104.10</text>
+ <rect class="f-node" x="433" y="205" width="262" height="90" rx="7" />
+ <text class="f-t" x="451" y="240" font-size="23" text-anchor="start" font-weight="600">1.44</text>
+ <rect class="f-bar2" x="527" y="225" width="97.92" height="13" rx="3" />
+ <text class="f-m" x="451" y="274" font-size="15" text-anchor="start" font-weight="400">Break-even</text>
+ <text class="f-t" x="676" y="274" font-size="17" text-anchor="end" font-weight="600">105.44</text>
+ <text class="f-m" x="25" y="329" font-size="15" text-anchor="start" font-weight="400">Bar length shows the premium per share at the model price.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" role="img" aria-label="终点相同，经历的回撤不同">
+<rect class="f-bg" width="720" height="348" rx="8"/>
+<text class="f-t" font-size="22" font-weight="650" text-anchor="start" x="26" y="36">终点相同，经历的回撤不同</text>
+<path class="f-lnrule" d="M60 74H692 M60 131H692 M60 188H692 M60 245H692"/>
+
+<text class="f-t" font-size="17" text-anchor="end" x="48" y="80">200</text>
+<text class="f-t" font-size="17" text-anchor="end" x="48" y="137">160</text>
+<text class="f-t" font-size="17" text-anchor="end" x="48" y="194">120</text>
+<text class="f-t" font-size="17" text-anchor="end" x="48" y="251">80</text>
+<path class="f-lnhl" stroke-width="3.5" d="M80 216.5L259 131L438 176.6L617 74"/>
+<path class="f-lnalt" stroke-width="3.5" stroke-dasharray="8 5" d="M80 216.5L259 131L438 245L617 74"/>
+<path class="f-ln" stroke-dasharray="3 4" d="M259 131H446"/>
+<g class="f-fillhl"><circle cx="80" cy="216.5" r="5"/><circle cx="259" cy="131" r="5"/><circle cx="438" cy="176.6" r="6"/><circle cx="617" cy="74" r="5"/></g>
+<circle class="f-alt" cx="438" cy="245" r="6"/>
+<text class="f-t" font-size="18" text-anchor="middle" x="80" y="203">100</text>
+<text class="f-t" font-size="18" text-anchor="middle" x="259" y="115">高点 · 160</text>
+<text class="f-h" font-size="18" font-weight="650" text-anchor="middle" x="430" y="164">A   128</text>
+<text class="f-t" font-size="18" font-weight="650" text-anchor="middle" x="438" y="270">B   80</text>
+<text class="f-t" font-size="18" text-anchor="middle" x="611" y="63">200</text>
+<text class="f-t" font-size="16" text-anchor="end" x="625" y="270">时间 →</text>
+
+<path class="f-lnrule" d="M26 294H694"/>
+<text class="f-t" font-size="17" x="26" y="326">A   回撤 20% · 回本需涨 25%</text>
+<text class="f-t" font-size="17" x="364" y="326">     B   回撤 50% · 回本需涨 100%</text>
+</svg>

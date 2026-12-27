@@ -1,0 +1,63 @@
+<svg class="fig-svg" viewBox="0 0 720 372" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="时段 VWAP 和上下各 2% 的轨道，对照两种锚点选择。">
+<rect width="720" height="372" rx="8" class="f-bg"/>
+<text x="185.00" y="33.00" font-size="18" class="f-t" font-weight="650" text-anchor="middle">时段 VWAP  ±2%</text>
+<text x="541.00" y="33.00" font-size="18" class="f-t" font-weight="650" text-anchor="middle">两种锚点规则</text>
+<path d="M360.00 18.00 L360.00 353.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<path d="M50.00 279.00 L275.00 279.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="44.00" y="284.00" font-size="13" class="f-t" font-weight="500" text-anchor="end">97</text>
+<path d="M50.00 217.50 L275.00 217.50" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="44.00" y="222.50" font-size="13" class="f-t" font-weight="500" text-anchor="end">100</text>
+<path d="M50.00 156.00 L275.00 156.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="44.00" y="161.00" font-size="13" class="f-t" font-weight="500" text-anchor="end">103</text>
+<path d="M50.00 94.50 L275.00 94.50" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="44.00" y="99.50" font-size="13" class="f-t" font-weight="500" text-anchor="end">106</text>
+<text x="65.00" y="306.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">09:30</text>
+<text x="131.00" y="306.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">09:35</text>
+<text x="197.00" y="306.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">09:40</text>
+<text x="263.00" y="306.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">09:45</text>
+<path d="M65.00 217.50 L131.00 94.50 L197.00 176.50 L263.00 279.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M263.00 279.00 L278.00 280.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="283.00" y="284.00" font-size="14" class="f-t" font-weight="625" text-anchor="start">97.00</text>
+<path d="M65.00 176.50 L131.00 145.13 L197.00 143.04 L263.00 159.08" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M263.00 159.08 L278.00 160.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="283.00" y="164.00" font-size="14" class="f-alt" font-weight="625" text-anchor="start">102.85</text>
+<path d="M65.00 258.50 L131.00 228.37 L197.00 226.36 L263.00 241.76" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M263.00 241.76 L278.00 242.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="283.00" y="246.00" font-size="14" class="f-alt" font-weight="625" text-anchor="start">98.82</text>
+<path d="M65.00 217.50 L131.00 186.75 L197.00 184.70 L263.00 200.42" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M263.00 200.42 L278.00 200.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="283.00" y="204.00" font-size="14" class="f-h" font-weight="625" text-anchor="start">100.83</text>
+<path d="M18.00 342.00 L44.00 342.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="52.00" y="347.00" font-size="14" class="f-t" font-weight="500" text-anchor="start">收盘</text>
+<path d="M107.00 342.00 L133.00 342.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="140.00" y="347.00" font-size="14" class="f-t" font-weight="500" text-anchor="start">均价</text>
+<path d="M210.00 342.00 L236.00 342.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="243.00" y="347.00" font-size="14" class="f-t" font-weight="500" text-anchor="start">上下轨</text>
+<path d="M406.00 279.00 L631.00 279.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="400.00" y="284.00" font-size="13" class="f-t" font-weight="500" text-anchor="end">97</text>
+<path d="M406.00 217.50 L631.00 217.50" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="400.00" y="222.50" font-size="13" class="f-t" font-weight="500" text-anchor="end">100</text>
+<path d="M406.00 156.00 L631.00 156.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="400.00" y="161.00" font-size="13" class="f-t" font-weight="500" text-anchor="end">103</text>
+<path d="M406.00 94.50 L631.00 94.50" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="400.00" y="99.50" font-size="13" class="f-t" font-weight="500" text-anchor="end">106</text>
+<text x="421.00" y="306.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">09:30</text>
+<text x="487.00" y="306.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">09:35</text>
+<text x="553.00" y="306.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">09:40</text>
+<text x="619.00" y="306.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">09:45</text>
+<path d="M421.00 217.50 L487.00 94.50 L553.00 176.50 L619.00 279.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M619.00 279.00 L634.00 280.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="639.00" y="284.00" font-size="14" class="f-t" font-weight="625" text-anchor="start">97.00</text>
+<path d="M487.00 94.50 L553.00 135.50 L619.00 183.33" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M619.00 183.33 L634.00 175.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="639.00" y="179.00" font-size="14" class="f-alt" font-weight="625" text-anchor="start">101.67</text>
+<path d="M421.00 217.50 L487.00 186.75 L553.00 184.70 L619.00 200.42" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M619.00 200.42 L634.00 212.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="639.00" y="216.00" font-size="14" class="f-h" font-weight="625" text-anchor="start">100.83</text>
+<circle cx="421.00" cy="217.50" r="5" class="f-hollow" stroke-width="2"/>
+<circle cx="487.00" cy="94.50" r="5" class="f-altsoft" stroke-width="2"/>
+<path d="M377.00 342.00 L401.00 342.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="409.00" y="347.00" font-size="14" class="f-t" font-weight="500" text-anchor="start">最大量起算</text>
+<path d="M551.00 342.00 L575.00 342.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="583.00" y="347.00" font-size="14" class="f-t" font-weight="500" text-anchor="start">最高价起算</text>
+</svg>

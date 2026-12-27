@@ -1,0 +1,58 @@
+<svg class="fig-svg" viewBox="0 0 780 382" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="At a $45 sell limit, only eight of 20 shares fill for $360, leaving 12 shares open.">
+<rect x="0" y="0" width="780" height="382" rx="8" class="f-bg"/>
+<text x="24" y="38" font-size="23" class="f-t" font-weight="650" text-anchor="start">After hours  ·  A 20-share sell limit</text>
+<text x="754" y="37" font-size="17" class="f-h" font-weight="600" text-anchor="end">17:10 ET</text>
+<rect x="23" y="59" width="350" height="302" rx="8" class="f-node"/>
+<rect x="389" y="59" width="368" height="302" rx="8" class="f-node"/>
+<circle class="f-fillhl" cx="50" cy="89" r="13"/>
+<text x="50" y="94" font-size="15" class="f-onhl" font-weight="650" text-anchor="middle">1</text>
+<text x="72" y="95" font-size="18" class="f-t" font-weight="650" text-anchor="start">Review the ticket</text>
+<text x="42" y="136" font-size="16" class="f-t" font-weight="400" text-anchor="start">Direction</text>
+<text x="354" y="136" font-size="17" class="f-t" font-weight="600" text-anchor="end">SELL</text>
+<text x="42" y="171" font-size="16" class="f-t" font-weight="400" text-anchor="start">Order type</text>
+<text x="354" y="171" font-size="17" class="f-t" font-weight="600" text-anchor="end">Limit</text>
+<text x="42" y="206" font-size="16" class="f-t" font-weight="400" text-anchor="start">Quantity</text>
+<text x="354" y="206" font-size="17" class="f-t" font-weight="600" text-anchor="end">20</text>
+<rect x="35" y="218" width="326" height="36" rx="4" class="f-fillsoft"/>
+<text x="42" y="242" font-size="16" class="f-t" font-weight="400" text-anchor="start">Limit price</text>
+<text x="354" y="242" font-size="17" class="f-h" font-weight="600" text-anchor="end">$45.00</text>
+<text x="42" y="280" font-size="16" class="f-t" font-weight="400" text-anchor="start">Session</text>
+<text x="354" y="280" font-size="17" class="f-t" font-weight="600" text-anchor="end">Extended hours</text>
+<text x="42" y="316" font-size="16" class="f-t" font-weight="400" text-anchor="start">Time in force</text>
+<text x="354" y="316" font-size="17" class="f-t" font-weight="600" text-anchor="end">Day</text>
+<circle class="f-fillhl" cx="418" cy="89" r="13"/>
+<text x="418" y="94" font-size="15" class="f-onhl" font-weight="650" text-anchor="middle">2</text>
+<text x="440" y="95" font-size="18" class="f-t" font-weight="650" text-anchor="start">Check the best bid</text>
+<text x="412" y="130" font-size="15" class="f-t" font-weight="500" text-anchor="start">Bid</text>
+<text x="535" y="130" font-size="15" class="f-t" font-weight="500" text-anchor="start">Last</text>
+<text x="656" y="130" font-size="15" class="f-t" font-weight="500" text-anchor="start">Ask</text>
+<text x="412" y="159" font-size="20" class="f-h" font-weight="650" text-anchor="start">$45.00</text>
+<text x="535" y="159" font-size="20" class="f-t" font-weight="650" text-anchor="start">$45.40</text>
+<text x="656" y="159" font-size="20" class="f-t" font-weight="650" text-anchor="start">$45.60</text>
+<path d="M412 177 L734 177" class="f-lnrule" stroke-width="1"/>
+<text x="412" y="207" font-size="17" class="f-t" font-weight="600" text-anchor="start">Size at bid  ·  8 shares</text>
+<rect x="412" y="224" width="12" height="26" rx="2" class="f-fillhl"/>
+<rect x="428.2" y="224" width="12" height="26" rx="2" class="f-fillhl"/>
+<rect x="444.4" y="224" width="12" height="26" rx="2" class="f-fillhl"/>
+<rect x="460.6" y="224" width="12" height="26" rx="2" class="f-fillhl"/>
+<rect x="476.8" y="224" width="12" height="26" rx="2" class="f-fillhl"/>
+<rect x="493" y="224" width="12" height="26" rx="2" class="f-fillhl"/>
+<rect x="509.2" y="224" width="12" height="26" rx="2" class="f-fillhl"/>
+<rect x="525.4" y="224" width="12" height="26" rx="2" class="f-fillhl"/>
+<rect x="541.6" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="557.8" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="574" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="590.2" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="606.4" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="622.6" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="638.8" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="655" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="671.2" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="687.4" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="703.5999999999999" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<rect x="719.8" y="224" width="12" height="26" rx="2" class="f-bar"/>
+<text x="412" y="281" font-size="17" class="f-h" font-weight="600" text-anchor="start">8 filled</text>
+<text x="734" y="281" font-size="17" class="f-t" font-weight="500" text-anchor="end">12 still open</text>
+<text x="412" y="328" font-size="16" class="f-t" font-weight="400" text-anchor="start">Proceeds if 8 fill at $45</text>
+<text x="734" y="328" font-size="17" class="f-h" font-weight="600" text-anchor="end">$360</text>
+</svg>

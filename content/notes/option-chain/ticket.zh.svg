@@ -1,0 +1,46 @@
+<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三张 102 Call 的卖出委托，预览预计毛收入 660，提交后尚未成交，改价后成交两张收到 410 美元。" viewBox="0 0 720 379">
+ <rect class="f-bg" x="0" y="0" width="720" height="379" rx="8" />
+ <text class="f-t" x="24" y="36" font-size="22" text-anchor="start" font-weight="600">卖出三张 102 Call</text>
+ <text class="f-m" x="696" y="35" font-size="15" text-anchor="end" font-weight="400">当日有效   ·   卖出平仓</text>
+ <rect class="f-node" x="22" y="61" width="212" height="242" rx="8" />
+ <circle class="f-fillhl" cx="47" cy="89" r="12" />
+ <text class="f-onhl" x="47" y="94" font-size="14" text-anchor="middle" font-weight="600">1</text>
+ <text class="f-t" x="70" y="95" font-size="18" text-anchor="start" font-weight="600">预览</text>
+ <text class="f-m" x="38" y="133" font-size="15" text-anchor="start" font-weight="400">限价</text>
+ <text class="f-t" x="218" y="133" font-size="18" text-anchor="end" font-weight="600">2.20</text>
+ <text class="f-m" x="38" y="164" font-size="15" text-anchor="start" font-weight="400">买 / 卖</text>
+ <text class="f-t" x="218" y="164" font-size="16" text-anchor="end" font-weight="400">2.00 / 2.20</text>
+ <text class="f-m" x="38" y="195" font-size="15" text-anchor="start" font-weight="400">已成交</text>
+ <text class="f-t" x="218" y="195" font-size="17" text-anchor="end" font-weight="600">—</text>
+ <line class="f-lnrule" x1="38" y1="211" x2="218" y2="211" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="38" y="238" font-size="15" text-anchor="start" font-weight="400">若全成，预计毛收入</text>
+ <text class="f-t" x="38" y="278" font-size="28" text-anchor="start" font-weight="600">$660</text>
+ <rect class="f-node" x="254" y="61" width="212" height="242" rx="8" />
+ <circle class="f-fillhl" cx="279" cy="89" r="12" />
+ <text class="f-onhl" x="279" y="94" font-size="14" text-anchor="middle" font-weight="600">2</text>
+ <text class="f-t" x="302" y="95" font-size="18" text-anchor="start" font-weight="600">已提交</text>
+ <text class="f-m" x="270" y="133" font-size="15" text-anchor="start" font-weight="400">限价</text>
+ <text class="f-t" x="450" y="133" font-size="18" text-anchor="end" font-weight="600">2.15</text>
+ <text class="f-m" x="270" y="164" font-size="15" text-anchor="start" font-weight="400">买 / 卖</text>
+ <text class="f-t" x="450" y="164" font-size="16" text-anchor="end" font-weight="400">2.05 / 2.15</text>
+ <text class="f-m" x="270" y="195" font-size="15" text-anchor="start" font-weight="400">已成交</text>
+ <text class="f-t" x="450" y="195" font-size="17" text-anchor="end" font-weight="600">0 / 3</text>
+ <line class="f-lnrule" x1="270" y1="211" x2="450" y2="211" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="270" y="238" font-size="15" text-anchor="start" font-weight="400">实际毛收入</text>
+ <text class="f-t" x="270" y="278" font-size="28" text-anchor="start" font-weight="600">$0</text>
+ <rect class="f-hl" x="486" y="61" width="212" height="242" rx="8" />
+ <circle class="f-fillhl" cx="511" cy="89" r="12" />
+ <text class="f-onhl" x="511" y="94" font-size="14" text-anchor="middle" font-weight="600">3</text>
+ <text class="f-t" x="534" y="95" font-size="18" text-anchor="start" font-weight="600">部分成交</text>
+ <text class="f-m" x="502" y="133" font-size="15" text-anchor="start" font-weight="400">限价</text>
+ <text class="f-t" x="682" y="133" font-size="18" text-anchor="end" font-weight="600">2.05</text>
+ <text class="f-m" x="502" y="164" font-size="15" text-anchor="start" font-weight="400">买 / 卖</text>
+ <text class="f-t" x="682" y="164" font-size="16" text-anchor="end" font-weight="400">2.05 / 2.15</text>
+ <text class="f-m" x="502" y="195" font-size="15" text-anchor="start" font-weight="400">已成交</text>
+ <text class="f-t" x="682" y="195" font-size="17" text-anchor="end" font-weight="600">2 / 3</text>
+ <line class="f-lnrule" x1="502" y1="211" x2="682" y2="211" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="502" y="238" font-size="15" text-anchor="start" font-weight="400">实际毛收入</text>
+ <text class="f-h" x="502" y="278" font-size="28" text-anchor="start" font-weight="600">$410</text>
+ <text class="f-t" x="24" y="339" font-size="16" text-anchor="start" font-weight="400">1 → 2    提交前修改限价。</text>
+ <text class="f-t" x="24" y="365" font-size="16" text-anchor="start" font-weight="400">2 → 3    改单获确认后成交两张，剩下一张仍挂在 2.05。</text>
+</svg>

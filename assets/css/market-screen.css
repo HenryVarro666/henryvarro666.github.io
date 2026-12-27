@@ -1,0 +1,22 @@
+figure.market-exercise { margin:1.5rem 0; max-width:100%; text-align:left }
+market-screen:not(:defined) { display:none }
+market-screen { display:block; background:var(--wash); color:var(--ink); padding:1rem; font:inherit; font-size:var(--step--1); line-height:1.5; font-variant-numeric:tabular-nums; container-type:inline-size }
+market-screen .screen-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:.35rem; margin:.65rem 0 }
+market-screen b { display:block; font-size:1.12em; font-weight:650 }
+market-screen svg.fig-svg { display:block; width:100%; min-width:0; height:auto; margin:0 0 .65rem }
+market-screen .screen-actions { display:flex; gap:.4rem; flex-wrap:wrap; margin:.55rem 0 }
+market-screen :is(button,input) { font:inherit; border:1px solid var(--muted); background:var(--paper); color:var(--ink); border-radius:4px; padding:.35rem .52rem; box-sizing:border-box; min-height:2.5rem; }
+market-screen button { flex:1 0 auto; cursor:pointer }
+market-screen button[aria-pressed=true] { background:var(--fig-hl); border-color:var(--fig-hl); color:var(--fig-on-hl) }
+market-screen output { display:block; margin:.8rem 0 .2rem; padding-top:.6rem; border-top:1px solid var(--rule); white-space:pre-line; overflow-wrap:anywhere }
+market-screen .screen-row { display:grid; grid-template-columns:1.4fr 1fr 1.15fr; align-items:center; gap:.35rem; border-top:1px solid var(--rule); padding:.65rem 0 }
+market-screen .screen-row small { font-size:.9em; grid-column:1/-1 }
+market-screen .screen-row div:last-of-type { text-align:right }
+market-screen input { display:block; min-width:0; width:100%; font-size:1rem; padding:.2rem; max-width:8rem }
+market-screen .screen-row label { min-width:0 }
+@container (max-width: 25rem) {
+  market-screen[data-view=tape] .screen-actions { display:grid; grid-template-columns:repeat(3,1fr) }
+  market-screen .screen-row { grid-template-columns:1fr 1fr }
+  market-screen .screen-row div:first-child { grid-column:1/-1 }
+  market-screen .screen-row div:first-child b { display:inline; margin-right:.5rem }
+}

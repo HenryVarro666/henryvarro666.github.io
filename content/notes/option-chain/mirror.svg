@@ -1,0 +1,71 @@
+<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A mirrored chain for a $100 stock. The 102 call is bid at 2.05 and offered at 2.15. The 102 put is in the money." viewBox="0 0 720 390">
+ <rect class="f-bg" x="0" y="0" width="720" height="390" rx="8" />
+ <text class="f-t" x="24" y="36" font-size="22" text-anchor="start" font-weight="600">Read out from the strike</text>
+ <text class="f-m" x="696" y="35" font-size="15" text-anchor="end" font-weight="400">Stock 100.00    ·    14 days left</text>
+ <rect class="f-node" x="313" y="58" width="94" height="221" rx="6" />
+ <text class="f-h" x="164" y="79" font-size="18" text-anchor="middle" font-weight="600">←   Calls</text>
+ <text class="f-t" x="556" y="79" font-size="18" text-anchor="middle" font-weight="600">Puts   →</text>
+ <text class="f-m" x="360" y="79" font-size="17" text-anchor="middle" font-weight="400">↑</text>
+ <text class="f-m" x="56" y="107" font-size="15" text-anchor="middle" font-weight="400">Spread</text>
+ <text class="f-m" x="130" y="107" font-size="15" text-anchor="middle" font-weight="400">Ask</text>
+ <text class="f-m" x="202" y="107" font-size="15" text-anchor="middle" font-weight="400">Bid</text>
+ <text class="f-m" x="274" y="107" font-size="15" text-anchor="middle" font-weight="400">Vol.</text>
+ <text class="f-m" x="360" y="107" font-size="15" text-anchor="middle" font-weight="400">Strike</text>
+ <text class="f-m" x="446" y="107" font-size="15" text-anchor="middle" font-weight="400">Vol.</text>
+ <text class="f-m" x="518" y="107" font-size="15" text-anchor="middle" font-weight="400">Bid</text>
+ <text class="f-m" x="590" y="107" font-size="15" text-anchor="middle" font-weight="400">Ask</text>
+ <text class="f-m" x="664" y="107" font-size="15" text-anchor="middle" font-weight="400">Spread</text>
+ <line class="f-lnrule" x1="20" y1="120" x2="700" y2="120" stroke-width="1" stroke-dasharray="none" />
+ <rect class="f-fillsoft" x="21" y="122" width="289" height="50" rx="4" />
+ <text class="f-t" x="56" y="149" font-size="17" text-anchor="middle" font-weight="400">2.47%</text>
+ <text class="f-t" x="130" y="149" font-size="17" text-anchor="middle" font-weight="400">4.10</text>
+ <text class="f-t" x="202" y="149" font-size="17" text-anchor="middle" font-weight="400">4.00</text>
+ <text class="f-t" x="274" y="149" font-size="17" text-anchor="middle" font-weight="400">116</text>
+ <text class="f-h" x="360" y="149" font-size="19" text-anchor="middle" font-weight="600">98</text>
+ <text class="f-t" x="446" y="149" font-size="17" text-anchor="middle" font-weight="400">480</text>
+ <text class="f-t" x="518" y="149" font-size="17" text-anchor="middle" font-weight="400">2.00</text>
+ <text class="f-t" x="590" y="149" font-size="17" text-anchor="middle" font-weight="400">2.10</text>
+ <text class="f-t" x="664" y="149" font-size="17" text-anchor="middle" font-weight="400">4.88%</text>
+ <line class="f-lnbar" x1="302" y1="159" x2="246" y2="159" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnhl" x1="302" y1="159" x2="291.17" y2="159" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnbar" x1="418" y1="159" x2="474" y2="159" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnhl" x1="418" y1="159" x2="462.8" y2="159" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnrule" x1="20" y1="174" x2="700" y2="174" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-t" x="56" y="203" font-size="17" text-anchor="middle" font-weight="400">3.37%</text>
+ <text class="f-t" x="130" y="203" font-size="17" text-anchor="middle" font-weight="400">3.02</text>
+ <text class="f-t" x="202" y="203" font-size="17" text-anchor="middle" font-weight="400">2.92</text>
+ <text class="f-t" x="274" y="203" font-size="17" text-anchor="middle" font-weight="400">590</text>
+ <text class="f-h" x="360" y="203" font-size="19" text-anchor="middle" font-weight="600">100</text>
+ <text class="f-t" x="446" y="203" font-size="17" text-anchor="middle" font-weight="400">395</text>
+ <text class="f-t" x="518" y="203" font-size="17" text-anchor="middle" font-weight="400">2.92</text>
+ <text class="f-t" x="590" y="203" font-size="17" text-anchor="middle" font-weight="400">3.02</text>
+ <text class="f-t" x="664" y="203" font-size="17" text-anchor="middle" font-weight="400">3.37%</text>
+ <line class="f-lnbar" x1="302" y1="213" x2="246" y2="213" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnhl" x1="302" y1="213" x2="246.93" y2="213" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnbar" x1="418" y1="213" x2="474" y2="213" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnhl" x1="418" y1="213" x2="454.87" y2="213" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnrule" x1="20" y1="228" x2="700" y2="228" stroke-width="1" stroke-dasharray="none" />
+ <rect class="f-fillsoft" x="410" y="230" width="289" height="50" rx="4" />
+ <rect class="f-hl" x="314" y="230" width="92" height="49" rx="4" />
+ <text class="f-t" x="56" y="257" font-size="17" text-anchor="middle" font-weight="400">4.76%</text>
+ <text class="f-h" x="130" y="257" font-size="17" text-anchor="middle" font-weight="600">2.15</text>
+ <text class="f-h" x="202" y="257" font-size="17" text-anchor="middle" font-weight="600">2.05</text>
+ <text class="f-t" x="274" y="257" font-size="17" text-anchor="middle" font-weight="400">320</text>
+ <text class="f-h" x="360" y="257" font-size="19" text-anchor="middle" font-weight="600">102</text>
+ <text class="f-t" x="446" y="257" font-size="17" text-anchor="middle" font-weight="400">128</text>
+ <text class="f-t" x="518" y="257" font-size="17" text-anchor="middle" font-weight="400">4.05</text>
+ <text class="f-t" x="590" y="257" font-size="17" text-anchor="middle" font-weight="400">4.15</text>
+ <text class="f-t" x="664" y="257" font-size="17" text-anchor="middle" font-weight="400">2.44%</text>
+ <line class="f-lnbar" x1="302" y1="267" x2="246" y2="267" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnhl" x1="302" y1="267" x2="272.13" y2="267" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnbar" x1="418" y1="267" x2="474" y2="267" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnhl" x1="418" y1="267" x2="429.95" y2="267" stroke-width="5" stroke-dasharray="none" />
+ <line class="f-lnrule" x1="20" y1="282" x2="700" y2="282" stroke-width="1" stroke-dasharray="none" />
+ <rect class="f-hl" x="24" y="302" width="18" height="16" rx="3" />
+ <text class="f-t" x="50" y="316" font-size="15" text-anchor="start" font-weight="400">In the money</text>
+ <text class="f-m" x="696" y="316" font-size="15" text-anchor="end" font-weight="400">Vol. = contracts traded today</text>
+ <text class="f-h" x="24" y="361" font-size="18" text-anchor="start" font-weight="600">102 Call</text>
+ <text class="f-t" x="132" y="361" font-size="16" text-anchor="start" font-weight="400">Distance  2.00</text>
+ <text class="f-t" x="349" y="361" font-size="16" text-anchor="middle" font-weight="400">Rel. dist.  2.00%</text>
+ <text class="f-t" x="696" y="361" font-size="16" text-anchor="end" font-weight="400">Implied volatility  38%</text>
+</svg>

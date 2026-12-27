@@ -21,6 +21,16 @@ topics: [trading, personal-finance]
 
 在 TradingView 里可用 **Moving Average Ribbon** 分别设置三条线的算法和长度。复现别人的图时，核对来源是否选 Close、周期是否跟随主图、偏移是否为 0。EMA20 与 EMA21、EMA50 与 SMA50 都会画出不同的线，线的颜色可以自定。[多均线设置](https://www.tradingview.com/support/solutions/43000644913-moving-average-ribbon/)
 
+## 三条均线为什么只看见一条 {#settings}
+
+若图例连续写了三次 `EMA 9 close`，三条线就会精确重叠。打开每一项的齿轮，在**输入**里分别改长度和来源，在**样式**里改颜色和虚实。若目标是 EMA10、EMA21、SMA50，前两条选 Moving Average Exponential，第三条选 Simple Moving Average。Double EMA 和 Triple EMA 是另外的算法。只想看原线时，把额外平滑设为 None。[额外平滑的作用](https://www.tradingview.com/support/solutions/43000742042-i-see-a-smoothing-section-in-an-indicator-s-settings-what-does-it-do/) · [Triple EMA 算法](https://www.tradingview.com/support/solutions/43000591346-triple-ema/)
+
+![此前收盘一直是 100，随后连续十天收 110，再连续五天收 102。EMA10 最先上升，也最快回落。](response.svg "图 1。给三条均线输入同样的收盘价。第 11 天价格向下跳，50 日简单均线仍缓慢上行。")
+
+第 10 天，EMA10 约为 108.66，EMA21 约为 106.14，SMA50 是 102。第 11 天收盘跌到 102，为什么 SMA50 反而升到 102.04？因为窗口移出的旧价格是 100，换进来的是 102，均值增加 (102 − 100) ÷ 50 = **0.04**。均线朝上与当天价格下跌可以同时发生。
+
+有些图例只写 Moving Averages 和三个彩色数字。把光标停在同一根上，能按颜色把数值配回曲线，不能由白、绿、紫反推出它们的长度。另一种布局同时放 EMA10、20、50、200，白色可能留给 200 期线，也可能留给下方的[均量线](/zh/notes/reading-charts/#volume-ma)。右上角的 [ATR、ADR%](/zh/notes/trade-review/#atr) 描述波幅。若另有 LoD dist.，先查脚本把当日最低价（Low of Day）到现价的距离除以什么。相距 2 美元、日低 100、ATR 为 4 时，按日低算是 2%，按 ATR 算就是 50%。
+
 ## 用三根线算出两个成交量加权均价 {#vwap}
 
 成交量加权均价（Volume Weighted Average Price，VWAP）把价格乘以成交量，累加后再除以累计成交量。逐笔数据可直接使用每笔的成交价。图表只有分时 K 线时，常用 **HLC3 =（最高 + 最低 + 收盘）÷ 3** 代表一整根的价格，这样算出的值可能与逐笔结果有差异。[TradingView 的 VWAP 来源与重置周期](https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/)
@@ -40,11 +50,21 @@ topics: [trading, personal-finance]
 
 使用 TradingView 左侧绘图工具中的 **Anchored VWAP**，在公告对应的 K 线上点一下。把锚点、理由和选用的交易时段记下来，再检查走势。若用自动选点的脚本，要先读清楚它何时重选高低点、换锚或重算历史值。[手动选择锚点](https://www.tradingview.com/support/solutions/43000669764-anchored-vwap-drawing-tool/)
 
-![三个时间点的收盘价、开盘以来的加权均价和从第二根开始的锚定均价。最后的 102 介于 101.60 与 104 之间。](anchors.svg "图 1。同一批价格和成交量，只换起点。横轴标注每根的开始时间，点值在该根结束后计算。")
+![三个时间点的收盘价、开盘以来的加权均价和从第二根开始的锚定均价。最后的 102 介于 101.60 与 104 之间。](anchors.svg "图 2。同一批价格和成交量，只换起点。横轴标注每根的开始时间，点值在该根结束后计算。")
 
 最后一根收在 102，高于刚算出的 EMA10 和时段 VWAP，低于公告后的 AVWAP。可以据此写下“价格从 106 回落，仍高于开盘以来的加权均价”。**看不出的是谁还持有股票。** 假设有人在 106 买了 100 股，在 102 全卖掉。另一种情况是第二笔由完全不同的人卖出。两种情况下这两笔都贡献 20,800，均价同为 104，原买家是否还在却完全相反。
 
 研究前高附近是否有卖压，可以预先标出[前期压力区](/zh/notes/reading-charts/#levels)，记录下次触及时的成交量、收盘位置和后续回踩结果。不要在看完结果后反复移动锚点，直到某一条线刚好穿过转折点。
+
+## 三条 VWAP 线是三个锚点吗 {#bands}
+
+先在指标名里找 Session、Auto Anchored 或社区脚本的作者，再看输入和样式。两条同色线分列均价上下时，先检查是否勾选了上下轨。下图接着图 2，再添一根 09:45 的 5 分钟线，最高 98、最低 96、收盘 97，成交 100 股。
+
+![一组价格画出两种图。时段 VWAP 和百分之二上下轨共用同一个起点，自动锚定最高价与最高量则分别从第二根和第一根开始。](bands.svg "图 3。左侧按时段均价上下各 2% 画轨道。右侧只在这四根中找最高价和最大量，分别计算两种锚点的结果。")
+
+- **时段 VWAP。** 最新均价是 (50,800 + 9,700) ÷ 600 ≈ 100.83。设置百分比模式、倍数 2，下轨约 98.82，上轨约 102.85。收在 97，低于下轨约 1.82。仅凭三条线的间距，不能认定它们是两倍标准差，也不能断言价格会回到均价。
+- **内置 VWAP Auto Anchored。** 若选择最近四根的最高价，起点是 09:35，均价 (20,800 + 9,700) ÷ 300 ≈ 101.67。选择最大量则从 09:30 起算，得到 100.83。两种设置要分别计算。若锚定周期选 Auto，日内图按时段，1D 日线按月。滚动窗口移走旧极值，锚点也可能改变。[自动锚定规则](https://www.tradingview.com/support/solutions/43000652199-vwap-auto-anchored/)
+- **社区 Auto AVWAP。** 若显示四组红绿点和 `WMA hlc3`，先看脚本说明中每组的锚点和加权方式。WMA 通常指加权移动平均，不能据此认定图上已经有 EMA10。可在同一张图手动锚定一个已知事件，逐根核对数值。只看点的颜色和上下顺序，无法确定哪条来自更早的高点。[加权移动平均](https://www.tradingview.com/support/solutions/43000594680-weighted-moving-average/)
 
 ## Pivot 是公式、拐点，还是突破位 {#pivot}
 
@@ -57,6 +77,8 @@ topics: [trading, personal-finance]
 | [突破交易](/zh/notes/breakout-study/#base)里的 pivot | 交易者事先标出的整理区上沿等触发位置 | 画好区间时，需另写盘中还是收盘确认 |
 
 公式型枢轴点还要注明类型和基准周期。图上回标到前几根的拐点，在当时可能还无法确认。回测应使用确认时刻。[传统枢轴公式](https://www.tradingview.com/support/solutions/43000521824-pivot-points-standard/) · [局部高低点](https://www.tradingview.com/support/solutions/43000589195-pivot-points-high-low/)
+
+回到[九天的练习图](/zh/notes/reading-charts/#levels)。第 6 天最高 105，超过前两根的 103.5、102，也超过后两根的 104.5、103。若左右各看两根，第 6 天的局部高点要等**第 8 天收盘**才确认。第 9 天越过 105 又收回，回头看，局部高点依然成立，收盘突破条件依然没有满足。
 
 ## 自测，假如最大的一笔量换了位置 {#check}
 

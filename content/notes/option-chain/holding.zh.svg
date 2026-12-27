@@ -1,0 +1,29 @@
+<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最新成交 2.18，按 2.10 估值，三张合计 630 美元。今日亏 60，自买入赚 90。" viewBox="0 0 720 380">
+ <rect class="f-bg" x="0" y="0" width="720" height="380" rx="8" />
+ <text class="f-t" x="24" y="36" font-size="22" text-anchor="start" font-weight="600">合约行情与持仓</text>
+ <text class="f-m" x="696" y="35" font-size="15" text-anchor="end" font-weight="400">102 Call   ·   卖出前</text>
+ <rect class="f-node" x="22" y="56" width="676" height="85" rx="8" />
+ <text class="f-m" x="103" y="86" font-size="15" text-anchor="middle" font-weight="400">最近成交</text>
+ <text class="f-t" x="103" y="120" font-size="21" text-anchor="middle" font-weight="600">2.18</text>
+ <text class="f-m" x="253" y="86" font-size="15" text-anchor="middle" font-weight="400">昨收</text>
+ <text class="f-t" x="253" y="120" font-size="21" text-anchor="middle" font-weight="600">2.30</text>
+ <text class="f-m" x="443" y="86" font-size="15" text-anchor="middle" font-weight="400">买价 / 卖价</text>
+ <text class="f-t" x="443" y="120" font-size="21" text-anchor="middle" font-weight="600">2.05 / 2.15</text>
+ <text class="f-m" x="617" y="86" font-size="15" text-anchor="middle" font-weight="400">估值单价</text>
+ <text class="f-h" x="617" y="120" font-size="21" text-anchor="middle" font-weight="600">2.10</text>
+ <text class="f-t" x="42" y="183" font-size="17" text-anchor="start" font-weight="400">市值</text>
+ <text class="f-m" x="365" y="183" font-size="17" text-anchor="middle" font-weight="400">2.10 × 100 × 3</text>
+ <text class="f-t" x="678" y="183" font-size="19" text-anchor="end" font-weight="600">$630</text>
+ <text class="f-t" x="42" y="228" font-size="17" text-anchor="start" font-weight="400">成本</text>
+ <text class="f-m" x="365" y="228" font-size="17" text-anchor="middle" font-weight="400">1.80 × 100 × 3</text>
+ <text class="f-t" x="678" y="228" font-size="19" text-anchor="end" font-weight="600">$540</text>
+ <text class="f-t" x="42" y="273" font-size="17" text-anchor="start" font-weight="400">今日盈亏</text>
+ <text class="f-m" x="365" y="273" font-size="17" text-anchor="middle" font-weight="400">(2.10 − 2.30) × 300</text>
+ <text class="f-t" x="678" y="273" font-size="19" text-anchor="end" font-weight="600">−$60</text>
+ <rect class="f-fillsoft" x="22" y="291" width="676" height="42" rx="5" />
+ <text class="f-t" x="42" y="318" font-size="17" text-anchor="start" font-weight="600">持仓浮盈</text>
+ <text class="f-m" x="365" y="318" font-size="17" text-anchor="middle" font-weight="400">(2.10 − 1.80) × 300</text>
+ <text class="f-h" x="678" y="318" font-size="19" text-anchor="end" font-weight="600">+$90</text>
+ <text class="f-m" x="42" y="363" font-size="16" text-anchor="start" font-weight="400">持仓占比</text>
+ <text class="f-t" x="678" y="363" font-size="16" text-anchor="end" font-weight="400">630 ÷ 7,000 = 9%</text>
+</svg>

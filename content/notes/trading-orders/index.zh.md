@@ -28,7 +28,21 @@ topics: [trading, personal-finance]
 2. 在订单类型中选择 **Limit Order**，填股数和每股能接受的最低卖价。买入限价则是最高买价。选择 **Extended hours**，再核对有效期。若使用按股数或金额快捷卖出的预设限价，展开复核页看实际限价。[Robinhood 卖出股票](https://robinhood.com/us/en/support/articles/selling-a-stock/)
 3. 以 \$45.00 为卖出限价，若当前只有 8 股能按这个价格成交，剩余 12 股可能继续挂单。把限价设在 \$45.40，则要等有买家愿意支付至少 \$45.40。查看已成交数量、均价和剩余数量，才能确认还持有多少股。
 
+![模拟盘后限价卖出 20 股，买一只有 8 股对应的买单，余下 12 股仍在挂单。](sell-ticket.svg "美东 17:10 的模拟委托，每个方块代表一股。挂单送达前，买一数量仍可能改变。")
+
+若这 8 股成本均为 \$50，卖出收到 **\$360**，这部分的**已实现亏损为 \$40**。剩余 12 股仍随行情波动。反过来，若挂一张 \$45.40 的买入限价单，即便上一笔恰好成交在这个价格，当前卖家要价 \$45.60，买单仍可能等待。
+
 市价单（Market Order）按当时可获得的最佳价格成交，价格可能跨越多档。Robinhood 在盘后或夜盘收到的股票市价单会排队等常规开盘。**排队中（Queued）** 表示订单尚在等待，账户仍然承担持仓的价格波动。[各时段的订单处理](https://robinhood.com/us/en/support/articles/extendedhours-trading/)
+
+## 同一屏的 Filled 和 Queued 分别说明什么 {#order-status}
+
+另看一个没有手动卖出的情形。打开 Robinhood Legend 的 **Recent orders**，逐行核对代码、买卖方向、状态和数量。表格可以按状态排序，先后顺序要看时间戳。通过面板菜单补全列，再到订单详情核对触发价、到期时间和可执行时段。[Legend 的订单与自定义列](https://robinhood.com/us/en/support/articles/widgets-in-robinhood-legend/)
+
+![市价买单已成交 20 股，排队中的卖出止损单成交 0 股。图表菜单列出两种不同的卖出指令。](order-status.svg "上半部是两笔历史委托，下半部是两个备选指令。它们没有同时挂出。")
+
+**Filled Buy** 说明买入已成交。**Queued Sell** 配合 0 / 20，说明这张单尚未卖出一股。单凭 Queued 无法确认券商已在监控触发价。盘后提交的止损单可能还要等常规时段开始。图上标有 **STP** 的线显示止损委托价位，是否减仓要回到成交明细和持仓股数确认。还要核对小数位。若实际持有 20.25 股，止损卖单只写 20 股，全部成交后仍有 0.25 股。
+
+在 TradingView 图表菜单里，**Add alert** 设置提醒，**Draw horizontal line** 标记价位，选 **Sell** 则进入交易流程。使用快捷指令前先核对账户和股数。Robinhood Legend 开启 Auto-send 后可能跳过确认页。[TradingView 图表菜单](https://www.tradingview.com/support/solutions/43000699223-how-to-create-an-order-alert-and-price-line-anywhere-on-the-chart/) · [Legend 交易设置](https://robinhood.com/us/en/support/articles/trading-with-robinhood-legend/)
 
 ## 两张 Sell 单，跳空后会怎样 {#stop}
 
@@ -57,5 +71,7 @@ topics: [trading, personal-finance]
 | 部分指数期权 | 标普 500 指数期权（SPX）等另有夜间窗口，最后交易时间还取决于上午或下午结算和具体到期系列 |
 
 **到期日还要看券商何时停止接受新仓、何时开始处理风险仓位。** 例如在已开通到期日交易的 Robinhood 账户中，当天到期的股票和 ETF 期权通常只能开新仓到 15:30。券商从 15:30 起可能尝试平掉有风险的到期仓位，符合条件的延迟收市合约从 15:45 起。尝试平仓可能失败，指数期权另有规则。临近到期时，还需确认行权所需资金及券商的行权指令截止时间。[到期日与行权处理](https://robinhood.com/us/en/support/articles/expiration-exercise-and-assignment/)
+
+期货期权和加密资产期权需要另查各自交易场所的日历。把美东 09:30–16:00 换成北京时间，美国夏令时是 **21:30 至次日 04:00**，标准时是 **22:30 至次日 05:00**。例如美东 17:10，符合条件的正股还在交易，只能在常规时段交易的看涨期权已经收市。若合约尚未到期，[下一次开盘报价](/zh/notes/option-pricing/#overnight)可能反映隔夜变化。若当天已到期，可能再无交易机会。[美国时区换算](https://www.nist.gov/pml/time-and-frequency-division/local-time-faqs) · [北京时间](https://english.beijing.gov.cn/beijinginfo/facts/demographicgeography/202005/t20200518_1900888.html)
 
 继续看[期权链与限价平仓](/zh/notes/option-chain/)，或用[账户与持仓表](/zh/notes/brokerage-accounts/#positions)核对成交后的盈亏。[回到交易笔记](/zh/notes/trading/)
