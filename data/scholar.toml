@@ -1,12 +1,12 @@
 # All-time numbers displayed by the public profile, independent of OpenAlex.
-# Update manually. Keep just the main DeID-GPT entry for that paper.
-citations = "1,064"
+# Keep all cluster IDs from each Scholar cited-by link, including merged records.
+citations = "1,061"
 h_index = 11
-i10_index = 13
+i10_index = 12
 as_of = "Dec 27, 2026"
 
 [by_id]
-deid-gpt = { count = 336, cites = "12456905777111432519" }
+deid-gpt = { count = 346, cites = "12456905777111432519,1917179311484958739" }
 o1-evaluation = { count = 266, cites = "1438389564087891824,4569530237923816576,16794066841066227038" }
 agi-medical-imaging = { count = 85, cites = "18062545190651568920" }
 radiology-nli-tradeoffs = { count = 68, cites = "1216831083669011618" }

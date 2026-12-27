@@ -79,6 +79,7 @@ the other language in the same commit. `PROBLEM.md` has a `PROBLEM.zh.md` twin.
 
 ## Standing exceptions
 
+- For content updates, keep the original fonts, section order and page counts of the two-page research CV and one-page résumé.
 - Keep the dissertation title as plain text in the CV. Do not add a university dissertation link to the website or PDFs.
 - **Papers left out on purpose**: GP-GPT (arXiv 2409.09825). Do not add it back.
 - **open-llm-deid** (formerly Deid): the n2c2 2014 notes, model outputs on them and sentences

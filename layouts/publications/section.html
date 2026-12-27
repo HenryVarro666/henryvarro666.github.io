@@ -8,7 +8,7 @@
   {{- else }}{{ $published = $published | append . }}{{ end }}
 {{- end }}
 {{ partial "scholar-stats.html" . }}
-<p class="pub-source">Google Scholar lists <a href="#deid-gpt">DeID-GPT</a> twice. The totals above match the profile, while the paper below shows its main record only. OpenAlex counts are separate and were last checked on {{ time.Format "Jan 2, 2006" hugo.Data.citations.updated }}.</p>
+<p class="pub-source">The totals above come from Google Scholar. Each paper lists Google Scholar and OpenAlex citations separately when available. OpenAlex counts were last checked on {{ time.Format "Jan 2, 2006" hugo.Data.citations.updated }}.</p>
 <nav class="pub-nav" aria-label="Publication groups">
   <a href="#first-author">First author ({{ len $first }})</a>
   <a href="#co-authored">Co-authored papers ({{ len $published }})</a>
