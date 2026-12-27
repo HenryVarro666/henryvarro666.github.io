@@ -276,7 +276,23 @@ html:has(#viewer[open]) {overflow:hidden;}
 #trip .stay-summary {gap:.25rem .65rem;color:var(--quiet);font-size:.9rem;}
 #trip .stay-summary strong,#trip .stay-price strong {font-size:1.55rem;font-weight:730;line-height:1.3;letter-spacing:-.025em;color:var(--blue);}
 #trip .stay-summary strong+span {padding-left:.6rem;border-left:1px solid var(--rule);}
-#trip .stay-lead {margin-top:.65rem;}
+#trip .stay-lead {margin:.65rem 0 1rem;}
+#trip .save-options {margin:1.4rem 0 .85rem;}
+#trip #save-title {scroll-margin-top:9rem;}
+#trip .save-options>p {margin:.5rem 0 .8rem;font-size:.94rem;}
+#trip .save-hotel {background:var(--snow);border-radius:.45rem;padding:1rem 1.15rem;font-size:.9rem;break-inside:avoid;}
+#trip .save-hotel p {margin:.3rem 0;}
+#trip .save-hotel strong {color:var(--blue);font-size:1.25rem;}
+#trip .save-hotel b {color:var(--warm);}
+#trip .save-hotel .backup-contact {font-size:.85rem;margin-top:.55rem;}
+#trip .save-hotel .swap-links {display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.87rem;margin:.65rem 0;}
+#trip.ready .swap-links .swap-price {font-weight:650;flex-basis:100%;}
+#trip .extra-lot {margin-top:1rem;font-size:.93rem;}
+#trip .old-stays {margin-top:1.35rem;border-block:1px solid var(--rule);font-size:.93rem;}
+#trip .old-stays>summary {color:var(--blue);cursor:pointer;font-weight:650;padding:.8rem 0;}
+#trip .old-stays .stay-grid {margin-block:.8rem;}
+#trip .old-stays .stay {border-top-color:var(--quiet);}
+#trip .save-hotel a,#trip .stay-lead a {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18rem;}
 #trip .overnights .method {margin:.4rem 0 1rem;}
 #trip #parking {scroll-margin-top:8.7rem;background:var(--sand);border-inline-start:3px solid var(--warm);border-radius:.3rem;padding:1rem 1.15rem;margin:0 0 1.25rem;font-size:.94rem;}
 #trip #parking h3,#trip .lot-note b {color:var(--warm);}
@@ -332,7 +348,7 @@ html:has(#viewer[open]) {overflow:hidden;}
   #trip .overnights {break-before:page;}
   #trip .stay {padding:.5rem .7rem;}
   #trip #parking {font-size:9pt;padding:.5rem .7rem;}
-  #trip .lot-review:not([open]) {display:none;}
+  #trip .lot-review:not([open]),#trip .old-stays:not([open]) {display:none;}
   #trip .stay-call {font-size:9pt;padding:0;}
   #trip .stay p,#trip .stay-sub,#trip .stay-pin,#trip .stay-top {font-size:9pt;}
   #trip .stay-actions,#trip .stay-budget,#trip .stay-shortcut {display:none!important;}
