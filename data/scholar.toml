@@ -1,5 +1,35 @@
-# Google Scholar totals, copied by hand (Scholar has no API). Source: the owner's CV, Oct 2026.
-# Update these two numbers when the profile moves; per-paper counts on the page come from OpenAlex.
-citations = "1,000+"
+# All-time numbers displayed by the public profile, independent of OpenAlex.
+# Update manually. Keep just the main DeID-GPT entry for that paper.
+citations = "1,064"
 h_index = 11
-as_of = "Oct 2026"
+i10_index = 13
+as_of = "Dec 27, 2026"
+
+[by_id]
+deid-gpt = { count = 336, cites = "12456905777111432519" }
+o1-evaluation = { count = 266, cites = "1438389564087891824,4569530237923816576,16794066841066227038" }
+agi-medical-imaging = { count = 85, cites = "18062545190651568920" }
+radiology-nli-tradeoffs = { count = 68, cites = "1216831083669011618" }
+surviving-chatgpt = { count = 62, cites = "12855120008203697256" }
+llms-radiology-nlp = { count = 60, cites = "5537987778784774532" }
+gpt4v-biomedical-imaging = { count = 51, cites = "12772022502392765416" }
+mci-spatiotemporal-transformer = { count = 20, cites = "7922515534587445708" }
+brain-adapter = { count = 16, cites = "5040810824263468518" }
+core-periphery-ssm = { count = 12, cites = "11936933163225096977" }
+mci-finer-scale-connectome = { count = 11, cites = "3214152637487681333" }
+kan-3hg-embedding = { count = 10, cites = "12820052281453668947" }
+brainnet-moe = { count = 8, cites = "10482721388786798995" }
+unified-staging-ad-lbd = { count = 7, cites = "2603346072873797523" }
+gyralnet-subnetwork-partitioning = { count = 6, cites = "17045270106304997886" }
+gyri-sulci-core-periphery = { count = 6, cites = "6059111924054765102" }
+community-gyral-folding = { count = 4, cites = "12142143786803925785" }
+gs-net = { count = 4, cites = "17926034669899847753" }
+connectomes-clinical-reports = { count = 4, cites = "454482403780635366" }
+3hg-matching = { count = 4, cites = "5971747699537931399" }
+lbd-transferability-transformer = { count = 3, cites = "5772725666161557422" }
+folding-fiducial = { count = 2, cites = "10282351808933369386" }
+ca-vqvae = { count = 2, cites = "15019961432331932696" }
+fine-scale-folding-msn-ad-lbd = { count = 1, cites = "1174534125172567234" }
+dcmm-transformer = { count = 1, cites = "14348554666046099348" }
+random-walk-folding-msn-ad-lbd = { count = 1, cites = "2468549121079143415" }
+generative-ai-finance = { count = 1, cites = "12750952395344566314" }

@@ -1,4 +1,4 @@
 ---
 title: "Publications"
-intro: "Papers on cortical folding, brain networks and medical AI."
+intro: "Cortical folding, brain networks and language model evaluation."
 ---

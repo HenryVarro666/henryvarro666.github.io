@@ -1,0 +1,5 @@
+{{- $gs := index hugo.Data.scholar.by_id . -}}
+{{- $oa := index hugo.Data.citations.by_id . -}}
+{{- if or $gs $oa -}}
+  Cited by {{ with $gs }}<a href="https://scholar.google.com/scholar?hl=en&amp;cites={{ .cites }}">{{ .count }} on Scholar</a>{{ end }}{{ if and $gs $oa }} · {{ end }}{{ with $oa }}{{ . }} on OpenAlex{{ end }}
+{{- end -}}

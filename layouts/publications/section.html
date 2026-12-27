@@ -1,69 +1,52 @@
 {{ define "main" }}
-{{- $pubs := site.Data.publications.pub | default slice }}
-{{- $cites := site.Data.citations | default dict }}
-<div class="scholar">
-  {{- with site.Params.scholar }}<a class="gs" href="{{ . }}">Google Scholar profile<span class="ext" aria-hidden="true"> ↗</span></a>{{ end }}
-  {{- with site.Data.scholar }}
-  <span class="stat"><b>{{ .citations }}</b> citations</span>
-  <span class="stat">h-index <b>{{ .h_index }}</b></span>
-  <span class="src">Google Scholar, {{ .as_of }}{{ if $cites.total }} · per-paper counts below from OpenAlex{{ end }}</span>
-  {{- else }}
-  {{- with $cites.total }}<span class="stat"><b>{{ . }}</b> citations</span>{{ end }}
-  {{- with $cites.h_index }}<span class="stat">h-index <b>{{ . }}</b></span>{{ end }}
-  {{- if $cites.total }}{{ with $cites.updated }}<span class="src">counts from OpenAlex across the papers below, refreshed weekly · {{ . }}</span>{{ end }}{{ end }}
-  {{- end }}
-</div>
+{{- $pubs := hugo.Data.publications.pub | default slice }}
+{{- $first := where $pubs "first" true }}
+{{- $published := slice }}{{ $preprints := slice }}{{ $abstracts := slice }}
+{{- range where $pubs "first" "!=" true }}
+  {{- if eq .kind "abstract" }}{{ $abstracts = $abstracts | append . }}
+  {{- else if or (eq .kind "preprint") (hasPrefix .short "arXiv") }}{{ $preprints = $preprints | append . }}
+  {{- else }}{{ $published = $published | append . }}{{ end }}
+{{- end }}
+{{ partial "scholar-stats.html" . }}
+<p class="pub-source">Google Scholar lists <a href="#deid-gpt">DeID-GPT</a> twice. The totals above match the profile, while the paper below shows its main record only. OpenAlex counts are separate and were last checked on {{ time.Format "Jan 2, 2006" hugo.Data.citations.updated }}.</p>
+<nav class="pub-nav" aria-label="Publication groups">
+  <a href="#first-author">First author ({{ len $first }})</a>
+  <a href="#co-authored">Co-authored papers ({{ len $published }})</a>
+  <a href="#preprints">Preprints ({{ len $preprints }})</a>
+  <a href="#abstracts">Abstracts ({{ len $abstracts }})</a>
+</nav>
 {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 
-{{- $first := where $pubs "first" true }}
 {{- with $first }}
-<h2 class="pub-group">First-author papers</h2>
+<h2 class="pub-group" id="first-author">First-author papers</h2>
 {{- range sort . "order" "asc" }}
-{{ partial "pub-feature.html" (dict "p" . "cites" $cites) }}
+{{ partial "pub-feature.html" . }}
 {{- end }}
 {{- end }}
 
-{{- $others := where $pubs "first" "!=" true }}
-{{- $published := slice }}{{ $preprints := slice }}
-{{- range $others }}{{ if hasPrefix .short "arXiv" }}{{ $preprints = $preprints | append . }}{{ else }}{{ $published = $published | append . }}{{ end }}{{ end }}
-
-{{- /* Peer-reviewed co-authored papers: by year, each with a one-paragraph summary. */}}
 {{- with $published }}
-<h2 class="pub-group">Conference and journal papers</h2>
+<h2 class="pub-group" id="co-authored">Co-authored conference, workshop and journal papers</h2>
 {{- $years := slice }}{{ range . }}{{ $years = $years | append .year }}{{ end }}
 {{- range sort (uniq $years) "value" "desc" }}
 {{- $y := . }}
 {{- $inYear := sort (where $published "year" $y) "rank" "asc" }}
 <h3 class="pub-year"><span class="y">{{ $y }}</span><span class="n">{{ len $inYear }} paper{{ if gt (len $inYear) 1 }}s{{ end }}</span></h3>
 <ol class="pub-list">
-  {{- range $inYear }}
-  {{- $href := "" }}{{ with .doi }}{{ $href = printf "https://doi.org/%s" . }}{{ else }}{{ with .arxiv }}{{ $href = printf "https://arxiv.org/abs/%s" . }}{{ end }}{{ end }}
-  {{- $n := index ($cites.by_id | default dict) .id }}
-  <li id="{{ .id }}">
-    {{ if $href }}<a class="t" href="{{ $href }}">{{ .title }}</a>{{ else }}<span class="t">{{ .title }}</span>{{ end }}
-    <span class="a">{{ partial "authors.html" (dict "list" .authors "max" 6 "equal" .equal "total" .authors_total) }}</span>
-    <span class="v"><b class="venue">{{ .short }}</b>{{ with .status }} · {{ . }}{{ end }}{{ if $n }} · cited by {{ $n }}{{ end }}</span>
-    {{- with .summary }}
-    <p class="s">{{ . }}</p>
-    {{- end }}
-  </li>
-  {{- end }}
+  {{ range $inYear }}{{ partial "pub-row.html" . }}{{ end }}
 </ol>
 {{- end }}
 {{- end }}
 
-{{- /* arXiv-only papers: listed, no summary. */}}
 {{- with $preprints }}
-<h2 class="pub-group">Preprints</h2>
+<h2 class="pub-group" id="preprints">Preprints and public manuscripts</h2>
 <ol class="pub-list pub-pre">
-  {{- range sort . "year" "desc" }}
-  {{- $n := index ($cites.by_id | default dict) .id }}
-  <li id="{{ .id }}">
-    <a class="t" href="https://arxiv.org/abs/{{ .arxiv }}">{{ .title }}</a>
-    <span class="a">{{ partial "authors.html" (dict "list" .authors "max" 6 "equal" .equal "total" .authors_total) }}</span>
-    <span class="v">arXiv {{ .arxiv }} · {{ .year }}{{ if $n }} · cited by {{ $n }}{{ end }}</span>
-  </li>
-  {{- end }}
+  {{ range sort . "year" "desc" }}{{ partial "pub-row.html" . }}{{ end }}
+</ol>
+{{- end }}
+{{- with $abstracts }}
+<h2 class="pub-group" id="abstracts">Conference abstracts</h2>
+<ol class="pub-list pub-pre">
+  {{ range sort . "year" "desc" }}{{ partial "pub-row.html" . }}{{ end }}
 </ol>
 {{- end }}
 {{ end }}

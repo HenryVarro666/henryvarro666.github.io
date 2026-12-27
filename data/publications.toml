@@ -2,9 +2,9 @@
 # first = true  -> full card: main figure (assets/pubs/<figure>), TL;DR, problem / approach / findings, BibTeX.
 # otherwise, peer-reviewed -> listed by year with `summary`: one paragraph, written from the full
 #               paper, on what it does and why it matters; `rank` orders papers within a year.
-# otherwise, arXiv only (`short` starts with "arXiv") -> listed under Preprints, no summary.
+# arXiv-only papers and kind = "preprint" are public manuscripts. kind = "abstract" is a separate list.
 # `equal` marks shared first authorship.
-# Citation counts come from data/citations.json (tools/citations.py, OpenAlex) by `id`.
+# Counts use the same id in scholar.toml (profile snapshot) and citations.json (OpenAlex).
 # Left out on purpose (do not re-add): GP-GPT, arXiv 2409.09825.
 
 # ------------------------------------------------------------------ first author
@@ -20,21 +20,23 @@ venue = "IEEE International Symposium on Biomedical Imaging (ISBI), 2026"
 short = "ISBI 2026"
 status = "oral"
 year = 2026
+doi = "10.1109/ISBI61048.2026.11515619"
 arxiv = "2601.08818"
 figure = "gs-net-isbi2026.png"
 figure_caption = "The GS-Net pipeline: (a) split the cortex into gyri and sulci, (b) erode both into thin skeletons, (c) march and trim them into GyralNet and SulcalNet, (d) join the two networks and identify the landmarks."
 tldr = "Puts the brain's two folding patterns, gyri and sulci, into one network, so fine-scale folding landmarks can be studied the way brain networks are."
 problem = "Brain networks usually take whole regions as nodes, which hides the fine-scale landmarks inside them, such as gyral peaks and sulcal fundi. Gyral and sulcal patterns have also been modelled separately."
 approach = "Segment the cortical surface into gyri and sulci on the sphere, erode both sides into skeletons, build GyralNet and SulcalNet by tree marching and trimming, then connect the free sulci to GyralNet junctions. The joint network has three kinds of nodes: gyri conjunctions, sulci–gyri conjunctions and sulci conjunctions."
-findings = "Over 95% of free sulci end directly at a GyralNet junction, so almost all folding fits one network. Using several surface measures instead of sulcal depth alone removes spurious 3-hinge detections and cuts the runtime from hours to seconds per subject."
-data = "1,600+ T1-weighted scans from 34 gestational weeks to old age: HCP young adults (1,064), ADNI elderly adults (282) and Alzheimer's patients (200), and infant cohorts at 34 weeks, 6 months and 2 years."
+findings = "More than 95% of free sulcal lines ended at a gyral junction. The examples show how the same network construction works across ages. Its reliability across age groups still needs quantitative testing."
+data = "1,623 T1-weighted MRI scans from 34 weeks of gestation through older adulthood, including scans of people with Alzheimer’s disease."
 bibtex = '''
 @inproceedings{cao2026gsnet,
   title     = {Gyral-Sulcal-Net: An Integrated Network Representation of Brain Folding Patterns},
   author    = {Cao, Chao and Chen, Tong and Zhao, Nan and Chen, Minheng and Qu, Michael and Zhang, Zeyu and Shi, Xiao and Li, Xiang and Liu, Tianming and Zhang, Lu},
   booktitle = {IEEE International Symposium on Biomedical Imaging (ISBI)},
   year      = {2026},
-  note      = {arXiv:2601.08818}
+  pages     = {1--5},
+  doi       = {10.1109/ISBI61048.2026.11515619}
 }
 '''
 
@@ -52,10 +54,10 @@ year = 2026
 doi = "10.1109/ISBI61048.2026.11515596"
 figure = "deep-gyralnet-isbi2026.png"
 figure_caption = "Deep-GyralNet: the cortical surface is mapped to a sphere, a Spherical U-Net predicts gyral crests, refinement makes them continuous, and GyralNet with its 3-hinge gyri is generated."
-tldr = "Replaces the slow geometric pipeline that extracts GyralNet and 3-hinge gyri with a learned one: about 17× faster, recovering 98% of the reference network."
+tldr = "Deep-GyralNet traces the ridges of cortical folds in 14 seconds per person on average, compared with 237 seconds for the geometric pipeline in our timing experiment."
 problem = "3-hinge gyri, where three gyri meet, are hubs of the cortex; joined along gyral crests they form GyralNet. Extracting it takes a long chain of geometric steps, which limits large-sample studies."
 approach = "Map each surface to a sphere and let a Spherical U-Net label gyral-crest vertices from convexity and curvature, trained with a focal loss plus a Connectivity-Aware Path Enforcement loss that keeps ridges continuous. Confidence-guided geodesic skeletonization and minimum-spanning-tree refinement then give a topologically valid GyralNet; 3-hinge gyri are its three-way junctions."
-findings = "On the Human Connectome Project with 6-fold cross-validation: recall 98%, precision 94%, F1 96% and Dice 72% across both hemispheres. Average runtime falls from 237 s to 14 s. Removing either loss term lowers Dice."
+findings = "In six-fold cross-validation, the extracted ridges scored 96.4% F1 against the conventional pipeline’s labels when allowing a two-hop distance on the mesh. Exact vertex overlap gave a Dice score of 72%."
 data = "Human Connectome Project, T1-weighted MRI of 1,098 subjects."
 bibtex = '''
 @inproceedings{cao2026deepgyralnet,
@@ -79,10 +81,10 @@ year = 2024
 doi = "10.1109/ISBI56570.2024.10635893"
 figure = "3hg-matching-isbi2024.png"
 figure_caption = "An anchor 3-hinge gyrus (red) is matched in other brains: its anatomical embedding shortlists candidates (yellow), and the fiber bundles through each candidate decide which one corresponds."
-tldr = "Gives each 3-hinge gyrus one counterpart in every other brain by adding diffusion-MRI fiber connectivity to an anatomical embedding."
+tldr = "When several folds in one brain resemble a landmark in another, nearby white-matter connections help select a match."
 problem = "3-hinge gyri are found in each brain separately, so they have no built-in correspondence across subjects. Matching on anatomical embeddings alone often returns several candidates for one 3-hinge."
 approach = "Shortlist candidates whose cortex2vector anatomical embedding is close to the anchor's (cosine similarity ≥ 0.9), then compare the DTI fiber bundles passing through the anchor and each candidate as trace-maps, and keep the candidate with the most similar connectivity."
-findings = "Trained on 565 HCP subjects (186,915 3-hinge gyri) and applied to the remaining 500. For the 171 anchors of a reference brain, the selected match stands clearly apart from the other candidates in connectivity similarity (p = 5.02 × 10⁻²³), turning one-to-many matches into one-to-one."
+findings = "For each of 171 reference landmarks, the method selected one match per target brain wherever candidates were available. It considered each landmark independently, so two reference landmarks could still select the same target."
 data = "Human Connectome Project, T1-weighted MRI and DTI of 1,065 subjects."
 bibtex = '''
 @inproceedings{cao2024enhancing,
@@ -124,8 +126,9 @@ authors = ["Zihao Wu", "Lu Zhang", "Chao Cao", "Xiaowei Yu", "Zhengliang Liu", "
 equal = ["Zihao Wu", "Lu Zhang", "Chao Cao"]
 short = "IEEE Transactions on Big Data 11(3), 2025"
 year = 2025
+doi = "10.1109/TBDATA.2025.3536928"
 rank = 1
-summary = "Can a general-purpose LLM handle highly specialised clinical language, or does each hospital task still need a model fine-tuned on its own labelled data? The paper builds RadQNLI, a 9,838-pair radiology natural-language-inference benchmark from RadQA reports in MIMIC-III, and compares ChatGPT and GPT-4 (zero-shot, few-shot, chain-of-thought and a new instruction-response semantic alignment prompt) with open LLMs and five fine-tuned BERT-family models. With ten examples in the prompt, GPT-4 reached 0.84 accuracy, close to the BERT models fine-tuned on all 7,911 training pairs (0.85 on average), while the same models trained on ten examples averaged 0.52: evidence that one strong generic model can stand in for data-hungry task-specific ones."
+summary = "RadQNLI pairs a question about a radiology report with a sentence from that report. The task is to decide whether the sentence answers the question. Across 9,838 pairs split into training, validation and test sets, GPT-4 reached 84.2% test accuracy with ten examples in the prompt. The best fine-tuned BERT-family model reached 86.2% using 7,911 training pairs."
 arxiv = "2304.09138"
 
 [[pub]]
@@ -134,6 +137,7 @@ title = "A Unified Continuous Staging Framework for Alzheimer's Disease and Lewy
 authors = ["Tong Chen", "Minheng Chen", "Jing Zhang", "Yan Zhuang", "Chao Cao", "Xiaowei Yu", "Yanjun Lyu", "Lu Zhang", "Li Su", "Tianming Liu", "Dajiang Zhu"]
 short = "MICCAI 2025"
 year = 2025
+doi = "10.1007/978-3-032-04947-6_2"
 rank = 3
 summary = "Alzheimer's disease and Lewy body dementia share symptoms and pathology, so patients are often misdiagnosed or diagnosed late, and most models treat diagnosis as fixed classes rather than a progression. This framework fuses two views of each brain from T1 MRI and DTI, an atlas-based structural connectome and a finer graph of 3-hinge gyri (cortical folding hubs), with graph networks and anatomy-aware cross-attention, then learns class prototypes on a tree that orders subjects from healthy through MCI to AD and LBD. On 308 subjects (77 per group) it reached 61.7% four-class accuracy against 54.9–57.1% for connectome-only classifiers, and the trees place LBD near MCI and AD, a non-invasive, continuous picture of where a patient sits between the two dementias."
 
@@ -143,6 +147,7 @@ title = "Domain-Adaptive Diagnosis of Lewy Body Disease with Transferability Awa
 authors = ["Xiaowei Yu", "Jing Zhang", "Tong Chen", "Yan Zhuang", "Minheng Chen", "Chao Cao", "Yanjun Lyu", "Lu Zhang", "Li Su", "Tianming Liu", "Dajiang Zhu"]
 short = "MICCAI 2025"
 year = 2025
+doi = "10.1007/978-3-032-04981-0_18"
 rank = 4
 summary = "Lewy body disease has few labelled scans, while Alzheimer's datasets are large but come from other sites, scanners and protocols. TAT, a Vision Transformer on structural connectivity, learns from labelled ADNI subjects to diagnose an unlabelled LBD cohort: a patch-level discriminator scores how domain-invariant each connectivity patch is, those scores steer attention toward features that transfer, a global discriminator aligns whole-brain representations, and uncertain predictions are flagged as LBD, a class with no training labels. It is the first study of Alzheimer's-to-LBD domain adaptation; unlike closed-set baselines (ViT, TVT, SSRT) it can recognise LBD at all, which points to diagnosing rare diseases by borrowing from a related common one."
 arxiv = "2507.08839"
@@ -153,6 +158,7 @@ title = "Core-Periphery Principle Guided State Space Model for Functional Connec
 authors = ["Minheng Chen", "Xiaowei Yu", "Jing Zhang", "Tong Chen", "Chao Cao", "Yan Zhuang", "Yanjun Lyu", "Lu Zhang", "Tianming Liu", "Dajiang Zhu"]
 short = "MICCAI 2025"
 year = 2025
+doi = "10.1007/978-3-032-05162-2_23"
 rank = 5
 summary = "Disorder classification from fMRI connectivity usually relies on Transformers, whose cost grows quadratically with the number of brain regions and which ignore what is known about brain organisation. CP-SSM replaces self-attention with Mamba, a linear-time state-space model, and the feed-forward layer with a mixture of experts whose routing follows the core-periphery principle: core regions exchange information with every region, peripheral regions not with each other. It beat Transformer and graph baselines on autism (ABIDE, 1,009 subjects, AUROC 82.4 vs 79.6) and mild cognitive impairment (ADNI, 440 subjects, 80.7 vs 74.5), and its region weights highlight areas such as the precuneus in autism and the anterior cingulate in MCI."
 arxiv = "2503.14655"
@@ -175,6 +181,7 @@ title = "Bridging Brain Connectomes and Clinical Reports for Early Alzheimer's D
 authors = ["Jing Zhang", "Xiaowei Yu", "Minheng Chen", "Lu Zhang", "Tong Chen", "Yan Zhuang", "Chao Cao", "Yanjun Lyu", "Li Su", "Tianming Liu", "Dajiang Zhu"]
 short = "MLMI @ MICCAI 2025"
 year = 2025
+doi = "10.1007/978-3-032-09513-8_58"
 rank = 7
 summary = "Vision-language models usually cut brain scans into patches like ordinary photos, although brain disorders are network-level problems. This work treats each region's structural-connection profile from DTI as a token and aligns these sub-network tokens with clinical reports (demographics, APOE4, MMSE, CDR and doctors' notes) at two levels: cross-attention between sub-networks and words, and contrastive alignment between whole-brain and whole-report embeddings. On 418 ADNI subjects it separated MCI from controls with 92.9% accuracy, against 73.8% from imaging alone and 87.0% from text alone, and the alignment exposes readable links such as cingulate sub-networks with tau-related terms."
 arxiv = "2508.06565"
@@ -185,6 +192,7 @@ title = "Brain-Adapter: Enhancing Neurological Disorder Analysis with Adapter-Tu
 authors = ["Jing Zhang", "Xiaowei Yu", "Yanjun Lyu", "Lu Zhang", "Tong Chen", "Chao Cao", "Yan Zhuang", "Minheng Chen", "Tianming Liu", "Dajiang Zhu"]
 short = "ISBI 2025"
 year = 2025
+doi = "10.1109/ISBI60581.2025.10980770"
 rank = 8
 summary = "Multimodal LLMs could combine MRI with clinical notes for Alzheimer's diagnosis, but training them on 3D scans is expensive and medical datasets are small. Brain-Adapter places a small 3D convolutional bottleneck in front of a frozen medical multimodal LLM (M3D) to compress T1 MRI into its input space, aligns image and clinical-text embeddings with a CLIP-style loss, and fine-tunes only a few parameters. On 16,797 ADNI scans paired with clinical reports it classified Alzheimer's, MCI and normal controls with a macro F1 of 0.90, and with images alone it edged out 3D DenseNet121 and ResNet50: a cheap route for adapting foundation models to 3D neuroimaging."
 arxiv = "2501.16282"
@@ -195,6 +203,7 @@ title = "Using Structural Similarity and Kolmogorov-Arnold Networks for Anatomic
 authors = ["Minheng Chen", "Chao Cao", "Tong Chen", "Yan Zhuang", "Jing Zhang", "Yanjun Lyu", "Xiaowei Yu", "Lu Zhang", "Tianming Liu", "Dajiang Zhu"]
 short = "ISBI 2025"
 year = 2025
+doi = "10.1109/ISBI60581.2025.10981274"
 rank = 10
 summary = "3-hinge gyri are stable folding hubs, but they are detected in each brain separately with no built-in correspondence across people, which blocks group studies built on them. This paper embeds every 3HG with a self-supervised Kolmogorov-Arnold Network autoencoder fed with multi-hop neighbourhood features weighted by structural similarity (degree sequences compared with dynamic time warping), and a reconstruction loss that up-weights the sparse non-zero entries. Trained on 1,064 HCP subjects (338,555 3HGs), the embeddings matched hubs across individuals with a single clear candidate in about 70% of cases, including frontal and parietal hubs where the earlier cortex2vec model failed."
 arxiv = "2410.23598"
@@ -205,6 +214,7 @@ title = "Unsupervised Cortical Surface Registration Network for Aligning GyralNe
 authors = ["Jiale Cheng", "Fenqiang Zhao", "Dan Hu", "Chao Cao", "Zhengwang Wu", "Xinrui Yuan", "Kangfu Han", "Lu Zhang", "Tianming Liu", "Dajiang Zhu", "Gang Li"]
 short = "ISBI 2025"
 year = 2025
+doi = "10.1109/ISBI60581.2025.10981138"
 rank = 11
 summary = "Cortical surface registration aligns curvature and convexity but ignores the gyral network (GyralNet) and its 3-hinge hubs, and no atlas of them existed. This unsupervised framework turns GyralNet and 3HGs into geodesic distance maps on the sphere, then jointly learns an age-conditioned atlas and a multi-level spherical U-Net that registers each brain to it, coarse to fine. On 1,089 HCP scans it aligned GyralNet better than FreeSurfer and Spherical Demons (map correlation 85.2% vs 72.1–76.0%, overlap IoU 23.0% vs 14.0–15.2%), produced a more detailed atlas, and does both in about 5 seconds instead of hours."
 
@@ -214,6 +224,7 @@ title = "Ca-VQVAE: Cortical Folding Aware Numerical Representation of White-Matt
 authors = ["Yanjun Lyu", "Jing Zhang", "Lu Zhang", "Tong Chen", "Xiaowei Yu", "Minheng Chen", "Yan Zhuang", "Chao Cao", "Tianming Liu", "Dajiang Zhu"]
 short = "ISBI 2025"
 year = 2025
+doi = "10.1109/ISBI60581.2025.10981181"
 rank = 12
 summary = "Tractography is noisy and fibre bundles vary between people, which makes white matter hard to compare across brains. CA-VQVAE compresses the shape of each local fibre bundle into a discrete code with a vector-quantised autoencoder, and adds contrastive labels from nearby cortical folding landmarks (3-hinge gyri on a template brain) so bundles under the same fold land close together. On 500 HCP subjects it reconstructed bundle descriptors more accurately than a VAE or vanilla VQ-VAE (MSE 1.14 vs 17.41 and 1.53), and its codes picked out corresponding cortical areas across subjects, giving white matter a compact numerical description tied to cortical folding."
 
@@ -223,6 +234,7 @@ title = "Classification of Mild Cognitive Impairment Based on Dynamic Functional
 authors = ["Jing Zhang", "Yanjun Lyu", "Xiaowei Yu", "Lu Zhang", "Chao Cao", "Tong Chen", "Minheng Chen", "Yan Zhuang", "Tianming Liu", "Dajiang Zhu"]
 short = "ISBI 2025"
 year = 2025
+doi = "10.1109/ISBI60581.2025.10980922"
 rank = 9
 summary = "Functional connectivity changes over the course of an fMRI scan, yet most studies of mild cognitive impairment treat it as static. This paper builds dynamic connectivity with sliding windows over 148 cortical regions and models it with a spatio-temporal Transformer (separate temporal and spatial blocks joined by global attention), plus a contrastive loss that pulls together subjects with the same diagnosis. On 345 ADNI subjects with 5-fold cross-validation it separated MCI from controls with 89.1% accuracy, against 82.4% without the contrastive term and 66.3% with static connectivity, showing that connectivity dynamics carry signal for catching the prodromal stage of Alzheimer's."
 arxiv = "2501.16409"
@@ -233,6 +245,7 @@ title = "BrainNet-MoE: Brain-Inspired Mixture-of-Experts Learning for Neurologic
 authors = ["Jing Zhang", "Xiaowei Yu", "Tong Chen", "Chao Cao", "Minheng Chen", "Yan Zhuang", "Yanjun Lyu", "Lu Zhang", "Li Su", "Tianming Liu", "Dajiang Zhu"]
 short = "ICDM Workshops 2025"
 year = 2025
+doi = "10.1109/ICDMW69685.2025.00241"
 rank = 13
 summary = "Lewy body dementia is the second most common neurodegenerative dementia and needs different care from Alzheimer's disease, yet the two overlap clinically and LBD is rare enough that deep models have little data to learn from. BrainNet-MoE treats each region's row of the DTI structural connectome as a sub-network and passes it through a mixture of experts arranged in three disease-specific groups; a gate scores how strongly each sub-network relates to each disease, and a small Transformer combines the sub-networks into a whole-brain representation, with extra losses that keep experts diverse, diseases apart and expert use balanced. On an in-house cohort of 166 subjects (23 controls, 77 LBD, 66 AD) it reached 82.76% three-way accuracy against 72.41% for the best baseline (ResNet-50) and pointed to regions such as the posterior cingulate for AD, a promising result from one train–test split of a small cohort."
 arxiv = "2503.07640"
@@ -243,6 +256,7 @@ title = "DCMM-Transformer: Degree-Corrected Mixed-Membership Attention for Medic
 authors = ["Huimin Cheng", "Xiaowei Yu", "Shushan Wu", "Luyang Fang", "Chao Cao", "Jing Zhang", "Tianming Liu", "Dajiang Zhu", "Wenxuan Zhong", "Ping Ma"]
 short = "AAAI 2026"
 year = 2026
+doi = "10.1609/aaai.v40i5.37317"
 rank = 2
 summary = "Vision Transformers decide where to attend from feature similarity alone, so a patch can attend to a region that merely looks alike but is clinically unrelated. DCMM-Transformer adds a learned community prior to attention: every patch gets soft memberships in latent communities (organ, lesion, background) and a degree term for hub regions such as a tumour core, and the resulting degree-corrected mixed-membership matrix is added to the attention logits. The model stays fully differentiable, where earlier stochastic-block-model masks were sampled and binary. Across chest X-ray, pneumothorax, mammography, fundus and ADNI connectivity data it raised average accuracy to 87.3%, from 83.6% for ViT and 83.1% for SBM-Transformer, with attention maps that stay on anatomically coherent regions."
 arxiv = "2511.12047"
@@ -253,6 +267,7 @@ title = "Gyri vs. Sulci: Core-Periphery Organization in Functional Brain Network
 authors = ["Xiaowei Yu", "Lu Zhang", "Chao Cao", "Tong Chen", "Yanjun Lyu", "Jing Zhang", "Tianming Liu", "Dajiang Zhu"]
 short = "MICCAI 2024"
 year = 2024
+doi = "10.1007/978-3-031-72390-2_16"
 rank = 1
 summary = "Gyri and sulci differ in anatomy and wiring, but how they divide the work of brain function was unclear. Using a Twin-Transformer that separates HCP task fMRI from seven tasks into spatial brain networks and their time courses, the paper measures how often gyral and sulcal voxels take part in the same network: gyri with gyri most, gyri with sulci next, sulci with sulci least, in every task and threshold tested (for example 0.44–0.54, 0.30–0.32 and 0.17–0.24). It frames gyri as a densely connected core that gathers and distributes information and sulci as a periphery for local processing, a basic organising principle for brain networks."
 
@@ -262,14 +277,15 @@ title = "Mild Cognitive Impairment Classification Using A Novel Finer-Scale Brai
 authors = ["Yanjun Lyu", "Lu Zhang", "Xiaowei Yu", "Chao Cao", "Tianming Liu", "Dajiang Zhu"]
 short = "ISBI 2024"
 year = 2024
+doi = "10.1109/ISBI56570.2024.10635558"
 rank = 2
 summary = "Brain networks normally use atlas regions as nodes, assuming each region is uniform inside. This paper builds a finer-scale connectome whose nodes are 77 3-hinge gyri per hemisphere, matched across subjects with cortex2vec embeddings and the Hungarian algorithm, and compares it with AAL-90 and Destrieux connectomes for telling MCI from controls on 421 ADNI subjects with six standard classifiers. Structural connectivity between 3HGs reached 0.86–0.91 accuracy, against 0.73–0.78 for Destrieux and 0.53–0.62 for AAL-90, and functional connectivity improved too, suggesting that folding hubs capture neurodegeneration that region averages smooth over."
 
 [[pub]]
 id = "o1-evaluation"
 title = "Evaluation of OpenAI o1: Opportunities and Challenges of AGI"
-authors = ["Tianyang Zhong", "Zhengliang Liu", "Yi Pan", "Yutong Zhang", "Yifan Zhou", "Shizhe Liang", "Zihao Wu", "Yanjun Lyu", "Peng Shu", "Xiaowei Yu", "Chao Cao"]
-authors_total = 78
+authors = ["Tianyang Zhong", "Zhengliang Liu", "Yi Pan", "Yutong Zhang", "Zeyu Zhang", "Yifan Zhou", "Shizhe Liang", "Zihao Wu", "Yanjun Lyu", "Peng Shu", "Xiaowei Yu", "Chao Cao"]
+authors_total = 77
 short = "arXiv 2024"
 year = 2024
 arxiv = "2409.18486"
@@ -277,7 +293,7 @@ arxiv = "2409.18486"
 [[pub]]
 id = "deid-gpt"
 title = "DeID-GPT: Zero-shot Medical Text De-Identification by GPT-4"
-authors = ["Zhengliang Liu", "Xiaowei Yu", "Lu Zhang", "Zihao Wu", "Chao Cao", "Haixing Dai", "Lin Zhao", "Wei Liu", "Dinggang Shen", "Quanzheng Li", "Tianming Liu", "Dajiang Zhu", "Xiang Li"]
+authors = ["Zhengliang Liu", "Yue Huang", "Xiaowei Yu", "Lu Zhang", "Zihao Wu", "Chao Cao", "Haixing Dai", "Lin Zhao", "Yiwei Li", "Peng Shu", "Fang Zeng", "Lichao Sun", "Wei Liu", "Dinggang Shen", "Quanzheng Li", "Tianming Liu", "Dajiang Zhu", "Xiang Li"]
 short = "arXiv 2023"
 year = 2023
 arxiv = "2303.11032"
@@ -286,7 +302,7 @@ arxiv = "2303.11032"
 id = "llms-radiology-nlp"
 title = "Evaluating Large Language Models for Radiology Natural Language Processing"
 authors = ["Zhengliang Liu", "Tianyang Zhong", "Yiwei Li", "Yutong Zhang", "Yi Pan", "Zihao Zhao", "Peixin Dong", "Chao Cao"]
-authors_total = 45
+authors_total = 46
 short = "arXiv 2023"
 year = 2023
 arxiv = "2307.13693"
@@ -302,6 +318,7 @@ arxiv = "2312.05256"
 
 [[pub]]
 id = "radiologist-reading-world-model"
+url = "https://neurips.cc/virtual/2026/loc/atlanta/poster/154476"
 title = "A World Model of Radiologist Reading for Medical Image Representation Learning"
 authors = ["Yiwei Li", "Zihao Wu", "Huaqin Zhao", "Yifan Zhou", "Chao Cao", "Dajiang Zhu", "Tianming Liu", "Lin Zhao"]
 equal = ["Yiwei Li", "Zihao Wu"]
@@ -324,17 +341,23 @@ arxiv = "2306.05480"
 
 [[pub]]
 id = "random-walk-folding-msn-ad-lbd"
+rank = 9
+url = "https://papers.miccai.org/miccai-2026-sat/MLCN_2026_004.html"
+summary = "PaIRWaL compares the shapes of cortical networks through random walks, avoiding the need to match landmarks across people. In ten-fold cross-validation on 303 participants, it distinguished Alzheimer’s disease, Lewy body dementia and normal cognition with 71.9% accuracy."
 title = "Probability-Invariant Random Walk Learning on Gyral Folding-Based Cortical Similarity Networks for Alzheimer's and Lewy Body Dementia Diagnosis"
 authors = ["Minheng Chen", "Tong Chen", "Chao Cao", "Jing Zhang", "Tianming Liu", "Li Su", "Dajiang Zhu"]
-short = "arXiv 2026"
+short = "MLCN @ MICCAI 2026"
 year = 2026
 arxiv = "2602.17557"
 
 [[pub]]
 id = "cross-atlas-fc-disentangled"
+rank = 10
+url = "https://papers.miccai.org/miccai-2026-sat/MLMI_002.html"
+summary = "Brain atlases draw different boundaries around the same tissue. MADCLE separates connectivity patterns that persist across atlases from those specific to one atlas. With AAL116 and CC200, it reached 72.5% accuracy on the four-class ADNI task and 67.5% on the binary ADHD-200 task."
 title = "Learning Cross-Atlas Consistent Brain Disorder Representations via Disentangled Multi-Atlas Functional Connectivity Learning"
 authors = ["Minheng Chen", "Chao Cao", "Jing Zhang", "Tianming Liu", "Dajiang Zhu"]
-short = "arXiv 2026"
+short = "MLMI @ MICCAI 2026"
 year = 2026
 arxiv = "2605.07026"
 
@@ -345,3 +368,87 @@ authors = ["Zhengliang Liu", "Weihang You", "Peng Shu", "Junhao Chen", "Yi Pan",
 short = "arXiv 2026"
 year = 2026
 arxiv = "2602.15850"
+
+[[pub]]
+id = "hilograph"
+title = "HiLoGraph: Hierarchical-Longitudinal Brain Network Representation Learning"
+authors = ["Tong Chen", "Minheng Chen", "Jing Zhang", "Chao Cao", "Li Su", "Tianming Liu", "Dajiang Zhu"]
+short = "MICCAI 2026"
+year = 2026
+doi = "10.1007/978-3-032-38239-9_27"
+rank = 5
+summary = "HiLoGraph uses longitudinal MRI to learn how brain networks change with age in 1,373 healthy adults. In a separate cohort of 156 people, a classifier using deviations from this reference reached a three-class AUC of 0.769, compared with 0.684 using the raw network embeddings."
+
+[[pub]]
+id = "scope"
+title = "SCOPE: Stepwise Calibration of Reasoning Confidence with Outcome-Grounded Prefix Evidence"
+authors = ["Huaqin Zhao", "Yifan Zhou", "Bolun Sun", "Chao Cao", "Yiwei Li", "Zhaojun Ding", "Lu Zhang", "Tianming Liu", "Jin Lu"]
+short = "EMNLP 2026"
+year = 2026
+doi = "10.18653/2026.emnlp-main.2609"
+rank = 6
+summary = "SCOPE trains a language model to estimate after each reasoning step how likely it is to reach the correct answer. On math benchmarks, the confidence estimates tracked correctness more closely, with little change in final-answer accuracy."
+
+[[pub]]
+id = "folding-fiducial"
+title = "Folding-Fiducial Geodesic Representation for Morphometric Similarity Networks in Neurodegenerative Disease Characterization"
+authors = ["Minheng Chen", "Tong Chen", "Chao Cao", "Jing Zhang", "Li Su", "Tianming Liu", "Dajiang Zhu"]
+short = "ISBI 2026"
+year = 2026
+doi = "10.1109/ISBI61048.2026.11515351"
+rank = 7
+
+[[pub]]
+id = "population-individual-moe"
+title = "Integrating Population and Individual Brain Network with Mixture-of-Experts for Mild Cognitive Impairment Study"
+authors = ["Jing Zhang", "Yanjun Lyu", "Chao Cao", "Minheng Chen", "Tong Chen", "Li Su", "Tianming Liu", "Dajiang Zhu"]
+short = "ISBI 2026"
+year = 2026
+doi = "10.1109/ISBI61048.2026.11515982"
+rank = 8
+
+[[pub]]
+id = "surviving-chatgpt"
+title = "Surviving ChatGPT in healthcare"
+authors = ["Zhengliang Liu", "Lu Zhang", "Zihao Wu", "Xiaowei Yu", "Chao Cao", "Haixing Dai", "Ninghao Liu", "Jun Liu", "Wei Liu", "Quanzheng Li", "Dinggang Shen", "Xiang Li", "Dajiang Zhu", "Tianming Liu"]
+short = "Frontiers in Radiology 3, 2024"
+year = 2024
+doi = "10.3389/fradi.2023.1224682"
+rank = 3
+summary = "What happens when a patient asks a chatbot to explain a radiology report? This review looks at the risk of disclosing medical history, how outdated guidance can affect an answer and where clinicians can check the result."
+
+[[pub]]
+id = "generative-ai-finance"
+title = "A Survey of Generative AI in Finance"
+authors = ["Zhengliang Liu", "Zhenyuan Yang", "Ruidong Zhang", "Huaqin Zhao", "Jing Zhang", "Yiheng Liu", "Yiwei Li", "Peng Shu", "Hanqi Jiang", "Junhao Chen", "Zihao Wu", "Yifan Zhou", "Yi Pan", "Shaochen Xu", "Xiaowei Yu", "Chao Cao", "Enze Shi", "Huawen Hu", "Hao Chen", "Tuo Zhang", "Xintao Hu", "Shu Zhang", "Dajiang Zhu", "Tianming Liu"]
+kind = "preprint"
+short = "HAL hal-05020829"
+year = 2025
+url = "https://hal.science/hal-05020829v1"
+
+[[pub]]
+id = "brainm3"
+title = "BrainM³: A Multi-Task Learning Framework Based on a Multi-Level Mixture-of-Experts for Cross-Disease and Cross-Domain Dementia Diagnosis"
+authors = ["Jing Zhang", "Minheng Chen", "Tong Chen", "Xiaowei Yu", "Chao Cao", "Li Su", "Tianming Liu", "Dajiang Zhu"]
+kind = "preprint"
+short = "OpenReview manuscript"
+year = 2025
+url = "https://openreview.net/forum?id=SwNrMxesH2"
+
+[[pub]]
+id = "disease-trajectories"
+title = "Learning Disease Trajectories: A Disease Embedding Tree for Continuous Alzheimer’s and Lewy Body Dementia Progression Modeling"
+authors = ["Jing Zhang", "Tong Chen", "Minheng Chen", "Lyu Yanjun", "Chao Cao", "Andrew Blamire", "John O’Brien", "Li Su", "Tainming Liu", "Dajiang Zhu"]
+short = "Alzheimer’s & Dementia 22 (Suppl. 3), 2026"
+year = 2026
+doi = "10.1002/alz71967_004426"
+kind = "abstract"
+
+[[pub]]
+id = "sfn-2023"
+title = "Large Language Model Assist Diagnosis of Alzheimer’s Disease"
+authors = ["Xiaowei Yu", "Lu Zhang", "Yanjun Lyu", "Chao Cao", "Dajiang Zhu"]
+short = "Society for Neuroscience, PSTR370.13/VV20, 2023"
+year = 2023
+kind = "abstract"
+url = "https://www.sfn.org/-/media/SfN/Documents/NEW-SfN/Meetings/Neuroscience-2023/Abstracts/Abstract-PDFs/SFN23_Abstracts-PDF-Posters_TUE_AM.pdf#page=1140"

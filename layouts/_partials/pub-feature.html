@@ -1,14 +1,13 @@
 {{- /* A first-author paper: venue line, title, authors, main figure, a structured
        summary (problem / approach / findings), links and BibTeX. */ -}}
-{{- $p := .p }}
-{{- $n := index (.cites.by_id | default dict) $p.id }}
+{{- $p := . }}
 {{- $href := $p.url | default "" }}
 {{- if not $href }}{{ with $p.doi }}{{ $href = printf "https://doi.org/%s" . }}{{ else }}{{ with $p.arxiv }}{{ $href = printf "https://arxiv.org/abs/%s" . }}{{ end }}{{ end }}{{ end }}
 <article class="pub" id="{{ $p.id }}">
   <div class="item-head">
     <span>{{ $p.short }}</span>
     {{- with $p.status }}<span class="status">{{ . }}</span>{{ end }}
-    {{- if $n }}<span class="repo-meta"><span>cited by {{ $n }}</span></span>{{ end }}
+    {{- with partial "pub-counts.html" $p.id }}<span class="repo-meta"><span>{{ . }}</span></span>{{ end }}
   </div>
   <h2 class="item-title">{{ if $href }}<a href="{{ $href }}">{{ $p.title }}<span class="ext" aria-hidden="true"> ↗</span></a>{{ else }}{{ $p.title }}{{ end }}</h2>
   <p class="pub-authors">{{ partial "authors.html" (dict "list" $p.authors "equal" $p.equal) }}<br><em>{{ $p.venue }}</em></p>
