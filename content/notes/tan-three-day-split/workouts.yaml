@@ -1,0 +1,313 @@
+- id: a
+  bv: BV16D1rzEE81
+  duration: "55:13"
+  zh:
+    short: 胸肩
+    title: 三个胸部动作，接三个肩部动作
+    summary: "6 个动作各 3 个正式组，共 18 组。前两项练推的整体发力，第三项把重点放到上胸。肩部从推举过渡到提拉和前平举。"
+    finish: "片中双杠臂屈伸只拍了两组。41:40 说明每项做 3 组，48:48 再次确认 18 个正式组。热身另计。"
+  en:
+    short: Chest & delts
+    title: Chest and shoulders
+    summary: "Six movements, three working sets each. The first two presses use the whole chest, the third focuses on the upper chest. Finish with a shoulder press, an upright row and a front raise."
+    finish: "Only two sets of dips appear on camera. At 41:40 Tan specifies three sets each and at 48:48 confirms 18 working sets. Warm-ups are separate."
+  warm:
+    - t: 82
+      zh: "用泡沫轴轻滚胸部，接着练习肩胛后缩。"
+      en: "Roll the chest gently, then practise drawing the shoulder blades back."
+    - t: 262
+      zh: "按 T、Y、W 三种手臂位置练肩胛控制。片中示范约 20 次，做 2–3 组。"
+      en: "Practise shoulder blade control in T, Y and W positions. Tan demonstrates about 20 reps and suggests 2–3 sets."
+  moves:
+    - t: 660
+      zh:
+        name: 双杠臂屈伸
+        dose: "3 组"
+        cue: "15:38 示范脚在前、略含胸，下降和撑起时保持同一姿势。自重撑不稳，先用辅助双杠或弹力带，缩小到能控制的幅度。"
+      en:
+        name: Parallel bar dip
+        dose: "3 sets"
+        cue: "At 15:38 Tan keeps the feet forward and chest slightly rounded through the dip. Use an assisted dip machine or band and shorten the range if needed."
+    - t: 1136
+      zh:
+        name: 微上斜杠铃卧推
+        dose: "3 组 × 8–12 次"
+        cue: "凳背略抬。先空手模拟落杠，按下段前臂接近竖直的位置定握距。全握杠。片中落点在锁骨稍下，按舒适度和控制能力调整下放幅度。"
+      en:
+        name: Low-incline barbell press
+        dose: "3 sets × 8–12 reps"
+        cue: "Raise the bench slightly. Rehearse the bottom position and choose a grip that keeps forearms nearly vertical. Use a full grip. Tan lowers just below the collarbones. Adapt depth to comfort and control."
+    - t: 2040
+      zh:
+        name: 器械上斜推胸
+        dose: "3 组"
+        cue: "背贴靠垫，收住肋骨。示范用稍宽的握距，肘向外打开，留意疲劳时肘是否越推越低。"
+      en:
+        name: Incline machine chest press
+        dose: "3 sets"
+        cue: "Keep the back on the pad and ribs down. Tan uses a slightly wider grip with elbows out. Watch for elbows dropping as you tire."
+    - t: 2316
+      zh:
+        name: 坐姿哑铃推肩
+        dose: "3 组 × 8–12 次"
+        cue: "全握手柄，腰背靠稳。上推时保持节奏，避免挺腰把重量顶起来。片中也提到可以换杠铃。"
+      en:
+        name: Seated dumbbell shoulder press
+        dose: "3 sets × 8–12 reps"
+        cue: "Use a full grip and keep your back supported. Press steadily without arching to finish. Tan also mentions a barbell option."
+    - t: 2686
+      zh:
+        name: 杠铃提拉
+        dose: "3 组"
+        cue: "先空手试握距。提起时让肘弯曲并向两侧抬，别把杠直臂送到身前。肩部不适就停。"
+      en:
+        name: Barbell upright row
+        dose: "3 sets"
+        cue: "Rehearse the grip without load. Bend and lift the elbows out to the sides. Avoid swinging the bar forward on straight arms. Stop if the shoulder hurts."
+    - t: 3084
+      zh:
+        name: 哑铃前平举
+        dose: "3 组"
+        cue: "躯干保持稳定，抬起时呼气，回程别塌胸。片中选前束，也提到最后可换成后束训练。"
+      en:
+        name: Dumbbell front raise
+        dose: "3 sets"
+        cue: "Keep your torso still, exhale on the raise and stay tall on the way down. Tan chooses front delts here and mentions rear delts as an alternative."
+  end: 2928
+- id: b
+  bv: BV1zLkezEEnw
+  duration: "44:27"
+  zh:
+    short: 背肩手臂
+    title: 五个背部动作，接肩中后束和手臂
+    summary: "前 5 个背部动作加 1 个肩部动作，各 3 组，共 18 组。第一项兼作热身。最后的手臂超级组另计。"
+    finish: "弯举与下压连续完成算一轮超级组。12–15 次只对应弯举，原片没有给整套动作统一的次数和休息秒数。"
+  en:
+    short: Back & arms
+    title: Back, side and rear delts, then arms
+    summary: "Five back movements and one shoulder movement, three sets each. The first exercise doubles as a warm-up. The arm superset comes after these 18 sets."
+    finish: "One round pairs curls with pressdowns back to back. The 12–15 reps apply to curls. There is no single rep count or rest interval for the whole session."
+  warm:
+    - t: 30
+      zh: "泡沫轴滚上背，再侧身滚腋下附近。"
+      en: "Roll the upper back and then the area below each armpit."
+    - t: 228
+      zh: "跪姿胸椎旋转，每侧 10–20 次。"
+      en: "Do 10–20 kneeling thoracic rotations per side."
+    - t: 325
+      zh: "跪姿健腹轮 2–3 组，撑住上背，练习稳定肩胛。行程以能维持支撑为限。"
+      en: "Do 2–3 sets of kneeling ab wheel rollouts for shoulder blade control. Keep the upper back supported and limit the range to what you can control."
+    - t: 520
+      zh: "可选的单侧准备练习。用龙门架或弹力带做肩内旋，约 3 组 × 20 次。"
+      en: "Optional single-side drill with a cable or band. About 3 sets of 20 reps of shoulder internal rotation."
+  moves:
+    - t: 740
+      zh:
+        name: 对握高位下拉
+        dose: "3 组 × 约 20 次"
+        cue: "躯干中立，轻重量，对握略偏反手。背部收紧时停半秒到一秒，再小幅回放。这一项用来激活。"
+      en:
+        name: Neutral-grip lat pulldown
+        dose: "3 sets × about 20 reps"
+        cue: "Keep the torso neutral. Use a light load with a slight turn toward an underhand grip. Pause for 0.5–1 second and use a short return for this warm-up."
+    - t: 992
+      zh:
+        name: 杠铃俯身划船
+        dose: "3 组"
+        cue: "握距略宽于肩，维持俯身角度，把杠拉向肚脐附近，观察起拉时身体是否先抬起。"
+      en:
+        name: Bent-over barbell row
+        dose: "3 sets"
+        cue: "Hold slightly wider than your shoulders. Keep the torso angle steady as you pull toward the navel. Watch for the chest lifting before the bar."
+    - t: 1433
+      zh:
+        name: 单臂绳索斜下拉
+        dose: "3 组 · 左右都练"
+        cue: "躯干可略向后倾，让拉力来自斜上方。肘沿斜线往身侧拉，轨迹介于水平划船和垂直下拉之间。"
+      en:
+        name: Single-arm diagonal cable pull
+        dose: "3 sets · both sides"
+        cue: "Set the pulley above you and allow a slight backward lean. Draw the elbow diagonally toward your side on a path between a horizontal row and a vertical pulldown."
+    - t: 1710
+      zh:
+        name: 大行程器械高位下拉
+        dose: "3 组"
+        cue: "躯干回到接近中立，肘往下、往后走。向上伸展到仍能握稳的地方，别放到只剩手指勾住把手。"
+      en:
+        name: Long-range machine pulldown
+        dose: "3 sets"
+        cue: "Bring the torso back toward neutral. Drive the elbow down and back. Reach only as far as you can keep a secure grip without hanging from the fingers."
+    - t: 1940
+      zh:
+        name: 宽握正手高位下拉
+        dose: "3 组"
+        cue: "正手全握。下拉时可轻微后倾，回放时回正，让肩胛随手臂转动。避免反复挺腰借力。"
+      en:
+        name: Wide overhand lat pulldown
+        dose: "3 sets"
+        cue: "Wrap the thumbs. Lean back slightly on the pull and return upright on the way up. Allow the shoulder blades to rotate without repeatedly arching the lower back."
+    - t: 2220
+      zh:
+        name: 微俯身侧平举
+        dose: "3 组 · 肩中后束"
+        cue: "身体微前倾，示范中手臂略内旋再向外抬。先用轻重量试活动范围，肩部不舒服就停。"
+      en:
+        name: Forward-leaning lateral raise
+        dose: "3 sets · side and rear delts"
+        cue: "Hinge slightly. Tan demonstrates a small inward rotation while raising the arms out to the sides. Start light and stop for shoulder discomfort."
+    - t: 2362
+      zh:
+        name: 坐姿绳索弯举 → 绳索下压
+        dose: "超级组 · 弯举 12–15 次"
+        cue: "弯举也示范了加重做 8 次的选择。做完直接接三头下压，保持上臂稳定。下压次数和总轮数未核实。"
+      en:
+        name: Seated cable curl → triceps pressdown
+        dose: "Superset · 12–15 curls"
+        cue: "Tan also mentions a heavier set of eight curls. Go straight to pressdowns with the upper arms steady. Pressdown reps and total rounds are unspecified."
+- id: c
+  bv: BV1rtCjzgEvq
+  duration: "47:53"
+  zh:
+    short: 腿部
+    title: 先练内收和臀推，再做颈前深蹲
+    summary: "正式训练有 5 项，示范按每项 3 组理解。原片也谈到训练量因人而异，练得少可从 1–2 组开始，经常训练者可做 3–4 组。"
+    finish: "练腹可以放在腿后，也可以另排。片中举了健腹轮、卷腹、绳索卷腹和侧卷腹，提到可隔两三天练一次。"
+  en:
+    short: Legs
+    title: Adductors and hip thrusts before front squats
+    summary: "Five main exercises, with three sets each as the example. Tan also discusses starting with one or two sets for less frequent lifters and three or four for experienced lifters."
+    finish: "Abs can follow legs or have a separate slot. Tan mentions the ab wheel, crunches, cable crunches and side crunches, with a possible cadence of every two or three days."
+  warm:
+    - t: 40
+      zh: "青蛙趴约 2 组 × 10 次。加入抬腿的变式约 2–3 组 × 20 次。"
+      en: "Two sets of about 10 frog rocks, then 2–3 sets of about 20 with a leg lift."
+    - t: 280
+      zh: "单侧控制练习可选单腿臀桥，顶端小幅转动骨盆后回正。06:20 起另讲哥本哈根侧支撑。"
+      en: "Optional single-leg bridge for pelvic control. Rotate the pelvis slightly at the top, then return to center. Copenhagen planks follow at 06:20."
+    - t: 455
+      zh: "哑铃放大腿近膝处，单腿屈髋抬膝，左右各约 2 组 × 10–15 次。躯干别后仰。11:50 左右讲器械进阶版。"
+      en: "Rest a dumbbell on the thigh just above the knee. Do about 2 sets of 10–15 knee lifts per side without leaning back. A machine progression follows around 11:50."
+  moves:
+    - t: 761
+      zh:
+        name: 坐姿髋内收
+        dose: "3 组 × 12–20 次"
+        cue: "初次接触先做 1–2 组，减轻重量，控制双腿打开和合拢的过程。"
+      en:
+        name: Seated hip adduction
+        dose: "3 sets × 12–20 reps"
+        cue: "For a first session use a lighter load and just one or two sets. Control both the opening and the return."
+    - t: 1015
+      zh:
+        name: 臀推
+        dose: "3 组 × 10–15 次"
+        cue: "双脚别靠得过近。保持躯干收紧，顶端用臀部完成伸髋，避免用腰向上顶。"
+      en:
+        name: Hip thrust
+        dose: "3 sets × 10–15 reps"
+        cue: "Keep some space between the feet. Brace the trunk and finish by extending the hips without overarching the lower back."
+    - t: 1390
+      zh:
+        name: 颈前深蹲
+        dose: "3 组"
+        cue: "先稳住前架，肘向前上方抬。下蹲到躯干和重心仍能控制的位置。如果肘往下掉或身体偏向一侧，先减重。"
+      en:
+        name: Barbell front squat
+        dose: "3 sets"
+        cue: "Set the front rack and keep elbows up. Use a depth where the torso stays stable and centered. Reduce the load if the elbows fall or the body shifts sideways."
+    - t: 2210
+      zh:
+        name: 俯卧腿弯举
+        dose: "3 组 × 10–16 次"
+        cue: "保持躯干收紧，屈膝时呼气，放回时吸气。片尾提示可适当延长组间休息，保证下一组质量。"
+      en:
+        name: Lying leg curl
+        dose: "3 sets × 10–16 reps"
+        cue: "Keep the trunk braced. Exhale on the curl and inhale on the return. Tan allows longer rests to maintain the next set’s quality."
+    - t: 2486
+      zh:
+        name: 单腿自重提踵
+        dose: "3 组 × 目标 20 次 · 每侧"
+        cue: "下放时前脚掌仍要踩实。保持腿伸直，踮起时别屈膝或把腰往前顶。左右换边。"
+      en:
+        name: Single-leg bodyweight calf raise
+        dose: "3 sets · aim for 20 reps per side"
+        cue: "Keep pressure through the forefoot as you lower. Keep the leg straight and avoid bending the knee or driving the waist forward to gain height. Repeat on the other side."
+  end: 2760
+- id: home
+  bv: BV1vfSazdEtu
+  duration: "36:00"
+  zh:
+    title: 居家第一练 · 背、肩和肱三头肌
+    summary: "先备好哑铃、稳固支撑和引体向上单杠。两种划船后接引体，再练肩和肱三头肌。原片把引体的辅助方法也拍了进去。"
+    finish: "34:00 提到收尾健腹轮可做 5–6 组，也能另排时间。34:27 示范靠墙拉伸背和三头肌。热身与收尾分开看。"
+  en:
+    title: Home session 1 · Back, shoulders and triceps
+    summary: "Have dumbbells, a stable support and a secure pull-up bar ready. Two rows lead into pull-ups, with assisted options, then shoulders and triceps."
+    finish: "At 34:00 Tan mentions 5–6 ab wheel sets as an optional finisher or separate session. At 34:27 he shows a wall stretch for the back and triceps."
+  warm:
+    - t: 80
+      zh: "先用泡沫轴滚上背和腋下。03:45 跪姿做胸椎旋转，每侧约 10 次。"
+      en: "Roll the upper back and underarm area. At 03:45, kneeling thoracic rotations for about 10 reps per side."
+    - t: 312
+      zh: "用弹力带练肩胛后倾和上回旋，每侧各约 10 次。"
+      en: "Use a band to practise shoulder blade tilt and upward rotation, about 10 reps each per side."
+    - t: 543
+      zh: "跪姿健腹轮热身 2–3 组。片中还示范了毛毛虫爬行。"
+      en: "Warm up with 2–3 sets of kneeling ab wheel rollouts. Tan also shows an inchworm walkout."
+  moves:
+    - t: 802
+      zh:
+        name: 单臂哑铃划船
+        dose: "每侧 3 组 × 8–15 次"
+        cue: "一手支撑，左右各做一组再休息。动作还不熟时用轻重量做 12–15 次，熟练后可选 8–12 次。"
+      en:
+        name: One-arm dumbbell row
+        dose: "3 sets × 8–15 reps per side"
+        cue: "Support yourself with one hand. Finish both sides before resting. Tan suggests 12–15 lighter reps while learning and 8–12 once familiar."
+    - t: 1107
+      zh:
+        name: 双手俯身哑铃划船
+        dose: "3 组 × 8–15 次"
+        cue: "腰部负担大时减少前倾，或回到有支撑的单臂划船。"
+      en:
+        name: Bent-over dumbbell row
+        dose: "3 sets × 8–15 reps"
+        cue: "Use a smaller forward lean or return to a supported one-arm row if the lower back tires first."
+    - t: 1219
+      zh:
+        name: 引体向上
+        dose: "3 组 × 8–10 次"
+        cue: "可用弹力带辅助，或先练缓慢下放。片中另提到可做 4 组或每组到 12 次。"
+      en:
+        name: Pull-up
+        dose: "3 sets × 8–10 reps"
+        cue: "Try a band or practise a controlled descent. Tan also mentions a fourth set or working up to 12 reps."
+    - t: 1478
+      zh:
+        name: 俯身哑铃提拉
+        dose: "3 组 × 8–15 次"
+        cue: "肘向外打开，把重点放到上背和肩后束，和前面的划船区分开。"
+      en:
+        name: Bent-over high dumbbell row
+        dose: "3 sets × 8–15 reps"
+        cue: "Let elbows travel out to emphasize upper back and rear delts. This changes the line of pull from the earlier rows."
+    - t: 1606
+      zh:
+        name: 哑铃侧平举
+        dose: "3 组 × 8–15 次"
+        cue: "从侧面看，肘略在躯干前方，沿这个方向向两侧抬。"
+      en:
+        name: Dumbbell lateral raise
+        dose: "3 sets × 8–15 reps"
+        cue: "From the side, keep elbows just ahead of the torso as you raise the arms out."
+    - t: 1863
+      zh:
+        name: 坐姿颈后哑铃臂屈伸
+        dose: "4 组 × 8–15 次"
+        cue: "这天引体已经用到肱二头肌，最后安排肱三头肌。先选能稳定控制的重量。"
+      en:
+        name: Seated overhead dumbbell extension
+        dose: "4 sets × 8–15 reps"
+        cue: "Pull-ups already involved the biceps, so this session ends with triceps. Use a load you can control overhead."
+  end: 2040

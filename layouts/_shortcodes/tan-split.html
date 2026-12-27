@@ -1,0 +1,60 @@
+{{- $p := .Page -}}
+{{- $zh := eq $p.Language.Lang "zh" -}}
+{{- $lang := $p.Language.Lang -}}
+{{- $home := eq (.Get 0) "home" -}}
+{{- $days := $p.Resources.Get "workouts.yaml" | transform.Unmarshal -}}
+<figure class="split-guide {{ if $home }}split-home{{ else }}tan-split{{ end }}" lang="{{ $p.Language.Locale }}" aria-label="{{ if $home }}{{ if $zh }}居家训练清单{{ else }}Home workout checklist{{ end }}{{ else }}{{ if $zh }}健身房三分化跟练清单{{ else }}Three gym sessions{{ end }}{{ end }}">
+  {{ if not $home }}
+  {{- $css := $p.Resources.Get "split.css" | minify -}}
+  {{- $js := $p.Resources.Get "split.js" | minify | fingerprint -}}
+  <style>{{ $css.Content | safeCSS }}</style>
+  <script defer src="{{ $js.RelPermalink }}"></script>
+  <div class="sp-select" role="group" aria-label="{{ if $zh }}选择训练日{{ else }}Select session{{ end }}" hidden>
+    {{ range $day := $days }}{{ if ne .id "home" }}
+    <button type="button" data-split="{{ .id }}" aria-pressed="{{ if eq .id "a" }}true{{ else }}false{{ end }}" aria-controls="sp-{{ .id }}">
+      <b>{{ upper .id }}</b><span>{{ index . $lang "short" }}</span>
+    </button>
+    {{ end }}{{ end }}
+  </div>
+  {{ end }}
+  {{ range $day := $days }}
+    {{ if eq $home (eq $day.id "home") }}
+      {{ $copy := index . $lang }}
+      {{ $base := printf "https://www.bilibili.com/video/%s/" .bv }}
+      <section id="sp-{{ .id }}" class="sp-session" {{ if not $home }}data-workout="{{ .id }}"{{ end }} aria-labelledby="sp-{{ .id }}-name">
+        <div class="sp-intro">
+          <strong id="sp-{{ .id }}-name">{{ if not $home }}{{ upper .id }} · {{ end }}{{ $copy.title }}</strong>
+          <a href="{{ $base }}" target="_blank" rel="noopener">{{ if $zh }}原片{{ else }}Video{{ end }} {{ .duration }} ↗</a>
+        </div>
+        <p>{{ $copy.summary }}</p>
+        <div class="sp-warm">
+          <b>{{ if $zh }}练前准备{{ else }}Warm-up{{ end }}</b>
+          {{ range .warm }}
+            <div><a href="{{ $base }}?t={{ .t }}" target="_blank" rel="noopener" aria-label="{{ if $zh }}热身示范{{ else }}Warm-up{{ end }} {{ printf "%02d:%02d" (div .t 60) (mod .t 60) }}">{{ printf "%02d:%02d" (div .t 60) (mod .t 60) }}</a><span>{{ index . $lang }}</span></div>
+          {{ end }}
+        </div>
+        <div class="sp-meter" hidden>
+          <span role="status" aria-live="polite"></span><progress value="0" max="{{ len .moves }}" aria-label="{{ if $zh }}动作进度{{ else }}Exercise progress{{ end }}"></progress>
+          <button type="button" disabled>{{ if $zh }}重置本次{{ else }}Reset session{{ end }}</button>
+        </div>
+        <ol class="sp-moves">
+        {{ range $i, $move := .moves }}
+          {{ $text := index . $lang }}
+          {{ $time := printf "%02d:%02d" (div .t 60) (mod .t 60) }}
+          <li>
+            <div class="sp-head">
+              <label><input type="checkbox" autocomplete="off" aria-label="{{ if $zh }}已完成{{ else }}Completed{{ end }} {{ $text.name }}"><span class="sp-n">{{ printf "%02d" (add $i 1) }}</span><b>{{ $text.name }}</b></label>
+              <a href="{{ $base }}?t={{ .t }}" target="_blank" rel="noopener" aria-label="{{ $text.name }} · {{ $time }}">{{ $time }} ↗</a>
+            </div>
+            <div class="sp-body">
+              <strong>{{ $text.dose }}</strong>
+              <span>{{ $text.cue }}</span>
+            </div>
+          </li>
+        {{ end }}
+        </ol>
+        <div class="sp-end">{{ $copy.finish }}{{ with .end }} <a href="{{ $base }}?t={{ . }}" target="_blank" rel="noopener">{{ if $zh }}看原片{{ else }}Watch{{ end }} {{ printf "%02d:%02d" (div . 60) (mod . 60) }} ↗</a>{{ end }}</div>
+      </section>
+    {{ end }}
+  {{ end }}
+</figure>
