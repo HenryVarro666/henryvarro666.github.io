@@ -51,13 +51,13 @@
   const roomLabel = roomField.previousElementSibling;
   const nightlyLabel = roomLabel.textContent;
   let nightlyRate = roomField.value;
-  let stayTotal = one('[data-room-total]').dataset.roomTotal;
+  let stayTotal = one('.stay-budget [data-room-total]').dataset.roomTotal;
   function roomMode(fixed) {
     if (fixed === roomField.hasAttribute('data-total')) return;
     if (fixed) nightlyRate = roomField.value;
     else stayTotal = roomField.value;
     roomField.toggleAttribute('data-total', fixed);
-    roomLabel.textContent = fixed ? tr('Four nights with tax · $', '四晚含税合计 · 美元') : nightlyLabel;
+    roomLabel.textContent = fixed ? tr('Rooms + parking · $', '四晚含税及停车 · 美元') : nightlyLabel;
     roomField.value = fixed ? stayTotal : nightlyRate;
   }
   for (const useRate of all('[data-room-total]')) {
@@ -342,7 +342,7 @@
 
   function showLinkedDay() {
     const key = location.hash.slice(1);
-    if (key === 'jan8' || key === 'hotels' || key === 'parking' || key.startsWith('stay-')) {
+    if (key === 'jan8' || key === 'hotels' || key === 'parking' || key === 'save-title' || key.startsWith('stay-')) {
       const target = key === 'jan8' ? one('#choose') : document.getElementById(key);
       if (!target) return;
       if (active.dataset.route !== 'five') render(one('#jan8'));

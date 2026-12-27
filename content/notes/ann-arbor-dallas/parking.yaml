@@ -1,0 +1,118 @@
+# Expedia public quotes checked 2026-12-26. Single occupancy, one night.
+# low and flex are tax-inclusive room amounts. Add fee once per car.
+- day: speedway
+  night: 8
+  city: Indianapolis, IN
+  name: Tru by Hilton Indianapolis Downtown
+  address: 601 Russell Ave, Indianapolis, IN 46225
+  phone: "317-472-4800"
+  property: Indianapolis-Hotels-Tru-By-Hilton-Indianapolis-Downtown.h57454999
+  score: "9.0"
+  room: ["1 king · breakfast", "1 张 King 床 · 含早餐"]
+  low: 143
+  flex: 160
+  before: 3
+  fee: 35
+  access: ["Garage · key access", "有顶车库 · 刷卡进场"]
+  parking: ["Hilton lists covered, secured parking. Guests describe using a room key or digital key at the gate. Spaces are limited. Aim for 16:00 and check the gate procedure at reception.", "Hilton 标明有顶安保车库。住客提到入口刷房卡或数字钥匙。车位有限，争取 16:00 到店，先到前台开通车库权限。"]
+  note: ["Confirm space and height clearance before the refund deadline. Ask where to park if full. Leave at 06:30 Eastern for Alton.", "可退期限前确认有无车位、限高和满位后的安排。次日按东部时间 06:30 出发去 Alton。"]
+  sources:
+    - ["Hilton parking", "希尔顿停车说明", "https://www.hilton.com/en/hotels/inddwru-tru-indianapolis-downtown/hotel-location/"]
+    - ["Guest on key access", "刷卡实测", "https://www.tripadvisor.co.uk/Hotel_Review-g37209-d21297158-Reviews-or50-Tru_By_Hilton_Indianapolis_Downtown-Indianapolis_Indiana.html"]
+  cheaper:
+    name: Baymont by Wyndham Plainfield / Indianapolis Arpt Area
+    address: 6010 Gateway Dr, Plainfield, IN 46168
+    phone: "317-837-9000"
+    property: Indianapolis-Hotels-Baymont-By-Wyndham-Plainfield-Indianapolis-Arpt-Area.h57943
+    low: 102
+    fee: 9
+    detail:
+      - "Breakfast and a non-smoking king. Cancel before Jan 7. The patrols are at IND Economy Lot, separate from the hotel. Airport police and staff patrol the lot. The airport shuttle goes to the Ground Transportation Center."
+      - "无烟 King 房含早，1 月 7 日前可退。车停 IND 机场 Economy Lot，机场警察和停车场员工巡逻。酒店自家车场的巡逻情况未核实。机场摆渡车只送到地面交通中心。"
+    condition:
+      - "First confirm that non-flyers may park overnight and the hotel will provide a free round trip, including early pickup. Allow time to transfer and get back to the car by 06:30 ET. Extra rides would cost more."
+      - "先问机场能否不乘机过夜停车，再问酒店能否免费往返接送，尤其是清晨送回机场。要转车，次日 06:30 前取到车。若需另叫车，车费另算。"
+    from: "Indianapolis Motor Speedway Museum, Speedway, IN"
+    lot: "Economy Lot, Indianapolis International Airport, Indianapolis, IN"
+    onward: "Lincoln-Douglas Square, Alton, IL"
+    lotPhone: "317-487-5017"
+    sources:
+      - ["IND lot & patrols", "机场巡逻与收费", "https://www.ind.com/parking/economy-lot"]
+      - ["Hotel shuttle", "酒店接送名单", "https://www.ind.com/transportation-car-rental/hotel-courtesy-vehicles"]
+      - ["Lot directions", "机场车场地图", "https://www.google.com/maps/search/?api=1&query=Economy+Lot+Indianapolis+International+Airport"]
+- day: alton
+  night: 9
+  city: St. Ann, MO
+  name: Pear Tree Inn St. Louis Airport
+  address: 10810 Pear Tree Ln, St. Ann, MO 63074
+  phone: "314-427-3400"
+  property: St-Louis-Hotels-Pear-Tree-Inn-St-Louis-Airport.h1096579
+  score: "9.4"
+  room: ["2 queens · breakfast", "2 张 Queen 床 · 含早餐"]
+  low: 107
+  flex: 113
+  before: 8
+  fee: 0
+  access: ["Gated lot · included", "露天门禁车场 · 免费"]
+  parking: ["The hotel confirms free gated parking during your stay. Ask which entrance opens with a room key. No overnight guard was verified. The separate Park & Fly rate applies to extended parking.", "官网确认入住期间免费使用带闸门的停车场。先问哪个入口供住客使用。未核实有通宵岗亭值守。只住一晚，无需购买长期机场停车套餐。"]
+  note: ["A $50 deposit is listed. The two-queen room saves $4 over the refundable king. Allow 30–40 minutes to City Museum the next morning.", "预订页列有 $50 押金。可退双床房比可退 King 房省 $4。次日上午开回 City Museum 留 30–40 分钟。"]
+  sources:
+    - ["Hotel parking policy", "酒店闸门与收费", "https://www.druryhotels.com/locations/st-louis-mo/pear-tree-inn-st-louis-airport"]
+- day: citymuseum
+  night: 10
+  city: Springfield, MO
+  name: Oasis Hotel & Convention Center
+  address: 2546 N Glenstone Ave, Springfield, MO 65803
+  phone: "417-866-5253"
+  property: Springfield-Hotels-Oasis-Hotel-Conv-Center.h1090732
+  score: "8.8"
+  room: ["Non-smoking king · breakfast", "无烟 King 房 · 含早餐"]
+  low: 121
+  flex: 135
+  before: 7
+  fee: 0
+  access: ["Gated grounds · 24-hour security", "园区门禁 · 24 小时安保"]
+  parking: ["The strongest evidence of staffing on this route. The hotel confirms free outdoor parking inside a gated, monitored property. Choice lists 24-hour security personnel. Ask for a space inside the gate near the main entrance.", "四晚中人员值守的依据最充分。酒店确认园区设闸、全天监控、停车免费，Choice 列有 24 小时安保人员。到店后选闸内靠正门的露天车位。"]
+  note: ["Allow about an extra hour beyond Lebanon today. The cave is only about 9 miles away tomorrow. Overnight security covers the property as a whole.", "当天比住 Lebanon 多开约一小时，次日到溶洞只剩约 9 英里。安保负责整个园区，不能保证一直有人盯着某个车位。"]
+  sources:
+    - ["Gates & parking", "酒店门禁说明", "https://springfieldoasis.com/amenities/guest-services/"]
+    - ["Security staffing", "安保人员", "https://www.choicehotels.com/missouri/springfield/ascend-hotels/mo395"]
+- day: caverns
+  night: 11
+  city: Tulsa, OK
+  name: DoubleTree by Hilton Tulsa – Warren Place
+  address: 6110 S Yale Ave, Tulsa, OK 74136
+  phone: "918-495-1000"
+  property: Tulsa-Hotels-DoubleTree-By-Hilton-Tulsa-Warren-Place.h14318
+  score: "8.2"
+  room: ["1 king · room only", "1 张 King 床 · 不含早餐"]
+  low: 134
+  flex: 153
+  before: 5
+  fee: 15
+  access: ["Attached garage · controlled entry", "连通式车库 · 出入口有闸"]
+  parking: ["Hilton lists a lighted, covered five-story garage with security and in/out privileges. Guests describe either scanning a room key or drawing a ticket. Ask the desk which to use. Public access by ticket may be possible.", "Hilton 标明酒店连通五层有顶安保车库，有照明，可反复进出。住客分别提到刷卡和取票。先问前台当天如何过闸，可能也允许访客取票入内。"]
+  note: ["Use the attached garage. Overnight patrol frequency is unconfirmed. The drive to Dallas follows US-75 via Okmulgee and Durant.", "导航到酒店后认准相连的车库。夜间巡逻频率未核实。次日走 US-75，经 Okmulgee 和 Durant 南下。"]
+  sources:
+    - ["Hilton garage", "希尔顿车库说明", "https://www.hilton.com/en/hotels/tulsydt-doubletree-tulsa-warren-place/hotel-location/"]
+    - ["Gate reports", "刷卡反馈", "https://www.tripadvisor.co.uk/Hotel_Review-g51697-d95842-Reviews-or30-DoubleTree_by_Hilton_Hotel_Tulsa_Warren_Place-Tulsa_Oklahoma.html"]
+    - ["Ticket report", "取票反馈", "https://en.planetofhotels.com/usa/tulsa/doubletree-hilton-tulsa-warren-place"]
+  cheaper:
+    from: "Fantastic Caverns, 4872 N Farm Rd 125, Springfield, MO"
+    onward: "Dallas, TX"
+    via: "Okmulgee, OK|Durant, OK"
+    name: Sky Tree Hotel
+    address: 8175 E Skelly Dr, Tulsa, OK 74129
+    phone: "918-828-9128"
+    property: Tulsa-Hotels-Sky-Tree.h107625191
+    low: 70
+    fee: 0
+    detail:
+      - "King with breakfast, free parking and a $50 deposit. Cancel before Jan 10. A guest reported seeing a patrol in April 2025. A hotel directory lists uniformed security."
+      - "King 房含早，停车免费，押金 $50，1 月 10 日前可退。2025 年 4 月住客见过保安巡逻，酒店资料列有制服安保。"
+    condition:
+      - "Only switch if the hotel confirms that guards will patrol the actual lot throughout the night of Jan 11. No gated entry or patrol schedule verified."
+      - "未查实有闸机或固定巡逻班次。只有酒店明确确认 1 月 11 日整晚有人巡查实际停车区域，才建议换。"
+    sources:
+      - ["Security listing", "安保资料", "https://www.travelweekly.com/Hotels/Tulsa-OK/Sky-Tree-Hotel-p60185871"]
+      - ["Guest report", "夜间巡逻反馈", "https://www.tripadvisor.co.uk/Hotel_Review-g51697-d2262745-Reviews-or10-Sky_Tree-Tulsa_Oklahoma.html"]

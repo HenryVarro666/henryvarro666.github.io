@@ -2,14 +2,20 @@
 {{- $zh := eq site.Language.Lang "zh" -}}
 {{- $i := cond $zh 1 0 -}}
 {{- $trip := .Resources.Get "trip.yaml" | transform.Unmarshal -}}
-{{- $stays := .Resources.Get "stays.yaml" | transform.Unmarshal -}}
+{{- $previous := .Resources.Get "stays.yaml" | transform.Unmarshal -}}
+{{- $stays := .Resources.Get "parking.yaml" | transform.Unmarshal -}}
 {{- $addresses := newScratch -}}
 {{- $low := 0 -}}
+{{- $possible := 0 -}}
+{{- $fees := 0 -}}
 {{- $flex := 0 -}}
 {{- range $stays -}}
   {{- $addresses.Set (printf "stay-%s" .day) .address -}}
-  {{- $low = add $low .low -}}
-  {{- $flex = add $flex .flex -}}
+  {{- $fees = add $fees .fee -}}
+  {{- $low = add $low (add .low .fee) -}}
+  {{- $flex = add $flex (add .flex .fee) -}}
+  {{- $candidate := .cheaper | default . -}}
+  {{- $possible = add $possible (add $candidate.low $candidate.fee) -}}
 {{- end -}}
 {{- $db := .Resources.Get "photos.yaml" | transform.Unmarshal -}}
 {{- $picks := .Resources.Get "picks.yaml" | transform.Unmarshal -}}
@@ -81,7 +87,7 @@
         </a>
         {{ end }}
       </nav>
-      <a data-blurb="five" class="stay-shortcut" href="#hotels">{{ if $zh }}四晚住宿 · 含税 ${{ $low }} 起 · 含停车{{ else }}Four nights from ${{ $low }} with tax and parking{{ end }} ↓</a>
+      <a data-blurb="five" class="stay-shortcut" href="#hotels">{{ if $zh }}四晚住宿 · 含税和停车约 ${{ $low }}{{ else }}Four nights with controlled parking · About ${{ $low }} incl. tax and parking{{ end }} ↓</a>
     </div>
     <figure>
       {{ (.Resources.Get "map.svg").Content | safeHTML }}
@@ -94,21 +100,112 @@
     <div class="stay-intro">
       <div>
         <span class="kicker">8–12 JAN 2027 &nbsp; / &nbsp; {{ if $zh }}五星线 · 一人一间{{ else }}Five-star route · solo{{ end }}</span>
-        <h2 id="hotels">{{ if $zh }}四晚住哪里{{ else }}Where to stay each night{{ end }}</h2>
+        <h2 id="hotels">{{ if $zh }}四晚住宿与过夜停车{{ else }}Four nights with controlled parking{{ end }}</h2>
       </div>
       <div class="stay-summary">
-        <span>{{ if $zh }}四晚含税{{ else }}Four nights with tax{{ end }}</span>
+        <span>{{ if $zh }}含税和停车{{ else }}With tax and parking{{ end }}</span>
         <strong>${{ $low }}</strong>
         <span>{{ if $zh }}全选可退{{ else }}All refundable{{ end }}</span>
         <strong>${{ $flex }}</strong>
       </div>
     </div>
-    <p class="stay-lead">{{ if $zh }}四家首选都能免费自助停车，前三晚含早餐。冬季路况多变，我会多花 ${{ sub $flex $low }} 选可取消的房价。第三晚同价可退，第四晚的取消期限比入住日早两天。{{ else }}All four picks include self-parking. The first three include breakfast. For a winter drive I’d spend the extra ${{ sub $flex $low }} for refundable rates. Night three already includes cancellation. Night four has an earlier cutoff.{{ end }}</p>
-    <p class="method">{{ if $zh }}2026-12-26 查阅 Expedia，1 名成人、1 间房、每站 1 晚。美元总价已含税费，已知押金另列。房价随库存变化，预订前核对房型、含税总价和当地退订截止时间。备选不计入合计，改住时请替换导航地址。{{ else }}Expedia rates checked Dec 26, 2026 for one adult and one room per night. USD totals include taxes and fees. Deposits and alternatives are excluded. Rates can change. Confirm the room type, price and local deadline. Update directions if switching hotels.{{ end }}</p>
-    <section id="parking" aria-labelledby="parking-heading">
-      <h3 id="parking-heading">{{ if $zh }}过夜停车 · 8 家酒店核查{{ else }}Overnight parking at all eight hotels{{ end }}</h3>
-      <p>{{ if $zh }}截至 2026-12-26，按店名、可查到的旧名和地址查阅公开警情、当地报道和住客评论，没找到能明确归到这 8 家停车场的砸窗、车内失窃或整车被盗记录。公开资料有限，八家均未核实有专人整夜看守车场。{{ else }}As of Dec 26, 2026, searches by address, hotel name and known former names found no public reports of smashed car windows, theft from a car or vehicle theft that could be tied to these eight lots. Police logs, local reporting and reviews are incomplete. I could not verify overnight security staff at any of these lots.{{ end }}</p>
-      <p>{{ if $zh }}<b>四晚保留原首选，前提是箱包能进房。</b>第二晚 Troy 同路其他地址有车内盗窃报警，第三晚 Lebanon 两家只差 $5，先问车位再决定。若行李无法搬空，先确认能否寄存或使用有人值守的停车场。若箱包仍会露在车内，改选能寄存的酒店。{{ else }}<b>Keep the four picks if you can take your bags inside.</b> Troy has vehicle break-in calls at other addresses on the same road. The Lebanon hotels are just $5 apart, so ask about parking first. For bulky items, arrange indoor storage or staffed parking. If bags will still be visible, choose another place.{{ end }}</p>
+    <p class="stay-lead">{{ if $zh }}四晚低价房含税 ${{ sub $low $fees }}，两处车库合计 ${{ $fees }}。订可退房共多花 ${{ sub $flex $low }}，最早一笔须在 1 月 3 日前取消。<a href="#save-title">查看两家省钱备选 ↓</a>{{ else }}Four rooms cost ${{ sub $low $fees }} with taxes, plus ${{ $fees }} for two garages. Refundable rooms add ${{ sub $flex $low }}. The first cancellation deadline is before Jan 3. <a href="#save-title">Compare two lower rates ↓</a>{{ end }}</p>
+    <div id="parking" aria-labelledby="parking-heading">
+      <h3 id="parking-heading">{{ if $zh }}四晚停车怎么选{{ else }}Choosing overnight parking{{ end }}</h3>
+      <p>{{ if $zh }}首晚和末晚住有顶车库酒店，中间两晚用免费门禁露天车场。<b>第三晚 Oasis 的值守证据最充分</b>，酒店列有全天监控，Choice 列有 24 小时安保人员。其余三晚主要靠出入口管控。没有一家承诺专人通宵看车。{{ else }}The first and last nights have covered garages. The two middle nights include gated outdoor parking. <b>Oasis has the clearest evidence of staffing</b>, with monitoring and 24-hour security listed. The other three rely mainly on access controls. No hotel promises an individual vehicle watch.{{ end }}</p>
+      <p>{{ if $zh }}<b>只带一个随身包进房。</b>把证件、钥匙、电脑、药品和贵重物品装在一起。大件提前收进后备厢，离车前从窗外检查是否可见。若箱包露出遮物帘，先向酒店问寄存。{{ else }}<b>Pack one bag to take inside.</b> Keep documents, keys, electronics, medicine and valuables together. Stow bulky items in the trunk before arrival and check the view through the windows. Ask about storage if bags show above the cargo cover.{{ end }}</p>
+      <details class="lot-review">
+        <summary>{{ if $zh }}订房前，打给酒店确认这四件事{{ else }}Four questions for the front desk{{ end }}</summary>
+        <p lang="en">Will there be a space inside the gate on my arrival date? Can anyone take a ticket to enter, or is a room key required? Does security patrol the parking area overnight? What is the total parking fee, and where would I park if the lot fills up?</p>
+        <p>{{ if $zh }}先问有无闸内空位、是否对外放行、夜间是否实际巡逻，再确认总价和满场后的安排。未向酒店致电。{{ else }}Confirm the details for your night before choosing a nonrefundable rate. No hotel was contacted.{{ end }}</p>
+      </details>
+    </div>
+    <p class="method">{{ if $zh }}2026-12-26 查阅 Expedia。1 名成人、每晚 1 间，美元房价含税费，另按一辆车加上酒店公布的自停费。前三晚含早。低价房均不可退，取消期限按酒店当地时间。押金另计，价格和余位会变。{{ else }}Expedia quotes checked Dec 26, 2026 for one adult and one room per night. Totals include room taxes and listed self-parking for one car. Breakfast on nights 1–3. Low rates are nonrefundable. Cancellation dates use local time. Deposits excluded. Prices and availability can change.{{ end }}</p>
+    <div class="stay-grid secure-stays">
+      {{- range $n, $stay := $stays }}
+      {{- $in := printf "2027-01-%02d" .night }}
+      {{- $out := printf "2027-01-%02d" (add .night 1) }}
+      {{- $params := querify "chkin" $in "chkout" $out "rm1" "a1" }}
+      {{- $total := add .low .fee }}
+      <div class="stay" id="stay-{{ .day }}">
+        <div class="stay-top">
+          <a href="#{{ .day }}">{{ if $zh }}第 {{ add $n 1 }} 晚{{ else }}Night {{ add $n 1 }}{{ end }} · {{ if $zh }}1/{{ .night }} → 1/{{ add .night 1 }}{{ else }}Jan {{ .night }} → {{ add .night 1 }}{{ end }} ↗</a>
+          <span>{{ .city }}</span>
+        </div>
+        <h3>{{ .name }}</h3>
+        <div class="stay-sub">{{ .score }}/10 &nbsp;·&nbsp; {{ index .room $i }}</div>
+        <a class="stay-pin" href="https://www.google.com/maps/search/?api=1&amp;query={{ .address | urlquery }}" target="_blank" rel="noopener noreferrer">{{ .address }} ↗</a>
+        <div class="stay-price">
+          <strong>${{ $total }}</strong>
+          <div>{{ if $zh }}含税房费 ${{ .low }} + {{ if .fee }}停车 ${{ .fee }}{{ else }}免费停车{{ end }}{{ else }}${{ .low }} with tax + {{ if .fee }}${{ .fee }} parking{{ else }}free parking{{ end }}{{ end }}
+            <small>{{ if $zh }}可退总价 ${{ add .flex .fee }} · 1 月 {{ .before }} 日前取消{{ else }}${{ add .flex .fee }} refundable · Cancel before Jan {{ .before }}{{ end }}</small>
+          </div>
+        </div>
+        <div class="lot-note">
+          <b>{{ index .access $i }}</b>
+          <p>{{ index .parking $i }}</p>
+          <a class="stay-call" href="tel:+1{{ replace .phone "-" "" }}" aria-label="{{ if $zh }}致电{{ else }}Call{{ end }} {{ .name }} {{ .phone }}">{{ if $zh }}致电酒店{{ else }}Call hotel{{ end }} · {{ .phone }}</a>
+        </div>
+        <p>{{ index .note $i }}</p>
+        <div class="stay-actions">
+          <a class="reserve" href="https://www.expedia.com/{{ .property }}.Hotel-Information?{{ $params | safeURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ if $zh }}查价预订{{ else }}Check rates{{ end }} {{ .name }} · {{ $in }}">{{ if $zh }}查价预订{{ else }}See rooms{{ end }} ↗</a>
+          {{- range .sources }}
+          <a href="{{ index . 2 }}" target="_blank" rel="noopener noreferrer">{{ index . $i }} ↗</a>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
+    <section class="save-options" aria-labelledby="save-title">
+      <h3 id="save-title">{{ if $zh }}先问清楚，最多再省 ${{ sub $low $possible }}{{ else }}Save up to ${{ sub $low $possible }} after confirming the details{{ end }}</h3>
+      <p>{{ if $zh }}首晚要转两趟车，末晚要确认当晚巡逻。若两项都能落实，四晚约 <b>${{ $possible }}</b>。主路线使用上面四家。改住时，用备选卡片的导航替换进出酒店的路段。{{ else }}The first option requires two shuttles and the last depends on patrols. If both work, the four nights come to <b>${{ $possible }}</b>. Daily directions use the four hotels above. If switching, use the links below for the drive to and from each overnight stop.{{ end }}</p>
+      <div class="stay-grid">
+        {{ range $stays }}
+          {{ $day := .night }}
+          {{ $total := add .low .fee }}
+          {{ with .cheaper }}
+            {{ $params := querify "chkin" (printf "2027-01-%02d" $day) "chkout" (printf "2027-01-%02d" (add $day 1)) "rm1" "a1" }}
+            {{ $alt := add .low .fee }}
+            <div class="save-hotel">
+              <b>{{ if $zh }}1 月 {{ $day }} 日 · 省 ${{ sub $total $alt }}{{ else }}Jan {{ $day }} · Save ${{ sub $total $alt }}{{ end }}</b>
+              <p><a href="https://www.expedia.com/{{ .property }}.Hotel-Information?{{ $params | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .name }} ↗</a></p>
+              <a class="stay-pin" href="https://www.google.com/maps/search/?api=1&amp;query={{ .address | urlquery }}" target="_blank" rel="noopener noreferrer">{{ .address }} ↗</a>
+              <p><strong>${{ $alt }}</strong> · {{ if $zh }}含税房费 ${{ .low }} + 停车 ${{ .fee }}{{ else }}${{ .low }} with tax + ${{ .fee }} parking{{ end }}</p>
+              <p>{{ index .detail $i }}</p>
+              <p><b>{{ if $zh }}换店条件{{ else }}Before switching{{ end }}</b> · {{ index .condition $i }}</p>
+              <p class="swap-links">
+                {{- $park := .lot | default .address }}
+                {{- $onward := dict "api" "1" "origin" $park "destination" .onward "travelmode" "driving" }}
+                {{- with .via }}{{ $onward = merge $onward (dict "waypoints" .) }}{{ end }}
+                <a href="https://www.google.com/maps/dir/?{{ querify "api" "1" "origin" .from "destination" $park "travelmode" "driving" | safeURL }}" target="_blank" rel="noopener noreferrer">{{ if $zh }}景点 → 车场{{ else }}From attraction{{ end }} ↗</a>
+                <a href="https://www.google.com/maps/dir/?{{ querify $onward | safeURL }}" target="_blank" rel="noopener noreferrer">{{ if $zh }}次日从车场出发{{ else }}Next morning{{ end }} ↗</a>
+                <a href="#budget" class="trip-tools swap-price" data-room-total="{{ add (sub $low $total) $alt }}">{{ if $zh }}仅换这晚 · 四晚{{ else }}Four nights with this swap{{ end }} ${{ add (sub $low $total) $alt }} ↓</a>
+              </p>
+              <div class="backup-contact">
+                <a class="stay-call" href="tel:+1{{ replace .phone "-" "" }}">{{ .phone }}</a>
+                {{ with .lotPhone }}<a class="stay-call" href="tel:+1{{ replace . "-" "" }}">IND · {{ . }}</a>{{ end }}
+                {{ range .sources }}<a href="{{ index . 2 }}" target="_blank" rel="noopener noreferrer">{{ index . $i }} ↗</a>{{ end }}
+              </div>
+            </div>
+          {{ end }}
+        {{ end }}
+      </div>
+      <details class="lot-review extra-lot">
+        <summary>{{ if $zh }}Tulsa 另一种选择 · 有围栏、全天有员工的独立停车场{{ else }}Another Tulsa option · Fenced, staffed parking off site{{ end }}</summary>
+        <p>{{ if $zh }}若 Sky Tree 不能确认巡逻，可另问 <a href="https://fineairportparking.com/tul/">Fine Airport Parking ↗</a>。官网列明围栏、24 小时人员值班和露天区定期巡逻。露天位每天 $8.50 起，有顶位 $14.75 起。先确认非乘机客能否过夜、实际费率和出入方式。{{ else }}If Sky Tree cannot confirm patrols, <a href="https://fineairportparking.com/tul/">Fine Airport Parking ↗</a> lists fencing, 24-hour staffing and regular patrols in the open lot. Outdoor parking starts at $8.50 per day and covered spaces at $14.75. Confirm non-flyer access, rates and entry procedures first.{{ end }}</p>
+        <p>{{ if $zh }}按一天起价，Sky Tree 加露天停车约 $78.50 起，还要另付往返酒店的车费。免费班车只到航站楼。若实际停车费和两趟车费合计低于 $79，才比住 DoubleTree 省钱。{{ else }}At the one-day starting rate, Sky Tree plus outdoor parking starts at $78.50 before rides. The free shuttle only serves the terminal. You save over DoubleTree if parking and both rides total less than $79.{{ end }} <a href="https://www.google.com/maps/search/?api=1&amp;query=2010+N+Memorial+Dr+Tulsa+OK+74115">2010 N Memorial Dr ↗</a> · <a href="tel:+19188312344">918-831-2344</a></p>
+      </details>
+    </section>
+    <p class="stay-safe">{{ if $zh }}按店名、地址及可查旧名检索公开报道和住客反馈，未找到明确指向四家首选车场的砸窗、车内失窃或整车被盗记录。未取得完整案卷。闸机能限制车辆进出，仍可能有人步行进入。白天逛景点也要锁车，提前收好物品。{{ else }}Public reports and reviews searched by property, address and known former names revealed no clear accounts of smashed windows, theft from cars or stolen vehicles at these four lots. Records are incomplete. A barrier can still allow pedestrian access. Lock the car and secure belongings before sightseeing too.{{ end }} <a href="https://www.nhtsa.gov/vehicle-safety/vehicle-theft-prevention" target="_blank" rel="noopener noreferrer">NHTSA ↗</a> · <a href="https://slmpd.org/crimeprevention/" target="_blank" rel="noopener noreferrer">{{ if $zh }}圣路易斯警方{{ else }}St. Louis police{{ end }} ↗</a></p>
+    <div class="stay-budget trip-tools">
+      <span>{{ if $zh }}代入预算 · 仅改住宿费{{ else }}Apply to lodging budget only{{ end }}</span>
+      <a href="#budget" data-room-total="{{ $low }}">{{ if $zh }}四晚首选{{ else }}Four picks{{ end }} · ${{ $low }} ↓</a>
+      <a href="#budget" data-room-total="{{ $flex }}">{{ if $zh }}四晚可退{{ else }}Refundable{{ end }} · ${{ $flex }} ↓</a>
+      <a href="#budget" data-room-total="{{ $possible }}">{{ if $zh }}两个备选均确认后{{ else }}If both alternatives work{{ end }} · ${{ $possible }} ↓</a>
+    </div>
+    <details class="old-stays">
+      <summary>{{ if $zh }}原路线存档 · 8 家普通车场酒店与当地警情{{ else }}Earlier route · Eight standard parking options and local records{{ end }}</summary>
+      <p class="method">{{ if $zh }}2026-12-26 比价存档。原首选四晚含税 $318，可退 $345，未核实有门禁或整夜看守。仅适合能清空车内物品的情况。以下报价不计入上方路线，原方案两笔已知押金合计 $200。{{ else }}Dec 26, 2026 comparison. The earlier four picks cost $318 with tax or $345 refundable, with $200 in listed deposits. Gates and overnight staffing were unverified. Consider only if the car can be emptied. These hotels are excluded from the current route.{{ end }}</p>
       <details class="lot-review">
         <summary>{{ if $zh }}看各地记录和资料限制{{ else }}Local records and gaps in coverage{{ end }}</summary>
         <ul>
@@ -123,19 +220,14 @@
           <li><b>Muskogee</b> · {{ if $zh }}警方要求向档案部门索取报告。本次只查了公开资料，未取得两家酒店逐案记录。{{ else }}The police direct requests for reports to their records division. This review covers public sources only. Full case histories were unavailable.{{ end }} <a href="https://www.muskogeepublicsafety.org/reports/request_a_report.php" target="_blank" rel="noopener noreferrer">{{ if $zh }}警方说明{{ else }}Police records{{ end }} ↗</a></li>
         </ul>
       </details>
-      <details class="lot-review">
-        <summary>{{ if $zh }}打给酒店时怎么问（英文）{{ else }}What to ask the hotel before booking{{ end }}</summary>
-        <p lang="en">Have there been any car break-ins or thefts in your lot recently? Can I park near the front desk in a well-lit space covered by a recording camera overnight? Can I get a ground-floor room facing that space, a luggage cart or secure bag storage?</p>
-      </details>
-    </section>
     <div class="stay-grid">
-      {{- range $n, $stay := $stays }}
+      {{- range $n, $stay := $previous }}
       {{- $in := printf "2027-01-%02d" .night }}
       {{- $out := printf "2027-01-%02d" (add .night 1) }}
       {{- $params := querify "chkin" $in "chkout" $out "rm1" "a1" }}
-      <div class="stay" id="stay-{{ .day }}">
+      <div class="stay" id="previous-{{ .day }}">
         <div class="stay-top">
-          <a href="#{{ .day }}">{{ if $zh }}第 {{ add $n 1 }} 晚{{ else }}Night {{ add $n 1 }}{{ end }} · {{ if $zh }}1/{{ .night }} → 1/{{ add .night 1 }}{{ else }}Jan {{ .night }} → {{ add .night 1 }}{{ end }} ↗</a>
+          <span>{{ if $zh }}第 {{ add $n 1 }} 晚{{ else }}Night {{ add $n 1 }}{{ end }} · {{ if $zh }}1/{{ .night }} → 1/{{ add .night 1 }}{{ else }}Jan {{ .night }} → {{ add .night 1 }}{{ end }}</span>
           <span>{{ .city }}</span>
         </div>
         <h3>{{ .name }}</h3>
@@ -173,12 +265,7 @@
       </div>
       {{- end }}
     </div>
-    <p class="stay-safe">{{ if $zh }}<b>分批搬行李，每趟都锁车。</b>先拿证件、电脑、钥匙和背包，再搬大箱。白天在拱门和 City Museum 停车前，在出发地先把其余物品收进后备厢，确保从车外看不见。另留 $200 额度应付两笔已知押金。{{ else }}<b>Lock up on every trip to the room.</b> Take documents, electronics, keys and backpacks inside first, then suitcases. Before arriving at the Arch or City Museum, stow other items out of sight in the trunk. Leave $200 in available credit for the two listed deposits.{{ end }} <a href="https://www.nhtsa.gov/vehicle-safety/vehicle-theft-prevention" target="_blank" rel="noopener noreferrer">NHTSA ↗</a> · <a href="https://slmpd.org/crimeprevention/" target="_blank" rel="noopener noreferrer">{{ if $zh }}圣路易斯警方提示{{ else }}St. Louis police tips{{ end }} ↗</a></p>
-    <div class="stay-budget trip-tools">
-      <span>{{ if $zh }}代入全程预算{{ else }}Use in trip budget{{ end }}</span>
-      <a href="#budget" data-room-total="{{ $low }}">{{ if $zh }}低价组合{{ else }}Lowest rates{{ end }} · ${{ $low }} ↓</a>
-      <a href="#budget" data-room-total="{{ $flex }}">{{ if $zh }}四晚可退{{ else }}Refundable rates{{ end }} · ${{ $flex }} ↓</a>
-    </div>
+    </details>
   </section>
   <section id="rednote" class="photo-guide" aria-labelledby="photos">
     <span class="kicker">January 2027 &nbsp; / &nbsp; {{ if $zh }}四条路线实景对照{{ else }}Across all routes{{ end }}</span>
@@ -287,7 +374,7 @@
       </ol>
       {{- $day := .key }}
       {{- range where $stays "day" $day }}
-      <a class="night-link" href="#stay-{{ .day }}">{{ if $zh }}今晚住{{ else }}Tonight{{ end }} · {{ .name }} · ${{ .low }} {{ if $zh }}含税，查看预订{{ else }}with tax, see rates{{ end }} ↑</a>
+      <a class="night-link" href="#stay-{{ .day }}">{{ if $zh }}今晚住{{ else }}Tonight{{ end }} · {{ .name }} · ${{ add .low .fee }} {{ if $zh }}含税及停车，查看预订{{ else }}incl. tax & parking, see rates{{ end }} ↑</a>
       {{- end }}
       <p class="aside">{{ index .tip $i }} {{ with .extra }}<a href="{{ index . 2 }}">{{ index . $i }} ↗</a>{{ end }}</p>
       {{ with .tipPhotos }}{{ partial "drive-photos.html" (dict "ids" . "db" $db "i" $i "stars" $stars) }}{{ end }}
@@ -312,7 +399,7 @@
   <section class="cost trip-tools">
     <h2 id="budget">{{ if $zh }}一个人开自己的车要花多少{{ else }}One person, one car{{ end }}</h2>
     <p>{{ if $zh }}以下都是试算值，按一人一车一间房。门票、停车与通行费合并预留，可以按实际项目改。未含租车、车辆损耗或天气多住一晚的费用。{{ else }}Illustrative amounts for a solo driver sharing no costs. Adjust the allowance for tickets, parking and tolls. Excludes rentals, wear and an extra night for weather.{{ end }}</p>
-    <p class="budget-stays" data-blurb="five">{{ if $zh }}五星线按四晚合计计算。<a href="#hotels">回到酒店比价</a>，切换低价或可退组合，也可直接改下方住宿总额。{{ else }}Enter the total for all four nights or <a href="#hotels">compare hotels</a> to use the lowest or refundable rates.{{ end }}</p>
+    <p class="budget-stays" data-blurb="five">{{ if $zh }}五星线住宿已含过夜停车。下方停车费只算景点。<a href="#hotels">回到酒店比价</a>切换方案，或直接改四晚总额。{{ else }}Overnight parking is included in lodging. Count only sightseeing parking in fees. Enter a four-night total or <a href="#hotels">compare hotels</a> to use the lowest or refundable rates.{{ end }}</p>
     <div class="inputs">
       {{- range slice (slice "mpg" "Fuel economy · mpg" "油耗 · 英里/加仑" 28) (slice "gas" "Gas · $/gal" "油价 · 美元/加仑" 3) (slice "room" "Room with tax · $/night" "含税住宿 · 美元/晚" 105) (slice "food" "Food · $/day" "吃饭 · 美元/天" 40) (slice "other" "Tickets & road fees · $" "门票停车通行费 · 美元" 150) }}
       <label><span>{{ index . (add 1 $i) }}</span><input id="{{ index . 0 }}" type="number" inputmode="decimal" min="{{ if eq (index . 0) "mpg" }}1{{ else }}0{{ end }}" value="{{ index . 3 }}" step="any" required></label>
