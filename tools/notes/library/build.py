@@ -20,8 +20,11 @@ CENTRAL = ZoneInfo("America/Chicago")
 PARTS = ["data/autoParts.json", "static/media/auto-parts"]
 CALLS = ["content/notes/garage/dialogs.json", "static/media/auto-repair-english/[0-9]*.mp3"]
 TRADE_LAB = ["layouts/_shortcodes/trading-lab.html", "assets/js/trading-lab.js", "assets/css/trading-lab.css"]
+MARKET_SCREEN = ["layouts/_shortcodes/market-screen.html", "assets/js/market-screen.js", "assets/css/market-screen.css"]
 EXTRAS = {
-    "trade-review": TRADE_LAB,
+    "reading-charts": MARKET_SCREEN,
+    "market-events": MARKET_SCREEN,
+    "trade-review": TRADE_LAB + MARKET_SCREEN,
     "option-chain": TRADE_LAB,
     "garage": [*CALLS, "layouts/_partials/garage-apr-diy.html"],
     "rs7-apr": ["layouts/_partials/garage-apr-diy.html", "content/notes/garage/apr-diy.js"],

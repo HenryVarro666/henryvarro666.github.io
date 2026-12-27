@@ -1,0 +1,46 @@
+<svg class="fig-svg" viewBox="0 0 720 326" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="四笔成交共 500 股，其中两笔在卖一成交，共 300 股。">
+<rect width="720" height="326" rx="8" class="f-bg"/>
+<text x="24.00" y="32.00" font-size="19" class="f-t" font-weight="650" text-anchor="start">逐笔明细</text>
+<text x="696.00" y="32.00" font-size="16" class="f-t" font-weight="620" text-anchor="end">买一 99.98   ·   卖一 100.02</text>
+<path d="M23.00 49.00 L696.00 49.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<path d="M370.00 70.00 L370.00 250.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="26.00" y="84.00" font-size="14" class="f-t" font-weight="600" text-anchor="start">时间</text>
+<text x="203.00" y="84.00" font-size="14" class="f-t" font-weight="600" text-anchor="end">成交价</text>
+<text x="293.00" y="84.00" font-size="14" class="f-t" font-weight="600" text-anchor="end">股数</text>
+<text x="333.00" y="84.00" font-size="14" class="f-t" font-weight="600" text-anchor="middle">方向</text>
+<text x="26.00" y="121.00" font-size="16" class="f-t" font-weight="500" text-anchor="start">14:04:12</text>
+<text x="203.00" y="121.00" font-size="16" class="f-h" font-weight="650" text-anchor="end">100.02</text>
+<text x="293.00" y="121.00" font-size="16" class="f-t" font-weight="500" text-anchor="end">100</text>
+<text x="333.00" y="121.00" font-size="18" class="f-h" font-weight="600" text-anchor="middle">↑</text>
+<text x="26.00" y="159.00" font-size="16" class="f-t" font-weight="500" text-anchor="start">14:04:11</text>
+<text x="203.00" y="159.00" font-size="16" class="f-t" font-weight="650" text-anchor="end">100.00</text>
+<text x="293.00" y="159.00" font-size="16" class="f-t" font-weight="500" text-anchor="end">100</text>
+<text x="333.00" y="159.00" font-size="18" class="f-t" font-weight="600" text-anchor="middle">◆</text>
+<text x="26.00" y="197.00" font-size="16" class="f-t" font-weight="500" text-anchor="start">14:04:11</text>
+<text x="203.00" y="197.00" font-size="16" class="f-alt" font-weight="650" text-anchor="end">99.98</text>
+<text x="293.00" y="197.00" font-size="16" class="f-t" font-weight="500" text-anchor="end">100</text>
+<text x="333.00" y="197.00" font-size="18" class="f-alt" font-weight="600" text-anchor="middle">↓</text>
+<text x="26.00" y="235.00" font-size="16" class="f-t" font-weight="500" text-anchor="start">14:04:09</text>
+<text x="203.00" y="235.00" font-size="16" class="f-h" font-weight="650" text-anchor="end">100.02</text>
+<text x="293.00" y="235.00" font-size="16" class="f-t" font-weight="500" text-anchor="end">200</text>
+<text x="333.00" y="235.00" font-size="18" class="f-h" font-weight="600" text-anchor="middle">↑</text>
+<text x="399.00" y="84.00" font-size="16" class="f-t" font-weight="650" text-anchor="start">按成交方向统计股数</text>
+<text x="399.00" y="120.00" font-size="15" class="f-t" font-weight="500" text-anchor="start">卖一成交</text>
+<rect x="480.00" y="108.00" width="100.00" height="14.00" rx="3" class="f-bar"/>
+<rect x="480.00" y="108.00" width="60.00" height="14.00" rx="3" class="f-fillhl"/>
+<text x="638.00" y="120.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">300</text>
+<text x="692.00" y="120.00" font-size="15" class="f-t" font-weight="650" text-anchor="end">60%</text>
+<text x="399.00" y="168.00" font-size="15" class="f-t" font-weight="500" text-anchor="start">买一成交</text>
+<rect x="480.00" y="156.00" width="100.00" height="14.00" rx="3" class="f-bar"/>
+<rect x="480.00" y="156.00" width="20.00" height="14.00" rx="3" class="f-alt"/>
+<text x="638.00" y="168.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">100</text>
+<text x="692.00" y="168.00" font-size="15" class="f-t" font-weight="650" text-anchor="end">20%</text>
+<text x="399.00" y="216.00" font-size="15" class="f-t" font-weight="500" text-anchor="start">中间价</text>
+<rect x="480.00" y="204.00" width="100.00" height="14.00" rx="3" class="f-bar"/>
+<rect x="480.00" y="204.00" width="20.00" height="14.00" rx="3" class="f-bar2"/>
+<text x="638.00" y="216.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">100</text>
+<text x="692.00" y="216.00" font-size="15" class="f-t" font-weight="650" text-anchor="end">20%</text>
+<path d="M23.00 266.00 L696.00 266.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="26.00" y="300.00" font-size="16" class="f-t" font-weight="630" text-anchor="start">卖一成交的两笔</text>
+<text x="693.00" y="300.00" font-size="16" class="f-h" font-weight="650" text-anchor="end">100 + 200 = 300 股     ·     占 500 股的 60%</text>
+</svg>

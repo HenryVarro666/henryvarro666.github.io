@@ -1,0 +1,46 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $js := resources.Get "js/market-screen.js" | minify | fingerprint -}}
+{{- $css := resources.Get "css/market-screen.css" | minify -}}
+<figure class="market-exercise" lang="{{ .Page.Language.Locale }}">
+  <style>{{ $css.Content | safeCSS }}</style>
+  <market-screen data-view="{{ .Get 0 }}">
+    {{ if eq (.Get 0) "tape" }}
+      <strong>{{ if $zh }}盘后回放 · 五分钟线 · 美东时间{{ else }}Extended hours · 5-minute bars · ET{{ end }}</strong>
+      <div class="screen-stats">
+        <div>{{ if $zh }}日线收盘{{ else }}Regular close{{ end }}<b>52.00</b></div>
+        <div>{{ if $zh }}持仓均价{{ else }}Avg. cost{{ end }}<b>51.00</b></div>
+        <div>{{ if $zh }}最新价{{ else }}Last{{ end }}<b>49.80</b></div>
+      </div>
+      <svg class="fig-svg" role="img" viewBox="0 0 460 255" aria-label="{{ if $zh }}六根五分钟线，16:15 放量下跌，此后成交量缩小。{{ else }}Six five-minute candles, a sharp drop at 16:15 and lighter volume afterwards.{{ end }}"></svg>
+      <div>{{ if $zh }}把光标移到这根线的结束时刻{{ else }}Move the cursor to a bar ending at{{ end }}</div>
+      <div class="screen-actions">
+        {{ range slice "16:05" "16:10" "16:15" "16:20" "16:25" "16:30" }}
+          <button type="button">{{ . }}</button>
+        {{ end }}
+      </div>
+      <output aria-live="polite" aria-atomic="true"></output>
+    {{ else if eq (.Get 0) "volume" }}
+      {{- $data := .Page.Resources.Get "bars.csv" | transform.Unmarshal -}}
+      <strong>{{ if $zh }}成交量与简单均量线 · 日线{{ else }}Daily volume and a simple moving average{{ end }}</strong>
+      <svg class="fig-svg" role="img" viewBox="0 0 460 238" data-bars="{{ $data | after 1 | jsonify }}" aria-label="{{ if $zh }}九根量柱和均量线，最后一天成交 180 万股。{{ else }}Nine bars with a volume average. Day nine trades 1.8 million shares.{{ end }}"></svg>
+      <div class="screen-actions">
+        <button type="button">MA 3</button>
+        <button type="button">MA 5</button>
+        <button type="button">{{ if $zh }}显示选中标记{{ else }}Selection markers{{ end }}</button>
+      </div>
+      <output aria-live="polite" aria-atomic="true"></output>
+    {{ else }}
+      <strong>{{ if $zh }}模拟投资看板 · 美元 · 可编辑现价{{ else }}Sample portfolio · USD · Edit any last price{{ end }}</strong>
+      <div class="screen-actions">
+        <button type="button">{{ if $zh }}按涨幅排序{{ else }}Sort by gain %{{ end }}</button>
+        <button type="button">{{ if $zh }}按盈亏排序{{ else }}Sort by P/L{{ end }}</button>
+        <button type="button">{{ if $zh }}恢复示例{{ else }}Reset{{ end }}</button>
+      </div>
+      <div class="screen-books"></div>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <a download="watchlist.csv">{{ if $zh }}下载当前看板 CSV{{ else }}Download current table as CSV{{ end }}</a>
+    {{ end }}
+  </market-screen>
+  <noscript>{{ if $zh }}启用 JavaScript 可操作示例，下文也列出了初始数据和计算过程。{{ else }}Enable JavaScript to interact. The example is worked out below.{{ end }}</noscript>
+  <script defer src="{{ $js.RelPermalink }}"></script>
+</figure>

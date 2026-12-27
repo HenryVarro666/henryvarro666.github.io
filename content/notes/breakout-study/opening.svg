@@ -1,0 +1,63 @@
+<svg class="fig-svg" viewBox="0 0 780 497" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The price clears 50 at 09:34. The first half hour ranges from 49.20 to 50.15. At 10:00 the price is 50.05 and VWAP is 49.80. The first print above 50.15 is 50.20 at 10:04 ET.">
+<rect x="0" y="0" width="780" height="497" rx="8" class="f-bg"/>
+<text x="23" y="36" font-size="23" class="f-t" font-weight="650" text-anchor="start">Two levels, two different breaks</text>
+<text x="755" y="36" font-size="16" class="f-t" font-weight="500" text-anchor="end">Eastern time  ·  USD</text>
+<rect x="23" y="55" width="20" height="18" rx="2" class="f-fillsoft"/>
+<text x="51" y="70" font-size="16" class="f-t" font-weight="400" text-anchor="start">First 30 min</text>
+<path class="f-lnink" d="M232 65 L265 65" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="275" y="70" font-size="16" class="f-t" font-weight="400" text-anchor="start">Daily ceiling  $50</text>
+<path class="f-lnalt" d="M469 65 L503 65" stroke-width="2.5" stroke-dasharray="4 4"/>
+<text x="514" y="70" font-size="16" class="f-t" font-weight="400" text-anchor="start">Range high  $50.15</text>
+<rect x="84" y="92" width="540" height="281" rx="0" class="f-fillsoft"/>
+<path d="M84 119 L744 119" class="f-lnrule" stroke-width="1"/>
+<text x="71" y="124" font-size="16" class="f-t" font-weight="400" text-anchor="end">50.20</text>
+<path d="M84 166.2 L744 166.2" class="f-lnrule" stroke-width="1"/>
+<text x="71" y="171.2" font-size="16" class="f-t" font-weight="650" text-anchor="end">50.00</text>
+<path d="M84 213.4 L744 213.4" class="f-lnrule" stroke-width="1"/>
+<text x="71" y="218.4" font-size="16" class="f-t" font-weight="400" text-anchor="end">49.80</text>
+<path d="M84 260.6 L744 260.6" class="f-lnrule" stroke-width="1"/>
+<text x="71" y="265.6" font-size="16" class="f-t" font-weight="400" text-anchor="end">49.60</text>
+<path d="M84 307.8 L744 307.8" class="f-lnrule" stroke-width="1"/>
+<text x="71" y="312.8" font-size="16" class="f-t" font-weight="400" text-anchor="end">49.40</text>
+<path d="M84 355 L744 355" class="f-lnrule" stroke-width="1"/>
+<text x="71" y="360" font-size="16" class="f-t" font-weight="400" text-anchor="end">49.20</text>
+<path d="M84 92 L84 374" class="f-lnrule" stroke-width="1"/>
+<text x="84" y="398" font-size="15.5" class="f-t" font-weight="400" text-anchor="middle">09:30</text>
+<path d="M156 119 L156 374" class="f-lnrule" stroke-width="1"/>
+<text x="156" y="398" font-size="15.5" class="f-t" font-weight="400" text-anchor="middle">09:34</text>
+<path d="M282 92 L282 374" class="f-lnrule" stroke-width="1"/>
+<text x="282" y="398" font-size="15.5" class="f-t" font-weight="400" text-anchor="middle">09:41</text>
+<path d="M444 119 L444 374" class="f-lnrule" stroke-width="1"/>
+<text x="444" y="398" font-size="15.5" class="f-t" font-weight="400" text-anchor="middle">09:50</text>
+<text x="624" y="398" font-size="15.5" class="f-h" font-weight="650" text-anchor="middle">10:00</text>
+<path d="M696 119 L696 374" class="f-lnrule" stroke-width="1"/>
+<text x="696" y="398" font-size="15.5" class="f-t" font-weight="400" text-anchor="middle">10:04</text>
+<path d="M624 92 L624 374" class="f-lnhl" stroke-width="1.7"/>
+<path class="f-lnink" d="M84 166.2 L742 166.2" stroke-width="1.8" stroke-dasharray="8 5"/>
+<path class="f-lnalt" d="M444 130.8 L624 130.8" stroke-width="1.9" stroke-dasharray="2 5"/>
+<path class="f-lnalt" d="M624 130.8 L742 130.8" stroke-width="2.7" stroke-dasharray="4 4"/>
+<path class="f-lnhl" stroke-linejoin="round" stroke-width="3.1" d="M84 260.6 H102 V241.72 H120 V208.68 H138 V182.72 H156 V142.6 H174 V152.04 H192 V173.28 H210 V203.96 H228 V281.84 H246 V298.36 H264 V340.84 H282 V355 H300 V329.04 H318 V300.72 H336 V314.88 H354 V270.04 H372 V253.52 H390 V232.28 H408 V182.72 H426 V161.48 H444 V130.8 H462 V147.32 H480 V170.92 H498 V201.6 H516 V196.88 H534 V175.64 H552 V185.08 H570 V161.48 H588 V140.24 H606 V147.32 H624 V154.4 H642 V147.32 H660 V137.88 H678 V133.16 H696 V119"/>
+<circle class="f-fillhl" cx="84" cy="260.6" r="5.6"/>
+<circle class="f-fillhl" cx="156" cy="142.6" r="5.6"/>
+<circle class="f-fillhl" cx="282" cy="355" r="5.6"/>
+<circle class="f-alt" cx="444" cy="130.8" r="5.6"/>
+<circle class="f-fillhl" cx="624" cy="154.4" r="5.6"/>
+<circle class="f-fillhl" cx="696" cy="119" r="5.6"/>
+<text x="94" y="282" font-size="16" class="f-t" font-weight="600" text-anchor="start">Open 49.60</text>
+<text x="156" y="112" font-size="16" class="f-h" font-weight="650" text-anchor="middle">50.10</text>
+<text x="444" y="112" font-size="16" class="f-t" font-weight="600" text-anchor="middle">High 50.15</text>
+<text x="340" y="345" font-size="16" class="f-t" font-weight="600" text-anchor="start">Low 49.20</text>
+<path d="M297 354 L333 342" class="f-ln" stroke-width="1.1"/>
+<text x="744" y="110" font-size="16" class="f-h" font-weight="650" text-anchor="end">50.20</text>
+<path d="M624 206.4 l7 7 -7 7 -7 -7 Z" class="f-dotink"/>
+<path d="M631 157.4 L651 188" class="f-ln" stroke-width="1.1"/>
+<text x="657" y="201" font-size="16" class="f-t" font-weight="600" text-anchor="start">50.05</text>
+<text x="610" y="234.4" font-size="16" class="f-t" font-weight="600" text-anchor="end">VWAP 49.80</text>
+<path d="M24 416 L756 416" class="f-lnrule" stroke-width="1"/>
+<text x="24" y="448" font-size="17" class="f-h" font-weight="650" text-anchor="start">09:34  ·  50.10</text>
+<text x="24" y="475" font-size="16" class="f-t" font-weight="400" text-anchor="start">Above the daily ceiling</text>
+<text x="274" y="448" font-size="17" class="f-h" font-weight="650" text-anchor="start">10:00  ·  50.05</text>
+<text x="274" y="475" font-size="16" class="f-t" font-weight="400" text-anchor="start">Fix the range high at 50.15</text>
+<text x="524" y="448" font-size="17" class="f-h" font-weight="650" text-anchor="start">10:04  ·  50.20</text>
+<text x="524" y="475" font-size="16" class="f-t" font-weight="400" text-anchor="start">First trade above 50.15</text>
+</svg>

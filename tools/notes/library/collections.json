@@ -84,6 +84,28 @@
     ]
   },
   {
+    "id": "trading-screens",
+    "area": "money",
+    "name": ["Read a trading screen", "交易界面读图练习"],
+    "goal": ["Choose a chart, quote or balance and trace its numbers through a worked example.", "选一张图、一组报价或一条持仓记录，跟着例子查清数字从哪里来。"],
+    "mode": "menu",
+    "steps": [
+      {"id": "reading-charts", "h": "workspace", "t": ["Find the selected bar, quote and last trade", "找出光标读数、买卖报价和最新价"]},
+      {"id": "reading-charts", "h": "volume-ma", "t": ["Toggle volume averages and selection markers", "切换均量线周期和蓝色选中标记"]},
+      {"id": "reading-charts", "h": "tape", "t": ["Turn time and sales into a price table", "把富途逐笔成交汇总成价位表"]},
+      {"id": "price-indicators", "h": "settings", "t": ["Separate overlapping averages", "查清三条均线为什么重合"]},
+      {"id": "price-indicators", "h": "bands", "t": ["Compare a band with a new anchor", "分辨 VWAP 轨道和不同锚点"]},
+      {"id": "breakout-study", "h": "opening", "t": ["Replay the opening range minute by minute", "逐分钟区分两次突破"]},
+      {"id": "market-events", "h": "tape", "t": ["Move the cursor through an after-hours drop", "移动十字光标，复盘盘后放量下跌"]},
+      {"id": "option-chain", "h": "chain", "t": ["Locate a contract on a two-sided chain", "在左右两栏期权链找合约"]},
+      {"id": "option-chain", "h": "ticket", "t": ["Follow a limit sale through partial fills", "从限价卖出追到部分成交"]},
+      {"id": "option-pricing", "h": "stock-chart", "t": ["Read stock and option charts side by side", "并排读正股和期权分时图"]},
+      {"id": "trading-orders", "h": "order-status", "t": ["Tell queued, filled and canceled orders apart", "分辨排队、成交和撤销"]},
+      {"id": "brokerage-accounts", "h": "positions", "t": ["Reconcile daily and open profit", "核对今日盈亏和持仓浮盈"]},
+      {"id": "trade-review", "h": "watchlist", "t": ["Sort a portfolio by dollars and by percentage", "切换投资看板的盈亏和涨幅排序"]}
+    ]
+  },
+  {
     "id": "chart-replay",
     "area": "money",
     "name": ["Replay a breakout", "从读图到突破复盘"],

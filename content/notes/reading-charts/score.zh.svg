@@ -1,0 +1,56 @@
+<svg class="fig-svg" viewBox="0 0 720 346" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="第九天收盘更高，收盘在区间内的位置反而更低。">
+<rect width="720" height="346" rx="8" class="f-bg"/>
+<path d="M27.00 30.00 L64.00 30.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<text x="75.00" y="36.00" font-size="17" class="f-t" font-weight="650" text-anchor="start">收盘价（美元）</text>
+<path d="M360.00 30.00 L397.00 30.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="410.00" y="36.00" font-size="17" class="f-t" font-weight="650" text-anchor="start">收盘在区间中的位置（%）</text>
+<path d="M65.00 278.00 L647.00 278.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.00" y="283.00" font-size="14" class="f-h" font-weight="500" text-anchor="end">98</text>
+<text x="656.00" y="283.00" font-size="14" class="f-alt" font-weight="500" text-anchor="start">0%</text>
+<path d="M65.00 225.50 L647.00 225.50" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.00" y="230.50" font-size="14" class="f-h" font-weight="500" text-anchor="end">100</text>
+<text x="656.00" y="230.50" font-size="14" class="f-alt" font-weight="500" text-anchor="start">25%</text>
+<path d="M65.00 173.00 L647.00 173.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.00" y="178.00" font-size="14" class="f-h" font-weight="500" text-anchor="end">102</text>
+<text x="656.00" y="178.00" font-size="14" class="f-alt" font-weight="500" text-anchor="start">50%</text>
+<path d="M65.00 120.50 L647.00 120.50" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.00" y="125.50" font-size="14" class="f-h" font-weight="500" text-anchor="end">104</text>
+<text x="656.00" y="125.50" font-size="14" class="f-alt" font-weight="500" text-anchor="start">75%</text>
+<path d="M65.00 68.00 L647.00 68.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.00" y="73.00" font-size="14" class="f-h" font-weight="500" text-anchor="end">106</text>
+<text x="656.00" y="73.00" font-size="14" class="f-alt" font-weight="500" text-anchor="start">100%</text>
+<text x="78.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">1</text>
+<text x="147.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">2</text>
+<text x="216.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">3</text>
+<text x="285.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">4</text>
+<text x="354.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">5</text>
+<text x="423.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">6</text>
+<text x="492.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">7</text>
+<text x="561.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">8</text>
+<text x="630.00" y="305.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">9</text>
+<path d="M78.00 251.75 L147.00 225.50 L216.00 146.75 L285.00 199.25 L354.00 251.75 L423.00 120.50 L492.00 186.12 L561.00 173.00 L630.00 146.75" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.9" stroke-dasharray="none"/>
+<path d="M78.00 225.50 L147.00 110.00 L216.00 110.00 L285.00 218.00 L354.00 225.50 L423.00 106.18 L492.00 248.00 L561.00 138.00 L630.00 194.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.9" stroke-dasharray="7 5"/>
+<circle cx="78.00" cy="251.75" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="147.00" cy="225.50" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="216.00" cy="146.75" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="285.00" cy="199.25" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="354.00" cy="251.75" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="423.00" cy="120.50" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="492.00" cy="186.12" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="561.00" cy="173.00" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="630.00" cy="146.75" r="5" class="f-fillhl f-ring" stroke-width="2"/>
+<circle cx="78.00" cy="225.50" r="5" class="f-alt f-ring" stroke-width="2"/>
+<circle cx="147.00" cy="110.00" r="5" class="f-alt f-ring" stroke-width="2"/>
+<circle cx="216.00" cy="110.00" r="5" class="f-alt f-ring" stroke-width="2"/>
+<circle cx="285.00" cy="218.00" r="5" class="f-alt f-ring" stroke-width="2"/>
+<circle cx="354.00" cy="225.50" r="5" class="f-alt f-ring" stroke-width="2"/>
+<circle cx="423.00" cy="106.18" r="5" class="f-alt f-ring" stroke-width="2"/>
+<circle cx="492.00" cy="248.00" r="5" class="f-alt f-ring" stroke-width="2"/>
+<circle cx="561.00" cy="138.00" r="5" class="f-alt f-ring" stroke-width="2"/>
+<circle cx="630.00" cy="194.00" r="5" class="f-alt f-ring" stroke-width="2"/>
+<text x="562.00" y="198.00" font-size="15" class="f-h" font-weight="660" text-anchor="end">102</text>
+<text x="628.00" y="134.75" font-size="15" class="f-h" font-weight="660" text-anchor="middle">103</text>
+<text x="561.00" y="124.00" font-size="15" class="f-alt" font-weight="660" text-anchor="middle">66.7%</text>
+<text x="630.00" y="219.00" font-size="15" class="f-alt" font-weight="660" text-anchor="middle">40%</text>
+<text x="354.00" y="332.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">交易日</text>
+</svg>

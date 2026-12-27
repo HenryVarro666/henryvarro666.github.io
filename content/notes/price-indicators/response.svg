@@ -1,0 +1,45 @@
+<svg class="fig-svg" viewBox="0 0 720 348" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Daily closes jump from 100 to 110 and return to 102. SMA50 still rises.">
+<rect width="720" height="348" rx="8" class="f-bg"/>
+<path d="M23.00 31.00 L61.00 31.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<text x="71.00" y="36.00" font-size="16" class="f-t" font-weight="650" text-anchor="start">Close</text>
+<path d="M175.00 31.00 L213.00 31.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<text x="223.00" y="36.00" font-size="16" class="f-t" font-weight="650" text-anchor="start">EMA10</text>
+<path d="M350.00 31.00 L388.00 31.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="398.00" y="36.00" font-size="16" class="f-t" font-weight="650" text-anchor="start">EMA21</text>
+<path d="M530.00 31.00 L568.00 31.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="2 6"/>
+<text x="578.00" y="36.00" font-size="16" class="f-t" font-weight="650" text-anchor="start">SMA50</text>
+<path d="M56.00 277.00 L604.00 277.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="45.00" y="282.00" font-size="14" class="f-t" font-weight="500" text-anchor="end">100</text>
+<path d="M56.00 238.00 L604.00 238.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="45.00" y="243.00" font-size="14" class="f-t" font-weight="500" text-anchor="end">102</text>
+<path d="M56.00 199.00 L604.00 199.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="45.00" y="204.00" font-size="14" class="f-t" font-weight="500" text-anchor="end">104</text>
+<path d="M56.00 160.00 L604.00 160.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="45.00" y="165.00" font-size="14" class="f-t" font-weight="500" text-anchor="end">106</text>
+<path d="M56.00 121.00 L604.00 121.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="45.00" y="126.00" font-size="14" class="f-t" font-weight="500" text-anchor="end">108</text>
+<path d="M56.00 82.00 L604.00 82.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="45.00" y="87.00" font-size="14" class="f-t" font-weight="500" text-anchor="end">110</text>
+<text x="70.00" y="304.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">0</text>
+<text x="105.00" y="304.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">1</text>
+<text x="245.00" y="304.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">5</text>
+<text x="420.00" y="304.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">10</text>
+<text x="455.00" y="304.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">11</text>
+<text x="595.00" y="304.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">15</text>
+<path d="M420.00 56.00 L420.00 282.00" class="f-ln" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="4 5"/>
+<text x="337.00" y="331.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">Session after the first change</text>
+<path d="M70.00 277.00 L105.00 82.00 L140.00 82.00 L175.00 82.00 L210.00 82.00 L245.00 82.00 L280.00 82.00 L315.00 82.00 L350.00 82.00 L385.00 82.00 L420.00 82.00 L455.00 238.00 L490.00 238.00 L525.00 238.00 L560.00 238.00 L595.00 238.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" stroke-dasharray="none"/>
+<path d="M597.00 238.00 L619.00 261.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="628.00" y="266.00" font-size="16" class="f-t" font-weight="640" text-anchor="start">102.00</text>
+<path d="M70.00 277.00 L105.00 241.55 L140.00 212.54 L175.00 188.80 L210.00 169.38 L245.00 153.50 L280.00 140.50 L315.00 129.86 L350.00 121.16 L385.00 114.04 L420.00 108.21 L455.00 131.81 L490.00 151.12 L525.00 166.92 L560.00 179.84 L595.00 190.41" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" stroke-dasharray="none"/>
+<path d="M597.00 190.41 L619.00 206.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="628.00" y="211.00" font-size="16" class="f-h" font-weight="640" text-anchor="start">104.44</text>
+<text x="413.00" y="99.21" font-size="14" class="f-h" font-weight="640" text-anchor="end">108.66</text>
+<path d="M70.00 277.00 L105.00 259.27 L140.00 243.16 L175.00 228.51 L210.00 215.19 L245.00 203.08 L280.00 192.07 L315.00 182.07 L350.00 172.97 L385.00 164.70 L420.00 157.18 L455.00 164.53 L490.00 171.21 L525.00 177.28 L560.00 182.80 L595.00 187.82" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" stroke-dasharray="7 4"/>
+<path d="M597.00 187.82 L619.00 167.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="628.00" y="172.00" font-size="16" class="f-alt" font-weight="640" text-anchor="start">104.57</text>
+<text x="413.00" y="148.18" font-size="14" class="f-alt" font-weight="640" text-anchor="end">106.14</text>
+<path d="M70.00 277.00 L105.00 273.10 L140.00 269.20 L175.00 265.30 L210.00 261.40 L245.00 257.50 L280.00 253.60 L315.00 249.70 L350.00 245.80 L385.00 241.90 L420.00 238.00 L455.00 237.22 L490.00 236.44 L525.00 235.66 L560.00 234.88 L595.00 234.10" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" stroke-dasharray="2 6"/>
+<path d="M597.00 234.10 L619.00 231.00" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="628.00" y="236.00" font-size="16" class="f-t" font-weight="640" text-anchor="start">102.20</text>
+</svg>

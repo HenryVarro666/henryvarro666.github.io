@@ -1,0 +1,27 @@
+<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" role="img" aria-label="Two losing trades on the same price path">
+<rect class="f-bg" width="720" height="348" rx="8"/>
+<text class="f-t" font-size="22" font-weight="650" text-anchor="start" x="26" y="36">Two losing trades on the same price path</text>
+<path class="f-lnrule" d="M60 74H692 M60 131H692 M60 188H692 M60 245H692"/>
+
+<text class="f-t" font-size="17" text-anchor="end" x="44" y="80">12</text>
+<text class="f-t" font-size="17" text-anchor="end" x="44" y="137">11</text>
+<text class="f-t" font-size="17" text-anchor="end" x="44" y="194">10</text>
+<text class="f-t" font-size="17" text-anchor="end" x="44" y="251">9</text>
+<path class="f-lnink" stroke-width="2" d="M75 188L217 74 M349 188L415 245 M585 131H671"/>
+<path class="f-lnhl" stroke-width="4" d="M217 74L349 188"/>
+<path class="f-lnalt" stroke-width="4" d="M415 245L585 131"/>
+<g class="f-fillhl"><circle cx="217" cy="74" r="6"/><circle cx="349" cy="188" r="6"/></g>
+<g class="f-alt"><circle cx="415" cy="245" r="6"/><circle cx="585" cy="131" r="6"/></g>
+<g class="f-dotink"><circle cx="75" cy="188" r="4"/><circle cx="671" cy="131" r="4"/></g>
+<text class="f-h" font-size="18" font-weight="650" text-anchor="start" x="225" y="65">Buy · 12</text>
+<text class="f-h" font-size="18" font-weight="650" text-anchor="end" x="335" y="215">Sell · 10</text>
+<text class="f-t" font-size="18" font-weight="650" text-anchor="middle" x="415" y="272">Short · 9</text>
+<text class="f-t" font-size="18" font-weight="650" text-anchor="middle" x="588" y="113">Cover · 11</text>
+<text class="f-t" font-size="17" text-anchor="start" x="75" y="212">Start</text>
+<text class="f-t" font-size="17" text-anchor="end" x="670" y="157">End</text>
+
+<path class="f-lnrule" d="M26 294H694"/>
+<text class="f-t" font-size="17" x="26" y="326">Long   10 − 12 = −2</text>
+<text class="f-t" font-size="17" x="249" y="326">Short   9 − 11 = −2</text>
+<text class="f-t" font-size="17" x="463" y="326">Hold   11 − 10 = +1</text>
+</svg>

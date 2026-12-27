@@ -1,0 +1,70 @@
+<svg class="fig-svg" viewBox="0 0 720 384" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="竖线选中第 8 天，最后价格和买卖报价另列。">
+<rect width="720" height="384" rx="8" class="f-bg"/>
+<text x="24.00" y="32.00" font-size="19" class="f-t" font-weight="650" text-anchor="start">日线  ·  第 8 天</text>
+<text x="173.00" y="32.00" font-size="16" class="f-h" font-weight="620" text-anchor="start">O 101   ·   H 103   ·   L 100   ·   C 102</text>
+<path d="M24.00 49.00 L696.00 49.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<path d="M471.00 62.00 L471.00 362.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<path d="M26.00 116.80 L441.00 116.80" class="f-ln" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.3" stroke-dasharray="4 5"/>
+<path d="M48.00 129.40 L48.00 179.80" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="41.00" y="154.60" width="14.00" height="12.60" rx="1" class="f-alt"/>
+<rect x="38.00" y="297.40" width="20.00" height="33.60" rx="1" class="f-altarea"/>
+<text x="48.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">1</text>
+<path d="M94.00 142.00 L94.00 205.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="87.00" y="154.60" width="14.00" height="12.60" rx="1" class="f-fillhl"/>
+<rect x="84.00" y="282.70" width="20.00" height="48.30" rx="1" class="f-fillhl2"/>
+<text x="94.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">2</text>
+<path d="M140.00 104.20 L140.00 167.20" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="133.00" y="116.80" width="14.00" height="37.80" rx="1" class="f-fillhl"/>
+<rect x="130.00" y="280.60" width="20.00" height="50.40" rx="1" class="f-fillhl2"/>
+<text x="140.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">3</text>
+<path d="M186.00 110.50 L186.00 154.60" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="179.00" y="116.80" width="14.00" height="25.20" rx="1" class="f-alt"/>
+<rect x="176.00" y="293.20" width="20.00" height="37.80" rx="1" class="f-altarea"/>
+<text x="186.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">4</text>
+<path d="M232.00 129.40 L232.00 179.80" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="225.00" y="142.00" width="14.00" height="25.20" rx="1" class="f-alt"/>
+<rect x="222.00" y="301.60" width="20.00" height="29.40" rx="1" class="f-altarea"/>
+<text x="232.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">5</text>
+<path d="M278.00 91.60 L278.00 160.90" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="271.00" y="104.20" width="14.00" height="50.40" rx="1" class="f-fillhl"/>
+<rect x="268.00" y="286.90" width="20.00" height="44.10" rx="1" class="f-fillhl2"/>
+<text x="278.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">6</text>
+<path d="M324.00 97.90 L324.00 142.00" class="f-lnalt" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="317.00" y="104.20" width="14.00" height="31.50" rx="1" class="f-alt"/>
+<rect x="314.00" y="297.40" width="20.00" height="33.60" rx="1" class="f-altarea"/>
+<text x="324.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">7</text>
+<path d="M370.00 116.80 L370.00 154.60" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="363.00" y="129.40" width="14.00" height="12.60" rx="1" class="f-fillhl"/>
+<rect x="360.00" y="305.80" width="20.00" height="25.20" rx="1" class="f-fillhl2"/>
+<text x="370.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">8</text>
+<path d="M416.00 79.00 L416.00 142.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="none"/>
+<rect x="409.00" y="116.80" width="14.00" height="12.60" rx="1" class="f-fillhl"/>
+<rect x="406.00" y="255.40" width="20.00" height="75.60" rx="1" class="f-fillhl2"/>
+<text x="416.00" y="354.00" font-size="14" class="f-t" font-weight="500" text-anchor="middle">9</text>
+<text x="450.00" y="110.80" font-size="14" class="f-t" font-weight="500" text-anchor="end">103</text>
+<text x="27.00" y="239.00" font-size="15" class="f-t" font-weight="600" text-anchor="start">成交量 60 万股   ·   三日均量 81.7 万股</text>
+<path d="M26.00 215.00 L446.00 215.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<path d="M140.00 286.90 L186.00 285.50 L232.00 291.80 L278.00 293.90 L324.00 295.30 L370.00 296.70 L416.00 286.20" class="f-lnink" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="none"/>
+<path d="M370.00 60.00 L370.00 333.00" class="f-lnhl" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="4 5"/>
+<circle cx="370.00" cy="129.40" r="4.5" class="f-hollow" stroke-width="2"/>
+<circle cx="370.00" cy="296.70" r="4.5" class="f-hollow" stroke-width="2"/>
+<text x="490.00" y="83.00" font-size="17" class="f-t" font-weight="650" text-anchor="start">自选表</text>
+<text x="490.00" y="111.00" font-size="13" class="f-t" font-weight="500" text-anchor="start">代码</text>
+<text x="619.00" y="111.00" font-size="13" class="f-t" font-weight="500" text-anchor="end">最新价</text>
+<text x="684.00" y="111.00" font-size="13" class="f-t" font-weight="500" text-anchor="end">成交量</text>
+<rect x="484.00" y="120.00" width="211.00" height="31.00" rx="3" class="f-fillsoft"/>
+<text x="498.00" y="141.00" font-size="15" class="f-t" font-weight="650" text-anchor="start">A</text>
+<text x="619.00" y="141.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">103.00</text>
+<text x="684.00" y="141.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">1.8M</text>
+<text x="498.00" y="176.00" font-size="15" class="f-t" font-weight="650" text-anchor="start">B</text>
+<text x="619.00" y="176.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">54.60</text>
+<text x="684.00" y="176.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">1.1M</text>
+<text x="498.00" y="209.00" font-size="15" class="f-t" font-weight="650" text-anchor="start">C</text>
+<text x="619.00" y="209.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">42.10</text>
+<text x="684.00" y="209.00" font-size="15" class="f-t" font-weight="500" text-anchor="end">820K</text>
+<path d="M486.00 225.00 L695.00 225.00" class="f-lnrule" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="489.00" y="254.00" font-size="17" class="f-t" font-weight="650" text-anchor="start">A  ·  最新报价</text>
+<text x="489.00" y="281.00" font-size="15" class="f-alt" font-weight="600" text-anchor="start">SELL   102.98</text>
+<text x="489.00" y="308.00" font-size="15" class="f-h" font-weight="600" text-anchor="start">BUY    103.02</text>
+<text x="489.00" y="342.00" font-size="16" class="f-t" font-weight="650" text-anchor="start">买卖价差   0.04</text>
+</svg>

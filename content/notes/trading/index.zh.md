@@ -10,6 +10,18 @@ homeNote: true
 
 下面的例子都用假设行情。想动手算，可以直接打开[期权盈亏计算器](/zh/notes/option-chain/#calculator)、[仓位与跳空试算](/zh/notes/trade-review/#calculator)或[下载复盘表](/notes/trade-review/trade-log.csv)。
 
+## 对着交易界面找答案 {#screens}
+
+[打开交易界面读图练习](/notes/?collection=trading-screens&lang=zh)，也可以从眼前对不上的数字查起。图中行情和账户均为模拟示例。
+
+| 屏幕上看到了什么 | 跟着做一次 |
+|---|---|
+| 左右两张图的价格不同 | [在六根 K 线间移动十字光标](/zh/notes/market-events/#tape)，再[对照图例和右侧价格轴](/zh/notes/reading-charts/#workspace)。 |
+| 量柱上有一条白线，主图还有好几条轨道 | [复现均量线](/zh/notes/reading-charts/#volume-ma)，再[找到 VWAP 的计算起点](/zh/notes/price-indicators/#bands)。 |
+| 同一行权价左右各有一组报价 | [找到 Call 和 Put](/zh/notes/option-chain/#chain)，再认清 [Call 持仓下方画的是谁的价格](/zh/notes/option-pricing/#stock-chart)。 |
+| 图上画了止损线，列表里有好几张单 | [核对订单状态](/zh/notes/trading-orders/#order-status)，再算[到底有多少股挂了止损](/zh/notes/brokerage-accounts/#paper-stop)。 |
+| 自选表里涨的多，账户却亏钱 | [改一改三只股票的价格，给持仓重新排序](/zh/notes/trade-review/#watchlist)。 |
+
 ## 手边有一张股票走势图 {#charts}
 
 | 你的问题 | 从这里开始 |

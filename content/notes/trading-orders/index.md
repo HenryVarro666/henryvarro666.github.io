@@ -28,7 +28,21 @@ Suppose the last trade at 17:10 was \$45.40. The highest bid is now \$45.00, the
 2. Select **Limit Order**. Enter the quantity and minimum price per share you would accept. A buy limit sets the maximum you will pay. Choose **Extended hours** and review the time in force. If you used a share- or dollar-based shortcut, check the preset limit on the review screen. [Selling shares on Robinhood](https://robinhood.com/us/en/support/articles/selling-a-stock/)
 3. At a \$45.00 sell limit, if only eight shares can fill at that price, the remaining 12 may stay open. A \$45.40 limit waits for a buyer willing to pay at least \$45.40. Check the filled quantity, average fill price and remaining quantity to reconcile your position.
 
+![A sell limit for 20 shares with eight available at the best bid and 12 shares left open.](sell-ticket.svg "A hypothetical ticket at 17:10 ET. Each block represents a share. The visible bid can change before the order arrives.")
+
+If eight shares bought at \$50 sell at \$45, the **\$360 proceeds** include a **\$40 realized loss**. The 12 unsold shares still move with the market. In the other direction, a \$45.40 buy limit would sit below the \$45.60 ask. Even though the last trade was at your limit, the current seller is asking for more.
+
 A market order takes the best prices available when it executes and can fill across several price levels. Robinhood queues stock market orders received after hours or overnight for the next regular open. A **Queued** status means you still have the exposure while the order waits. [How sessions affect execution](https://robinhood.com/us/en/support/articles/extendedhours-trading/)
+
+## Reading Filled and Queued on the same screen {#order-status}
+
+Consider a separate case with no manual sale. In Robinhood Legend, open **Recent orders**, then match the symbol, side, status and quantity on each row. The list can be sorted by status, so use timestamps to establish the sequence. Add columns from the widget menu and check the order details for the trigger, expiration and eligible session. [Legend widgets and columns](https://robinhood.com/us/en/support/articles/widgets-in-robinhood-legend/)
+
+![A market buy filled for 20 shares. A queued stop sell shows zero sold. The chart menu offers two different sell instructions.](order-status.svg "The two rows at the top show order history. The chart menu below offers two alternatives.")
+
+A **Filled Buy** confirms the purchase. A **Queued Sell** with 0 of 20 filled records no sale yet. That label alone cannot establish whether the broker is already monitoring a trigger. A stop submitted after hours may still be waiting for regular trading to resume. A line marked **STP** on the chart shows an order level. Check executions and the position quantity before treating the shares as sold. Compare fractional quantities too. A 20-share order against a 20.25-share position would leave 0.25 share even after a full fill.
+
+On TradingView, **Add alert** sets a notification and **Draw horizontal line** marks a price. A **Sell** instruction enters the trading workflow. Verify the selected account and quantity before using a shortcut. In Robinhood Legend, Auto-send can skip confirmation. [TradingView chart menu](https://www.tradingview.com/support/solutions/43000699223-how-to-create-an-order-alert-and-price-line-anywhere-on-the-chart/) · [Legend order controls](https://robinhood.com/us/en/support/articles/trading-with-robinhood-legend/)
 
 ## Two sell orders through the same gap {#stop}
 
@@ -57,5 +71,7 @@ Check the contract’s session first. These examples cover full trading days on 
 | Select index options | Options on the S&P 500 Index (SPX) and some others have overnight sessions. The last trading time depends on the series and morning or afternoon settlement |
 
 **On expiration day, check both the opening cutoff and the broker’s risk review.** With expiration-date trading enabled, Robinhood generally allows new positions in stock and ETF options expiring that day until 15:30. It may start trying to close expiring positions at risk at 15:30, or 15:45 for eligible late-close contracts. Those orders can fail to fill. Index options have separate rules. Check exercise funding and the broker’s deadline for instructions as well. [Expiration and exercise](https://robinhood.com/us/en/support/articles/expiration-exercise-and-assignment/)
+
+Futures options and crypto options follow their own venue calendars. For a reader in Beijing, 09:30–16:00 ET runs from **21:30 to 04:00 the next day** during U.S. daylight time, or **22:30 to 05:00 the next day** during standard time. For example, at 17:10 ET an eligible stock may still trade even though its regular-session-only call has closed. If the contract has time left, [the next opening quote](/notes/option-pricing/#overnight) can reflect overnight price changes. An expiring contract may have no next session. [U.S. time offsets](https://www.nist.gov/pml/time-and-frequency-division/local-time-faqs) · [Beijing time](https://english.beijing.gov.cn/beijinginfo/facts/demographicgeography/202005/t20200518_1900888.html)
 
 Continue to [option chains and closing limits](/notes/option-chain/) or [reconcile a fill in the portfolio](/notes/brokerage-accounts/#positions). [Back to trading notes](/notes/trading/)

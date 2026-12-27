@@ -1,0 +1,32 @@
+<svg class="fig-svg" viewBox="0 0 780 451" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="买单已成交，卖单排队中。两种止损指令的差别在第二个价格。">
+<rect x="0" y="0" width="780" height="451" rx="8" class="f-bg"/>
+<text x="24" y="38" font-size="22" class="f-t" font-weight="650" text-anchor="start">Recent orders  ·  哪一笔卖掉了？</text>
+<text x="754" y="37" font-size="16" class="f-t" font-weight="500" text-anchor="end">同一标的</text>
+<rect x="23" y="58" width="734" height="159" rx="8" class="f-node"/>
+<text x="40" y="88" font-size="16" class="f-t" font-weight="600" text-anchor="start">Status</text>
+<text x="212" y="88" font-size="16" class="f-t" font-weight="600" text-anchor="start">Side</text>
+<text x="315" y="88" font-size="16" class="f-t" font-weight="600" text-anchor="start">Type</text>
+<text x="500" y="88" font-size="16" class="f-t" font-weight="600" text-anchor="start">Filled / Qty</text>
+<text x="650" y="88" font-size="16" class="f-t" font-weight="600" text-anchor="start">Avg fill</text>
+<path d="M38 101 L740 101" class="f-lnrule" stroke-width="1"/>
+<rect x="35" y="112" width="707" height="42" rx="5" class="f-fillsoft"/>
+<text x="40" y="139" font-size="17" class="f-h" font-weight="600" text-anchor="start">Queued</text>
+<text x="212" y="139" font-size="17" class="f-h" font-weight="600" text-anchor="start">Sell</text>
+<text x="315" y="139" font-size="17" class="f-h" font-weight="600" text-anchor="start">Stop market</text>
+<text x="500" y="139" font-size="17" class="f-h" font-weight="600" text-anchor="start">0 / 20</text>
+<text x="650" y="139" font-size="17" class="f-h" font-weight="600" text-anchor="start">—</text>
+<text x="40" y="189" font-size="17" class="f-t" font-weight="500" text-anchor="start">Filled</text>
+<text x="212" y="189" font-size="17" class="f-t" font-weight="500" text-anchor="start">Buy</text>
+<text x="315" y="189" font-size="17" class="f-t" font-weight="500" text-anchor="start">Market</text>
+<text x="500" y="189" font-size="17" class="f-t" font-weight="500" text-anchor="start">20 / 20</text>
+<text x="650" y="189" font-size="17" class="f-t" font-weight="500" text-anchor="start">$50.00</text>
+<text x="27" y="251" font-size="17" class="f-t" font-weight="600" text-anchor="start">假设只有这两笔委托，当前仍持有 20 股。</text>
+<path d="M24 273 L756 273" class="f-lnrule" stroke-width="1"/>
+<text x="24" y="310" font-size="19" class="f-t" font-weight="650" text-anchor="start">图表菜单里的两种卖法</text>
+<rect x="23" y="329" width="352" height="101" rx="8" class="f-node"/>
+<rect x="388" y="329" width="369" height="101" rx="8" class="f-node"/>
+<text x="40" y="362" font-size="18" class="f-h" font-weight="650" text-anchor="start">Sell 20 @ 48.00 stop</text>
+<text x="404" y="362" font-size="18" class="f-h" font-weight="650" text-anchor="start">Sell 20 @ 48.00 stop 47.90 limit</text>
+<text x="40" y="402" font-size="17" class="f-t" font-weight="400" text-anchor="start">触发后发出市价卖单</text>
+<text x="404" y="402" font-size="17" class="f-t" font-weight="400" text-anchor="start">触发后最低卖价 47.90 美元</text>
+</svg>

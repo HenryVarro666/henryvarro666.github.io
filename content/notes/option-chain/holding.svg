@@ -1,0 +1,29 @@
+<svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The last trade is 2.18. A 2.10 mark values three contracts at 630 dollars. The position is down 60 today and up 90 since purchase." viewBox="0 0 720 380">
+ <rect class="f-bg" x="0" y="0" width="720" height="380" rx="8" />
+ <text class="f-t" x="24" y="36" font-size="22" text-anchor="start" font-weight="600">Quote and position</text>
+ <text class="f-m" x="696" y="35" font-size="15" text-anchor="end" font-weight="400">102 Call   ·   Before the sale</text>
+ <rect class="f-node" x="22" y="56" width="676" height="85" rx="8" />
+ <text class="f-m" x="103" y="86" font-size="15" text-anchor="middle" font-weight="400">Last</text>
+ <text class="f-t" x="103" y="120" font-size="21" text-anchor="middle" font-weight="600">2.18</text>
+ <text class="f-m" x="253" y="86" font-size="15" text-anchor="middle" font-weight="400">Prev. close</text>
+ <text class="f-t" x="253" y="120" font-size="21" text-anchor="middle" font-weight="600">2.30</text>
+ <text class="f-m" x="443" y="86" font-size="15" text-anchor="middle" font-weight="400">Bid / Ask</text>
+ <text class="f-t" x="443" y="120" font-size="21" text-anchor="middle" font-weight="600">2.05 / 2.15</text>
+ <text class="f-m" x="617" y="86" font-size="15" text-anchor="middle" font-weight="400">Mark</text>
+ <text class="f-h" x="617" y="120" font-size="21" text-anchor="middle" font-weight="600">2.10</text>
+ <text class="f-t" x="42" y="183" font-size="17" text-anchor="start" font-weight="400">Market value</text>
+ <text class="f-m" x="365" y="183" font-size="17" text-anchor="middle" font-weight="400">2.10 × 100 × 3</text>
+ <text class="f-t" x="678" y="183" font-size="19" text-anchor="end" font-weight="600">$630</text>
+ <text class="f-t" x="42" y="228" font-size="17" text-anchor="start" font-weight="400">Cost basis</text>
+ <text class="f-m" x="365" y="228" font-size="17" text-anchor="middle" font-weight="400">1.80 × 100 × 3</text>
+ <text class="f-t" x="678" y="228" font-size="19" text-anchor="end" font-weight="600">$540</text>
+ <text class="f-t" x="42" y="273" font-size="17" text-anchor="start" font-weight="400">Today</text>
+ <text class="f-m" x="365" y="273" font-size="17" text-anchor="middle" font-weight="400">(2.10 − 2.30) × 300</text>
+ <text class="f-t" x="678" y="273" font-size="19" text-anchor="end" font-weight="600">−$60</text>
+ <rect class="f-fillsoft" x="22" y="291" width="676" height="42" rx="5" />
+ <text class="f-t" x="42" y="318" font-size="17" text-anchor="start" font-weight="600">Unrealized</text>
+ <text class="f-m" x="365" y="318" font-size="17" text-anchor="middle" font-weight="400">(2.10 − 1.80) × 300</text>
+ <text class="f-h" x="678" y="318" font-size="19" text-anchor="end" font-weight="600">+$90</text>
+ <text class="f-m" x="42" y="363" font-size="16" text-anchor="start" font-weight="400">Position weight</text>
+ <text class="f-t" x="678" y="363" font-size="16" text-anchor="end" font-weight="400">$630 ÷ $7,000 = 9% of the portfolio</text>
+</svg>

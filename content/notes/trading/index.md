@@ -10,6 +10,18 @@ An option worth \$230 yesterday is marked at \$210 today. You paid \$180 for it.
 
 The exercises use hypothetical prices. Try the [option payoff calculator](/notes/option-chain/#calculator), [position size and gap calculator](/notes/trade-review/#calculator) or [download the review log](/notes/trade-review/trade-log.csv).
 
+## Find a field on a trading screen {#screens}
+
+[Open the illustrated exercises](/notes/?collection=trading-screens&lang=en) or start with a number you can't reconcile. All screens use simulated trades.
+
+| What you see | Try this |
+|---|---|
+| Two charts with different prices | [Move the crosshair through six bars](/notes/market-events/#tape) and [match the legend to the axis](/notes/reading-charts/#workspace). |
+| A white line on the volume bars and several bands on price | [Rebuild the volume average](/notes/reading-charts/#volume-ma) and [find the VWAP anchor](/notes/price-indicators/#bands). |
+| One strike, two sets of quotes | [Find the call and put](/notes/option-chain/#chain), then [check what the chart below a call tracks](/notes/option-pricing/#stock-chart). |
+| A stop line and a list of orders | [Check the order status](/notes/trading-orders/#order-status) and [count the shares covered](/notes/brokerage-accounts/#paper-stop). |
+| A green watchlist and a losing account | [Edit three prices and sort the positions](/notes/trade-review/#watchlist). |
+
 ## If you have a stock chart {#charts}
 
 | Question | Start here |
