@@ -1,0 +1,69 @@
+<svg class="fig-svg" viewBox="0 0 680 414" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rising line through two lows meets a third low at 100. On day 9 price touches 106 but closes at 103.">
+<rect width="680" height="414" rx="8" class="f-bg"/>
+<text x="30" y="31" font-size="18" class="f-t" text-anchor="start" font-weight="650">Price in dollars</text>
+<rect class="f-fillsoft" x="265" y="17" width="24" height="14" rx="2"/>
+<text x="299" y="30" font-size="14" class="f-t" text-anchor="start" font-weight="500">104–105 zone</text>
+<path d="M457 24 L486 24" stroke-linecap="round" stroke-dasharray="6 4" stroke-width="2.3" class="f-lnhl"/>
+<text x="496" y="30" font-size="14" class="f-t" text-anchor="start" font-weight="500">Rising support</text>
+<rect class="f-fillsoft" x="61" y="86" width="592" height="19" rx="2"/>
+<path d="M61 257 L653 257" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="48" y="262" font-size="14" class="f-m" text-anchor="end" font-weight="500">96</text>
+<path d="M61 219 L653 219" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="48" y="224" font-size="14" class="f-m" text-anchor="end" font-weight="500">98</text>
+<path d="M61 181 L653 181" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="48" y="186" font-size="14" class="f-m" text-anchor="end" font-weight="500">100</text>
+<path d="M61 143 L653 143" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="48" y="148" font-size="14" class="f-m" text-anchor="end" font-weight="500">102</text>
+<path d="M61 105 L653 105" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="48" y="110" font-size="14" class="f-m" text-anchor="end" font-weight="500">104</text>
+<path d="M61 67 L653 67" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="48" y="72" font-size="14" class="f-m" text-anchor="end" font-weight="500">106</text>
+<path d="M163 257 L658 162" stroke-linecap="round" stroke-dasharray="6 4" stroke-width="2.5" class="f-lnhl"/>
+<path d="M61 361 L653 361" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="30" y="295" font-size="14" class="f-m" text-anchor="start" font-weight="500">Volume (thousands of shares)</text>
+<path d="M97 143 L97 219" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnalt"/>
+<rect class="f-alt" x="86" y="181" width="22" height="19" rx="2"/>
+<rect class="f-altarea" x="85" y="336.2" width="24" height="24.8" rx="2"/>
+<text x="97" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">1</text>
+<path d="M163 162 L163 257" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnhl"/>
+<rect class="f-fillhl" x="152" y="181" width="22" height="19" rx="2"/>
+<rect class="f-fillhl2" x="151" y="325.35" width="24" height="35.65" rx="2"/>
+<text x="163" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">2</text>
+<circle cx="163" cy="257" r="5" class="f-hollow" stroke-width="2.5"/>
+<text x="164" y="281" font-size="14" class="f-h" text-anchor="end" font-weight="650">96</text>
+<path d="M229 105 L229 200" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnhl"/>
+<rect class="f-fillhl" x="218" y="124" width="22" height="57" rx="2"/>
+<rect class="f-fillhl2" x="217" y="323.8" width="24" height="37.2" rx="2"/>
+<text x="229" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">3</text>
+<path d="M295 114.5 L295 181" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnalt"/>
+<rect class="f-alt" x="284" y="124" width="22" height="38" rx="2"/>
+<rect class="f-altarea" x="283" y="333.1" width="24" height="27.9" rx="2"/>
+<text x="295" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">4</text>
+<path d="M361 143 L361 219" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnalt"/>
+<rect class="f-alt" x="350" y="162" width="22" height="38" rx="2"/>
+<rect class="f-altarea" x="349" y="339.3" width="24" height="21.7" rx="2"/>
+<text x="361" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">5</text>
+<circle cx="361" cy="219" r="5" class="f-hollow" stroke-width="2.5"/>
+<text x="362" y="243" font-size="14" class="f-h" text-anchor="end" font-weight="650">98</text>
+<path d="M427 86 L427 190.5" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnhl"/>
+<rect class="f-fillhl" x="416" y="105" width="22" height="76" rx="2"/>
+<rect class="f-fillhl2" x="415" y="328.45" width="24" height="32.55" rx="2"/>
+<text x="427" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">6</text>
+<path d="M493 95.5 L493 162" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnalt"/>
+<rect class="f-alt" x="482" y="105" width="22" height="47.5" rx="2"/>
+<rect class="f-altarea" x="481" y="336.2" width="24" height="24.8" rx="2"/>
+<text x="493" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">7</text>
+<path d="M559 124 L559 181" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnhl"/>
+<rect class="f-fillhl" x="548" y="143" width="22" height="19" rx="2"/>
+<rect class="f-fillhl2" x="547" y="342.4" width="24" height="18.6" rx="2"/>
+<text x="559" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">8</text>
+<circle cx="559" cy="181" r="5" class="f-hollow" stroke-width="2.5"/>
+<text x="560" y="205" font-size="14" class="f-h" text-anchor="end" font-weight="650">100</text>
+<path d="M625 67 L625 162" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.5" class="f-lnhl"/>
+<rect class="f-fillhl" x="614" y="124" width="22" height="19" rx="2"/>
+<rect class="f-fillhl2" x="613" y="305.2" width="24" height="55.8" rx="2"/>
+<text x="625" y="383" font-size="15" class="f-t" text-anchor="middle" font-weight="500">9</text>
+<text x="625" y="297" font-size="14" class="f-t" text-anchor="middle" font-weight="600">1,800</text>
+<text x="642" y="129" font-size="14" class="f-t" text-anchor="start" font-weight="650">103</text>
+<text x="361" y="404" font-size="14" class="f-m" text-anchor="middle" font-weight="500">Session</text>
+</svg>

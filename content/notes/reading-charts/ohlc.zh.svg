@@ -1,0 +1,31 @@
+<svg class="fig-svg" viewBox="0 0 680 299" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一根阴线的两种画法。收盘比昨收高一美元。">
+<rect width="680" height="299" rx="8" class="f-bg"/>
+<text x="165" y="34" font-size="19" class="f-t" text-anchor="middle" font-weight="650">K 线</text>
+<text x="494" y="34" font-size="19" class="f-t" text-anchor="middle" font-weight="650">美国线</text>
+<path d="M335 18 L335 279" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<path d="M165 64 L165 244" stroke-linecap="round" stroke-dasharray="none" stroke-width="3" class="f-lnalt"/>
+<path d="M172 64 L200 64" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.2" class="f-ln"/>
+<text x="207" y="69" font-size="15" class="f-t" text-anchor="start" font-weight="500">最高 106</text>
+<path d="M172 244 L200 244" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.2" class="f-ln"/>
+<text x="207" y="249" font-size="15" class="f-t" text-anchor="start" font-weight="500">最低 97</text>
+<path d="M40 204 L289 204" stroke-linecap="round" stroke-dasharray="5 5" stroke-width="1.6" class="f-ln"/>
+<text x="41" y="224" font-size="14" class="f-m" text-anchor="start" font-weight="500">昨收 99</text>
+<text x="125" y="129" font-size="15" class="f-t" text-anchor="end" font-weight="500">开 103</text>
+<text x="205" y="189" font-size="15" class="f-t" text-anchor="start" font-weight="500">收 100</text>
+<path d="M494 64 L494 244" stroke-linecap="round" stroke-dasharray="none" stroke-width="3" class="f-lnalt"/>
+<path d="M501 64 L529 64" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.2" class="f-ln"/>
+<text x="536" y="69" font-size="15" class="f-t" text-anchor="start" font-weight="500">最高 106</text>
+<path d="M501 244 L529 244" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.2" class="f-ln"/>
+<text x="536" y="249" font-size="15" class="f-t" text-anchor="start" font-weight="500">最低 97</text>
+<path d="M369 204 L618 204" stroke-linecap="round" stroke-dasharray="5 5" stroke-width="1.6" class="f-ln"/>
+<text x="370" y="224" font-size="14" class="f-m" text-anchor="start" font-weight="500">昨收 99</text>
+<text x="454" y="129" font-size="15" class="f-t" text-anchor="end" font-weight="500">开 103</text>
+<text x="534" y="189" font-size="15" class="f-t" text-anchor="start" font-weight="500">收 100</text>
+<rect class="f-alt" x="142" y="124" width="46" height="60" rx="2"/>
+<path d="M134 124 L141 124" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.5" class="f-ln"/>
+<path d="M189 184 L195 184" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.5" class="f-ln"/>
+<path d="M464 124 L494 124" stroke-linecap="round" stroke-dasharray="none" stroke-width="4" class="f-lnalt"/>
+<path d="M494 184 L524 184" stroke-linecap="round" stroke-dasharray="none" stroke-width="4" class="f-lnalt"/>
+<text x="165" y="278" font-size="15" class="f-t" text-anchor="middle" font-weight="500">实体连接开盘与收盘</text>
+<text x="494" y="278" font-size="15" class="f-t" text-anchor="middle" font-weight="500">左横为开盘，右横为收盘</text>
+</svg>

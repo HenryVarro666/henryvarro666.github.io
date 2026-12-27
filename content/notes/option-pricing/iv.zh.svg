@@ -1,0 +1,44 @@
+<svg class="fig-svg" viewBox="0 0 720 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="股价明天到 101 时，模型算出 38% 和 30% 隐含波动率对应的期权价格分别是 2.43 和 1.83。">
+ <rect class="f-bg" x="0" y="0" width="720" height="398" rx="8" />
+ <text class="f-t" x="24" y="33" font-size="22" text-anchor="start" font-weight="600">同一股价，两种估值</text>
+ <line class="f-lnhl" x1="26" y1="61" x2="58" y2="61" stroke-width="3.2" stroke-dasharray="none" />
+ <text class="f-t" x="68" y="66" font-size="15" text-anchor="start" font-weight="400">IV 38%</text>
+ <line class="f-lnalt" x1="156" y1="61" x2="188" y2="61" stroke-width="3" stroke-dasharray="7 3" />
+ <text class="f-t" x="198" y="66" font-size="15" text-anchor="start" font-weight="400">IV 30%</text>
+ <line class="f-ln" x1="287" y1="61" x2="319" y2="61" stroke-width="1.5" stroke-dasharray="5 5" />
+ <text class="f-t" x="329" y="66" font-size="15" text-anchor="start" font-weight="400">今天  2.10</text>
+ <text class="f-m" x="680" y="66" font-size="14" text-anchor="end" font-weight="400">看涨期权每股价格（美元）</text>
+ <line class="f-lnrule" x1="78" y1="314.13" x2="682" y2="314.13" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="64" y="319.13" font-size="14" text-anchor="end" font-weight="400">1</text>
+ <line class="f-lnrule" x1="78" y1="274.47" x2="682" y2="274.47" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="64" y="279.47" font-size="14" text-anchor="end" font-weight="400">1.5</text>
+ <line class="f-lnrule" x1="78" y1="234.8" x2="682" y2="234.8" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="64" y="239.8" font-size="14" text-anchor="end" font-weight="400">2</text>
+ <line class="f-lnrule" x1="78" y1="195.13" x2="682" y2="195.13" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="64" y="200.13" font-size="14" text-anchor="end" font-weight="400">2.5</text>
+ <line class="f-lnrule" x1="78" y1="155.47" x2="682" y2="155.47" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="64" y="160.47" font-size="14" text-anchor="end" font-weight="400">3</text>
+ <line class="f-lnrule" x1="78" y1="115.8" x2="682" y2="115.8" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="64" y="120.8" font-size="14" text-anchor="end" font-weight="400">3.5</text>
+ <line class="f-lnrule" x1="78.0" y1="330" x2="78.0" y2="335" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="78.0" y="354" font-size="14" text-anchor="middle" font-weight="400">99</text>
+ <line class="f-lnrule" x1="229.0" y1="330" x2="229.0" y2="335" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="229.0" y="354" font-size="14" text-anchor="middle" font-weight="400">100</text>
+ <line class="f-lnrule" x1="380.0" y1="330" x2="380.0" y2="335" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="380.0" y="354" font-size="14" text-anchor="middle" font-weight="400">101</text>
+ <line class="f-lnrule" x1="531.0" y1="330" x2="531.0" y2="335" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="531.0" y="354" font-size="14" text-anchor="middle" font-weight="400">102</text>
+ <line class="f-lnrule" x1="682.0" y1="330" x2="682.0" y2="335" stroke-width="1" stroke-dasharray="none" />
+ <text class="f-m" x="682.0" y="354" font-size="14" text-anchor="middle" font-weight="400">103</text>
+ <text class="f-m" x="380" y="382" font-size="15" text-anchor="middle" font-weight="400">明天股价（美元）</text>
+ <line class="f-ln" x1="78" y1="226.87" x2="682" y2="226.87" stroke-width="1.5" stroke-dasharray="5 5" />
+ <line class="f-ln" x1="380.0" y1="99.93" x2="380.0" y2="330" stroke-width="1.25" stroke-dasharray="4 5" />
+ <polyline class="f-lnhl" points="78.00,264.94 85.55,263.54 93.10,262.13 100.65,260.71 108.20,259.27 115.75,257.83 123.30,256.38 130.85,254.91 138.40,253.44 145.95,251.96 153.50,250.46 161.05,248.96 168.60,247.44 176.15,245.91 183.70,244.38 191.25,242.83 198.80,241.27 206.35,239.70 213.90,238.12 221.45,236.53 229.00,234.93 236.55,233.32 244.10,231.69 251.65,230.06 259.20,228.41 266.75,226.76 274.30,225.09 281.85,223.42 289.40,221.73 296.95,220.03 304.50,218.32 312.05,216.60 319.60,214.87 327.15,213.13 334.70,211.38 342.25,209.61 349.80,207.84 357.35,206.06 364.90,204.26 372.45,202.45 380.00,200.64 387.55,198.81 395.10,196.97 402.65,195.12 410.20,193.26 417.75,191.39 425.30,189.50 432.85,187.61 440.40,185.70 447.95,183.79 455.50,181.86 463.05,179.93 470.60,177.98 478.15,176.02 485.70,174.05 493.25,172.07 500.80,170.08 508.35,168.08 515.90,166.06 523.45,164.04 531.00,162.00 538.55,159.96 546.10,157.90 553.65,155.83 561.20,153.76 568.75,151.67 576.30,149.57 583.85,147.46 591.40,145.34 598.95,143.21 606.50,141.06 614.05,138.91 621.60,136.75 629.15,134.57 636.70,132.39 644.25,130.19 651.80,127.99 659.35,125.77 666.90,123.54 674.45,121.30 682.00,119.05" stroke-width="3.2" stroke-dasharray="none" />
+ <circle class="f-bg" cx="380.0" cy="200.64" r="7" />
+ <circle class="f-fillhl" cx="380.0" cy="200.64" r="5" />
+ <text class="f-t" x="366.0" y="186.64" font-size="17" text-anchor="end" font-weight="600">2.43</text>
+ <polyline class="f-lnalt" points="78.00,307.95 85.55,306.72 93.10,305.47 100.65,304.22 108.20,302.95 115.75,301.66 123.30,300.37 130.85,299.06 138.40,297.74 145.95,296.41 153.50,295.06 161.05,293.70 168.60,292.33 176.15,290.95 183.70,289.55 191.25,288.14 198.80,286.72 206.35,285.28 213.90,283.83 221.45,282.37 229.00,280.89 236.55,279.40 244.10,277.90 251.65,276.38 259.20,274.85 266.75,273.31 274.30,271.75 281.85,270.18 289.40,268.60 296.95,267.00 304.50,265.39 312.05,263.76 319.60,262.13 327.15,260.47 334.70,258.81 342.25,257.13 349.80,255.44 357.35,253.73 364.90,252.01 372.45,250.28 380.00,248.53 387.55,246.77 395.10,245.00 402.65,243.21 410.20,241.41 417.75,239.60 425.30,237.77 432.85,235.92 440.40,234.07 447.95,232.20 455.50,230.31 463.05,228.42 470.60,226.50 478.15,224.58 485.70,222.64 493.25,220.69 500.80,218.72 508.35,216.74 515.90,214.75 523.45,212.74 531.00,210.72 538.55,208.68 546.10,206.63 553.65,204.57 561.20,202.50 568.75,200.41 576.30,198.30 583.85,196.19 591.40,194.06 598.95,191.91 606.50,189.75 614.05,187.58 621.60,185.40 629.15,183.20 636.70,180.99 644.25,178.76 651.80,176.52 659.35,174.27 666.90,172.01 674.45,169.73 682.00,167.44" stroke-width="3.2" stroke-dasharray="7 3" />
+ <circle class="f-bg" cx="380.0" cy="248.53" r="7" />
+ <circle class="f-alt" cx="380.0" cy="248.53" r="5" />
+ <text class="f-t" x="394.0" y="271.53" font-size="17" text-anchor="start" font-weight="600">1.83</text>
+</svg>
