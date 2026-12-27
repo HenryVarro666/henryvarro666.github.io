@@ -1,0 +1,41 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $option := eq (.Get 0) "option" -}}
+{{- $js := resources.Get "js/trading-lab.js" | minify | fingerprint -}}
+{{- $css := resources.Get "css/trading-lab.css" | minify | fingerprint -}}
+<figure class="trading-example" lang="{{ .Page.Language.Locale }}">
+  <style>{{ $css.Content | safeCSS }}</style>
+  <trade-example data-mode="{{ .Get 0 }}">
+    <div class="trade-inputs">
+      {{ if $option }}
+      <label>{{ if $zh }}买入合约{{ else }}Long option{{ end }}
+        <select name="type"><option>Call</option><option>Put</option></select>
+      </label>
+      {{ end }}
+      {{ $fields := slice
+        (slice "cash" "Available cash ($)" "可用资金（美元）" "10000")
+        (slice "budget" "Risk budget ($)" "风险预算（美元）" "100")
+        (slice "entry" "Entry ($)" "买入价（美元）" "50.20")
+        (slice "stop" "Stop trigger ($)" "止损触发价（美元）" "49.20")
+        (slice "exit" "Exit fill ($)" "假设卖出价（美元）" "47.70") }}
+      {{ if $option }}
+        {{ $fields = slice
+          (slice "count" "Contracts" "合约张数" "3")
+          (slice "strike" "Strike ($)" "行权价（美元）" "102")
+          (slice "premium" "Entry premium ($)" "买入权利金（美元/股）" "1.80")
+          (slice "exit" "Sale premium ($)" "平仓成交价（美元/股）" "2.05")
+          (slice "spot" "Stock at expiry ($)" "到期股价（美元）" "103") }}
+      {{ end }}
+      {{ range $fields }}
+        {{ $key := index . 0 }}
+        <label>{{ if $zh }}{{ index . 2 }}{{ else }}{{ index . 1 }}{{ end }}
+          <input type="number" name="{{ $key }}" value="{{ index . 3 }}" min="{{ if eq $key "count" }}1{{ else if in (slice "spot" "exit") $key }}0{{ else }}0.01{{ end }}" step="{{ if eq $key "count" }}1{{ else }}0.01{{ end }}" max="{{ if eq $key "count" }}10000{{ else }}100000000{{ end }}" required>
+        </label>
+      {{ end }}
+      <button type="button">{{ if $zh }}恢复示例{{ else }}Reset example{{ end }}</button>
+    </div>
+    <output aria-live="polite" aria-atomic="true"></output>
+    {{ if $option }}<svg class="fig-svg" viewBox="0 0 540 215" role="img" aria-label="{{ if $zh }}买方到期盈亏随股价的变化{{ else }}Long option profit or loss at expiry by stock price{{ end }}"></svg>{{ end }}
+  </trade-example>
+  <noscript>{{ if $zh }}启用 JavaScript 即可试算。{{ else }}Enable JavaScript to try the example.{{ end }}</noscript>
+  <script defer src="{{ $js.RelPermalink }}"></script>
+</figure>

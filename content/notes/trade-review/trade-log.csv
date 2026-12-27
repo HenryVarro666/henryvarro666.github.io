@@ -1,0 +1,4 @@
+case_id,example,date,time_zone,symbol,sector,next_earnings,setup,range_minutes,relative_volume,trigger,fill,initial_stop,shares,initial_risk_usd,first_event_within_10_sessions,event_day,exit_average,fees_usd,net_pnl_usd,realized_R,max_favorable_R,chart_before,chart_after,notes
+A,yes,,America/New_York,DEMO,,,breakout,30,2,50.15,50.20,49.20,100,100,target,4,55.20,0,500,5,5,,,Full exit at target
+B,yes,,America/New_York,DEMO,,,breakout,30,2,50.15,50.20,49.20,100,100,stop,2,49.20,0,-100,-1,0,,,High after exit excluded
+C,yes,,America/New_York,DEMO,,,breakout,30,2,50.15,,,,,unfilled,,,,,,,,,Price never reached trigger

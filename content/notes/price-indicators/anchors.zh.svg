@@ -1,0 +1,37 @@
+<svg class="fig-svg" viewBox="0 0 680 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最后一根收盘 102，高于时段均价 101.60，低于锚定均价 104。">
+<rect width="680" height="318" rx="8" class="f-bg"/>
+<text x="26" y="34" font-size="18" class="f-t" text-anchor="start" font-weight="650">价格（美元）</text>
+<text x="286" y="34" font-size="16" class="f-alt" text-anchor="middle" font-weight="600">公告发布</text>
+<path d="M286 44 L286 270" stroke-linecap="round" stroke-dasharray="3 5" stroke-width="1.2" class="f-ln"/>
+<path d="M60 268 L490 268" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="46" y="273" font-size="14" class="f-m" text-anchor="end" font-weight="500">100</text>
+<path d="M60 208 L490 208" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="46" y="213" font-size="14" class="f-m" text-anchor="end" font-weight="500">102</text>
+<path d="M60 148 L490 148" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="46" y="153" font-size="14" class="f-m" text-anchor="end" font-weight="500">104</text>
+<path d="M60 88 L490 88" stroke-linecap="round" stroke-dasharray="none" stroke-width="1" class="f-lnrule"/>
+<text x="46" y="93" font-size="14" class="f-m" text-anchor="end" font-weight="500">106</text>
+<text x="90" y="298" font-size="15" class="f-t" text-anchor="middle" font-weight="500">09:30</text>
+<text x="286" y="298" font-size="15" class="f-t" text-anchor="middle" font-weight="500">09:35</text>
+<text x="482" y="298" font-size="15" class="f-t" text-anchor="middle" font-weight="500">09:40</text>
+<path d="M90 268 L286 88" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.7" class="f-lnink"/>
+<path d="M286 88 L482 208" stroke-linecap="round" stroke-dasharray="none" stroke-width="2.7" class="f-lnink"/>
+<path d="M90 268 L286 223" stroke-linecap="round" stroke-dasharray="none" stroke-width="3.2" class="f-lnhl"/>
+<path d="M286 223 L482 220" stroke-linecap="round" stroke-dasharray="none" stroke-width="3.2" class="f-lnhl"/>
+<path d="M286 88 L482 148" stroke-linecap="round" stroke-dasharray="8 6" stroke-width="3.2" class="f-lnalt"/>
+<circle cx="90" cy="268" r="7" class="f-dotink f-ring" stroke-width="1.5"/>
+<circle cx="90" cy="268" r="3.6" class="f-fillhl f-ring" stroke-width="1.5"/>
+<circle cx="286" cy="88" r="7" class="f-dotink f-ring" stroke-width="1.5"/>
+<circle cx="286" cy="88" r="3.6" class="f-alt f-ring" stroke-width="1.5"/>
+<circle cx="286" cy="223" r="5" class="f-fillhl f-ring" stroke-width="1.5"/>
+<text x="302" y="249" font-size="14" class="f-h" text-anchor="start" font-weight="600">101.50</text>
+<path d="M482 148 L506 148" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.4" class="f-lnalt"/>
+<circle cx="482" cy="148" r="5" class="f-alt f-ring" stroke-width="1.5"/>
+<text x="516" y="153" font-size="16" class="f-alt" text-anchor="start" font-weight="620">锚定均价 104</text>
+<path d="M482 208 L506 190" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.4" class="f-lnink"/>
+<circle cx="482" cy="208" r="5" class="f-dotink f-ring" stroke-width="1.5"/>
+<text x="516" y="195" font-size="16" class="f-t" text-anchor="start" font-weight="620">收盘 102</text>
+<path d="M482 220 L506 239" stroke-linecap="round" stroke-dasharray="none" stroke-width="1.4" class="f-lnhl"/>
+<circle cx="482" cy="220" r="5" class="f-fillhl f-ring" stroke-width="1.5"/>
+<text x="516" y="244" font-size="16" class="f-h" text-anchor="start" font-weight="620">时段均价 101.60</text>
+</svg>

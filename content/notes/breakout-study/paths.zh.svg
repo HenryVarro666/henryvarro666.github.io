@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 355" role="img" class="fig-svg" aria-label="路径 A 先到 5R，路径 B 先止损">
+<rect width="700" height="355" rx="6" class="f-bg"/>
+<g font-size="15" class="f-t">
+<text x="25" y="34" font-size="20" font-weight="600">同样的最高价，不同的成交顺序</text>
+<path d="M82 285 H596" class="f-lnrule"/><text text-anchor="end" x="73" y="290">49.20</text><text x="612" y="290">−1R</text>
+<path d="M82 251 H596" class="f-lnrule"/><text text-anchor="end" x="73" y="256">50.20</text><text x="612" y="256">0</text>
+<path d="M82 183 H596" class="f-lnrule"/><text text-anchor="end" x="73" y="188">52.20</text><text x="612" y="188">+2R</text>
+<path d="M82 81 H596" class="f-lnrule"/><text text-anchor="end" x="73" y="86">55.20</text><text x="612" y="86">+5R</text>
+<polyline points="92,251 215,197 338,146 461,81 584,101" stroke-width="3.5" class="f-lnhl"/>
+<polyline points="215,285 338,227 461,152 584,81" stroke-width="2.5" stroke-dasharray="6 6" class="f-ln"/>
+<polyline points="92,251 215,285" stroke-width="3.5" class="f-lnalt"/>
+<circle cx="92" cy="251" r="5" class="f-fillhl"/><text x="92" y="332" text-anchor="middle">第 1 日</text>
+<circle cx="215" cy="197" r="5" class="f-fillhl"/><text x="215" y="332" text-anchor="middle">第 2 日</text>
+<circle cx="338" cy="146" r="5" class="f-fillhl"/><text x="338" y="332" text-anchor="middle">第 3 日</text>
+<circle cx="461" cy="81" r="5" class="f-fillhl"/><text x="461" y="332" text-anchor="middle">第 4 日</text>
+<circle cx="584" cy="101" r="5" class="f-fillhl"/><text x="584" y="332" text-anchor="middle">第 5 日</text>
+<circle cx="215" cy="285" r="6" class="f-alt"/>
+<text x="268" y="99" class="f-h" font-weight="600">A · 第 4 日达到目标</text>
+<text x="240" y="302" class="f-alt" font-weight="600">B · 第 2 日已止损</text>
+<text x="444" y="204" class="f-t">止损后的走势</text>
+</g></svg>

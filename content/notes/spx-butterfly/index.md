@@ -2,7 +2,7 @@
 title: "An SPX call butterfly before expiration"
 date: 2026-11-13
 description: "How the profit curve of a 7,575 call butterfly changes as time runs out, with an example of a spread bought for 3.30 points and sold for 8.00."
-topics: [data-science]
+topics: [data-science, trading, personal-finance]
 ---
 
 A butterfly on the S&P 500 Index (SPX) has a sharp profit peak at expiration. Before expiration, the peak is rounded. A 7,575 call butterfly was bought for 3.30 points and sold for 8.00 on the same day. A pricing model shows how those fills could arise while the index is still below 7,575.

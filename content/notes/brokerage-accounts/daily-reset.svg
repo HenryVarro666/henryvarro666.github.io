@@ -1,0 +1,50 @@
+<svg class="fig-svg" viewBox="0 0 724 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A daily 3× fund ends at 91 when its benchmark reverses to 99, or at 169 when the benchmark climbs to 121.">
+<rect width="724" height="356" rx="8" class="f-bg"/>
+<text x="23" y="36" class="f-t" font-size="21" text-anchor="start" font-weight="600">Two days, two paths</text>
+<path class="f-lnink" d="M361 30 L391 30" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="402" y="36" class="f-t" font-size="16" text-anchor="start" font-weight="400">Benchmark</text>
+<path class="f-lnhl" d="M542 30 L572 30" stroke-width="3.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="584" y="36" class="f-h" font-size="16" text-anchor="start" font-weight="600">Daily 3× fund</text>
+<path class="f-lnrule" d="M23 55 L701 55" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<path class="f-lnrule" d="M362 74 L362 334" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="179" y="87" class="f-t" font-size="19" text-anchor="middle" font-weight="600">+10%  →  −10%</text>
+<path class="f-lnrule" d="M45 275.0 L323 275.0" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<path class="f-lnrule" d="M45 209.0 L323 209.0" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="57" y="332" class="f-t" font-size="15" text-anchor="middle" font-weight="400">Start</text>
+<text x="169" y="332" class="f-t" font-size="15" text-anchor="middle" font-weight="400">Day 1</text>
+<text x="281" y="332" class="f-t" font-size="15" text-anchor="middle" font-weight="400">Day 2</text>
+<path class="f-lnink" d="M57 275.0 L169 253.0" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+<path class="f-lnink" d="M169 253.0 L281 277.2" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="169" cy="253.0" r="4.5" class="f-dotink"/>
+<text x="169" y="295" class="f-t" font-size="16" text-anchor="middle" font-weight="600">110</text>
+<circle cx="281" cy="277.2" r="4.5" class="f-dotink"/>
+<text x="292" y="273" class="f-t" font-size="17" text-anchor="start" font-weight="600">99</text>
+<path class="f-lnhl" d="M57 275.0 L169 209.0" stroke-width="3.4" stroke-dasharray="none" stroke-linecap="round"/>
+<path class="f-lnhl" d="M169 209.0 L281 294.8" stroke-width="3.4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="169" cy="209.0" r="4.5" class="f-fillhl"/>
+<text x="169" y="191" class="f-h" font-size="16" text-anchor="middle" font-weight="600">130</text>
+<circle cx="281" cy="294.8" r="4.5" class="f-fillhl"/>
+<text x="292" y="303.8" class="f-h" font-size="17" text-anchor="start" font-weight="600">91</text>
+<circle cx="57" cy="275" r="5.1" class="f-dotink"/>
+<text x="56" y="257" class="f-t" font-size="16" text-anchor="middle" font-weight="600">100</text>
+<text x="529" y="87" class="f-t" font-size="19" text-anchor="middle" font-weight="600">+10%  →  +10%</text>
+<path class="f-lnrule" d="M395 275.0 L673 275.0" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<path class="f-lnrule" d="M395 209.0 L673 209.0" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="407" y="332" class="f-t" font-size="15" text-anchor="middle" font-weight="400">Start</text>
+<text x="519" y="332" class="f-t" font-size="15" text-anchor="middle" font-weight="400">Day 1</text>
+<text x="631" y="332" class="f-t" font-size="15" text-anchor="middle" font-weight="400">Day 2</text>
+<path class="f-lnink" d="M407 275.0 L519 253.0" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+<path class="f-lnink" d="M519 253.0 L631 228.8" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="519" cy="253.0" r="4.5" class="f-dotink"/>
+<text x="519" y="295" class="f-t" font-size="16" text-anchor="middle" font-weight="600">110</text>
+<circle cx="631" cy="228.8" r="4.5" class="f-dotink"/>
+<text x="642" y="233.8" class="f-t" font-size="17" text-anchor="start" font-weight="600">121</text>
+<path class="f-lnhl" d="M407 275.0 L519 209.0" stroke-width="3.4" stroke-dasharray="none" stroke-linecap="round"/>
+<path class="f-lnhl" d="M519 209.0 L631 123.2" stroke-width="3.4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="519" cy="209.0" r="4.5" class="f-fillhl"/>
+<text x="519" y="191" class="f-h" font-size="16" text-anchor="middle" font-weight="600">130</text>
+<circle cx="631" cy="123.2" r="4.5" class="f-fillhl"/>
+<text x="642" y="128.2" class="f-h" font-size="17" text-anchor="start" font-weight="600">169</text>
+<circle cx="407" cy="275" r="5.1" class="f-dotink"/>
+<text x="406" y="257" class="f-t" font-size="16" text-anchor="middle" font-weight="600">100</text>
+</svg>

@@ -19,7 +19,10 @@ CENTRAL = ZoneInfo("America/Chicago")
 # global layout should never move every article to the top of the library.
 PARTS = ["data/autoParts.json", "static/media/auto-parts"]
 CALLS = ["content/notes/garage/dialogs.json", "static/media/auto-repair-english/[0-9]*.mp3"]
+TRADE_LAB = ["layouts/_shortcodes/trading-lab.html", "assets/js/trading-lab.js", "assets/css/trading-lab.css"]
 EXTRAS = {
+    "trade-review": TRADE_LAB,
+    "option-chain": TRADE_LAB,
     "garage": [*CALLS, "layouts/_partials/garage-apr-diy.html"],
     "rs7-apr": ["layouts/_partials/garage-apr-diy.html", "content/notes/garage/apr-diy.js"],
     "auto-parts": PARTS,

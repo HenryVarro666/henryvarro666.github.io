@@ -82,5 +82,48 @@
       {"id": "auto-repair-english", "h": "call-08", "t": ["Confirm what the estimate includes", "确认报价包含哪些项目"]},
       {"id": "auto-english-plan", "h": "day-9", "t": ["Day 9 · Call back without a script", "第 9 天 · 脱稿练习回电"]}
     ]
+  },
+  {
+    "id": "chart-replay",
+    "area": "money",
+    "name": ["Replay a breakout", "从读图到突破复盘"],
+    "goal": ["Mark the range, measure volume and check whether the stop came first.", "画出整理区间，核对量价和消息，再判断止损与目标谁先到。"],
+    "mode": "path",
+    "steps": [
+      {"id": "reading-charts", "h": "levels", "t": ["Draw the range before the break", "在突破前画出趋势线"]},
+      {"id": "price-indicators", "h": "anchors", "t": ["Compare a session with an event anchor", "对比开盘和事件锚点"]},
+      {"id": "market-events", "h": "offering", "t": ["Check an offering headline against the filing", "用公告核实增发消息"]},
+      {"id": "breakout-study", "h": "opening", "t": ["Freeze the opening range", "确定开盘区间的高低点"]},
+      {"id": "breakout-study", "h": "paths", "t": ["Compare two paths to the same high", "检验止损和目标的先后顺序"]}
+    ]
+  },
+  {
+    "id": "option-payoffs",
+    "area": "money",
+    "name": ["From the option chain to expiration", "从期权链到到期盈亏"],
+    "goal": ["Price a three-contract sale and see how time changes the result.", "算出三张合约的平仓盈亏，比较隔夜重估和到期结算。"],
+    "mode": "path",
+    "steps": [
+      {"id": "option-chain", "h": "quotes", "t": ["Read the size at the bid", "看买盘能接几张"]},
+      {"id": "option-chain", "h": "calculator", "t": ["Compare a sale with expiration", "比较平仓与到期结果"]},
+      {"id": "option-pricing", "h": "scenarios", "t": ["Change implied volatility overnight", "改变隔夜隐含波动率"]},
+      {"id": "option-pricing", "h": "roll", "t": ["Reconcile both legs of a roll", "分开计算滚仓的两笔交易"]},
+      {"id": "trading-orders", "h": "option-hours", "t": ["Check the last trading window", "核对最后可交易时段"]},
+      {"id": "spx-butterfly", "h": "what-the-curve-looks-like-before-expiration", "t": ["Read an index spread before expiry", "读懂指数蝶式的到期前曲线"]}
+    ]
+  },
+  {
+    "id": "order-review",
+    "area": "money",
+    "name": ["From a paper order to a trade journal", "从模拟下单到交易日志"],
+    "goal": ["Reconcile buying power, model a gap and log the result in R.", "检查购买力，试算跳空损失，按初始风险记录盈亏。"],
+    "mode": "path",
+    "steps": [
+      {"id": "brokerage-accounts", "h": "paper", "t": ["Start with a paper account", "区分模拟账户和实盘"]},
+      {"id": "trading-orders", "h": "stop", "t": ["Replay a gap through a stop", "对比跳空后的两种卖单"]},
+      {"id": "brokerage-accounts", "h": "settlement", "t": ["Reconcile settled cash", "核对已交收现金"]},
+      {"id": "trade-review", "h": "calculator", "t": ["Calculate position risk", "试算股数与跳空损失"]},
+      {"id": "trade-review", "h": "journal", "t": ["Record the outcome", "把结果写进案例库"]}
+    ]
   }
 ]
