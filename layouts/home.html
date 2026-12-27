@@ -5,6 +5,7 @@
   <div class="home-section-heading">
     <h2 id="home-background-title">Research &amp; experience</h2>
   </div>
+  {{ partial "scholar-stats.html" . }}
   <div class="prose">{{ .Content }}</div>
 </section>
 {{- end }}
@@ -13,15 +14,15 @@
     <h2 id="home-research-title">Research interests</h2>
     <span class="home-section-note">Brain structure &amp; connectivity</span>
   </div>
-  <p class="home-research-intro">My research focuses on <strong>individualized cortical mapping</strong> and <strong>connectome analysis</strong>, exploring how brain structure and connectivity vary across individuals.</p>
+  <p class="home-research-intro">Where three ridges of the cerebral cortex meet, they form a landmark called a <strong>3-hinge gyrus</strong>. I study how these landmarks can help us compare the wiring of different brains.</p>
   <div class="home-research-grid">
     <article class="home-research-item">
       <h3>Individualized cortical mapping</h3>
-      <p>Studying individual differences in cortical anatomy and their role in brain mapping.</p>
+      <p>How can we trace a person’s cortical folds from MRI and find corresponding landmarks in another person’s brain?</p>
     </article>
     <article class="home-research-item">
       <h3>Connectome analysis</h3>
-      <p>Exploring brain connectivity through computational methods and machine learning.</p>
+      <p>When two landmarks look similar, can the paths of nearby white-matter fibers tell us which one is the closer match?</p>
     </article>
   </div>
 </section>

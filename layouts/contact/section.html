@@ -20,7 +20,7 @@
       {{- end }}
       <div class="doc-meta">
         <b>{{ $d.label }}</b>
-        <span class="note">{{ $d.note }}</span>
+        <span class="note">{{ len $pages }} page{{ if ne (len $pages) 1 }}s{{ end }} · {{ $d.note }}</span>
         <span class="doc-actions">
           {{- if $pages }}<a href="{{ $d.file | relURL }}" data-doc="{{ $id }}">Preview</a>{{ end }}
           <a href="{{ $d.file | relURL }}" download>Download</a>
@@ -55,7 +55,7 @@
     <dt>{{ .label }}</dt><dd><a href="{{ .url }}">{{ .text }}<span class="ext" aria-hidden="true"> ↗</span></a></dd>
     {{- end }}
     {{- with .Params.lab }}
-    <dt>Lab</dt><dd>{{ . }}</dd>
+    <dt>Doctoral lab</dt><dd>{{ . }}</dd>
     {{- end }}
     {{- with .Params.location }}
     <dt>Location</dt><dd>{{ . }}</dd>

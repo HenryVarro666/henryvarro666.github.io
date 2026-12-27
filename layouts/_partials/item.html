@@ -9,7 +9,7 @@
 {{- $fig := false }}
 {{- with .File }}{{ $fig = resources.Get (printf "figs/%s.svg" ($.Params.figure | default .ContentBaseName)) }}{{ end }}
 {{- $paper := false }}
-{{- with .Params.paper }}{{ with where (site.Data.publications.pub | default slice) "id" . }}{{ $paper = index . 0 }}{{ end }}{{ end }}
+{{- with .Params.paper }}{{ with where (hugo.Data.publications.pub | default slice) "id" . }}{{ $paper = index . 0 }}{{ end }}{{ end }}
 <article class="item{{ if $pinned }} pinned{{ end }}{{ if $fig }} has-fig{{ end }}"{{ with .File }} id="{{ .ContentBaseName }}"{{ end }}>
   {{- with $fig }}
   <button class="item-fig" type="button" data-zoom data-caption="{{ $.Title }}" aria-label="Enlarge the overview figure for {{ $.Title }}">{{ .Content | safeHTML }}</button>

@@ -1,0 +1,9 @@
+{{- with hugo.Data.scholar }}
+<div class="scholar">
+  <a class="gs" href="{{ site.Params.scholar }}">Google Scholar<span class="ext" aria-hidden="true"> ↗</span></a>
+  <span class="stat"><b>{{ .citations }}</b> citations</span>
+  <span class="stat">h-index <b>{{ .h_index }}</b></span>
+  <span class="stat">i10-index <b>{{ .i10_index }}</b></span>
+  <span class="src">{{ .as_of }}</span>
+</div>
+{{- end }}

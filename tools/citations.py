@@ -1,14 +1,14 @@
-"""Refresh data/citations.json from OpenAlex for every paper in data/publications.toml.
+"""Refresh data/citations.json from OpenAlex in the weekly and Pages builds.
 
-Google Scholar has no API, so counts come from OpenAlex (open data, no key). A paper's count
-is the sum over its DOI and its arXiv DOI when they resolve to different OpenAlex works,
-which mirrors how Scholar merges versions. Runs in the Pages workflow before each build and
-on the weekly schedule; on failure the committed snapshot is left untouched.
+Use the published DOI when indexed, otherwise the arXiv DOI. Adding both
+versions could count a citing work twice. All counts share a single date,
+so a failed request must leave the entire previous snapshot untouched.
 """
 import datetime
 import json
 import sys
 import tomllib
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -18,38 +18,41 @@ PUBS = ROOT / "data" / "publications.toml"
 OUT = ROOT / "data" / "citations.json"
 
 
-def work(doi):
+def citation_count(doi):
     url = ("https://api.openalex.org/works/doi:" + urllib.parse.quote(doi.lower(), safe="/.")
            + "?select=id,cited_by_count")
     req = urllib.request.Request(url, headers={"User-Agent": "ccao2679.com citation refresh"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
-            d = json.load(r)
-            return d["id"], int(d.get("cited_by_count") or 0)
-    except Exception as e:  # 404 = not indexed yet
-        print(f"  {doi}: {e}", file=sys.stderr)
-        return None
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        e.close()
+        if e.code == 404:
+            return None
+        raise
+    count = data.get("cited_by_count") if isinstance(data, dict) else None
+    if type(count) is not int or count < 0 or not data.get("id"):
+        raise ValueError(f"Invalid OpenAlex response for {doi}")
+    return count
 
 
 def main():
     pubs = tomllib.loads(PUBS.read_text())["pub"]
-    by_id, ok = {}, 0
+    by_id = {}
     for p in pubs:
-        dois = [d for d in (p.get("doi"), f"10.48550/arXiv.{p['arxiv']}" if p.get("arxiv") else None) if d]
-        seen, n = set(), 0
-        for d in dois:
-            w = work(d)
-            if w and w[0] not in seen:
-                seen.add(w[0]); n += w[1]; ok += 1
-        by_id[p["id"]] = n
-    if ok == 0:
-        sys.exit("OpenAlex unreachable or nothing indexed; keeping the old snapshot")
+        count = citation_count(p["doi"]) if p.get("doi") else None
+        if count is None and p.get("arxiv"):
+            count = citation_count(f"10.48550/arXiv.{p['arxiv']}")
+        if count is not None:
+            by_id[p["id"]] = count
+    if not by_id:
+        sys.exit("No works indexed by OpenAlex; keeping the old snapshot")
     counts = sorted(by_id.values(), reverse=True)
     h = sum(1 for i, c in enumerate(counts, 1) if c >= i)
     out = {"source": "OpenAlex", "updated": datetime.date.today().isoformat(),
            "total": sum(counts), "h_index": h, "by_id": by_id}
     OUT.write_text(json.dumps(out, indent=2) + "\n")
-    print(f"{len(pubs)} papers, {out['total']} citations, h-index {h}")
+    print(f"{len(by_id)}/{len(pubs)} papers indexed, {out['total']} citations, h-index {h}")
 
 
 if __name__ == "__main__":

@@ -920,6 +920,10 @@ main { flex: 1; padding-block: 0.6rem 2.5rem; }
 .scholar .stat b { color: var(--ink); font-weight: 600; }
 .scholar .src { color: var(--muted); font-size: var(--step--2); }
 
+.home-background .scholar { padding: 0 0 1rem; }
+.pub-source { font-size: var(--step--2); color: var(--muted); margin: .3rem 0 1.1rem; }
+.pub-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: var(--step--1); }
+.pub-group, .pub-list li { scroll-margin-top: 9rem; }
 .pub-group {
   margin: 2.2rem 0 0.2rem;
   padding-bottom: 0.35rem;
@@ -1283,7 +1287,6 @@ body.homepage {
 }
 .home-availability-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; }
 .home-availability-heading h2 { margin: 0; color: var(--ink); font-size: 18px; font-weight: 600; line-height: 1.4; }
-.home-availability-start { margin: 0; padding: 4px 10px; border-radius: 4px; background: var(--home-button); color: var(--home-button-text); font-size: 13px; font-weight: 600; }
 .home-availability-roles { margin: 12px 0 8px; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.7; }
 .home-availability-relocation { margin: 0 0 8px; color: var(--accent); font-size: 14px; line-height: 1.7; }
 .home-availability-footer { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; line-height: 1.7; }

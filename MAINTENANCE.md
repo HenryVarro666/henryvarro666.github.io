@@ -11,9 +11,9 @@ also the checklist for doing it by hand.
 | Its overview figure | `assets/figs/<slug>.svg` — inlined next to the entry; drawn by `tools/figs/figures.py` |
 | Publications | `data/publications.toml` — one `[[pub]]` per paper; `first = true` gets the full card |
 | A paper's main figure | `assets/pubs/<id>.png` (or `.jpg`), referenced by `figure = "<file>"` |
-| Citation counts | `data/citations.json` — per-paper counts, rewritten by `tools/citations.py` (OpenAlex) in the Pages workflow |
-| Google Scholar totals | `data/scholar.toml` — copied by hand from the owner's CV or profile (Scholar has no API); the weekly task does not change it |
-| Contact page, CV, résumé | `content/contact/_index.md` (front matter), `static/chao-cao-cv.pdf`, `static/chao-cao-resume.pdf` (phone number removed). The in-page preview uses page images in `assets/docs/`; rerun `python3 tools/doc_pages.py` after replacing a PDF |
+| Citation counts | `data/citations.json` — per-paper counts, rewritten by `tools/citations.py` (OpenAlex) in the Pages workflow. The published DOI takes priority, with the arXiv DOI as a fallback. A failed request leaves the dated snapshot intact. |
+| Google Scholar | `data/scholar.toml` — dated profile totals and individual cited-by links, updated manually from the public profile. Keep one record per work. The homepage and Publications share these figures. |
+| Contact page, CV, résumé | `content/contact/_index.md` (front matter), `static/chao-cao-cv.pdf`, `static/chao-cao-resume.pdf` (keep the phone number in the public PDFs and their previews). The in-page preview uses page images in `assets/docs/`; rerun `python3 tools/doc_pages.py` after replacing a PDF |
 
 ## Overview figures
 
@@ -67,7 +67,7 @@ the other language in the same commit. `PROBLEM.md` has a `PROBLEM.zh.md` twin.
    `docs/figures/overview.{png,svg}`.
 4. **Papers.** Look for new papers by Chao Cao with the lab's co-authors (dblp, arXiv, OpenAlex,
    IEEE Xplore, Springer). Add them to `data/publications.toml`; a new first-author paper gets a
-   full card (main figure, TL;DR, problem / approach / findings, BibTeX). A co-authored paper at a
+   full card (main figure, TL;DR, problem / approach / findings, BibTeX). Use `kind = "preprint"` for public manuscripts outside arXiv or `kind = "abstract"` for meeting abstracts, with `url` for a permanent page when no DOI is available. A co-authored paper at a
    conference or journal gets a `summary`: one paragraph on what it does and why it matters,
    written from the full paper (not a reworded abstract), with numbers checked against its
    tables, plus a `rank` within its year. An arXiv-only paper is only listed. Anything that could
@@ -79,6 +79,7 @@ the other language in the same commit. `PROBLEM.md` has a `PROBLEM.zh.md` twin.
 
 ## Standing exceptions
 
+- Keep the dissertation title as plain text in the CV. Do not add a university dissertation link to the website or PDFs.
 - **Papers left out on purpose**: GP-GPT (arXiv 2409.09825). Do not add it back.
 - **open-llm-deid** (formerly Deid): the n2c2 2014 notes, model outputs on them and sentences
   extracted from them were removed from the whole history in October 2026; the data use agreement

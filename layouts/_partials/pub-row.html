@@ -1,0 +1,19 @@
+{{- $href := .url | default "" }}
+{{- if not $href }}
+  {{- with .doi }}{{ $href = printf "https://doi.org/%s" . }}
+  {{- else }}{{ with .arxiv }}{{ $href = printf "https://arxiv.org/abs/%s" . }}{{ end }}{{ end }}
+{{- end }}
+<li id="{{ .id }}">
+  {{ if $href }}<a class="t" href="{{ $href }}">{{ .title }}</a>{{ else }}<span class="t">{{ .title }}</span>{{ end }}
+  <span class="a">{{ partial "authors.html" (dict "list" .authors "max" 6 "equal" .equal "total" .authors_total) }}</span>
+  <span class="v">
+    {{- if hasPrefix .short "arXiv" }}arXiv {{ .arxiv }} · {{ .year }}
+    {{- else }}<b class="venue">{{ .short }}</b>
+      {{- if eq .kind "preprint" }} · {{ .year }}{{ end }}
+      {{- with .status }} · {{ . }}{{ end }}
+      {{- with .arxiv }} · <a href="https://arxiv.org/abs/{{ . }}">arXiv</a>{{ end }}
+    {{- end }}
+    {{- with partial "pub-counts.html" .id }} · {{ . }}{{ end }}
+  </span>
+  {{- with .summary }}<p class="s">{{ . }}</p>{{ end }}
+</li>

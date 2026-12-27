@@ -14,7 +14,7 @@
     <figcaption>{{ site.Params.name }}</figcaption>
   </figure>
   <div class="home-bio">
-    <p>I defended my PhD dissertation on November 4, 2026. I build machine learning systems and the software around them, spanning medical imaging, multimodal LLMs, clinical agents, and speech. My work combines model training and evaluation with data pipelines, APIs, and full-stack development.</p>
+    <p>I earned my PhD in December 2026. My doctoral research used MRI to identify corresponding landmarks in different people’s brains, even when their cortical folds differ in shape. I also build and evaluate machine learning systems for clinical text and speech.</p>
   </div>
   <div class="home-profile-links" aria-label="CV and profiles">
     {{- with $contact }}{{ range first 1 .Params.docs }}
@@ -29,7 +29,6 @@
 <section class="home-availability" aria-labelledby="home-availability-title">
   <div class="home-availability-heading">
     <h2 id="home-availability-title">{{ .title }}</h2>
-    <p class="home-availability-start">{{ .start }}</p>
   </div>
   <p class="home-availability-roles">{{ .roles }}</p>
   {{- with .relocation }}<p class="home-availability-relocation"><strong>{{ . }}</strong></p>{{ end }}
