@@ -1,0 +1,32 @@
+{{- $lang := .Page.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $items := .Page.Resources.Get "cues.yaml" | transform.Unmarshal -}}
+{{- $groups := slice "chest" "back" "shoulders" "legs" "arms" -}}
+{{- $titles := cond $zh (slice "胸" "背" "肩" "臀腿" "手臂与核心") (slice "Chest" "Back" "Shoulders" "Legs" "Arms & core") -}}
+<figure class="split-guide sp-cues" lang="{{ .Page.Language.Locale }}">
+  <div class="sp-search" hidden>
+    <label>{{ if $zh }}查动作或问题{{ else }}Exercise or issue{{ end }}
+      <input type="search" autocomplete="off" maxlength="80" placeholder="{{ if $zh }}卧推、后仰、掉肘…{{ else }}Press, leaning back, elbows…{{ end }}">
+    </label>
+    <div class="sp-groups" role="group" aria-label="{{ if $zh }}按部位筛选{{ else }}Filter by body part{{ end }}">
+      <button type="button" data-part="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }}</button>
+      {{ range $i,$g := $groups }}<button type="button" data-part="{{ $g }}" aria-pressed="false">{{ index $titles $i }}</button>{{ end }}
+    </div>
+    <div class="sp-line"><span role="status" aria-live="polite"></span>
+      <button type="button" class="sp-expand">{{ if $zh }}全部展开{{ else }}Expand matches{{ end }}</button>
+    </div>
+  </div>
+  {{ range $i, $cue := $items }}
+  {{ $text := index $cue $lang }}
+  {{ $link := printf "https://www.bilibili.com/video/%s/?t=%d" $cue.src $cue.t }}
+  {{ if $cue.douyin }}{{ $link = printf "https://jingxuan.douyin.com/m/video/%s" $cue.douyin }}{{ end }}
+  <details class="sp-cue" data-region="{{ $cue.group }}" data-keywords="{{ $cue.tags }}" {{ if eq $i 0 }}open{{ end }}>
+    <summary><strong>{{ $text.name }}</strong><span>{{ $text.issue }}</span></summary>
+    <div class="sp-advice">
+      <p>{{ $text.tip }}</p>
+      <a href="{{ $link }}" target="_blank" rel="noopener">{{ if $cue.douyin }}{{ if $zh }}抖音 · 手动定位{{ else }}Douyin · seek to{{ end }}{{ else }}{{ if $zh }}B 站示范{{ else }}Bilibili demo{{ end }}{{ end }} {{ printf "%02d:%02d" (div $cue.t 60) (mod $cue.t 60) }} ↗</a>
+      {{ with $cue.more }}<a href="https://www.bilibili.com/video/{{ $cue.src }}/?t={{ . }}" target="_blank" rel="noopener">{{ if $zh }}再看{{ else }}Also at{{ end }} {{ printf "%02d:%02d" (div . 60) (mod . 60) }} ↗</a>{{ end }}
+    </div>
+  </details>
+  {{ end }}
+</figure>
