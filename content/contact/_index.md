@@ -5,9 +5,9 @@ lead: "I earned my PhD in Computer Science at UT Arlington in December 2026. My 
 seeking: "I’m looking for full-time roles as a **software engineer, machine learning engineer, data scientist or research scientist**. I’m based in Dallas–Fort Worth and open to on-site, hybrid or remote work. **I can relocate anywhere in the U.S. at my own expense.**"
 email: "caochao0306@gmail.com"
 docs:
-  - label: "Academic CV"
+  - label: "Research CV"
     file: "/chao-cao-cv.pdf"
-    note: "Computational neuroimaging and publications · Dec 2026"
+    note: "Brain MRI and selected publications · Dec 2026"
   - label: "Data science résumé"
     file: "/chao-cao-resume.pdf"
     note: "Machine learning and software engineering · Dec 2026"
