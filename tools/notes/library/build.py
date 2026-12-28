@@ -22,6 +22,7 @@ CALLS = ["content/notes/garage/dialogs.json", "static/media/auto-repair-english/
 TRADE_LAB = ["layouts/_shortcodes/trading-lab.html", "assets/js/trading-lab.js", "assets/css/trading-lab.css"]
 MARKET_SCREEN = ["layouts/_shortcodes/market-screen.html", "assets/js/market-screen.js", "assets/css/market-screen.css"]
 EXTRAS = {
+    "llm-architectures": ["assets/figs/llm-architectures.svg", "layouts/_shortcodes/kv-cache-lab.html"],
     "reading-charts": MARKET_SCREEN,
     "market-events": MARKET_SCREEN,
     "trade-review": TRADE_LAB + MARKET_SCREEN,

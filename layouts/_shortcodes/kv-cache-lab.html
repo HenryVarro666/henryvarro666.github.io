@@ -1,0 +1,113 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+<figure class="kv-lab" lang="{{ .Page.Language.Locale }}">
+  <figcaption>
+    <strong>{{ if $zh }}全注意力的 KV 缓存占用{{ else }}KV cache size for full attention{{ end }}</strong>
+    <span>{{ if $zh }}32 层 · 32 个查询头 · 每头 128 维 · 每个元素 2 字节{{ else }}32 layers · 32 query heads · 128 dimensions per head · 2 bytes per element{{ end }}</span>
+  </figcaption>
+  <style>
+    .kv-lab {
+      container-type: inline-size;
+      margin: 1.4rem 0;
+      padding: 1rem;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      font-size: var(--step--1);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+    .kv-lab strong { display: block; color: var(--ink); font-size: var(--step-0); }
+    .kv-lab fieldset {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      margin: 1rem 0;
+      border: 0;
+      padding: 0;
+      min-width: 0;
+    }
+    .kv-lab label { display: grid; gap: .25rem; align-content: end; }
+    .kv-lab select {
+      width: 100%;
+      min-height: 2.5rem;
+      padding: .35rem;
+      border: 1px solid var(--fig-bar-2);
+      border-radius: 5px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+    }
+    .kv-lab select:focus-visible { outline: 2px solid var(--fig-hl); outline-offset: 2px; }
+    .kv-lab .kv-row {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr) 7.5rem;
+      align-items: center;
+      gap: .75rem;
+      margin: .6rem 0;
+      color: var(--ink);
+    }
+    .kv-lab .kv-track { background: var(--wash); }
+    .kv-lab .kv-track span { display: block; height: .7rem; background: var(--fig-bar-2); }
+    .kv-lab [data-kv="gqa"] .kv-track span { background: var(--fig-hl); }
+    .kv-lab [data-kv="gqa"] { color: var(--fig-hl); font-weight: 600; }
+    .kv-lab .kv-size { text-align: right; }
+    .kv-lab .kv-note { border-top: 1px solid var(--rule); margin-top: 1rem; padding-top: .75rem; }
+    @container (max-width: 24rem) {
+      .kv-lab fieldset { grid-template-columns: 1fr; gap: .4rem; }
+      .kv-lab label { grid-template-columns: 1fr 45%; align-items: center; }
+      .kv-lab .kv-row { grid-template-columns: 1fr auto; gap: .25rem; }
+      .kv-lab .kv-track { grid-row: 2; grid-column: 1 / -1; }
+    }
+  </style>
+  <fieldset disabled aria-label="{{ if $zh }}缓存参数{{ else }}Cache settings{{ end }}">
+    <label>{{ if $zh }}每条序列的词元数{{ else }}Tokens per sequence{{ end }}
+      <select name="tokens">
+        {{ range slice 1024 2048 4096 8192 16384 32768 65536 131072 }}
+          <option value="{{ . }}"{{ if eq . 8192 }} selected{{ end }}>{{ lang.FormatNumber 0 . }}</option>
+        {{ end }}
+      </select>
+    </label>
+    <label>{{ if $zh }}并发序列数 B{{ else }}Sequences (B){{ end }}
+      <select name="batch">
+        {{ range slice 1 2 4 8 }}<option>{{ . }}</option>{{ end }}
+      </select>
+    </label>
+    <label>{{ if $zh }}GQA 的 KV 头数{{ else }}GQA KV heads{{ end }}
+      <select name="heads">
+        {{ range slice 2 4 8 16 }}<option{{ if eq . 8 }} selected{{ end }}>{{ . }}</option>{{ end }}
+      </select>
+    </label>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    {{ range slice (slice "MHA" 32 4) (slice "GQA" 8 1) (slice "MQA" 1 0.125) }}
+      <div class="kv-row" data-kv="{{ lower (index . 0) }}">
+        <span>{{ index . 0 }} · <span class="kv-count">{{ index . 1 }}</span> KV</span>
+        <span class="kv-track" aria-hidden="true"><span style="width:{{ div (mul (index . 1) 100.0) 32.0 }}%"></span></span>
+        <span class="kv-size">{{ index . 2 }} GiB</span>
+      </div>
+    {{ end }}
+  </div>
+  <div class="kv-note">
+    {{ if $zh }}条长表示相对 MHA 的缓存比例。各序列独立且等长。只计键和值，权重、临时张量和内存分配开销另计。{{ else }}Bars show the fraction of MHA storage for independent, equal-length sequences. Only keys and values count here. Weights, temporary tensors and allocation overhead are excluded.{{ end }}
+  </div>
+  <script>
+    (function () {
+      const root = document.currentScript.closest(".kv-lab");
+      const controls = root.querySelector("fieldset");
+      const { tokens, batch, heads } = controls.elements;
+      function update() {
+        const bytesPerHead = 2 * 32 * 128 * 2 * Number(tokens.value) * Number(batch.value);
+        const counts = { mha: 32, gqa: Number(heads.value), mqa: 1 };
+        for (const row of root.querySelectorAll(".kv-row")) {
+          const n = counts[row.dataset.kv];
+          row.querySelector(".kv-count").textContent = n;
+          row.querySelector(".kv-size").textContent = (bytesPerHead * n / (2 ** 30)) + " GiB";
+          row.querySelector(".kv-track span").style.width = (100 * n / 32) + "%";
+        }
+      }
+      controls.addEventListener("change", update);
+      update();
+      controls.disabled = false;
+    })();
+  </script>
+</figure>
