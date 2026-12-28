@@ -1,0 +1,163 @@
+/* Keep case evidence in its original columns, then stack the cells on phones. */
+.arch-overview { margin: 1.25rem auto 1.75rem; max-width: 34rem; }
+.arch-group { display: block; scroll-margin-top: 10rem; margin-top: .6rem; }
+.prose .arch-link {
+  color: var(--fig-hl);
+  display: block;
+  font-size: var(--step--2);
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+.arch-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+}
+.arch-caption, .arch-open { display: flex; align-items: center; gap: .25rem; }
+.arch-caption { padding: .45rem 0; justify-content: space-between; }
+.arch-open { white-space: nowrap; }
+.arch-link:hover img, .arch-link:focus-visible img { border-color: currentColor; }
+.prose .arch-link + .arch-link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .55rem;
+  align-items: baseline;
+  padding: .38rem 0;
+  border-top: 1px dashed var(--rule);
+}
+.arch-link + .arch-link span:first-child { white-space: nowrap; }
+.arch-link:hover span:last-child { text-decoration: underline; }
+.table-wrap:has(.arch-group) { container: models / inline-size; }
+.prose table:has(.arch-group) { table-layout: fixed; line-height: 1.62; overflow-wrap: anywhere; }
+.prose table:has(.arch-group) th:first-child { width: 40%; }
+.prose tr:has(.arch-group) td { padding-block: 1rem; }
+.prose tr:has(.arch-group) td:first-child > a { font-weight: 600; color: var(--ink); }
+@container models (max-width: 34rem) {
+  .prose table:has(.arch-group), .prose tbody:has(.arch-group), .prose tr:has(.arch-group), .prose tr:has(.arch-group) td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .prose table:has(.arch-group) thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .prose tr:has(.arch-group) { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .prose tr:has(.arch-group) td { padding: .22rem 0; border: none; }
+  .prose tr:has(.arch-group) td:first-child { font-size: 1rem; }
+  .prose tr:has(.arch-group) td:last-child::before { content: "Reading tip · "; font-weight: 600; color: var(--fig-hl); }
+  .prose tr:has(.arch-group) td:last-child:lang(zh)::before { content: "读图提示　"; }
+  .arch-caption, .prose .arch-link + .arch-link { padding-block: .6rem; }
+}
+
+/* The viewer lives outside the bilingual columns, in the dialog top layer. */
+html:has(.arch-dialog[open]) { overflow: hidden; }
+.arch-dialog {
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  margin: auto;
+  width: 96vw;
+  max-width: 108rem;
+  height: 95vh;
+  height: 95dvh;
+  max-height: none;
+  border: 0;
+  border-radius: .65rem;
+  font: 400 var(--step--1)/1.45 var(--font-body);
+}
+.arch-dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; }
+.arch-dialog::backdrop { background: rgb(9 17 25 / 82%); }
+.arch-bar, .arch-tools { display: flex; align-items: center; gap: .5rem; }
+.arch-bar { justify-content: space-between; padding: .35rem .8rem .35rem 1.2rem; }
+.arch-bar strong { font-size: var(--step-0); }
+.arch-tools { justify-content: center; padding: .55rem; flex-wrap: wrap; }
+.arch-dialog button, .arch-original {
+  display: grid;
+  place-items: center;
+  min-width: 2.65rem;
+  height: 2.6rem;
+  flex: none;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--wash);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.arch-dialog button { font-size: 1.3rem; }
+.arch-dialog [data-action="fit"], .arch-original { padding: 0 .65rem; font-size: var(--step--1); }
+.arch-original { text-decoration: none; }
+.arch-dialog [data-action="out"], .arch-original { margin-left: 1rem; }
+.arch-dialog button:hover, .arch-original:hover { background: var(--fig-hl-soft); color: var(--fig-hl); }
+.arch-dialog button:disabled { opacity: .45; cursor: default; }
+.arch-count { font-variant-numeric: tabular-nums; }
+.arch-reading { text-align: center; padding: 0 1rem .8rem; text-wrap: pretty; }
+.arch-reading a { white-space: nowrap; color: var(--fig-hl); margin-left: .45rem; }
+.arch-stage {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--wash);
+  user-select: none;
+  cursor: zoom-in;
+}
+.arch-stage img { background: white; display: block; margin: auto; max-width: none; max-height: none; height: auto; flex: none; }
+.arch-stage.is-large { cursor: grab; }
+.arch-stage.is-large:active { cursor: grabbing; }
+@media (max-width: 39rem), (max-height: 32rem) {
+  .arch-dialog {
+    width: 100%; max-width: none;
+    height: 100%; height: 100dvh;
+    border-radius: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .arch-bar { padding: .28rem .4rem .28rem .8rem; }
+  .arch-bar strong { font-size: var(--step--1); }
+  .arch-tools { gap: .24rem; padding: .45rem .1rem; }
+  .arch-dialog button { min-width: clamp(2rem, 10vw, 2.6rem); }
+  .arch-dialog [data-action="out"], .arch-original { margin-left: .1rem; }
+  .arch-dialog [data-action="fit"], .arch-original { padding: 0 .35rem; font-size: .79rem; }
+  .arch-reading { font-size: .81rem; padding: .25rem .75rem .75rem; }
+  .arch-count { font-size: .78rem; }
+}
+@media (max-height: 32rem) {
+  .arch-bar, .arch-tools { padding-block: .15rem; }
+  .arch-dialog button, .arch-original { height: 2.1rem; }
+  #arch-hint { display: none; }
+  .arch-reading { position: absolute; bottom: .5rem; right: max(.6rem, env(safe-area-inset-right)); padding: 0; }
+}
+@media (max-height: 32rem) and (max-width: 46rem) {
+  .arch-reading { position: static; font-size: .7rem; padding: 0 0 .15rem; }
+}
+@media print { .arch-open, .arch-dialog { display: none !important; } .arch-group { break-inside: avoid; } }
+
+/* Portrait view keeps the complete comparison above a pannable detail. */
+.arch-canvas { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.arch-stage { flex: 1; min-height: 0; }
+.arch-dialog .arch-map { display: none; }
+@media (max-width: 38rem) and (orientation: portrait) {
+  .arch-dialog .arch-map {
+    display: block;
+    width: fit-content;
+    height: auto;
+    padding: 0;
+    margin: .45rem auto;
+    border: 0;
+    border-radius: 0;
+    position: relative;
+    background: white;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  .arch-map img { display: block; height: auto; width: auto; max-height: 17dvh; max-width: 87vw; }
+  .arch-map span {
+    position: absolute;
+    inset: 0 auto auto 0;
+    box-shadow: 0 0 0 100vmax rgb(16 38 62 / 32%);
+    border: 2px solid #1a75b7;
+    pointer-events: none;
+  }
+}

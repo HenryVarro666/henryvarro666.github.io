@@ -1,0 +1,675 @@
+[
+  [
+    {
+      "figure": "1",
+      "image": "fig-1.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!iCn-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4ae4aa85-3e22-486c-9bd9-27edc4acbf8b_3000x2093.png",
+      "zh": {
+        "title": "六种解码器并排看",
+        "hint": "从每幅图底部的词嵌入往上读，先找注意力，再找前馈层。"
+      },
+      "en": {
+        "title": "Six decoder backbones",
+        "hint": "Read from the embeddings up. Find attention, then the feed-forward block."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "3",
+      "image": "fig-3.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!jagJ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feb9a75be-2848-4b99-af3d-4c48bdd0181a_1550x858.png",
+      "zh": {
+        "title": "DeepSeek-V3 / R1 · MLA 与 MHA",
+        "hint": "看红框内压缩后的表示。计算缓存时还要加上解耦的位置键。"
+      },
+      "en": {
+        "title": "DeepSeek-V3 / R1 · MLA vs. MHA",
+        "hint": "Find the compressed state in the red box. Include the separate position key when counting cache elements."
+      },
+      "focus": "left"
+    },
+    {
+      "figure": "5",
+      "image": "fig-5.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!d_xI!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F632d3212-432a-4d43-b271-f2269be1d8ec_1304x822.png",
+      "zh": {
+        "title": "稠密前馈层与 MoE",
+        "hint": "沿路由器的连线，区分每次都运行的共享专家与动态选择的专家。"
+      },
+      "en": {
+        "title": "Dense FFN vs. MoE",
+        "hint": "Trace the router to distinguish always-on shared experts from selected experts."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "2",
+      "image": "fig-2.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!uVhV!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F647caf83-cd3d-46f8-8bd0-0946bd896ea1_1023x474.png",
+      "zh": {
+        "title": "MHA 与 GQA",
+        "hint": "右侧一组键和值服务几个查询头？"
+      },
+      "en": {
+        "title": "MHA vs. GQA",
+        "hint": "How many query heads share each key and value pair on the right?"
+      }
+    },
+    {
+      "figure": "6",
+      "image": "fig-6.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!i4ms!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3d93c441-a6d2-4257-bd80-2d3590c4001c_1039x569.png",
+      "zh": {
+        "title": "DeepSeekMoE 的专家拆分",
+        "hint": "从左向右看专家切分后如何留出共享分支。图源为 DeepSeekMoE 论文。"
+      },
+      "en": {
+        "title": "DeepSeekMoE segmentation",
+        "hint": "Follow the split into smaller experts and a shared branch. Adapted from the DeepSeekMoE paper."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "10",
+      "image": "fig-10.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!S6Y9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7fa42974-cfae-45cc-9cd9-fc1d9607d386_1329x737.png",
+      "zh": {
+        "title": "Llama 3 8B 与 OLMo 2 7B",
+        "hint": "沿残差支路找到加法节点，比较归一化发生在何处。"
+      },
+      "en": {
+        "title": "Llama 3 8B vs. OLMo 2 7B",
+        "hint": "Trace the residual path to the addition and locate normalization on each side."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "8",
+      "image": "fig-8.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!wYj9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F61a4560f-d97f-4c78-a7a3-765babb45bec_1444x789.png",
+      "zh": {
+        "title": "三种归一化位置",
+        "hint": "比较最左和最右的加法节点，检查旁路是否也经过归一化。"
+      },
+      "en": {
+        "title": "Three norm placements",
+        "hint": "Compare the outer two additions. Does normalization include the skip connection?"
+      },
+      "focus": "right"
+    }
+  ],
+  [
+    {
+      "figure": "14",
+      "image": "fig-14.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!A1BM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F752ec4b7-2720-44f8-958b-0ca85b3a96f1_1068x855.png",
+      "zh": {
+        "title": "OLMo 2 7B 与 Gemma 3 4B",
+        "hint": "这张图用 4B 展示归一化。表中 27B 的完整结构见原图 16。"
+      },
+      "en": {
+        "title": "OLMo 2 7B vs. Gemma 3 4B",
+        "hint": "This figure uses the 4B variant to show normalization. See Fig. 16 for the 27B model in the table."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "12",
+      "image": "fig-12.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!tTJ5!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff32c2d74-ec34-43ef-86bc-bcce832426b3_1600x792.png",
+      "zh": {
+        "title": "全局注意力与滑窗",
+        "hint": "固定最后一个查询，数它能直接读到的历史位置。"
+      },
+      "en": {
+        "title": "Full vs. sliding attention",
+        "hint": "Hold the final query fixed and count how many earlier keys it can read directly."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "15",
+      "image": "fig-15.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!Su7d!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb05999d6-88ca-4739-8b0b-266b48da288b_662x483.png",
+      "zh": {
+        "title": "Gemma 3n 的逐层嵌入",
+        "hint": "这是 Google 的 Gemma 3n 示意图。留意逐层嵌入的存储位置。"
+      },
+      "en": {
+        "title": "Gemma 3n embeddings",
+        "hint": "In this Google diagram of Gemma 3n, notice where the per-layer embeddings can be stored."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "16",
+      "image": "fig-16.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!SdCR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5140cd93-4e54-4a3d-af74-f8d1b8ea1647_1402x757.png",
+      "zh": {
+        "title": "Gemma 3 27B 与 Mistral Small 3.1 24B",
+        "hint": "两侧都有 GQA。继续看哪些层把注意力限制在局部窗口内。"
+      },
+      "en": {
+        "title": "Gemma 3 27B vs. Mistral Small 3.1 24B",
+        "hint": "Both use GQA. Which layers also restrict attention to a local window?"
+      },
+      "focus": "right"
+    }
+  ],
+  [
+    {
+      "figure": "17",
+      "image": "fig-17.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!ShdO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F17518ff9-1f60-4aca-b654-034dabe20626_1600x823.png",
+      "zh": {
+        "title": "DeepSeek-V3 与 Llama 4 Maverick",
+        "hint": "比较稠密层出现的位置，再比较每个词元选中的专家数。"
+      },
+      "en": {
+        "title": "DeepSeek-V3 vs. Llama 4 Maverick",
+        "hint": "Locate the dense layers, then compare the expert counts per token."
+      },
+      "focus": "right"
+    }
+  ],
+  [
+    {
+      "figure": "19",
+      "image": "fig-19.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!6Cx4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4627dac1-ced7-4e8d-8de4-d9238b1c427d_1632x810.png",
+      "zh": {
+        "title": "DeepSeek-V3 与 Qwen3-235B-A22B",
+        "hint": "两边都选 8 个路由专家。哪边还保留了共享分支？"
+      },
+      "en": {
+        "title": "DeepSeek-V3 vs. Qwen3-235B-A22B",
+        "hint": "Both select eight routed experts. Which one also has a shared branch?"
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "18",
+      "image": "fig-18.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!pu4b!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9d542035-0713-4c71-8d6d-68e0e37bf0c7_1466x925.png",
+      "zh": {
+        "title": "稠密 Qwen3 与 Llama 3.2",
+        "hint": "比较 0.6B 与 1B 两个稠密模型的层数和隐藏宽度。"
+      },
+      "en": {
+        "title": "Dense Qwen3 vs. Llama 3.2",
+        "hint": "Compare depth and hidden width for the dense 0.6B and 1B models."
+      },
+      "focus": "right"
+    }
+  ],
+  [
+    {
+      "figure": "21",
+      "image": "fig-21.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!oGOS!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff761a811-e394-4ea1-bb80-fbed44f48d89_1447x770.png",
+      "zh": {
+        "title": "Qwen3 4B 与 SmolLM3 3B",
+        "hint": "检查 SmolLM3 哪些层省去了 RoPE。"
+      },
+      "en": {
+        "title": "Qwen3 4B vs. SmolLM3 3B",
+        "hint": "Find the SmolLM3 layers that omit RoPE."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "22",
+      "image": "fig-22.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!lLgK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd79f412c-269f-4236-9cbe-81f1a5944ae1_1190x548.png",
+      "zh": {
+        "title": "绝对位置嵌入",
+        "hint": "这里的位置向量加到输入上。RoPE 则在注意力中旋转查询和键。"
+      },
+      "en": {
+        "title": "Absolute positions",
+        "hint": "Position vectors are added to the input here. RoPE instead rotates queries and keys inside attention."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "25.1",
+      "image": "fig-25-1.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!B3em!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb721c5ef-057b-405b-9293-f11e161d9230_1599x816.png",
+      "zh": {
+        "title": "DeepSeek-V3 与 Kimi K2",
+        "hint": "同时核对注意力头数、候选专家总数和每步入选数。"
+      },
+      "en": {
+        "title": "DeepSeek-V3 vs. Kimi K2",
+        "hint": "Compare the attention heads, expert pool and number of experts selected at each step."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "25.2",
+      "image": "fig-25-2.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!q-S4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd9ee20b3-2ef5-4988-9abc-736bcd20ea51_2200x2200.jpeg",
+      "zh": {
+        "title": "Kimi K2 Thinking 与 R1",
+        "hint": "上半部比较模型结构。下半部的任务分数还受训练方法影响。"
+      },
+      "en": {
+        "title": "Kimi K2 Thinking vs. R1",
+        "hint": "Read the architectures at the top. Training choices also affect the scores below."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "26",
+      "image": "fig-26.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!1PO4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2d438dde-c0f6-4e99-a0a8-b41e11366a27_1631x788.png",
+      "zh": {
+        "title": "gpt-oss 20B 与 120B",
+        "hint": "比较两边的层数（24 与 36）和专家数（32 与 128）。注意力层的交替方式见模型卡。"
+      },
+      "en": {
+        "title": "gpt-oss 20B vs. 120B",
+        "hint": "Compare depth (24 vs. 36) and expert counts (32 vs. 128). The model card explains how attention layers alternate."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "27",
+      "image": "fig-27.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!eSQG!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc79215d3-891e-431f-af20-8e2a3fa4be10_1552x799.png",
+      "zh": {
+        "title": "gpt-oss 与 Qwen3",
+        "hint": "两边的激活规模接近，比较路由器的选择范围。"
+      },
+      "en": {
+        "title": "gpt-oss vs. Qwen3",
+        "hint": "Compare the routing choices at a similar active parameter count."
+      }
+    },
+    {
+      "figure": "28",
+      "image": "fig-28.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!kMwd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F019ead67-6811-4c9d-af7b-4e6b2563ea68_1046x565.png",
+      "zh": {
+        "title": "专家粒度与共享",
+        "hint": "用 DeepSeekMoE 论文的三种设计理解专家粒度与共享分支的区别。"
+      },
+      "en": {
+        "title": "Expert granularity",
+        "hint": "Use the three DeepSeekMoE designs to separate expert granularity from sharing."
+      }
+    },
+    {
+      "figure": "29",
+      "image": "fig-29.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!hfZq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F15ddb1b6-1540-4889-86c5-c54f5918562e_1221x352.png",
+      "zh": {
+        "title": "注意力偏置",
+        "hint": "对照线性投影中的 bias 参数和右侧配置开关。"
+      },
+      "en": {
+        "title": "Attention bias",
+        "hint": "Match the bias argument in the projections to the configuration flag."
+      }
+    },
+    {
+      "figure": "31",
+      "image": "fig-31.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!xuLx!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F389b83da-f588-4e54-93ca-716d60d7f087_1064x754.png",
+      "zh": {
+        "title": "注意力汇",
+        "hint": "沿高亮行追踪每个头的可学习分数如何加入注意力计算。"
+      },
+      "en": {
+        "title": "Attention sinks",
+        "hint": "Trace how each head’s learned score joins the attention logits."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "32",
+      "image": "fig-32.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!3Zgv!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F59c43b82-8214-4def-996f-f22a45fa085c_1683x919.png",
+      "zh": {
+        "title": "Grok 2.5 与 Qwen3",
+        "hint": "图中沿用综述的 Grok 2.5 名称。表中参数来自 xAI 公开的 grok-2 配置。"
+      },
+      "en": {
+        "title": "Grok 2.5 vs. Qwen3",
+        "hint": "The survey labels this Grok 2.5. The table uses xAI’s published grok-2 configuration."
+      },
+      "focus": "left"
+    }
+  ],
+  [
+    {
+      "figure": "34",
+      "image": "fig-34.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!hFr9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6bc7588c-88bc-408e-8c71-9190d476149f_2280x1262.png",
+      "zh": {
+        "title": "GLM-4.5 与 Qwen3",
+        "hint": "先数稠密层和 MoE 层，再单列多词元预测层。"
+      },
+      "en": {
+        "title": "GLM-4.5 vs. Qwen3",
+        "hint": "Count dense and MoE layers first. Account for the multi-token prediction layer separately."
+      },
+      "focus": "left"
+    }
+  ],
+  [
+    {
+      "figure": "35",
+      "image": "fig-35.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!iUTU!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fce674219-3fb4-4c76-b397-408f477ce827_4111x2244.png",
+      "zh": {
+        "title": "Qwen3 与 Qwen3-Next",
+        "hint": "左侧使用 GQA，右侧引入混合层。下一张图展示四层一组的具体安排。"
+      },
+      "en": {
+        "title": "Qwen3 vs. Qwen3-Next",
+        "hint": "Compare GQA on the left with the hybrid block on the right. The next diagram shows the four-layer pattern."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "36",
+      "image": "fig-36.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!5TUn!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcbd1f80f-9ace-4b4c-b79a-2397a6f75dc8_3845x2597.png",
+      "zh": {
+        "title": "Gated DeltaNet 混合层",
+        "hint": "对照两条路径中的门控、卷积和注意力模块。"
+      },
+      "en": {
+        "title": "Gated DeltaNet hybrid",
+        "hint": "Compare the gates, convolutions and attention modules in the two paths."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "39",
+      "image": "fig-39.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!9tSa!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2c47830-113c-4742-a20d-61c65be805ed_2540x1398.png",
+      "zh": {
+        "title": "Qwen3 与 MiniMax-M2",
+        "hint": "定位查询和键的归一化，再查配置确认归一化范围。"
+      },
+      "en": {
+        "title": "Qwen3 vs. MiniMax-M2",
+        "hint": "Locate query and key normalization. Check the configuration for its scope."
+      },
+      "focus": "right"
+    }
+  ],
+  [
+    {
+      "figure": "42",
+      "image": "fig-42.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!StPn!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3b813eae-03ec-4289-aa18-bde7b7ef887c_2224x1468.png",
+      "zh": {
+        "title": "Qwen3-Next 与 Kimi Linear",
+        "hint": "分别找到递推层及其搭配的全局注意力层。"
+      },
+      "en": {
+        "title": "Qwen3-Next vs. Kimi Linear",
+        "hint": "Pair each recurrent layer type with its global attention counterpart."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "41",
+      "image": "fig-41.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!8d7L!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7bfd3b82-47f8-4efd-abc9-1e8ae2a1c350_948x362.png",
+      "zh": {
+        "title": "混合架构时间线",
+        "hint": "沿时间线寻找哪些模型交替使用线性与全局注意力。"
+      },
+      "en": {
+        "title": "Hybrid timeline",
+        "hint": "Follow the timeline to find models that mix linear and global attention."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "45",
+      "image": "fig-45.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!ah3K!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dc738f6-7d4b-467f-a417-21623af37341_7401x4103.png",
+      "zh": {
+        "title": "Olmo 3 32B 与 Qwen3 32B",
+        "hint": "固定模型规模，比较滑窗层和全局层的排列。"
+      },
+      "en": {
+        "title": "Olmo 3 32B vs. Qwen3 32B",
+        "hint": "At the same model scale, compare the arrangement of local and global layers."
+      },
+      "focus": "left"
+    },
+    {
+      "figure": "44",
+      "image": "fig-44.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!-a3F!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbdc2e5a4-ebf8-49a5-bada-e42712d7cff5_7624x4202.png",
+      "zh": {
+        "title": "Olmo 3 7B 与 Qwen3 8B",
+        "hint": "切回 32B 图，核对哪些设计跨规模保留。"
+      },
+      "en": {
+        "title": "Olmo 3 7B vs. Qwen3 8B",
+        "hint": "Compare with the 32B pair and identify which choices persist across scales."
+      },
+      "focus": "left"
+    }
+  ],
+  [
+    {
+      "figure": "48",
+      "image": "fig-48.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!0Nu7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F889af384-7748-4eb7-9caf-1fa332f8ed10_2652x1442.png",
+      "zh": {
+        "title": "DeepSeek-V3.2 · DSA 与 MLA",
+        "hint": "左侧索引器筛选位置，右侧 MLA 压缩表示。分开计算读取量与存储量。"
+      },
+      "en": {
+        "title": "DeepSeek-V3.2 · DSA and MLA",
+        "hint": "The indexer selects positions on the left. MLA compresses state on the right. Count reads and storage separately."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "50",
+      "image": "fig-50.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!hyFt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F991a079d-36d9-433a-befb-f783f7e1df85_2340x1156.png",
+      "zh": {
+        "title": "DeepSeek-V3 与 Mistral Large 3",
+        "hint": "图中比较语言主干。统计整模参数时要另计视觉编码器。"
+      },
+      "en": {
+        "title": "DeepSeek-V3 vs. Mistral Large 3",
+        "hint": "The figure compares language backbones. Account for the vision encoder when counting the complete model."
+      },
+      "focus": "right"
+    }
+  ],
+  [
+    {
+      "figure": "51.1",
+      "image": "fig-51-1.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!GkUD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8cf4dcd3-76ef-43df-92d1-1d0e1832a5de_1596x1562.png",
+      "zh": {
+        "title": "Nemotron 3 Nano · 混合主干",
+        "hint": "图中 1 个共享分支宽 3,712，相当于报告表 1 按 1,856 宽度计算的 2 个共享专家。"
+      },
+      "en": {
+        "title": "Nemotron 3 Nano · Hybrid backbone",
+        "hint": "The single shared branch is 3,712 units wide, equal to the two 1,856-wide shared experts counted in Table 1."
+      }
+    },
+    {
+      "figure": "51.3",
+      "image": "fig-51-3.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!5eJd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faf154466-501f-411c-8552-b605ca6c3f20_1862x1656.png",
+      "zh": {
+        "title": "Nemotron 3 Super",
+        "hint": "对照 Nano，找到潜在空间里的专家层和多词元预测分支。"
+      },
+      "en": {
+        "title": "Nemotron 3 Super",
+        "hint": "Compare with Nano and locate latent MoE and multi-token prediction."
+      }
+    },
+    {
+      "figure": "51.2",
+      "image": "fig-51-2.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!csBk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2416e3bd-8628-42da-b8bc-2cead9970971_2048x1284.png",
+      "zh": {
+        "title": "多词元预测",
+        "hint": "沿预测头的连线，比较一次预测多个未来位置与只预测下一位置。"
+      },
+      "en": {
+        "title": "Multi-token prediction",
+        "hint": "Follow the prediction heads to compare multiple future offsets with the next token alone."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "52",
+      "image": "fig-52.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!3OQi!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F83e10345-16d1-4c00-883b-08946c9980a3_2556x1212.png",
+      "zh": {
+        "title": "MiMo-V2-Flash 与 DeepSeek-V3.2",
+        "hint": "原图左侧标注了 61 层和 1 个共享专家。发布配置为 48 层，每次选 8 个路由专家，无共享分支。"
+      },
+      "en": {
+        "title": "MiMo-V2-Flash vs. DeepSeek-V3.2",
+        "hint": "The left diagram labels 61 layers and one shared expert. The released configuration specifies 48 layers, eight routed experts per token and no shared branch."
+      },
+      "focus": "left"
+    }
+  ],
+  [
+    {
+      "figure": "54",
+      "image": "fig-54.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!DQdq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8c156e1e-f414-46bb-aadf-76db5059bdbc_2478x1242.png",
+      "zh": {
+        "title": "Trinity Large 与 GLM-4.5",
+        "hint": "沿路由器数一数，每个词元分别使用多少候选专家。"
+      },
+      "en": {
+        "title": "Trinity Large vs. GLM-4.5",
+        "hint": "Follow the router and compare how many candidates run for one token."
+      },
+      "focus": "left"
+    },
+    {
+      "figure": "53",
+      "image": "fig-53.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!Zfu9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5d18dfdb-dacf-40fb-aae0-937abe96ea12_1512x1556.png",
+      "zh": {
+        "title": "Trinity Large 主干",
+        "hint": "从输入嵌入向上读，分别定位注意力和 MoE。"
+      },
+      "en": {
+        "title": "Trinity Large backbone",
+        "hint": "Read upward from the input embeddings and locate attention and MoE."
+      }
+    },
+    {
+      "figure": "55",
+      "image": "fig-55.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!y7Xt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcac96315-e4a7-43ec-b48f-158161090a2d_1426x940.png",
+      "zh": {
+        "title": "注意力门控",
+        "hint": "找到门值与注意力输出相乘的位置。"
+      },
+      "en": {
+        "title": "Attention gate",
+        "hint": "Locate the multiplication of the gate and the attention output."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "56",
+      "image": "fig-56.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!UmUH!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd5369a4c-218b-4987-b28f-f36d7e3fa37e_5807x2924.png",
+      "zh": {
+        "title": "GLM-5 与 GLM-4.5",
+        "hint": "先找左侧的 MLA 和 DSA 标记，再比较两边的专家路由。"
+      },
+      "en": {
+        "title": "GLM-5 vs. GLM-4.5",
+        "hint": "Find the MLA and DSA labels on the left, then compare expert routing on the two sides."
+      },
+      "focus": "left"
+    },
+    {
+      "figure": "57",
+      "image": "fig-57.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!TY2g!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F916c0755-6c9d-4f14-bec5-d0daf9337e00_5680x5821.png",
+      "zh": {
+        "title": "GLM-5 与 GLM-4.7",
+        "hint": "先用上半部核对结构，再看下半部的评测条件。"
+      },
+      "en": {
+        "title": "GLM-5 vs. GLM-4.7",
+        "hint": "Read the architectures at the top before comparing the benchmarks below."
+      }
+    }
+  ],
+  [
+    {
+      "figure": "31",
+      "image": "fig-spring-31.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!VuQE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5db47a23-92b0-492a-884d-c099270f8d81_2048x1281.png",
+      "zh": {
+        "title": "Qwen3.5 与 Qwen3-Coder-Next",
+        "hint": "本图来自第 22 节引用的补充文章。比较两边的混合层组数和专家池。"
+      },
+      "en": {
+        "title": "Qwen3.5 vs. Qwen3-Coder-Next",
+        "hint": "From the companion article linked in section 22. Compare hybrid layer groups and expert pools."
+      },
+      "focus": "left"
+    }
+  ],
+  [
+    {
+      "figure": "58",
+      "image": "fig-58.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!4ppK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6e610250-2793-4aa0-8a98-a0acf4a68d7e_1908x942.png",
+      "zh": {
+        "title": "Gemma 3 27B 与 Gemma 4 31B",
+        "hint": "右侧局部层用 16 个键值头，全局层用 4 个。全局层如何复用键和值，见技术报告。"
+      },
+      "en": {
+        "title": "Gemma 3 27B vs. Gemma 4 31B",
+        "hint": "On the right, compare the 16 local KV heads with the four global ones. The report explains how global layers reuse keys as values."
+      },
+      "focus": "right"
+    },
+    {
+      "figure": "60",
+      "image": "fig-60.webp",
+      "full": "https://substackcdn.com/image/fetch/$s_!CFGk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faffe325a-5dce-4298-96d0-61c7d8f6b673_1828x920.png",
+      "zh": {
+        "title": "Gemma 4 MoE 与 Qwen3 Coder Flash",
+        "hint": "这里展示 Gemma 4 的 26B-A4B 变体，可对照上一张稠密版。"
+      },
+      "en": {
+        "title": "Gemma 4 MoE vs. Qwen3 Coder Flash",
+        "hint": "This is the 26B-A4B variant of Gemma 4. Compare with the preceding dense model."
+      },
+      "focus": "right"
+    }
+  ]
+]

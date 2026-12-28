@@ -171,43 +171,47 @@ DeepSeek-V3 的候选专家入选比例为 $8/256=3.125\%$，全模激活参数�
 
 模型名链接到论文、官方配置或发布说明。第 1 节以 V3 为例，{{< new-tab "完整版 DeepSeek-R1" "https://arxiv.org/pdf/2501.12948" >}}沿用 V3-Base 主干，蒸馏版另有骨干。第 22 节原本汇集 {{< new-tab "Kimi K2.5 至 Tiny Aya 等多次发布" "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight" >}}，这里选择 Qwen3.5，便于和第 12 节的 Qwen3-Next 对照。
 
+**怎样对照读图**　点击模型名查看论文或官方配置，点击下方缩略图放大。先顺着残差线找注意力层，再比较前馈层的专家分支。图号沿用 {{< new-tab "Raschka 的综述" "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison" >}}，第 22 节的图取自他的{{< new-tab "补充文章" "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight" >}}。图中版本和表中案例有差异时，以模型名所链接的资料为准。
+
+{{< model-figures 0 >}}
+
 ### 1–8　缓存、归一化与专家路由 {#models-1}
 
 | 案例与一手出处 | 结构证据 | 怎样解读 |
 |---|---|---|
-| 1. {{< new-tab "DeepSeek-V3" "https://arxiv.org/html/2412.19437v1" >}} | MLA 每层每词元缓存 512 维潜向量和 64 维位置键，前三层为稠密前馈层。 | 计算压缩缓存时要加上位置键。专家路由从第 4 层才开始。 |
-| 2. {{< new-tab "OLMo 2" "https://arxiv.org/html/2501.00656v2#S3.SS3.SSS2" >}} | 注意力和前馈子层都先归一化各自的输出，再与残差相加。 | 画出加法节点，检查归一化是否作用于旁路信号。这里的旁路保持原样。 |
-| 3. {{< new-tab "Gemma 3 27B" "https://arxiv.org/html/2503.19786v1" >}} | 每 5 层局部注意力配 1 层全局注意力，局部窗口为 1,024 个词元。 | 128K 上下文和 1,024 的局部窗口可以并存。前者描述整段输入，后者限制单层视野。 |
-| 4. {{< new-tab "Mistral Small 3.1 24B Instruct 2503（配置）" "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/blob/6c34d32c8670b1057e9a942309613ecded7f3cdf/config.json" >}} | 文本主干 40 层，32 个查询头共用 8 组键值头，未设滑窗。 | 每 4 个查询头共享一组键值。共享改变每个位置的存储量，历史长度照常增长。 |
-| 5. {{< new-tab "Llama 4 Maverick（官方文章）" "https://ai.meta.com/blog/llama-4-multimodal-intelligence/" >}} | 稠密层与 MoE 层交替。每个 MoE 层从 128 个专家中选 1 个，另有 1 个共享专家。 | 只在路由层计算专家开销，同时保留稠密层和共享专家的成本。 |
-| 6. {{< new-tab "Qwen3-235B-A22B" "https://arxiv.org/html/2505.09388v1#S2" >}} | 每个词元从 128 个专家中选 8 个，没有共享专家。 | 与 Maverick 的候选数相同。比较计算量还要看入选数和每个专家的宽度。 |
-| 7. {{< new-tab "SmolLM3 3B（官方文章）" "https://huggingface.co/blog/smollm3" >}} | 每 4 层中的第 4 层省去旋转位置编码，其余层保留 RoPE。 | 去掉一层的位置旋转，仍会从前序层继承含有位置信息的表示。 |
-| 8. {{< new-tab "Kimi K2" "https://arxiv.org/html/2507.20534v1#S2.SS3" >}} | MLA 用 64 个头。MoE 从 384 个专家中选 8 个，另有 1 个共享专家。 | 与 DeepSeek-V3 相比，候选专家从 256 增至 384，但每次仍选 8 个。 |
+| 1. {{< new-tab "DeepSeek-V3" "https://arxiv.org/html/2412.19437v1" >}} {{< model-figures 1 >}} | MLA 每层每词元缓存 512 维潜向量和 64 维位置键，前三层为稠密前馈层。 | 计算压缩缓存时要加上位置键。专家路由从第 4 层才开始。 |
+| 2. {{< new-tab "OLMo 2" "https://arxiv.org/html/2501.00656v2#S3.SS3.SSS2" >}} {{< model-figures 2 >}} | 注意力和前馈子层都先归一化各自的输出，再与残差相加。 | 画出加法节点，检查归一化是否作用于旁路信号。这里的旁路保持原样。 |
+| 3. {{< new-tab "Gemma 3 27B" "https://arxiv.org/html/2503.19786v1" >}} {{< model-figures 3 >}} | 每 5 层局部注意力配 1 层全局注意力，局部窗口为 1,024 个词元。 | 128K 上下文和 1,024 的局部窗口可以并存。前者描述整段输入，后者限制单层视野。 |
+| 4. {{< new-tab "Mistral Small 3.1 24B Instruct 2503（配置）" "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/blob/6c34d32c8670b1057e9a942309613ecded7f3cdf/config.json" >}} {{< model-figures 4 >}} | 文本主干 40 层，32 个查询头共用 8 组键值头，未设滑窗。 | 每 4 个查询头共享一组键值。共享改变每个位置的存储量，历史长度照常增长。 |
+| 5. {{< new-tab "Llama 4 Maverick（官方文章）" "https://ai.meta.com/blog/llama-4-multimodal-intelligence/" >}} {{< model-figures 5 >}} | 稠密层与 MoE 层交替。每个 MoE 层从 128 个专家中选 1 个，另有 1 个共享专家。 | 只在路由层计算专家开销，同时保留稠密层和共享专家的成本。 |
+| 6. {{< new-tab "Qwen3-235B-A22B" "https://arxiv.org/html/2505.09388v1#S2" >}} {{< model-figures 6 >}} | 每个词元从 128 个专家中选 8 个，没有共享专家。 | 与 Maverick 的候选数相同。比较计算量还要看入选数和每个专家的宽度。 |
+| 7. {{< new-tab "SmolLM3 3B（官方文章）" "https://huggingface.co/blog/smollm3" >}} {{< model-figures 7 >}} | 每 4 层中的第 4 层省去旋转位置编码，其余层保留 RoPE。 | 去掉一层的位置旋转，仍会从前序层继承含有位置信息的表示。 |
+| 8. {{< new-tab "Kimi K2" "https://arxiv.org/html/2507.20534v1#S2.SS3" >}} {{< model-figures 8 >}} | MLA 用 64 个头。MoE 从 384 个专家中选 8 个，另有 1 个共享专家。 | 与 DeepSeek-V3 相比，候选专家从 256 增至 384，但每次仍选 8 个。 |
 
 ### 9–16　层的分工与历史访问 {#models-2}
 
 | 案例与一手出处 | 结构证据 | 怎样解读 |
 |---|---|---|
-| 9. {{< new-tab "gpt-oss-120b（模型卡）" "https://deploymentsafety.openai.com/gpt-oss/architecture" >}} | 36 层交替使用 128 词元滑窗和全局注意力，每次从 128 个专家中选 4 个。 | 18 层需要完整历史。只用窗口宽度估算全模型缓存会低估成本。 |
-| 10. {{< new-tab "Grok 2（配置）" "https://huggingface.co/xai-org/grok-2/blob/main/config.json" >}} | 64 个查询头共用 8 组键值头，每次路由从 8 个专家中选 2 个。 | 综述写作 Grok 2.5。这里按 xAI 发布的 grok-2 配置核对，版本名有差异。 |
-| 11. {{< new-tab "GLM-4.5" "https://arxiv.org/html/2508.06471v1#S2.SS1" >}} | 主干包含 3 个稠密层和 89 个 MoE 层，另有 1 层多词元预测（MTP）。 | 数主干深度时单列预测层。完整版启用 QK-Norm，Air 版未启用。 |
-| 12. {{< new-tab "Qwen3-Next-80B-A3B-Instruct（模型卡）" "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct#model-overview" >}} | 每组 3 层 Gated DeltaNet 后接 1 层门控注意力，共 12 组。 | 按 36 层递推状态和 12 层全局注意力缓存分别估算内存。 |
-| 13. {{< new-tab "MiniMax-M2（配置）" "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/config.json" >}} | 48 个查询头共用 8 组键值头。查询和键使用逐层归一化。 | 读配置时还要看归一化范围。按整层计算和逐头计算会得到不同的缩放因子。 |
-| 14. {{< new-tab "Kimi Linear 48B-A3B Instruct（配置）" "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/main/config.json" >}} | 27 层中 20 层使用 Kimi Delta Attention（KDA），7 层使用 MLA。 | 约 3 比 1 是概括。精算缓存时应逐层计数，仍有 7 层需要历史记录。 |
-| 15. {{< new-tab "Olmo 3 32B Base（配置）" "https://huggingface.co/allenai/Olmo-3-1125-32B/blob/main/config.json" >}} | 每 3 层滑窗后接 1 层全局注意力，窗口为 4,096 个词元。 | 在 65,536 词元的序列末端，局部层直接读取的位置数仅为全局层的 1/16。 |
-| 16. {{< new-tab "DeepSeek-V3.2" "https://arxiv.org/html/2512.02556v1#S2" >}} | DSA 先由索引器为每个查询选出至多 2,048 个位置，再由主注意力读取。 | 索引器仍要对历史打分。固定入选数无法消除整段预填充中的二次项。 |
+| 9. {{< new-tab "gpt-oss-120b（模型卡）" "https://deploymentsafety.openai.com/gpt-oss/architecture" >}} {{< model-figures 9 >}} | 36 层交替使用 128 词元滑窗和全局注意力，每次从 128 个专家中选 4 个。 | 18 层需要完整历史。只用窗口宽度估算全模型缓存会低估成本。 |
+| 10. {{< new-tab "Grok 2（配置）" "https://huggingface.co/xai-org/grok-2/blob/main/config.json" >}} {{< model-figures 10 >}} | 64 个查询头共用 8 组键值头，每次路由从 8 个专家中选 2 个。 | 综述写作 Grok 2.5。这里按 xAI 发布的 grok-2 配置核对，版本名有差异。 |
+| 11. {{< new-tab "GLM-4.5" "https://arxiv.org/html/2508.06471v1#S2.SS1" >}} {{< model-figures 11 >}} | 主干包含 3 个稠密层和 89 个 MoE 层，另有 1 层多词元预测（MTP）。 | 数主干深度时单列预测层。完整版启用 QK-Norm，Air 版未启用。 |
+| 12. {{< new-tab "Qwen3-Next-80B-A3B-Instruct（模型卡）" "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct#model-overview" >}} {{< model-figures 12 >}} | 每组 3 层 Gated DeltaNet 后接 1 层门控注意力，共 12 组。 | 按 36 层递推状态和 12 层全局注意力缓存分别估算内存。 |
+| 13. {{< new-tab "MiniMax-M2（配置）" "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/config.json" >}} {{< model-figures 13 >}} | 48 个查询头共用 8 组键值头。查询和键使用逐层归一化。 | 读配置时还要看归一化范围。按整层计算和逐头计算会得到不同的缩放因子。 |
+| 14. {{< new-tab "Kimi Linear 48B-A3B Instruct（配置）" "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/main/config.json" >}} {{< model-figures 14 >}} | 27 层中 20 层使用 Kimi Delta Attention（KDA），7 层使用 MLA。 | 约 3 比 1 是概括。精算缓存时应逐层计数，仍有 7 层需要历史记录。 |
+| 15. {{< new-tab "Olmo 3 32B Base（配置）" "https://huggingface.co/allenai/Olmo-3-1125-32B/blob/main/config.json" >}} {{< model-figures 15 >}} | 每 3 层滑窗后接 1 层全局注意力，窗口为 4,096 个词元。 | 在 65,536 词元的序列末端，局部层直接读取的位置数仅为全局层的 1/16。 |
+| 16. {{< new-tab "DeepSeek-V3.2" "https://arxiv.org/html/2512.02556v1#S2" >}} {{< model-figures 16 >}} | DSA 先由索引器为每个查询选出至多 2,048 个位置，再由主注意力读取。 | 索引器仍要对历史打分。固定入选数无法消除整段预填充中的二次项。 |
 
 ### 17–23　混合层与参数口径 {#models-3}
 
 | 案例与一手出处 | 结构证据 | 怎样解读 |
 |---|---|---|
-| 17. {{< new-tab "Mistral Large 3 Instruct 2512（模型卡）" "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512-BF16" >}} | 语言主干为 673B 的细粒度 MoE，另接 2.5B 视觉编码器。 | 文本主干约激活 39B 参数，整模标称激活 41B。比较前先统一统计范围。 |
-| 18. {{< new-tab "Nemotron 3 Nano 30B-A3B Base" "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Nano-Technical-Report.pdf#page=3" >}} | 混合 Mamba-2 和自注意力，MoE 从 128 个专家中选 6 个，另有 2 个共享专家。 | 序列状态和专家计算分开估算。共享专家也要计入每步开销。 |
-| 19. {{< new-tab "MiMo-V2-Flash（配置）" "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/config.json" >}} | 48 层中有 39 层采用 128 词元滑窗，9 层使用全局注意力。 | 128 限制单个局部层的直接视野。全局层仍可访问更早的位置。 |
-| 20. {{< new-tab "Trinity Large Preview（模型卡）" "https://huggingface.co/arcee-ai/Trinity-Large-Preview" >}} | 每次路由从 256 个专家中选 4 个。全模约 398B，每个词元激活约 13B。 | 4/256 衡量专家入选比例。估算激活参数还要计入稠密层等部分。 |
-| 21. {{< new-tab "GLM-5" "https://arxiv.org/pdf/2602.15763#page=5" >}} | 在 MoE 主干中引入 DSA，按内容筛选历史位置。 | 注意力决定读哪些位置，路由器决定运行哪些专家。两种稀疏性可以共存。 |
-| 22. {{< new-tab "Qwen3.5-397B-A17B（模型卡）" "https://huggingface.co/Qwen/Qwen3.5-397B-A17B" >}} | 每组 3 层 Gated DeltaNet 加 1 层门控注意力，共 15 组，每层都接 MoE。 | 60 层中有 15 层保留全注意力，长序列仍需为这部分预留缓存。 |
-| 23. {{< new-tab "Gemma 4 31B" "https://arxiv.org/pdf/2607.02770#page=2" >}} | 稠密主干每 5 层局部注意力配 1 层全局注意力，全局层将键复用为值。 | 局部层缩短保留的历史，全局层减少每个位置要存的内容。两类层要分开计量。 |
+| 17. {{< new-tab "Mistral Large 3 Instruct 2512（模型卡）" "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512-BF16" >}} {{< model-figures 17 >}} | 语言主干为 673B 的细粒度 MoE，另接 2.5B 视觉编码器。 | 文本主干约激活 39B 参数，整模标称激活 41B。比较前先统一统计范围。 |
+| 18. {{< new-tab "Nemotron 3 Nano 30B-A3B Base" "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Nano-Technical-Report.pdf#page=3" >}} {{< model-figures 18 >}} | 混合 Mamba-2 和自注意力。每步从 128 个专家中选 6 个，另有固定的共享分支。 | 图中画了 1 个共享分支，报告表 1 计为 2 个共享专家。{{< new-tab "官方配置" "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/main/config.json" >}}给出两者的宽度关系，3,712 = 2 × 1,856。 |
+| 19. {{< new-tab "MiMo-V2-Flash（配置）" "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/config.json" >}} {{< model-figures 19 >}} | 48 层中有 39 层采用 128 词元滑窗，9 层使用全局注意力。 | 原图 52 左侧标了 61 层和 1 个共享专家。发布配置为 48 层，每次从 256 个专家中选 8 个，无共享分支。 |
+| 20. {{< new-tab "Trinity Large Preview（模型卡）" "https://huggingface.co/arcee-ai/Trinity-Large-Preview" >}} {{< model-figures 20 >}} | 每次路由从 256 个专家中选 4 个。全模约 398B，每个词元激活约 13B。 | 4/256 衡量专家入选比例。估算激活参数还要计入稠密层等部分。 |
+| 21. {{< new-tab "GLM-5" "https://arxiv.org/pdf/2602.15763#page=5" >}} {{< model-figures 21 >}} | 在 MoE 主干中引入 DSA，按内容筛选历史位置。 | 注意力决定读哪些位置，路由器决定运行哪些专家。两种稀疏性可以共存。 |
+| 22. {{< new-tab "Qwen3.5-397B-A17B（模型卡）" "https://huggingface.co/Qwen/Qwen3.5-397B-A17B" >}} {{< model-figures 22 >}} | 每组 3 层 Gated DeltaNet 加 1 层门控注意力，共 15 组，每层都接 MoE。 | 60 层中有 15 层保留全注意力，长序列仍需为这部分预留缓存。 |
+| 23. {{< new-tab "Gemma 4 31B" "https://arxiv.org/pdf/2607.02770#page=2" >}} {{< model-figures 23 >}} | 稠密主干每 5 层局部注意力配 1 层全局注意力，全局层将键复用为值。 | 局部层缩短保留的历史，全局层减少每个位置要存的内容。两类层要分开计量。 |
 
 ## 合上表格做三道题 {#practice}
 
@@ -249,4 +253,4 @@ DeepSeek-V3 的候选专家入选比例为 $8/256=3.125\%$，全模激活参数�
 | 如何生成并验证多词元草稿？ | {{< new-tab "Multi-token prediction" "https://arxiv.org/pdf/2404.19737" >}} · {{< new-tab "Nemotron 3 Super" "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf" >}} |
 | 优化器和推理训练改变了什么？ | {{< new-tab "Muon" "https://arxiv.org/pdf/2502.16982" >}} · {{< new-tab "Kimi k1.5" "https://arxiv.org/pdf/2501.12599" >}} · {{< new-tab "DeepSeek-R1" "https://arxiv.org/pdf/2501.12948" >}} |
 
-**资料范围**　{{< new-tab "中文原帖" "https://mp.weixin.qq.com/s/4eoalpLKxZ2z2zl1V_SKBw" >}}署名石头，公众号「深度学习基础与进阶」。{{< new-tab "英文综述" "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison" >}}由 Sebastian Raschka 于 2025 年 7 月首发，本文对应其 2026 年 4 月 2 日加入 Gemma 4 的版本。后续公开的技术报告用于补充核对。两幅图与计算器均为本文的教学示例。需要查看完整网络图时，可查{{< new-tab "作者的架构图集" "https://sebastianraschka.com/llm-architecture-gallery/" >}}。
+**资料范围**　{{< new-tab "中文原帖" "https://mp.weixin.qq.com/s/4eoalpLKxZ2z2zl1V_SKBw" >}}署名石头，公众号「深度学习基础与进阶」。{{< new-tab "英文综述" "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison" >}}由 Sebastian Raschka 于 2025 年 7 月首发，本文对应其 2026 年 4 月 2 日加入 Gemma 4 的版本。后续公开的技术报告用于补充核对。正文开头的两幅原理图与缓存计算器为本文自制。案例插图保留原作者标注。需要查看完整网络图时，可查{{< new-tab "作者的架构图集" "https://sebastianraschka.com/llm-architecture-gallery/" >}}。
