@@ -1,0 +1,73 @@
+{{- $p := .Page -}}
+{{- $lang := $p.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $n := int (.Get 0) -}}
+{{- $atlas := $p.Resources.Get "figures.json" | transform.Unmarshal -}}
+{{- $group := index $atlas $n -}}
+{{- /* Fig. 16 shows both the 27B Gemma and Mistral. Fig. 14 uses Gemma 4B. */ -}}
+{{- if eq $n 3 }}{{ $group = (index $atlas 4) | append $group }}{{ end -}}
+{{- $zoom := cond $zh "点击放大" "Enlarge" -}}
+{{- if eq $n 0 -}}
+<figure class="arch-overview" lang="{{ $p.Language.Locale }}">
+  {{- $css := $p.Resources.Get "viewer.css" | minify -}}
+  {{- $js := $p.Resources.Get "viewer.js" | minify | fingerprint -}}
+  <style>{{ $css.Content | safeCSS }}</style>
+  <script defer src="{{ $js.RelPermalink }}"></script>
+  <dialog class="arch-dialog" aria-labelledby="arch-name" aria-describedby="arch-hint" lang="{{ $p.Language.Locale }}">
+    <div class="arch-bar">
+      <strong id="arch-name" aria-live="polite"></strong>
+      <button type="button" data-action="close" aria-label="{{ if $zh }}关闭大图{{ else }}Close diagram{{ end }}" autofocus>×</button>
+    </div>
+    <div class="arch-canvas">
+      <button type="button" class="arch-map" aria-label="{{ if $zh }}点选全图定位放大区域{{ else }}Choose a detail on the overview{{ end }}">
+        <img alt="" draggable="false"><span></span>
+      </button>
+      <div class="arch-stage" tabindex="0" role="region" aria-labelledby="arch-name">
+        <img alt="" draggable="false" referrerpolicy="no-referrer">
+      </div>
+    </div>
+    <div class="arch-tools">
+      <button type="button" data-action="back" aria-label="{{ if $zh }}上一张{{ else }}Previous diagram{{ end }}">←</button>
+      <span class="arch-count"></span>
+      <button type="button" data-action="next" aria-label="{{ if $zh }}下一张{{ else }}Next diagram{{ end }}">→</button>
+      <button type="button" data-action="out" aria-label="{{ if $zh }}缩小{{ else }}Zoom out{{ end }}">−</button>
+      <button type="button" data-action="fit">{{ if $zh }}适应窗口{{ else }}Fit{{ end }}</button>
+      <button type="button" data-action="in" aria-label="{{ if $zh }}放大{{ else }}Zoom in{{ end }}">+</button>
+      <a class="arch-original" rel="noopener noreferrer" target="_blank">{{ if $zh }}原图{{ else }}Original{{ end }} ↗</a>
+    </div>
+    <div class="arch-reading">
+      <span id="arch-hint"></span>
+      <a class="arch-source" target="_blank" rel="noopener">Sebastian Raschka ↗</a>
+    </div>
+  </dialog>
+{{- end -}}
+<span class="arch-group" id="model-{{ $n }}">
+  {{- range $i, $item := $group -}}
+    {{- $photo := $p.Resources.Get (printf "thumbs/%s" $item.image) -}}
+    {{- $text := index $item $lang -}}
+    {{- $prefix := cond $zh "原图" "Fig." -}}
+    {{- if eq $n 22 }}{{ $prefix = cond $zh "补文图" "Companion Fig." }}{{ end -}}
+    {{- $label := printf "%s %s" $prefix $item.figure -}}
+    {{- $title := printf "%s · %s" $label $text.title -}}
+    <a class="arch-link" href="{{ $item.full | safeURL }}" rel="noopener noreferrer" target="_blank"
+       data-focus="{{ if and (eq $n 3) (eq $i 0) }}left{{ else }}{{ $item.focus | default "center" }}{{ end }}"
+       data-plate="{{ $item.image }}" data-preview="{{ $photo.RelPermalink }}" data-title="{{ $title }}" data-hint="{{ $text.hint }}"
+       aria-label="{{ $zoom }} · {{ $title }}">
+      {{- if eq $i 0 -}}
+        <img loading="lazy" decoding="async" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ $text.title }}">
+        <span class="arch-caption">
+          <span>{{ $label }}{{ if eq $n 0 }} · {{ $text.title }}{{ end }}</span>
+          <span class="arch-open">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M5 8h6M8 5v6m2 2 6 6"/></svg>
+            {{ $zoom }}
+          </span>
+        </span>
+      {{- else -}}
+        <span>{{ $label }}</span> <span>{{ $text.title }}</span>
+      {{- end -}}
+    </a>
+  {{- end -}}
+</span>
+{{- if eq $n 0 -}}
+</figure>
+{{- end -}}
