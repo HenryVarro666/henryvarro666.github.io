@@ -34,7 +34,7 @@ EXTRAS = {
     "japanese-from-zero": ["layouts/_shortcodes/kana-board.html", "layouts/_shortcodes/word-board.html"],
     "spanish-from-zero": ["layouts/_shortcodes/spanish-practice.html"],
     "spanish-56-days": ["content/notes/spanish-from-zero/workbook.pdf", "assets/js/spanish-reader.js"],
-    "tan-three-day-split": ["layouts/_shortcodes/tan-split.html", "layouts/_shortcodes/tan-cues.html"],
+    "tan-three-day-split": ["layouts/_shortcodes/tan-split.html", "layouts/_shortcodes/tan-cues.html", "layouts/_partials/tan-art.html", "static/media/tan-split"],
     "tan-90-day-plan": ["layouts/_shortcodes/tan-plan.html"],
     "texas-california-salary": ["layouts/_shortcodes/tx-ca-salary.html"],
 }

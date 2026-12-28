@@ -1,0 +1,11 @@
+{{- $caption := index .art .id .lang -}}
+{{- $src := printf "media/tan-split/%s.svg" .id | relURL -}}
+<figure class="sp-art" data-art="{{ .id }}">
+  <a class="sp-zoom" href="{{ $src }}" data-name="{{ .name }}" aria-label="{{ if eq .lang "zh" }}放大查看{{ .name }}图示{{ else }}Enlarge illustration of {{ .name }}{{ end }}">
+    <img src="{{ $src }}" loading="lazy" decoding="async" width="640" height="264" alt="{{ $caption.alt }}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6M15 15l6 6"/>
+    </svg>
+  </a>
+  <figcaption class="sp-captions"><span>{{ $caption.left }}</span><span>{{ $caption.right }}</span></figcaption>
+</figure>

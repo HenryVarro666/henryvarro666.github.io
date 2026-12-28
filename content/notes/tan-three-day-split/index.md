@@ -13,7 +13,7 @@ Two details matter when setting up this split. **Shoulders show up twice. Leg da
 
 ## Three gym sessions {#split}
 
-Check off each exercise after its final set. Marks stay when switching sessions and clear on reload. Select a time to see the demonstration. Where only sets are shown, I couldn’t verify a fixed rep count.
+Check off each exercise after its final set. Marks stay when switching sessions and clear on reload. **Tap a diagram to enlarge it.** Each sketch simplifies equipment and joint angles. Select the timestamp to see the full movement. Where only sets are shown, I couldn’t verify a fixed rep count.
 
 {{< tan-split "gym" >}}
 

@@ -3,12 +3,22 @@
 {{- $lang := $p.Language.Lang -}}
 {{- $home := eq (.Get 0) "home" -}}
 {{- $days := $p.Resources.Get "workouts.yaml" | transform.Unmarshal -}}
+{{- $art := $p.Resources.Get "art.yaml" | transform.Unmarshal -}}
 <figure class="split-guide {{ if $home }}split-home{{ else }}tan-split{{ end }}" lang="{{ $p.Language.Locale }}" aria-label="{{ if $home }}{{ if $zh }}居家训练清单{{ else }}Home workout checklist{{ end }}{{ else }}{{ if $zh }}健身房三分化跟练清单{{ else }}Three gym sessions{{ end }}{{ end }}">
   {{ if not $home }}
   {{- $css := $p.Resources.Get "split.css" | minify -}}
   {{- $js := $p.Resources.Get "split.js" | minify | fingerprint -}}
   <style>{{ $css.Content | safeCSS }}</style>
   <script defer src="{{ $js.RelPermalink }}"></script>
+  <dialog class="sp-viewer" aria-labelledby="sp-view-title">
+    <form method="dialog" class="sp-bar">
+      <strong id="sp-view-title"></strong>
+      <button class="sp-close" autofocus aria-label="{{ if $zh }}关闭大图{{ else }}Close enlarged illustration{{ end }}">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </form>
+    <div class="sp-frames"></div>
+  </dialog>
   <div class="sp-select" role="group" aria-label="{{ if $zh }}选择训练日{{ else }}Select session{{ end }}" hidden>
     {{ range $day := $days }}{{ if ne .id "home" }}
     <button type="button" data-split="{{ .id }}" aria-pressed="{{ if eq .id "a" }}true{{ else }}false{{ end }}" aria-controls="sp-{{ .id }}">
@@ -50,6 +60,7 @@
               <strong>{{ $text.dose }}</strong>
               <span>{{ $text.cue }}</span>
             </div>
+            {{ partial "tan-art.html" (dict "art" $art "lang" $lang "id" (printf "%s%d" $day.id (add $i 1)) "name" $text.name) }}
           </li>
         {{ end }}
         </ol>
