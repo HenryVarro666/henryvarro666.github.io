@@ -1,0 +1,142 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+<figure class="home-ip" lang="{{ .Page.Language.Locale }}">
+  <figcaption>{{ if $zh }}我的宽带需要加钱吗？{{ else }}Do I need a paid add-on?{{ end }}</figcaption>
+  <style>
+    .home-ip {
+      container-type: inline-size;
+      padding: 1rem;
+      margin: 1rem 0 1.4rem;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      line-height: 1.55;
+      font-size: var(--step--1);
+    }
+    .home-ip figcaption { font-size: var(--step-1); font-weight: 650; color: var(--ink); }
+    .home-ip fieldset {
+      padding: 0;
+      margin: 1rem 0;
+      border: 0;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    .home-ip [hidden] { display: none; }
+    .home-ip label { color: var(--ink); font-weight: 550; }
+    .home-ip select {
+      display: block;
+      width: 100%;
+      margin-top: .3rem;
+      padding: .4rem;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 400;
+      min-height: 2.7rem;
+      background-color: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--fig-bar-2);
+      border-radius: .35rem;
+    }
+    .home-ip .advice { background: var(--fig-hl-soft); color: var(--ink); padding: .8rem; border-radius: .35rem; }
+    .home-ip .advice strong { display: block; color: var(--fig-hl); margin-bottom: .2rem; font-size: var(--step-0); }
+    .home-ip .question { margin: 1rem 0 .7rem; font-size: var(--step-0); user-select: all; }
+    .home-ip button {
+      background: var(--fig-hl);
+      color: var(--fig-on-hl);
+      border: none;
+      border-radius: .35rem;
+      padding: .55rem .95rem;
+      min-height: 2.6rem;
+      font: inherit;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .home-ip :focus-visible { outline: 2px solid var(--fig-hl); outline-offset: 3px; }
+    .home-ip [role=status] { padding-inline-start: .6rem; }
+    @container (max-width: 35rem) { .home-ip fieldset { grid-template-columns: 1fr; } }
+  </style>
+  <fieldset hidden aria-label="{{ if $zh }}选择网络用途与检查结果{{ else }}Connection goal and WAN check{{ end }}">
+    <label>{{ if $zh }}我的用途{{ else }}I want to{{ end }}
+      <select name="goal">
+        <option value="inbound">{{ if $zh }}让别人直接连进来{{ else }}Accept inbound connections{{ end }}</option>
+        <option value="private">{{ if $zh }}只用自己的设备连回家{{ else }}Reach my own devices{{ end }}</option>
+        <option value="exit">{{ if $zh }}在外通过家里上网{{ else }}Browse via home when away{{ end }}</option>
+        <option value="fixed">{{ if $zh }}固定出口，加入白名单{{ else }}Use a fixed IP for work{{ end }}</option>
+      </select>
+    </label>
+    <label>{{ if $zh }}最外侧网关的 WAN IPv4{{ else }}Internet-facing WAN IPv4{{ end }}
+      <select name="wan">
+        <option value="unknown">{{ if $zh }}还没查到{{ else }}Unknown{{ end }}</option>
+        <option value="same">{{ if $zh }}公网地址，与出口相同{{ else }}Public, matches lookup{{ end }}</option>
+        <option value="shared">{{ if $zh }}100.64 至 100.127 开头{{ else }}Starts with 100.64–100.127{{ end }}</option>
+        <option value="local">{{ if $zh }}落在上表的私网段{{ else }}In a private range above{{ end }}</option>
+        <option value="diff">{{ if $zh }}像公网地址，与出口不同{{ else }}Public, differs from lookup{{ end }}</option>
+        <option value="v6">{{ if $zh }}只看到 IPv6{{ else }}Only IPv6 is visible{{ end }}</option>
+      </select>
+    </label>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="advice" hidden><strong></strong><span></span></div>
+    <div class="question" lang="en">Does my residential plan include a public IPv4 address of my own? If I’m behind CGNAT, can I opt out and get a dynamic public IPv4? Are inbound connections and port forwarding allowed? Please quote any setup and monthly fees before changing my service.</div>
+  </div>
+  <button type="button" hidden>{{ if $zh }}复制英文问法{{ else }}Copy message{{ end }}</button>
+  <span role="status"></span>
+  <script>
+    (function () {
+      const panel = document.currentScript.closest(".home-ip");
+      const controls = panel.querySelector("fieldset");
+      const { goal, wan } = controls.elements;
+      const advice = panel.querySelector(".advice");
+      const question = panel.querySelector(".question");
+      const copy = panel.querySelector("button");
+      const status = panel.querySelector("[role=status]");
+      const local = (en, zh) => panel.lang.startsWith("zh") ? zh : en;
+      const observations = {
+        unknown: ["Does my residential line have a dedicated public IPv4 address or use CGNAT?",
+          local("Ask how your line gets IPv4.", "请客服先查这条宽带的 IPv4 分配方式。")],
+        same: ["My gateway’s public IPv4 matches an external lookup. Is this address dedicated to my line?",
+          local("You likely have public IPv4. A match says nothing about stability or open ports.", "很可能已有公网 IPv4。地址是否固定、端口是否可达，还要另查。")],
+        shared: ["My gateway’s WAN IPv4 is in 100.64.0.0/10. Am I behind CGNAT or do I have a dedicated mapping?",
+          local("CGNAT is likely. Check for a dedicated one-to-one mapping.", "可能有 CGNAT，先确认运营商是否已做一对一映射。")],
+        local: ["My WAN IPv4 is private. Is there another gateway in front of my router, or is this ISP-side NAT?",
+          local("Check the upstream gateway for a second layer of NAT.", "先查上游网关，确认是哪一层在做地址转换。")],
+        diff: ["My WAN IPv4 differs from the address a website sees. Is translation or a routed block in use?",
+          local("Recheck the route and any address mapping with support.", "先复核出口，再向客服确认路由或地址映射。")],
+        v6: ["I can only see IPv6 on my gateway. How does my plan provide IPv4 connectivity?",
+          local("Ask how IPv4 is delivered. Check IPv6 support at both ends.", "问清 IPv4 接入方式，同时检查两端是否都支持 IPv6。")]
+      };
+      const goals = {
+        inbound: [local("Check inbound access before buying a static IP.", "先确认入站能力，暂缓购买静态 IP。"),
+          "Can I receive inbound connections and forward ports on this plan? Which ports are blocked? If needed, can I opt out of CGNAT and get a dynamic public IPv4?"],
+        private: [local("Try a private network first.", "先试私网连接自己的设备，通常不用加钱。"),
+          "I only need private remote access to my own devices. Does my plan restrict outbound VPN connections?"],
+        exit: [local("Try a home exit node. The address can still change.", "先试家中出口节点。出口地址仍可能变化。"),
+          "I’d like to route my own devices through my home connection while traveling. Is personal VPN use of this kind allowed on my plan?"],
+        fixed: [local("Confirm the source IPv4 your company will see.", "先确认公司实际看到的来源 IPv4。"),
+          "Can I get a dedicated static public IPv4 for outbound traffic on my residential plan? Will it stay the same if I replace the router? I do not need inbound access."]
+      };
+      function update() {
+        const [intro, finding] = observations[wan.value];
+        const [next, request] = goals[goal.value];
+        const quote = goal.value === "fixed" || goal.value === "inbound"
+          ? " Please quote the setup and monthly fees before making any changes." : "";
+        advice.querySelector("strong").textContent = next;
+        advice.querySelector("span").textContent = finding;
+        question.textContent = intro + " " + request + quote;
+        status.textContent = "";
+      }
+      copy.addEventListener("click", async () => {
+        const message = question.textContent;
+        try {
+          await navigator.clipboard.writeText(message);
+          if (message === question.textContent) status.textContent = local("Copied", "已复制");
+        } catch {
+          status.textContent = local("Select the text above to copy it manually.", "请选中上方英文手动复制。");
+        }
+      });
+      controls.addEventListener("change", update);
+      update();
+      controls.hidden = advice.hidden = copy.hidden = false;
+    })();
+  </script>
+</figure>
