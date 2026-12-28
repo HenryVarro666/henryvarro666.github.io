@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" class="fig-svg" role="img" aria-label="One home can have its own public IPv4 address. With CGNAT multiple homes share an address." stroke-linecap="round" stroke-linejoin="round">
+  <rect class="f-bg" width="360" height="270" rx="8"/>
+  <g class="f-t" font-size="20" font-weight="650">
+    <text x="20" y="33">One home, one public IPv4</text>
+    <text x="20" y="151">A shared public IPv4</text>
+  </g>
+  <path class="f-lnrule" stroke-width="1.5" d="M20 117H340"/>
+  <g class="f-lnhl" stroke-width="2.3">
+    <path d="M75 75H126M118 69L126 75 118 81M232 75H278M270 69L278 75 270 81"/>
+    <path d="M75 184H86Q95 184 95 193V200Q95 210 105 210H126M75 236H86Q95 236 95 227V220Q95 210 105 210M118 204L126 210 118 216M232 210H278M270 204L278 210 270 216"/>
+  </g>
+  <g transform="translate(46 75) scale(1.13)" stroke-width="2.1">
+    <path class="f-lnink" d="M-20-3 0-20 20-3M-16-6V15Q-16 18-13 18H13Q16 18 16 15V-6"/>
+    <path class="f-lnhl" d="M-9 1A14 14 0 0 1 9 1M-5 5A8 8 0 0 1 5 5"/>
+    <circle class="f-fillhl" cy="10" r="2"/>
+  </g>
+  <g transform="translate(46 184) scale(1)" stroke-width="2.1">
+    <path class="f-lnink" d="M-20-3 0-20 20-3M-16-6V15Q-16 18-13 18H13Q16 18 16 15V-6"/>
+    <path class="f-lnhl" d="M-9 1A14 14 0 0 1 9 1M-5 5A8 8 0 0 1 5 5"/>
+    <circle class="f-fillhl" cy="10" r="2"/>
+  </g>
+  <g transform="translate(46 236) scale(1)" stroke-width="2.1">
+    <path class="f-lnink" d="M-20-3 0-20 20-3M-16-6V15Q-16 18-13 18H13Q16 18 16 15V-6"/>
+    <path class="f-lnhl" d="M-9 1A14 14 0 0 1 9 1M-5 5A8 8 0 0 1 5 5"/>
+    <circle class="f-fillhl" cy="10" r="2"/>
+  </g>
+  <g transform="translate(310 75) scale(1.08)" stroke-width="2">
+    <circle r="22" class="f-hl"/>
+    <g class="f-lnhl" stroke-width="1.7">
+      <ellipse rx="10" ry="22"/>
+      <path d="M-22 0H22M-19-11Q0-7 19-11M-19 11Q0 7 19 11"/>
+    </g>
+  </g>
+  <g transform="translate(310 210) scale(1.08)" stroke-width="2">
+    <circle r="22" class="f-hl"/>
+    <g class="f-lnhl" stroke-width="1.7">
+      <ellipse rx="10" ry="22"/>
+      <path d="M-22 0H22M-19-11Q0-7 19-11M-19 11Q0 7 19 11"/>
+    </g>
+  </g>
+  <rect class="f-node" x="132" y="54" width="94" height="42" rx="7" stroke-width="1.7"/>
+  <rect class="f-hl" x="132" y="189" width="94" height="42" rx="7" stroke-width="1.7"/>
+  <g text-anchor="middle" font-size="18" font-weight="650">
+    <text class="f-t" x="179" y="81">ISP</text>
+    <text class="f-h" x="179" y="216">CGNAT</text>
+  </g>
+</svg>

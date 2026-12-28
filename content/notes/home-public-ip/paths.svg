@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 636 346" class="fig-svg" role="img" aria-label="A public IPv4 can serve one home and still change. With carrier-grade NAT, two homes with different WAN addresses share one public IPv4." stroke-linecap="round" stroke-linejoin="round">
+  <rect class="f-bg" width="636" height="346" rx="8"/>
+  <g class="f-t" text-anchor="middle" font-weight="650" font-size="18">
+    <text x="110" y="33">Home gateway</text>
+    <text x="332" y="33">Provider</text>
+    <text x="532" y="33">Seen online</text>
+  </g>
+  <path class="f-lnrule" d="M20 152H616" stroke-dasharray="5 6" stroke-width="1.5"/>
+  <g class="f-lnhl" stroke-width="2.3">
+    <path d="M202 95H270M262 89L270 95 262 101M393 95H501M493 89L501 95 493 101"/>
+    <path d="M202 207H220Q234 207 234 221V236Q234 250 248 250H270M202 293H220Q234 293 234 279V264Q234 250 248 250M262 244L270 250 262 256M393 250H501M493 244L501 250 493 256"/>
+  </g>
+  <g class="f-node" stroke-width="1.4">
+    <rect x="18" y="60" width="184" height="70" rx="9"/>
+    <rect x="18" y="172" width="184" height="70" rx="9"/>
+    <rect x="18" y="258" width="184" height="70" rx="9"/>
+    <rect x="276" y="72" width="112" height="46" rx="8"/>
+  </g>
+  <rect class="f-hl" x="276" y="227" width="112" height="46" rx="8" stroke-width="1.7"/>
+  <g transform="translate(50 95) scale(1)" stroke-width="2.1">
+    <path class="f-lnink" d="M-20-3 0-20 20-3M-16-6V15Q-16 18-13 18H13Q16 18 16 15V-6"/>
+    <path class="f-lnhl" d="M-9 1A14 14 0 0 1 9 1M-5 5A8 8 0 0 1 5 5"/>
+    <circle class="f-fillhl" cy="10" r="2"/>
+  </g>
+  <g transform="translate(50 207) scale(1)" stroke-width="2.1">
+    <path class="f-lnink" d="M-20-3 0-20 20-3M-16-6V15Q-16 18-13 18H13Q16 18 16 15V-6"/>
+    <path class="f-lnhl" d="M-9 1A14 14 0 0 1 9 1M-5 5A8 8 0 0 1 5 5"/>
+    <circle class="f-fillhl" cy="10" r="2"/>
+  </g>
+  <g transform="translate(50 293) scale(1)" stroke-width="2.1">
+    <path class="f-lnink" d="M-20-3 0-20 20-3M-16-6V15Q-16 18-13 18H13Q16 18 16 15V-6"/>
+    <path class="f-lnhl" d="M-9 1A14 14 0 0 1 9 1M-5 5A8 8 0 0 1 5 5"/>
+    <circle class="f-fillhl" cy="10" r="2"/>
+  </g>
+  <g transform="translate(532 95) scale(1)" stroke-width="2">
+    <circle r="22" class="f-hl"/>
+    <g class="f-lnhl" stroke-width="1.7">
+      <ellipse rx="10" ry="22"/>
+      <path d="M-22 0H22M-19-11Q0-7 19-11M-19 11Q0 7 19 11"/>
+    </g>
+  </g>
+  <g transform="translate(532 250) scale(1)" stroke-width="2">
+    <circle r="22" class="f-hl"/>
+    <g class="f-lnhl" stroke-width="1.7">
+      <ellipse rx="10" ry="22"/>
+      <path d="M-22 0H22M-19-11Q0-7 19-11M-19 11Q0 7 19 11"/>
+    </g>
+  </g>
+  <g font-size="17" class="f-t">
+    <g font-weight="600">
+      <text x="82" y="89" class="f-h">Public IPv4</text>
+      <text x="82" y="201">Home A</text>
+      <text x="82" y="287">Home B</text>
+    </g>
+    <text x="82" y="113">May change</text>
+    <text x="82" y="225">100.72.8.9</text>
+    <text x="82" y="311">100.72.8.10</text>
+    <g text-anchor="middle" font-weight="600">
+      <text x="332" y="101">Routing</text>
+      <text x="332" y="256" class="f-h" font-size="18">CGNAT</text>
+      <text x="532" y="139" class="f-h">One home’s IPv4</text>
+      <text x="532" y="294" class="f-h">One shared IPv4</text>
+    </g>
+  </g>
+</svg>
