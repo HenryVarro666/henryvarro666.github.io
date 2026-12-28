@@ -1,0 +1,37 @@
+.post:has(.tan-swaps) .post-title { text-wrap:balance; }
+/* The paired food illustrations fit on a phone without sideways scrolling. */
+.prose .note-fig-zoom:has(img[src*="/notes/tan-diet/"]) { min-width:0; }
+.prose .tan-swaps {
+  margin:1.4rem 0 1.5rem; padding:clamp(.85rem,3vw,1.4rem);
+  background:var(--wash); border-radius:.5rem; font-size:var(--step--1);
+  font-variant-numeric:tabular-nums; line-height:1.5;
+}
+.tan-swaps figcaption { color:var(--ink); font-size:1.08rem; font-weight:600; }
+.tan-swaps figcaption strong { color:var(--fig-hl); white-space:nowrap; }
+.sw-controls:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; margin:.55rem 0 .9rem;
+}
+.sw-controls input { margin:0; min-width:0; flex:1 1 11rem; height:2rem; accent-color:var(--fig-hl); cursor:pointer; }
+.sw-presets { flex:1 1 15rem; display:grid; grid-template-columns:repeat(4,1fr); gap:.28rem; }
+.sw-presets button {
+  font:inherit; background:var(--paper); color:var(--ink); cursor:pointer; white-space:nowrap;
+  border:1px solid var(--rule); border-radius:.35rem; min-height:2.45rem; padding:.15rem;
+}
+.sw-presets button:hover { border-color:var(--fig-hl); }
+.sw-presets button[aria-pressed=true] { color:var(--fig-on-hl); background:var(--fig-hl); border-color:var(--fig-hl); }
+.tan-swaps :is(button,input,a):focus-visible { outline:2px solid var(--fig-hl); outline-offset:2px; }
+.sw-key, .sw-scale { font-size:.82rem; }
+.sw-scale { display:flex; justify-content:space-between; margin:.85rem 0 .25rem; }
+.sw-row {
+  display:grid; grid-template-columns:minmax(0,1fr) 3.2rem 4rem; gap:.35rem .5rem;
+  align-items:baseline; padding:.45rem 0;
+}
+.sw-row a { justify-self:start; text-underline-offset:.16em; }
+.sw-row b, .sw-row span { text-align:right; white-space:nowrap; }
+.sw-row b { color:var(--ink); }
+.sw-track { grid-column:1/-1; height:.55rem; background:var(--fig-bar); overflow:hidden; }
+.sw-track div { height:100%; background:color-mix(in srgb, var(--fig-bar-2) 76%,var(--ink)); }
+.sw-row[data-id="rice"] :is(b,a) { color:var(--fig-hl); font-weight:600; }
+.sw-row[data-id="rice"] .sw-track div { background:var(--fig-hl); }
+.sw-key { margin-top:.65rem; }
+@media print { .tan-swaps .sw-controls { display:none; } }
