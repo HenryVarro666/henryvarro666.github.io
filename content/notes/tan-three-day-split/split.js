@@ -109,3 +109,39 @@
   filter();
   cues.querySelector('.sp-search').hidden = false;
 })();
+
+(() => {
+  'use strict';
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.sp-art img').forEach(img => { img.loading = 'eager'; });
+  });
+  const viewer = document.querySelector('.sp-viewer');
+  if (!viewer?.showModal) return;
+  // Keep an open dialog mounted when the bilingual layout moves the checklist.
+  document.body.append(viewer);
+  const frames = viewer.querySelector('.sp-frames');
+  document.querySelectorAll('.sp-zoom').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.querySelector('strong').textContent = link.dataset.name;
+      const image = link.querySelector('img');
+      frames.replaceChildren();
+      link.nextElementSibling.querySelectorAll('span').forEach((caption, i) => {
+        const copy = image.cloneNode(false);
+        copy.loading = 'eager';
+        if (i) copy.alt = ''; // The first image already describes both positions.
+        frames.append(copy, caption.cloneNode(true));
+      });
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    if (!viewer.open) frames.replaceChildren();
+  });
+})();

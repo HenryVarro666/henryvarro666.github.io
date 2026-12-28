@@ -1,6 +1,7 @@
 {{- $lang := .Page.Language.Lang -}}
 {{- $zh := eq $lang "zh" -}}
 {{- $items := .Page.Resources.Get "cues.yaml" | transform.Unmarshal -}}
+{{- $art := .Page.Resources.Get "art.yaml" | transform.Unmarshal -}}
 {{- $groups := slice "chest" "back" "shoulders" "legs" "arms" -}}
 {{- $titles := cond $zh (slice "胸" "背" "肩" "臀腿" "手臂与核心") (slice "Chest" "Back" "Shoulders" "Legs" "Arms & core") -}}
 <figure class="split-guide sp-cues" lang="{{ .Page.Language.Locale }}">
@@ -27,6 +28,7 @@
       <a href="{{ $link }}" target="_blank" rel="noopener">{{ if $cue.douyin }}{{ if $zh }}抖音 · 手动定位{{ else }}Douyin · seek to{{ end }}{{ else }}{{ if $zh }}B 站示范{{ else }}Bilibili demo{{ end }}{{ end }} {{ printf "%02d:%02d" (div $cue.t 60) (mod $cue.t 60) }} ↗</a>
       {{ with $cue.more }}<a href="https://www.bilibili.com/video/{{ $cue.src }}/?t={{ . }}" target="_blank" rel="noopener">{{ if $zh }}再看{{ else }}Also at{{ end }} {{ printf "%02d:%02d" (div . 60) (mod . 60) }} ↗</a>{{ end }}
     </div>
+    {{ partial "tan-art.html" (dict "art" $art "lang" $lang "id" (printf "fix%d" (add $i 1)) "name" $text.name) }}
   </details>
   {{ end }}
 </figure>

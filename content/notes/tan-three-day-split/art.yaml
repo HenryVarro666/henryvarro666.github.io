@@ -1,0 +1,124 @@
+a1:
+  zh: {left: '屈肘下沉', right: '伸臂撑起', alt: '双杠臂屈伸从屈肘下沉到伸臂撑起，双脚始终在身前。'}
+  en: {left: 'Elbows bent', right: 'Press up', alt: 'In a parallel bar dip, bent elbows straighten to lift the body with the feet held forward.'}
+a2:
+  zh: {left: '杠在上胸前', right: '向上推杠', alt: '微上斜杠铃卧推中，杠铃从上胸前推至双臂伸展的位置。'}
+  en: {left: 'At upper chest', right: 'Press up', alt: 'In a low-incline bench press, the bar rises from the upper chest as the arms straighten.'}
+a3:
+  zh: {left: '屈肘握把', right: '斜向上推', alt: '器械上斜推胸时，背部贴着靠垫，双臂从屈肘握把到向斜上方推开把手。'}
+  en: {left: 'Elbows bent', right: 'Press up and out', alt: 'In an incline machine press, the elbows start bent and straighten to push the handles up and away.'}
+a4:
+  zh: {left: '哑铃在肩上方', right: '推至头顶', alt: '坐姿哑铃推肩时，双肘从弯曲到伸展，哑铃从肩膀上方升至头顶。'}
+  en: {left: 'Above shoulders', right: 'Press overhead', alt: 'In a seated shoulder press, the dumbbells rise from just above the shoulders to overhead as the elbows straighten.'}
+a5:
+  zh: {left: '杠在腿前', right: '屈肘向外提', alt: '杠铃提拉从杠铃垂在大腿前开始，双肘弯曲并向两侧抬起，杠铃沿身前上升。'}
+  en: {left: 'Bar at thighs', right: 'Elbows lift out', alt: 'In a barbell upright row, the bar rises from the thighs as the elbows bend and lift out to the sides.'}
+a6:
+  zh: {left: '双臂下垂', right: '向前平举', alt: '哑铃前平举时，双臂从自然下垂抬到身前，躯干保持直立。'}
+  en: {left: 'Arms down', right: 'Raise forward', alt: 'In a dumbbell front raise, the arms hang down and then lift straight ahead while the torso stays upright.'}
+
+b1:
+  zh: {left: '对握高位把手', right: '屈肘下拉', alt: '对握高位下拉时，双手相对握住上方把手，屈肘下拉时躯干保持直立。'}
+  en: {left: 'Palms facing', right: 'Pull down', alt: 'In a neutral-grip pulldown, the hands face each other overhead and the elbows pull down beside the torso.'}
+b2:
+  zh: {left: '俯身垂臂', right: '拉向肚脐', alt: '杠铃俯身划船时，杠铃从双臂下垂的位置拉向肚脐，躯干前倾角度不变。'}
+  en: {left: 'Arms hanging', right: 'Row to navel', alt: 'In a bent-over row, the barbell rises from hanging arms toward the navel with no change in torso angle.'}
+b3:
+  zh: {left: '单臂斜上伸', right: '肘拉向身侧', alt: '单臂绳索斜下拉从手臂伸向斜上方开始，手肘沿斜线下拉至身侧。'}
+  en: {left: 'Reach diagonally', right: 'Elbow to side', alt: 'In a single-arm cable pull, the arm reaches up and forward, then the elbow travels diagonally down to the side.'}
+b4:
+  zh: {left: '向上伸臂', right: '肘向后下方拉', alt: '大行程器械高位下拉时，手臂向上伸展握住把手，再屈肘向下、向后拉。'}
+  en: {left: 'Reach overhead', right: 'Down and back', alt: 'In a long-range machine pulldown, the arms reach overhead for the handles and the elbows draw down and back.'}
+b5:
+  zh: {left: '宽握举臂', right: '微后倾拉至胸前', alt: '宽握正手高位下拉时，双手宽握头顶的横杆，将横杆拉到胸前时上身略向后倾。'}
+  en: {left: 'Wide grip', right: 'Pull to chest', alt: 'In a wide overhand pulldown, the torso starts upright and leans back slightly as the bar comes down in front of the chest.'}
+b6:
+  zh: {left: '微俯身垂臂', right: '向两侧抬臂', alt: '微俯身侧平举时，上身保持轻微前倾，双臂由下垂抬向两侧。'}
+  en: {left: 'Slight lean', right: 'Raise to sides', alt: 'In a lateral raise, both arms lift from hanging down to either side as the torso leans slightly forward.'}
+b7:
+  zh: {left: '坐姿绳索弯举', right: '绳索下压', alt: '手臂超级组第一幅是坐姿屈肘做绳索弯举，第二幅是伸肘做绳索下压。'}
+  en: {left: 'Seated curl', right: 'Pressdown', alt: 'A seated cable curl with bent elbows in the first panel pairs with a straight-arm finish to a pressdown in the second panel.'}
+
+c1:
+  zh: {left: '双膝分开', right: '双膝靠拢', alt: '坐姿髋内收时，双膝从向两侧分开到向中间靠拢。'}
+  en: {left: 'Knees apart', right: 'Knees together', alt: 'In seated hip adduction, the knees start apart and draw together.'}
+c2:
+  zh: {left: '屈髋下沉', right: '抬臀伸髋', alt: '臀推时，髋部从低位抬起，直到肩、髋和膝大致成一直线。'}
+  en: {left: 'Hips low', right: 'Hips raised', alt: 'In a hip thrust, the hips rise from a low position until the shoulders, hips and knees roughly line up.'}
+c3:
+  zh: {left: '站立架杠', right: '抬肘下蹲', alt: '颈前深蹲从站立到屈髋屈膝蹲下，杠铃架在肩前，双肘保持抬高。'}
+  en: {left: 'Front rack', right: 'Elbows stay up', alt: 'In a front squat, the lifter stands and then squats with elbows high and the bar across the front of the shoulders.'}
+c4:
+  zh: {left: '俯卧伸膝', right: '屈膝抬脚', alt: '俯卧腿弯举时，双膝从伸直到弯曲，脚跟向臀部抬起。'}
+  en: {left: 'Legs straight', right: 'Curl heels up', alt: 'In a lying leg curl, the legs start straight and the knees bend to bring the heels toward the hips.'}
+c5:
+  zh: {left: '脚跟下放', right: '直腿提踵', alt: '单腿提踵时，支撑腿保持伸直，脚跟从低位抬起，前脚掌仍踩在支撑面上。'}
+  en: {left: 'Heel down', right: 'Heel raised', alt: 'In a single-leg calf raise, the heel lifts while the supporting leg stays straight and the forefoot stays planted.'}
+
+home1:
+  zh: {left: '一手支撑', right: '另一手上拉', alt: '单臂哑铃划船时，一手支撑身体，另一手从下垂位置把哑铃拉向身侧。'}
+  en: {left: 'Hand braced', right: 'Row to side', alt: 'In a one-arm row, one hand supports the torso while the other pulls a hanging dumbbell up to the side.'}
+home2:
+  zh: {left: '俯身垂臂', right: '双肘后拉', alt: '双手俯身哑铃划船时，双臂从下垂到屈肘后拉，哑铃靠近躯干两侧。'}
+  en: {left: 'Arms hanging', right: 'Elbows back', alt: 'In a bent-over dumbbell row, both arms hang down before the elbows draw back and the weights rise alongside the torso.'}
+home3:
+  zh: {left: '伸臂悬垂', right: '屈肘上拉', alt: '引体向上从伸臂悬垂开始，双肘弯曲，身体拉向单杠。'}
+  en: {left: 'Arms extended', right: 'Pull up', alt: 'In a pull-up, the body hangs from straight arms and rises toward the bar as the elbows bend.'}
+home4:
+  zh: {left: '俯身垂臂', right: '双肘向外提', alt: '俯身哑铃提拉时，双臂从下垂到屈肘向两侧抬起，哑铃随之上升。'}
+  en: {left: 'Arms hanging', right: 'Elbows wide', alt: 'In a bent-over high row, the dumbbells hang below the shoulders and rise as the elbows lift out to the sides.'}
+home5:
+  zh: {left: '哑铃在身侧', right: '双臂向外抬', alt: '哑铃侧平举时，双臂从身侧向外抬起，肘部稍微弯曲。'}
+  en: {left: 'Arms at sides', right: 'Raise to sides', alt: 'In a dumbbell lateral raise, the arms lift from the sides with a slight bend at the elbows.'}
+home6:
+  zh: {left: '屈肘放至脑后', right: '伸肘举过头顶', alt: '坐姿颈后哑铃臂屈伸时，双肘由弯曲到伸直，哑铃从脑后举至头顶。'}
+  en: {left: 'Behind head', right: 'Extend overhead', alt: 'In a seated overhead triceps extension, the elbows straighten to raise the dumbbell from behind the head to overhead.'}
+
+fix1:
+  zh: {left: '前臂倾斜', right: '手腕对准肘部', alt: '史密斯上斜卧推下放时，第一幅前臂倾斜，第二幅手腕在肘部正上方，前臂接近竖直。'}
+  en: {left: 'Forearms tilted', right: 'Wrists stacked', alt: 'In a Smith machine incline press, the forearms tilt in the first panel, while the wrists sit above the elbows in the second panel.'}
+fix2:
+  zh: {left: '下肋翘起', right: '下肋收回', alt: '对握哑铃上斜推胸时，第一幅挺腰抬起下肋，第二幅下肋收回，背部贴着斜凳。'}
+  en: {left: 'Ribs flared', right: 'Ribs down', alt: 'In a neutral-grip incline press, the ribs flare in the first panel and stay down with the back against the pad in the second panel.'}
+fix3:
+  zh: {left: '撑起时上身直立', right: '撑起仍微前倾', alt: '挺胸式双杠臂屈伸撑起时，第一幅上身直立，第二幅保留轻微前倾。'}
+  en: {left: 'Upright finish', right: 'Forward lean', alt: 'At the top of a chest-focused dip, the torso is upright in the first panel and leans slightly forward in the second panel.'}
+fix4:
+  zh: {left: '上身后仰', right: '上身直立', alt: '中距对握下拉至最低点时，第一幅上身向后倒，第二幅上身保持直立。'}
+  en: {left: 'Leaning back', right: 'Torso upright', alt: 'At the bottom of a medium neutral-grip pulldown, the torso leans back in the first panel and stays upright in the second panel.'}
+fix5:
+  zh: {left: '回放时躯干晃动', right: '晃动时缩短回程', alt: '中距对握高位下拉回放时，第一幅躯干随手臂上抬而晃动，第二幅缩短回程后躯干保持稳定。'}
+  en: {left: 'Torso sways', right: 'Shorten if shaky', alt: 'On a neutral-grip pulldown, the torso sways as the hands rise in the first panel and stays steady on a shorter return in the second panel.'}
+fix6:
+  zh: {left: '后仰提高手柄', right: '夹肘拉向腰侧', alt: '夹肘式坐姿绳索划船时，第一幅身体后仰、手柄上提，第二幅身体微前倾、双肘贴身拉向腰侧。'}
+  en: {left: 'High pull', right: 'Row to waist', alt: 'In a seated cable row, the lifter leans back and pulls high in the first panel and pulls to the waist with elbows tucked in the second panel.'}
+fix7:
+  zh: {left: '坐姿反向飞鸟', right: '俯卧 Y 字热身', alt: '第一幅坐姿做反向飞鸟，双臂向两侧打开，第二幅俯卧在凳上，将双臂抬成 Y 字热身。'}
+  en: {left: 'Reverse fly', right: 'Prone Y drill', alt: 'The seated reverse fly in the first panel spreads the arms wide, while the prone warm-up in the second panel lifts them into a Y.'}
+fix8:
+  zh: {left: '双手先抬', right: '肘部带动上臂', alt: '哑铃侧平举时，第一幅双手先抬高，第二幅手肘微屈，带动上臂向两侧抬起。'}
+  en: {left: 'Hands lead', right: 'Elbows lead', alt: 'In a dumbbell lateral raise, the hands lead in the first panel and the slightly bent elbows lead out to the sides in the second panel.'}
+fix9:
+  zh: {left: '靠背放低', right: '靠背接近直立', alt: '坐姿对握哑铃推肩时，第一幅上身随靠背向后倾斜，第二幅靠背与上身都接近直立。'}
+  en: {left: 'Low backrest', right: 'Nearly upright', alt: 'In a seated neutral-grip shoulder press, the backrest reclines in the first panel and sits nearly upright in the second panel.'}
+fix10:
+  zh: {left: '下蹲时肘下垂', right: '下蹲时肘抬高', alt: '杠铃颈前深蹲时，第一幅双肘朝下，第二幅双肘向前抬高。'}
+  en: {left: 'Elbows drop', right: 'Elbows stay high', alt: 'In a barbell front squat, the elbows point down in the first panel and stay high and forward in the second panel.'}
+fix11:
+  zh: {left: '上身直、膝前移', right: '前倾练臀版', alt: '保加利亚分腿蹲第一幅下蹲时上身较直，前膝前移，第二幅是侧重臀部的变式，上身前倾，前侧小腿接近竖直。'}
+  en: {left: 'Knee forward', right: 'Forward lean', alt: 'In the first split squat, the torso stays upright and the front knee travels forward. In the second, the torso leans forward and the shin stays nearly vertical.'}
+fix12:
+  zh: {left: '顶髋仍屈膝', right: '髋膝一起伸直', alt: '哑铃罗马尼亚硬拉起身时，第一幅髋向前顶而膝盖仍弯曲，第二幅髋膝一起伸直，身体站稳。'}
+  en: {left: 'Knees still bent', right: 'Stand tall', alt: 'A Romanian deadlift ends with hips pushed forward and knees bent in the first panel, and hips and knees straight in the second panel.'}
+fix13:
+  zh: {left: '上臂下落', right: '上臂保持前抬', alt: '坐姿高位绳索弯举时，第一幅上臂下落，第二幅屈肘时上臂仍抬在身前。'}
+  en: {left: 'Elbows drop', right: 'Elbows stay up', alt: 'In a seated high cable curl, the upper arms drop in the first panel and stay raised in front as the elbows bend in the second panel.'}
+fix14:
+  zh: {left: '上臂后摆', right: '上臂留在身侧', alt: '站姿杠铃弯举下放时，第一幅上臂摆到身后，第二幅上臂留在身体两侧。'}
+  en: {left: 'Elbows behind', right: 'Elbows at sides', alt: 'As the bar lowers in a standing curl, the elbows swing behind the torso in the first panel and stay at the sides in the second panel.'}
+fix15:
+  zh: {left: '绳索擦过胸口', right: '绳索避开胸口', alt: '单手绳索臂屈伸时，第一幅绳索擦过胸口，第二幅滑轮略低，绳索经过胸前留有空隙。'}
+  en: {left: 'Rubs chest', right: 'Clears chest', alt: 'In a single-arm triceps extension, the cable brushes the chest in the first panel and clears it with a lower pulley in the second panel.'}
+fix16:
+  zh: {left: '推出过远塌腰', right: '短程撑住上背', alt: '跪姿健腹轮第一幅推出较远、腰部下塌，第二幅推出较短、上背撑起。'}
+  en: {left: 'Back sags', right: 'Shorter reach', alt: 'In a kneeling ab wheel rollout, the back sags at full reach in the first panel and stays supported on a shorter reach in the second panel.'}
