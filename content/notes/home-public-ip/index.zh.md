@@ -1,7 +1,7 @@
 ---
 title: "在北美，家用宽带怎么申请公网 IP？"
 date: 2026-12-28
-description: "先比对家里网关和外网看到的 IPv4，再决定要不要退出 CGNAT、加购静态地址，或用私网远程访问。附美加墨运营商实例和可复制的英文客服问法。"
+description: "先比对家里网关和外网看到的 IPv4，再决定要不要退出 CGNAT、加购静态地址，或用私网远程访问。以德州 Arlington 的 AT&T Fiber 和 Spectrum 为例，附英文客服问法。"
 topics: [web]
 toc: true
 minimalFooter: true
@@ -51,11 +51,44 @@ draft: false
 
 在美国和加拿大，给自家宽带申请单个地址，直接联系账单上的住宅宽带客服。[美国互联网号码注册管理机构（ARIN）](https://www.arin.net/resources/guide/ipv4/request/)面向终端组织的常规 IPv4 申请以地址块为单位，最小的 `/24` 也有 256 个地址。给家里的设备手动设置固定内网地址，只会固定它在家中的地址。
 
-选好用途和比对结果，就能生成一段可发给客服的英文。工具在浏览器里运行，不会自动检测或收集 IP。
+选好用途和比对结果，就能生成一段可发给客服的英文。还可以指定 AT&T Fiber 或 Spectrum，参见[德州实例](#texas)。工具在浏览器里运行，不会自动检测或收集 IP。
 
 {{< home-ip-check >}}
 
 如果需要直连，客服却说只能升级，追问有没有 **CGNAT opt-out**（退出共享地址）或 **dynamic public IPv4**（动态公网 IPv4）选项。拿到报价时，记下每月差价、一次性费用、合约期、换设备后能否保留地址，以及需要自己配置还是由网关自动领取。先让对方书面报价，确认后再下单。
+
+## 德州 Arlington 的 AT&T 和 Spectrum {#texas}
+
+假设你住在达拉斯和沃思堡之间的 Arlington，公寓可以选两家宽带。你想在外面看群晖上的电影，偶尔还要从家里登录只接受固定 IPv4 的公司系统。**看电影可以先用私网，选宽带时真正影响报价的是公司要求的固定出口。**
+
+查询覆盖时，记得填公寓房号。[AT&T Fiber 的 Arlington 页面](https://www.att.com/local/fiber/texas/arlington)说明光纤只覆盖当地部分区域，在[地址查询页](https://www.att.com/internet/availability/)看清结果是 Fiber 还是无线的 Internet Air。[Spectrum 的 Arlington 页面](https://www.spectrum.com/locations/internet-wifi-service/arlington-tx-i436)也能查到户，页面写的 Fiber-Powered 包括光纤网络配同轴电缆入户。
+
+也可以在[美国联邦通信委员会（FCC）的宽带地图](https://broadbandmap.fcc.gov/)选 Fixed 交叉核对。[地图列出](https://help.bdc.fcc.gov/hc/en-us/articles/10467446103579-How-to-Use-the-FCC-s-National-Broadband-Map)运营商申报的接入技术和最高宣传网速。要知道这间公寓有没有独享公网 IPv4，还得查具体线路。
+
+### AT&T Fiber 能否在原套餐加购？ {#att-fiber}
+
+联系 [AT&T 住宅客服](https://www.att.com/support/internet/)（800-288-2020），先确认当前线路有无独享公网 IPv4。如果需要公司白名单，再问原住宅套餐能否加购最小的静态 IPv4 地址段。[消费者协议第 6.2.1.3 条](https://www.att.com/legal/terms.consumerServiceAgreement.html)没有保证每个档位都能买。
+
+- **看懂报价。** [AT&T 的地址段示例](https://www.att.com/support/article/internet/KM1002300/)中，`/29` 共 8 个地址，有 5 个可用。动态 WAN 可以继续为这段静态地址转送流量。下单前要确认工作电脑的出站流量怎样使用其中一个固定地址。
+- **看懂网关。** [BGW210 和 BGW320](https://www.att.com/support/article/internet/KM1322413/) 的 `IP Passthrough → DHCPS-fixed` 用硬件地址指定接收透传的那台设备，例如自备路由器。这里固定的是设备，[透传的 WAN 地址仍可能变化](https://www.att.com/support/smallbusiness/article/internet/KM1188700/)。透传设备会失去网关的防火墙保护。请勿把 NAS 直接设成透传设备，也无需为了申请静态地址而开启透传。
+
+若要从外面访问文件，注意 [AT&T 网络管理说明](https://about.att.com/sites/broadband/network)列出了双向封锁的 TCP 445 端口。拿到公网地址后，仍建议通过私网访问文件共享。
+
+### Spectrum 的 IP Reservation 能固定什么？ {#spectrum}
+
+[Spectrum 住宅条款](https://www.spectrum.com/policies/internet-use-policy)要求外网使用运营商通过动态主机配置协议（DHCP）分配的动态地址。不要把今天查到的公网 IP 手填进路由器。向 [Spectrum 客服](https://www.spectrum.com/contact-spectrum)确认这户是独立线路还是楼内统一管理，能否接收入站连接。新装拨 855-860-9068，已有客户的账户和账单咨询拨 833-949-0036。
+
+[Spectrum 员工曾说明](https://community.spectrum.net/discussion/172101/how-do-i-request-a-public-ip-address)，住宅公网地址会自动分配和续租。也有[公寓用户询问能否退出 CGNAT](https://community.spectrum.net/discussion/172901/opt-out-of-carrier-grade-nat-cg-nat)，客服针对该例的答复是不能。这两则答复都不能替你确认具体房号。
+
+如果当地已开放高级设置，且使用兼容的 Spectrum 路由器，打开 [My Spectrum App](https://www.spectrum.net/support/manage-account/my-spectrum-app-manage-my-services)，进入 `Services → Your Spectrum Network → Advanced WiFi Settings`。[IP Reservation](https://www.spectrum.net/support/internet/advanced-wifi-advanced-settings) 可以让 NAS 每次在家都拿到同一个内网地址，例如 `192.168.1.50`。Port Forwarding 控制哪些连接转给它。两项都不能固定公司看到的来源地址。
+
+### 两份报价怎么比？ {#texas-quotes}
+
+在[英文问法工具](#ask)中选择「固定出口，加入白名单」，分别选两家运营商。询问尚未开通的线路时，WAN 一栏选「还没查到」，避免把原线路的情况报给另一家。
+
+向 AT&T 索取在住宅套餐上加购的报价，向 [Spectrum Business](https://www.spectrum.com/business/small-business/internet/static-ip) 确认该住址能否办理含一个静态 IPv4 的商务方案。两家都要问清安装费、设备费和优惠结束后的月费。
+
+[AT&T 住宅费表](https://www.att.com/legal/terms.ATTInternetConsumerFeeSchedule.html)和 Spectrum 的商务产品页没有列出可直接套用到 Arlington 住宅的统一静态 IP 加购价。比较时把首年所有月费和一次性费用相加，再单看第二年的正常月费。若公司提供可用于白名单的固定 VPN 出口，就可以省去家宽静态 IP 这项需求。
 
 ## 美国有哪些住宅选项？ {#us}
 
@@ -72,8 +105,6 @@ draft: false
 | [Verizon Fios](https://www.verizon.com/support/residential/internet/home-network/wifi-settings) | 住宅帮助页说明支持动态 IPv4 和 IPv6 双栈。需要固定 IPv4 时另行确认。 |
 | [T-Mobile 5G Home Internet](https://www.t-mobile.com/support/home-internet/connect) | 地址为动态，不能改静态。原配网关不支持设置端口转发或桥接。 |
 | [Starlink 住宅套餐](https://starlink.com/support/article/bb372afe-7dd4-ae54-a2af-29cf63d24ddf) | 默认 IPv4 经 CGNAT，不能直接从外面连入。支持原生 IPv6，但原厂路由器不提供自定义防火墙规则。符合条件的[公网 IPv4 选项](https://starlink.com/support/article/1192f3ef-2a17-31d9-261a-a59d215629f4)也不保证静态。 |
-
-如果客服按地址段报价，问清有几个地址能用。[AT&T 的配置示例](https://www.att.com/support/article/internet/KM1002300/)中，8 个地址有 5 个可用，由动态 WAN 地址负责转送。网关仍显示动态地址时，要看具体设备有没有用上分配的静态地址。
 
 > **开服前先读住宅条款。** [Xfinity](https://www.xfinity.com/policies/residential-acceptable-use-policy) 限制运行面向公众的服务器、代理和网关。[Verizon Fios](https://www.verizon.com/support/fios-customer-agreement/) 的住宅协议对托管服务器有更广的限制。改用隧道也要遵守这些条款。
 
