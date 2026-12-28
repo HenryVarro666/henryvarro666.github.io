@@ -1,7 +1,7 @@
 ---
 title: "How to get a public IP address on home internet in North America"
 date: 2026-12-28
-description: "Compare your gateway’s IPv4 address with the one websites see. Then decide whether to ask for a public address, pay for a static one or use a private network. Includes provider examples and a message to send to support."
+description: "Check for CGNAT and decide when a static IP is worth paying for. Compare AT&T Fiber and Spectrum in Arlington, Texas, and draft a message to your provider."
 topics: [web]
 toc: true
 minimalFooter: true
@@ -51,11 +51,44 @@ Now consider `100.72.8.9`. In a [Tailscale device list](https://tailscale.com/do
 
 For a single address in the US or Canada, ask residential support to check your service address and current plan. The [American Registry for Internet Numbers (ARIN)](https://www.arin.net/resources/guide/ipv4/request/) handles requests from end-user organizations in blocks starting at `/24`, or 256 addresses. Manually assigning a fixed local address to a device only fixes its address inside your home.
 
-Pick a goal and a comparison result to draft a message. The tool runs in your browser without looking up or collecting your IP.
+Pick a goal and a comparison result to draft a message. You can also select AT&T Fiber or Spectrum as in the [Texas example](#texas). The tool runs in your browser without looking up or collecting your IP.
 
 {{< home-ip-check >}}
 
 If you need direct inbound access and the first offer is an upgrade, ask specifically about a **CGNAT opt-out** or a **dynamic public IPv4 address**. Get the monthly difference, setup fee, contract term and router replacement policy in writing. Ask whether the gateway picks up the address automatically or needs configuration. Request a quote before authorizing changes.
+
+## AT&T and Spectrum in Arlington, Texas {#texas}
+
+Suppose both providers serve your apartment in Arlington, between Dallas and Fort Worth. You want to stream movies from your Synology while traveling and sign in from home to a company system that accepts only a fixed IPv4 address. **Try a private network for the movies. The company’s source address requirement is what could change your internet bill.**
+
+Check availability with the apartment number. [AT&T Fiber’s Arlington page](https://www.att.com/local/fiber/texas/arlington) lists partial coverage. Check whether the [address lookup](https://www.att.com/internet/availability/) offers Fiber or the wireless Internet Air service. [Spectrum’s Arlington page](https://www.spectrum.com/locations/internet-wifi-service/arlington-tx-i436) also takes an address. Its Fiber-Powered description includes a fiber network with coaxial cable to the premises.
+
+For a cross-check, select Fixed on the [FCC National Broadband Map](https://broadbandmap.fcc.gov/). [The map shows](https://help.bdc.fcc.gov/hc/en-us/articles/10467446103579-How-to-Use-the-FCC-s-National-Broadband-Map) the technology and maximum advertised speeds reported by each provider. Ask the provider separately whether your unit has its own public IPv4 address.
+
+### Can you add a static block to AT&T Fiber? {#att-fiber}
+
+Ask [AT&T residential support](https://www.att.com/support/internet/) at 800-288-2020 whether your line already has its own public IPv4 address. For a company allowlist, ask whether your current residential plan qualifies for the smallest static IPv4 block. [Section 6.2.1.3 of the consumer agreement](https://www.att.com/legal/terms.consumerServiceAgreement.html) makes eligibility dependent on the service and tier.
+
+- **Reading the quote.** In [AT&T’s example](https://www.att.com/support/article/internet/KM1002300/), a `/29` block has eight addresses, five usable. A dynamic WAN address can still act as the gateway for the static block. Ask how traffic from your work computer will leave through one of the fixed addresses.
+- **Reading the settings.** On the [BGW210 and BGW320](https://www.att.com/support/article/internet/KM1322413/), `IP Passthrough → DHCPS-fixed` uses a hardware address to select one device, such as your own router. The choice of device is fixed. [The WAN address it receives can change](https://www.att.com/support/smallbusiness/article/internet/KM1188700/). The selected device loses the gateway’s firewall protection. Keep the NAS out of passthrough mode. You can request a static address without enabling passthrough.
+
+For remote file access, [AT&T’s network practices](https://about.att.com/sites/broadband/network) list TCP port 445 as blocked in both directions. Keep file sharing on a private network even after getting a public address.
+
+### What does Spectrum’s IP Reservation fix? {#spectrum}
+
+[Spectrum’s residential policy](https://www.spectrum.com/policies/internet-use-policy) requires a dynamic WAN address assigned through the Dynamic Host Configuration Protocol (DHCP). Leave the WAN on automatic assignment. Ask [Spectrum](https://www.spectrum.com/contact-spectrum) whether your unit has an individual line or building-managed service and whether it can receive inbound connections. Call 855-860-9068 for new service or 833-949-0036 for an existing account or billing question.
+
+[A Spectrum employee explained](https://community.spectrum.net/discussion/172101/how-do-i-request-a-public-ip-address) that residential public addresses are assigned and renewed automatically. In a [separate apartment case](https://community.spectrum.net/discussion/172901/opt-out-of-carrier-grade-nat-cg-nat), support said a CGNAT opt-out was unavailable. Neither answer establishes the setup in your unit.
+
+If Advanced Settings is available in your market and your Spectrum router supports it, open the [My Spectrum App](https://www.spectrum.net/support/manage-account/my-spectrum-app-manage-my-services) and go to `Services → Your Spectrum Network → Advanced WiFi Settings`. [IP Reservation](https://www.spectrum.net/support/internet/advanced-wifi-advanced-settings) can keep the NAS at a local address such as `192.168.1.50`. Port Forwarding controls which connections go to that device. Neither setting fixes the source address seen by your company.
+
+### Comparing the two quotes {#texas-quotes}
+
+Select “Use a fixed IP for work” in the [message builder](#ask) and try each provider. Choose “Unknown” for the WAN address when asking about a new line so you don’t report observations from the other provider.
+
+Ask AT&T for the cost of adding a block to your residential plan. Ask [Spectrum Business](https://www.spectrum.com/business/small-business/internet/static-ip) if it can serve your home with one static IPv4 address. Request installation, equipment and post-promotion charges from both.
+
+Neither the [AT&T residential fee schedule](https://www.att.com/legal/terms.ATTInternetConsumerFeeSchedule.html) nor Spectrum’s business product page gives a universal static IP price for Arlington homes. Add up the first year’s monthly charges and one-time costs, then compare the regular monthly bills for year two. If your employer offers an approved VPN with a fixed exit address, you may be able to skip the static IP purchase entirely.
 
 ## Residential options in the United States {#us}
 
@@ -72,8 +105,6 @@ The examples below reflect provider guidance checked on December 28, 2026. Avail
 | [Verizon Fios](https://www.verizon.com/support/residential/internet/home-network/wifi-settings) | The residential FAQ documents dynamic dual-stack IPv4 and IPv6. Check separately if you need fixed IPv4. |
 | [T-Mobile 5G Home Internet](https://www.t-mobile.com/support/home-internet/connect) | Addresses are dynamic with no static option. The supplied gateway offers neither configurable port forwarding nor bridge mode. |
 | [Starlink Residential](https://starlink.com/support/article/bb372afe-7dd4-ae54-a2af-29cf63d24ddf) | Default IPv4 uses CGNAT and blocks new inbound connections. Native IPv6 is available, but the supplied router lacks custom firewall rules. Even the [public IPv4 option](https://starlink.com/support/article/1192f3ef-2a17-31d9-261a-a59d215629f4) on eligible plans can change. |
-
-If the quote is for a block, ask how many addresses you can use. In [AT&T’s configuration example](https://www.att.com/support/article/internet/KM1002300/), five of eight addresses are usable. A dynamic WAN address acts as the gateway for the static block. Check which address the target device actually uses, even if the gateway still shows a dynamic one.
 
 > **Check the residential terms before hosting.** [Xfinity](https://www.xfinity.com/policies/residential-acceptable-use-policy) restricts public servers, proxies and gateways. [Verizon Fios](https://www.verizon.com/support/fios-customer-agreement/) has broader restrictions on hosting servers. The same terms apply when you use a tunnel.
 

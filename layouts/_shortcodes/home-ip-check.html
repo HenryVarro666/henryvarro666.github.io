@@ -23,6 +23,7 @@
     }
     .home-ip [hidden] { display: none; }
     .home-ip label { color: var(--ink); font-weight: 550; }
+    .home-ip .provider { grid-column: 1 / -1; }
     .home-ip select {
       display: block;
       width: 100%;
@@ -55,7 +56,7 @@
     .home-ip [role=status] { padding-inline-start: .6rem; }
     @container (max-width: 35rem) { .home-ip fieldset { grid-template-columns: 1fr; } }
   </style>
-  <fieldset hidden aria-label="{{ if $zh }}选择网络用途与检查结果{{ else }}Connection goal and WAN check{{ end }}">
+  <fieldset hidden aria-label="{{ if $zh }}选择网络用途、检查结果和运营商{{ else }}Connection goal, WAN check and provider{{ end }}">
     <label>{{ if $zh }}我的用途{{ else }}I want to{{ end }}
       <select name="goal">
         <option value="inbound">{{ if $zh }}让别人直接连进来{{ else }}Accept inbound connections{{ end }}</option>
@@ -74,6 +75,13 @@
         <option value="v6">{{ if $zh }}只看到 IPv6{{ else }}Only IPv6 is visible{{ end }}</option>
       </select>
     </label>
+    <label class="provider">{{ if $zh }}宽带运营商（可选）{{ else }}Internet provider (optional){{ end }}
+      <select name="provider">
+        <option value="any">{{ if $zh }}通用问法{{ else }}Any provider{{ end }}</option>
+        <option value="att">AT&amp;T Fiber</option>
+        <option value="spectrum">Spectrum</option>
+      </select>
+    </label>
   </fieldset>
   <div aria-live="polite" aria-atomic="true">
     <div class="advice" hidden><strong></strong><span></span></div>
@@ -85,14 +93,14 @@
     (function () {
       const panel = document.currentScript.closest(".home-ip");
       const controls = panel.querySelector("fieldset");
-      const { goal, wan } = controls.elements;
+      const { goal, wan, provider } = controls.elements;
       const advice = panel.querySelector(".advice");
       const question = panel.querySelector(".question");
       const copy = panel.querySelector("button");
       const status = panel.querySelector("[role=status]");
       const local = (en, zh) => panel.lang.startsWith("zh") ? zh : en;
       const observations = {
-        unknown: ["Does my residential line have a dedicated public IPv4 address or use CGNAT?",
+        unknown: ["Does residential service at this address include a dedicated public IPv4 address or use CGNAT?",
           local("Ask how your line gets IPv4.", "请客服先查这条宽带的 IPv4 分配方式。")],
         same: ["My gateway’s public IPv4 matches an external lookup. Is this address dedicated to my line?",
           local("You likely have public IPv4. A match says nothing about stability or open ports.", "很可能已有公网 IPv4。地址是否固定、端口是否可达，还要另查。")],
@@ -113,16 +121,35 @@
         exit: [local("Try a home exit node. The address can still change.", "先试家中出口节点。出口地址仍可能变化。"),
           "I’d like to route my own devices through my home connection while traveling. Is personal VPN use of this kind allowed on my plan?"],
         fixed: [local("Confirm the source IPv4 your company will see.", "先确认公司实际看到的来源 IPv4。"),
-          "Can I get a dedicated static public IPv4 for outbound traffic on my residential plan? Will it stay the same if I replace the router? I do not need inbound access."]
+          "Can I get a dedicated static public IPv4 for outbound traffic on a residential plan? I do not need inbound access."]
+      };
+      const providers = {
+        any: { intro: "" },
+        att: {
+          intro: "Please check residential AT&T Fiber availability at my address, separately from Internet Air.",
+          fixed: "Can I add a static IPv4 block (/29 with five usable addresses) to residential Fiber? How can my work computer use one for outbound traffic?",
+          tip: local("Ask for a static block quote on the current Fiber plan.", "请客服按现有 Fiber 住宅套餐报静态地址段的价格。")
+        },
+        spectrum: {
+          intro: "Does this address get an individual Spectrum line or building-managed service?",
+          fixed: "I need one static public IPv4 for outbound traffic. If that requires Spectrum Business, is my home eligible?",
+          tip: local("Ask whether Spectrum Business can serve your address.", "确认住址能否办 Spectrum Business，问清优惠结束后的总月费。")
+        }
       };
       function update() {
         const [intro, finding] = observations[wan.value];
         const [next, request] = goals[goal.value];
-        const quote = goal.value === "fixed" || goal.value === "inbound"
-          ? " Please quote the setup and monthly fees before making any changes." : "";
-        advice.querySelector("strong").textContent = next;
+        const isp = providers[provider.value];
+        const fixed = goal.value === "fixed";
+        let quote = "";
+        if (fixed) {
+          quote = "Will I keep that IP if I replace the router? Please quote setup, equipment and monthly costs during and after promotions. Please make no changes.";
+        } else if (goal.value === "inbound") {
+          quote = "Please quote setup and monthly fees without changing my service.";
+        }
+        advice.querySelector("strong").textContent = fixed && isp.tip ? isp.tip : next;
         advice.querySelector("span").textContent = finding;
-        question.textContent = intro + " " + request + quote;
+        question.textContent = [isp.intro, intro, fixed && isp.fixed ? isp.fixed : request, quote].filter(Boolean).join(" ");
         status.textContent = "";
       }
       copy.addEventListener("click", async () => {
