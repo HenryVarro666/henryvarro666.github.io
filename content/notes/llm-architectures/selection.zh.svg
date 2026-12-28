@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 640 372" role="img" aria-labelledby="llm-selection-title llm-selection-desc">
+<title id="llm-selection-title">可见位置与入选专家</title>
+<desc id="llm-selection-desc">第六个词元能读第 4 至 6 个位置，随后进入专家 B 和 D。</desc>
+<rect class="f-bg" width="640" height="372" rx="8"/>
+<text class="f-t" x="190" y="35" font-size="18" font-weight="600" text-anchor="middle">注意力 · 位置</text>
+<text class="f-m" x="90" y="68" font-size="15" font-weight="500" text-anchor="middle">1</text>
+<text class="f-m" x="130" y="68" font-size="15" font-weight="500" text-anchor="middle">2</text>
+<text class="f-m" x="170" y="68" font-size="15" font-weight="500" text-anchor="middle">3</text>
+<text class="f-m" x="210" y="68" font-size="15" font-weight="500" text-anchor="middle">4</text>
+<text class="f-m" x="250" y="68" font-size="15" font-weight="500" text-anchor="middle">5</text>
+<text class="f-m" x="290" y="68" font-size="15" font-weight="500" text-anchor="middle">6</text>
+<text class="f-m" x="48" y="103" font-size="16" font-weight="400" text-anchor="middle">t1</text>
+<rect class="f-bar2" x="72" y="80" width="36" height="36" rx="4"/>
+<rect class="f-node" x="112" y="80" width="36" height="36" rx="4"/>
+<rect class="f-node" x="152" y="80" width="36" height="36" rx="4"/>
+<rect class="f-node" x="192" y="80" width="36" height="36" rx="4"/>
+<rect class="f-node" x="232" y="80" width="36" height="36" rx="4"/>
+<rect class="f-node" x="272" y="80" width="36" height="36" rx="4"/>
+<text class="f-m" x="48" y="143" font-size="16" font-weight="400" text-anchor="middle">t2</text>
+<rect class="f-bar2" x="72" y="120" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="112" y="120" width="36" height="36" rx="4"/>
+<rect class="f-node" x="152" y="120" width="36" height="36" rx="4"/>
+<rect class="f-node" x="192" y="120" width="36" height="36" rx="4"/>
+<rect class="f-node" x="232" y="120" width="36" height="36" rx="4"/>
+<rect class="f-node" x="272" y="120" width="36" height="36" rx="4"/>
+<text class="f-m" x="48" y="183" font-size="16" font-weight="400" text-anchor="middle">t3</text>
+<rect class="f-bar2" x="72" y="160" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="112" y="160" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="152" y="160" width="36" height="36" rx="4"/>
+<rect class="f-node" x="192" y="160" width="36" height="36" rx="4"/>
+<rect class="f-node" x="232" y="160" width="36" height="36" rx="4"/>
+<rect class="f-node" x="272" y="160" width="36" height="36" rx="4"/>
+<text class="f-m" x="48" y="223" font-size="16" font-weight="400" text-anchor="middle">t4</text>
+<rect class="f-node" x="72" y="200" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="112" y="200" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="152" y="200" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="192" y="200" width="36" height="36" rx="4"/>
+<rect class="f-node" x="232" y="200" width="36" height="36" rx="4"/>
+<rect class="f-node" x="272" y="200" width="36" height="36" rx="4"/>
+<text class="f-m" x="48" y="263" font-size="16" font-weight="400" text-anchor="middle">t5</text>
+<rect class="f-node" x="72" y="240" width="36" height="36" rx="4"/>
+<rect class="f-node" x="112" y="240" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="152" y="240" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="192" y="240" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="232" y="240" width="36" height="36" rx="4"/>
+<rect class="f-node" x="272" y="240" width="36" height="36" rx="4"/>
+<text class="f-h" x="48" y="303" font-size="16" font-weight="600" text-anchor="middle">t6</text>
+<rect class="f-node" x="72" y="280" width="36" height="36" rx="4"/>
+<rect class="f-node" x="112" y="280" width="36" height="36" rx="4"/>
+<rect class="f-node" x="152" y="280" width="36" height="36" rx="4"/>
+<rect class="f-fillhl" x="192" y="280" width="36" height="36" rx="4"/>
+<text class="f-onhl" x="210" y="304" font-size="16" font-weight="600" text-anchor="middle">4</text>
+<rect class="f-fillhl" x="232" y="280" width="36" height="36" rx="4"/>
+<text class="f-onhl" x="250" y="304" font-size="16" font-weight="600" text-anchor="middle">5</text>
+<rect class="f-fillhl" x="272" y="280" width="36" height="36" rx="4"/>
+<text class="f-onhl" x="290" y="304" font-size="16" font-weight="600" text-anchor="middle">6</text>
+<text class="f-h" x="190" y="350" font-size="16" font-weight="600" text-anchor="middle">窗口宽度 3</text>
+<text class="f-t" x="502" y="35" font-size="18" font-weight="600" text-anchor="middle">路由 · 专家</text>
+<text class="f-m" x="442" y="68" font-size="15" font-weight="500" text-anchor="middle">A</text>
+<text class="f-m" x="482" y="68" font-size="15" font-weight="500" text-anchor="middle">B</text>
+<text class="f-m" x="522" y="68" font-size="15" font-weight="500" text-anchor="middle">C</text>
+<text class="f-m" x="562" y="68" font-size="15" font-weight="500" text-anchor="middle">D</text>
+<text class="f-m" x="400" y="103" font-size="16" font-weight="400" text-anchor="middle">t1</text>
+<rect class="f-bar2" x="424" y="80" width="36" height="36" rx="4"/>
+<rect class="f-node" x="464" y="80" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="504" y="80" width="36" height="36" rx="4"/>
+<rect class="f-node" x="544" y="80" width="36" height="36" rx="4"/>
+<text class="f-m" x="400" y="143" font-size="16" font-weight="400" text-anchor="middle">t2</text>
+<rect class="f-bar2" x="424" y="120" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="464" y="120" width="36" height="36" rx="4"/>
+<rect class="f-node" x="504" y="120" width="36" height="36" rx="4"/>
+<rect class="f-node" x="544" y="120" width="36" height="36" rx="4"/>
+<text class="f-m" x="400" y="183" font-size="16" font-weight="400" text-anchor="middle">t3</text>
+<rect class="f-node" x="424" y="160" width="36" height="36" rx="4"/>
+<rect class="f-node" x="464" y="160" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="504" y="160" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="544" y="160" width="36" height="36" rx="4"/>
+<text class="f-m" x="400" y="223" font-size="16" font-weight="400" text-anchor="middle">t4</text>
+<rect class="f-node" x="424" y="200" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="464" y="200" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="504" y="200" width="36" height="36" rx="4"/>
+<rect class="f-node" x="544" y="200" width="36" height="36" rx="4"/>
+<text class="f-m" x="400" y="263" font-size="16" font-weight="400" text-anchor="middle">t5</text>
+<rect class="f-bar2" x="424" y="240" width="36" height="36" rx="4"/>
+<rect class="f-node" x="464" y="240" width="36" height="36" rx="4"/>
+<rect class="f-node" x="504" y="240" width="36" height="36" rx="4"/>
+<rect class="f-bar2" x="544" y="240" width="36" height="36" rx="4"/>
+<text class="f-h" x="400" y="303" font-size="16" font-weight="600" text-anchor="middle">t6</text>
+<rect class="f-node" x="424" y="280" width="36" height="36" rx="4"/>
+<rect class="f-fillhl" x="464" y="280" width="36" height="36" rx="4"/>
+<text class="f-onhl" x="482" y="304" font-size="16" font-weight="600" text-anchor="middle">B</text>
+<rect class="f-node" x="504" y="280" width="36" height="36" rx="4"/>
+<rect class="f-fillhl" x="544" y="280" width="36" height="36" rx="4"/>
+<text class="f-onhl" x="562" y="304" font-size="16" font-weight="600" text-anchor="middle">D</text>
+<text class="f-h" x="502" y="350" font-size="16" font-weight="600" text-anchor="middle">四选二</text>
+</svg>

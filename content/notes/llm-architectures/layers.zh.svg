@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 640 328" role="img" aria-labelledby="llm-layers-title llm-layers-desc">
+<title id="llm-layers-title">四层中保留的历史</title>
+<desc id="llm-layers-desc">滑窗保留最近的键值，递推保留更新后的状态。第四层能访问全部历史。</desc>
+<rect class="f-bg" width="640" height="328" rx="8"/>
+<text class="f-m" x="24" y="36" font-size="16" font-weight="500" text-anchor="start">模型</text>
+<text class="f-m" x="220" y="36" font-size="16" font-weight="500" text-anchor="middle">第 1 层</text>
+<text class="f-m" x="332" y="36" font-size="16" font-weight="500" text-anchor="middle">第 2 层</text>
+<text class="f-m" x="444" y="36" font-size="16" font-weight="500" text-anchor="middle">第 3 层</text>
+<text class="f-m" x="556" y="36" font-size="16" font-weight="500" text-anchor="middle">第 4 层</text>
+<text class="f-t" x="24" y="83" font-size="17" font-weight="600" text-anchor="start">Olmo 3</text>
+<rect class="f-node" x="168" y="56" width="104" height="44" rx="6"/>
+<text class="f-t" x="220" y="83" font-size="15" font-weight="500" text-anchor="middle">滑窗</text>
+<rect class="f-node" x="280" y="56" width="104" height="44" rx="6"/>
+<text class="f-t" x="332" y="83" font-size="15" font-weight="500" text-anchor="middle">滑窗</text>
+<rect class="f-node" x="392" y="56" width="104" height="44" rx="6"/>
+<text class="f-t" x="444" y="83" font-size="15" font-weight="500" text-anchor="middle">滑窗</text>
+<rect class="f-fillhl" x="504" y="56" width="104" height="44" rx="6"/>
+<text class="f-onhl" x="556" y="83" font-size="15" font-weight="600" text-anchor="middle">全局</text>
+<text class="f-m" x="168" y="124" font-size="14" font-weight="400" text-anchor="start">前三层各自保留  ·  最近 4,096 个位置</text>
+<text class="f-t" x="24" y="175" font-size="17" font-weight="600" text-anchor="start">Qwen3-Next</text>
+<rect class="f-node" x="168" y="148" width="104" height="44" rx="6"/>
+<text class="f-t" x="220" y="175" font-size="15" font-weight="500" text-anchor="middle">DeltaNet</text>
+<rect class="f-node" x="280" y="148" width="104" height="44" rx="6"/>
+<text class="f-t" x="332" y="175" font-size="15" font-weight="500" text-anchor="middle">DeltaNet</text>
+<rect class="f-node" x="392" y="148" width="104" height="44" rx="6"/>
+<text class="f-t" x="444" y="175" font-size="15" font-weight="500" text-anchor="middle">DeltaNet</text>
+<rect class="f-fillhl" x="504" y="148" width="104" height="44" rx="6"/>
+<text class="f-onhl" x="556" y="175" font-size="15" font-weight="600" text-anchor="middle">门控全局</text>
+<text class="f-m" x="168" y="216" font-size="14" font-weight="400" text-anchor="start">前三层各自保留  ·  门控递推状态</text>
+<text class="f-t" x="24" y="267" font-size="17" font-weight="600" text-anchor="start">Kimi Linear</text>
+<rect class="f-node" x="168" y="240" width="104" height="44" rx="6"/>
+<text class="f-t" x="220" y="267" font-size="15" font-weight="500" text-anchor="middle">KDA</text>
+<rect class="f-node" x="280" y="240" width="104" height="44" rx="6"/>
+<text class="f-t" x="332" y="267" font-size="15" font-weight="500" text-anchor="middle">KDA</text>
+<rect class="f-node" x="392" y="240" width="104" height="44" rx="6"/>
+<text class="f-t" x="444" y="267" font-size="15" font-weight="500" text-anchor="middle">KDA</text>
+<rect class="f-fillhl" x="504" y="240" width="104" height="44" rx="6"/>
+<text class="f-onhl" x="556" y="267" font-size="15" font-weight="600" text-anchor="middle">全局 MLA</text>
+<text class="f-m" x="168" y="308" font-size="14" font-weight="400" text-anchor="start">前三层各自保留  ·  逐通道门控的递推状态</text>
+</svg>

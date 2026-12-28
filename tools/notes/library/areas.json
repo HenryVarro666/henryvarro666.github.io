@@ -14,6 +14,7 @@
   },
   "notes": {
     "ann-arbor-dallas":["travel","guide","A winter drive from Ann Arbor to Dallas","安娜堡到达拉斯冬季自驾","密歇根 德州 Michigan Texas 66号公路 Route 66 Tulsa 温泉 一月 冬季实拍 小红书 Rednote 圣路易斯 孟菲斯 Hot Springs Dallas"],
+    "llm-architectures":["ml","guide","23 LLM architectures from DeepSeek to Gemma 4","从 DeepSeek 到 Gemma 4 的 23 个架构案例","LLM Transformer 大模型 架构 注意力 GQA MLA KV cache 缓存计算器 稀疏 MoE 专家路由 Kimi Qwen Olmo GLM Llama 论文"],
     "ml-ai-interview-prep":["ml","guide","ML & AI interview study guide","机器学习与 AI 面试准备","手写面试题 系统设计 机器学习 面试题库 刷题 Transformer NumPy"],
     "precision-vs-recall":["ml","concept","Precision, recall and the confusion matrix","混淆矩阵、精确率与召回率","precision recall 精准率 查全率 查准率 敏感性 specificity"],
     "roc-auc-vs-pr-auc":["ml","concept","ROC-AUC versus PR-AUC","ROC-AUC 与 PR-AUC","模型评估 不平衡 分类指标 曲线下面积 average precision"],
@@ -60,6 +61,8 @@
       ["ann-arbor-dallas","winter","Winter road maps","冬季路况"]
     ],
     "ml": [
+      ["llm-architectures","heads","KV cache calculator","KV 缓存计算器"],
+      ["llm-architectures","papers","LLM papers","大模型论文索引"],
       ["ml-ai-interview-prep","ml-coding-from-numpy-to-a-transformer","Coding practice","面试手写题"],
       ["mlops-learning-guide","threshold-exercise","Set a threshold","阈值练习"],
       ["langchain-langgraph-guide","rag","RAG lab","RAG 实验"]
@@ -126,6 +129,7 @@
     ]
   },
   "related": [
+    ["llm-architectures","ml-ai-interview-prep","mlops-learning-guide"],
     ["tan-diet","tan-three-day-split","tan-90-day-plan"],
     ["ml-ai-interview-prep","precision-vs-recall","roc-auc-vs-pr-auc"],
     ["mlops-learning-guide","langchain-langgraph-guide","ml-ai-interview-prep"],
