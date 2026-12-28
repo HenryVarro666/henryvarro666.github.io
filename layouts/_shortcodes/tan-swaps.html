@@ -1,0 +1,41 @@
+{{- /* Keep serving sizes, preparation methods and references in sync with the meal log. */ -}}
+{{- $plan := hugo.Sites.Default.GetPage "/notes/tan-90-day-plan" -}}
+{{- $db := $plan.Resources.Get "foods.json" | transform.Unmarshal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $css := .Page.Resources.Get "swaps.css" | minify -}}
+{{- $js := .Page.Resources.Get "swaps.js" | minify | fingerprint -}}
+{{- $target := 27 -}}
+<figure class="tan-swaps" lang="{{ .Page.Language.Locale }}">
+  <style>{{ $css.Content | safeCSS }}</style>
+  <script defer src="{{ $js.RelPermalink }}"></script>
+  <figcaption>
+    {{ if $zh }}每种主食各提供 <strong>27 g</strong> 碳水{{ else }}Portions with <strong>27 g</strong> of carbs each{{ end }}
+  </figcaption>
+  <div class="sw-controls" hidden>
+    <input type="range" aria-label="{{ if $zh }}碳水克数{{ else }}Grams of carbohydrate{{ end }}" min="10" max="110" step="1" value="{{ $target }}">
+    <div class="sw-presets">
+      {{ range slice 27 35 50 100 }}
+        <button type="button" value="{{ . }}" aria-pressed="{{ eq . $target }}">{{ . }} g</button>
+      {{ end }}
+    </div>
+  </div>
+  <div class="sw-scale">
+    <span>{{ if $zh }}食物净重{{ else }}Edible weight{{ end }}</span>
+    <span>0 – <span class="sw-max">200</span> g</span>
+  </div>
+  <div class="sw-list" aria-live="polite" aria-atomic="true">
+    {{ range $id := slice "raw-rice" "oats" "wheat-bread" "rice" "potato" "sweet-potato" }}
+      {{- $food := index (where $db.foods "id" $id) 0 -}}
+      {{- $grams := div (mul 1.0 $target $food.qty) $food.carb -}}
+      {{- $kcal := div (mul 1.0 $target $food.kcal) $food.carb -}}
+      <div class="sw-row" data-id="{{ $id }}" data-carb="{{ $food.carb }}" data-qty="{{ $food.qty }}" data-kcal="{{ $food.kcal }}">
+        <a href="{{ index $db.sources $food.src }}">{{ index $food $lang }}</a>
+        <b>{{ math.Round $grams | int }} g</b>
+        <span>{{ math.Round $kcal | int }} kcal</span>
+        <div class="sw-track" aria-hidden="true"><div style="width:{{ div $grams 2.0 }}%"></div></div>
+      </div>
+    {{ end }}
+  </div>
+  <div class="sw-key">{{ if $zh }}横条表示食物重量。点食物名可查数据来源。{{ else }}Bar length shows food weight. Select a food name for its source.{{ end }}</div>
+</figure>

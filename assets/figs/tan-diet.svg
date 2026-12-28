@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 360 270" role="img" aria-labelledby="td-title td-desc">
+  <title id="td-title">Two staples with similar amounts of carbohydrate</title>
+  <desc id="td-desc">Tan estimates roughly 100 grams of carbs from 130 grams of dry rice or 500 grams of sweet potatoes in his training day video.</desc>
+  <rect width="360" height="270" rx="8" class="f-bg"/>
+  <g text-anchor="middle">
+    <text x="180" y="36" class="f-h" font-size="22" font-weight="650">≈ 100 g of carbs</text>
+    <text x="180" y="58" class="f-t" font-size="14">Tan’s training day estimates</text>
+  </g>
+  <g stroke="#875b39" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="92" cy="133" rx="68" ry="23" fill="#cddbe2" stroke="#36607a" stroke-width="2"/>
+    <path fill="#fdf5dc" stroke-width="1.8" d="M28 135 Q28 126 35 125 Q35 117 42 117 Q41 110 50 109 Q52 99 64 100 Q68 91 76 95 Q81 88 88 91 Q97 84 104 93 Q113 88 121 99 Q129 96 134 107 Q144 107 148 119 Q158 124 156 137 C130 162 54 164 28 135Z"/>
+    <path stroke="#c6a875" stroke-width="2.2" fill="none" d="M40 131l6-5m9 13 7-3m-12-18 7-3m5-9 7 2m5-7 6-2m-17 23 3-4m7 13 4-5m-4-13 6 3m10-14 5-3m-7 12 6 3m-5 14 8-4m-14 18 5-4m12 5 7-2m1-39 5 4m-9 9 5 3m11-10 5 4m-5 10 7-3m8-2 4 5m-29 9 5-3m7 12 7-5m9-4 6 2"/>
+    <g stroke="#36607a" stroke-width="2">
+      <path fill="#a7c9db" d="M69 176v12Q92 195 115 188v-12Z"/>
+      <path fill="#fafdfc" d="M24 133C35 158 147 158 160 133Q153 177 111 184Q92 188 73 184Q32 175 24 133Z"/>
+      <path fill="#cee2ed" stroke="none" d="M33 149Q61 174 140 167Q110 194 66 181Q44 173 33 149Z"/>
+      <path fill="none" d="M28 145Q43 158 92 158T156 145M48 159q3 9 13 9m8-5q3 9 13 9m40-9q-3 9-13 9m-10-8v10m42-17q-2 8-10 10"/>
+    </g>
+  </g>
+  <text x="180" y="152" class="f-h" text-anchor="middle" font-size="24" font-weight="600">≈</text>
+  <g stroke="#833d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#bd6152" d="M209 146Q222 127 231 110C245 85 279 95 305 83Q317 78 311 88C305 127 270 153 226 151L208 154Q202 154 209 146Z"/>
+    <path stroke="none" fill="#e48c62" d="M227 129Q246 99 255 101L290 94Q265 105 251 107Q242 108 227 129Z"/>
+    <path fill="none" d="M250 117l5-1m15-11 4 1m-36 22 3 1m42-22 2 4"/>
+    <path fill="#a24a40" d="M226 165C237 139 265 130 285 132Q310 131 329 117C337 116 325 135 322 151C318 176 287 195 254 189Q227 185 226 165Z"/>
+    <path stroke="none" fill="#ce6e50" d="M265 137Q308 136 324 125Q312 144 288 151L270 158Z"/>
+    <path d="M251 185Q228 182 224 167Q221 143 243 137Q264 130 274 148Q282 168 264 181Z" fill="#ffcf69"/>
+    <path stroke="#ed942a" stroke-width="4" fill="none" d="M230 165q1-18 15-20m-7 25 8 5m17-22q5 12-6 19"/>
+    <path fill="none" d="M289 178l3-3m-1-20 4 1m13-12 3 3m1 15-4 2"/>
+  </g>
+  <path d="M20 204H340" class="f-lnrule"/>
+  <g class="f-t" text-anchor="middle" font-size="16">
+    <text x="92" y="228">Dry rice</text>
+    <text x="268" y="228">Sweet potato</text>
+    <g font-weight="650" font-size="19">
+      <text x="92" y="252">130 g</text>
+      <text x="268" y="252">500 g</text>
+    </g>
+  </g>
+</svg>
