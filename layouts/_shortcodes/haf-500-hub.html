@@ -1,0 +1,49 @@
+{{- /* GamersNexus HAF II 500 review, hub overview and detail. The two 1000 x 563
+       photos stay unchanged. Coordinates refer to the original photographs. */ -}}
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $wide := .Page.Resources.Get "hub-overview.jpg" -}}
+{{- $detail := .Page.Resources.Get "hub-detail.jpg" -}}
+{{- $alt := cond $zh "机箱背线侧，前扇线接黄框内的 4 针 PWM 口。往右依次是缺针的 ARGB 口、灯光开关和大排线。" "Cable side of the case. Connect the intake lead to the 4-pin PWM port marked in yellow. To its right are the gapped ARGB header, lighting switch and wide cable." -}}
+<figure class="note-fig">
+  <button type="button" class="note-fig-zoom" style="min-width:0" data-zoom data-caption="{{ $alt }}" aria-label="{{ T "enlarge" }} · {{ $alt }}">
+    <svg class="fig-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 970" role="img" aria-label="{{ $alt }}" font-family="Arial, Noto Sans CJK SC, sans-serif" font-weight="700">
+      <g transform="translate(0 400) scale(1.61290323) translate(-130 -88)">
+        <image xlink:href="{{ $detail.RelPermalink }}" width="1000" height="563"/>
+        <g fill="none">
+          <rect x="282" y="222" width="89" height="108" rx="8" stroke="#121a22" stroke-width="7"/>
+          <rect x="282" y="222" width="89" height="108" rx="8" stroke="#ffda38" stroke-width="4.5"/>
+        </g>
+        <path d="M328 163 V207" stroke="#ffda38" stroke-width="5"/>
+        <path d="M328 217 L317 199 H339 Z" fill="#ffda38"/>
+        <rect x="151" y="121" width="249" height="49" rx="9" fill="#ffda38"/>
+        <text x="275.5" y="154" text-anchor="middle" font-size="25" fill="#10181f">{{ if $zh }}前扇 · 4 针 PWM{{ else }}Front · 4-pin PWM{{ end }}</text>
+        <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+          <path d="M394 305 V313 H469 V305 M432 313 L375 371 M509 309 L603 371" stroke="#131c24" stroke-width="5"/>
+          <path d="M394 305 V313 H469 V305 M432 313 L375 371 M509 309 L603 371" stroke="#fff" stroke-width="2.5"/>
+        </g>
+        <circle cx="509" cy="309" r="4" fill="white" stroke="#131c24" stroke-width="1.5"/>
+        <rect x="247" y="368" width="201" height="46" rx="8" fill="#111921" fill-opacity=".95"/>
+        <rect x="493" y="368" width="229" height="46" rx="8" fill="#111921" fill-opacity=".95"/>
+        <g fill="#fff" text-anchor="middle" font-size="23">
+          <text x="347.5" y="399">{{ if $zh }}灯光 · 3 针 ARGB{{ else }}3-pin ARGB{{ end }}</text>
+          <text x="607.5" y="399">{{ if $zh }}灯光开关 · 2 针{{ else }}2-pin switch{{ end }}</text>
+        </g>
+      </g>
+      <g>
+        <image xlink:href="{{ $wide.RelPermalink }}" width="1000" height="390" preserveAspectRatio="xMinYMin slice"/>
+        <rect x="28" y="28" width="306" height="60" rx="12" fill="#10181f" fill-opacity=".94"/>
+        <text x="181" y="70" font-size="34" text-anchor="middle" fill="#fff">{{ if $zh }}背线侧 · 机箱顶部{{ else }}Cable side · Top{{ end }}</text>
+        <g fill="none">
+          <rect x="625" y="201" width="48" height="54" rx="7" stroke="#10181f" stroke-width="10"/>
+          <rect x="625" y="201" width="48" height="54" rx="7" stroke="#ffda38" stroke-width="6"/>
+        </g>
+        <path d="M649 259 L674 297 H624 Z" fill="#ffda38"/>
+        <rect x="493" y="290" width="312" height="74" rx="14" fill="#ffda38"/>
+        <text x="649" y="341" font-size="41" text-anchor="middle" fill="#10181f">{{ if $zh }}前扇接这里{{ else }}Intake lead{{ end }}</text>
+      </g>
+      <rect y="390" width="1000" height="10" fill="#fff"/>
+    </svg>
+  </button>
+  <figcaption>{{ if $zh }}点按放大。黄框标出前扇插口，白线指向灯光接口。原图来自{{ else }}Tap to enlarge. Yellow marks the intake connection. White lines identify the lighting connectors. Photos by{{ end }}
+    <a href="https://gamersnexus.net/cases/new-best-cooler-master-haf-ii-500-case-review-thermals-fan-tests-build-quality">GamersNexus</a>{{ if $zh }}，标注为本站添加。{{ else }}, annotations added here.{{ end }}</figcaption>
+</figure>
