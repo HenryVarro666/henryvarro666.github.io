@@ -1,0 +1,37 @@
+{{- /* The hub shares the lower intake curve and keeps the rear on SYS_FAN3. */ -}}
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $hub := eq (.Get 0) "hub" -}}
+{{- $labels := slice "CPU" "Upper" "Lower" "Rear" -}}
+{{- $ports := slice "°C" "SYS 1" "SYS 2" "SYS 3" -}}
+{{- $columns := slice 0 1 2 3 -}}
+{{- if $zh }}{{ $labels = slice "CPU" "前上" "前下" "后排" }}{{ end -}}
+{{- if $hub -}}
+  {{- $columns = slice 0 2 3 -}}
+  {{- $ports = slice "°C" "" "SYS 1" "SYS 3" -}}
+  {{- $labels = slice "CPU" "" "Both front" "Rear" -}}
+  {{- if $zh }}{{ $labels = slice "CPU" "" "双前扇" "后排" }}{{ end -}}
+{{- end -}}
+<div class="table-wrap">
+  <table style="font-variant-numeric:tabular-nums;font-size:1rem" aria-label="{{ if $zh }}按处理器温度设置各路风扇的 PWM 占空比{{ else }}Fan PWM duty by CPU temperature{{ end }}">
+    <thead>
+      <tr>
+        {{- range $i := $columns }}
+        <th scope="col" style="min-width:0;padding:.45rem .2rem;text-align:center">{{ index $labels $i }}<br><small>{{ index $ports $i }}</small></th>
+        {{- end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $row := slice (slice 85 70 70 70) (slice 70 50 55 45) (slice 55 35 45 35) (slice 40 30 40 30) }}
+      <tr>
+        {{- range $i := $columns }}
+        {{- if eq $i 0 }}
+        <th scope="row" style="min-width:0;padding:.5rem .2rem;text-align:center">{{ index $row $i }}°C</th>
+        {{- else }}
+        <td style="min-width:0;padding:.5rem .2rem;text-align:center">{{ index $row $i }}%</td>
+        {{- end }}
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

@@ -50,6 +50,7 @@
     "tan-diet":["nutrition","guide","Tan Chengyi’s training and rest day meals","谭成义健身饮食 · 训练日与休息日怎么吃","谭成义 探成义 增肌 减脂 饮食 食谱 三餐 备餐 生米 熟饭 主食替换 练前餐 练后餐 蛋白质 脂肪 碳水化合物 体重 营养 粗粮 训练日 休息日 meal prep diet carbs protein macros food portions training nutrition rest day"],
     "tan-three-day-split":["nutrition","guide","Tan’s three-day split and form checks","谭成义增肌三分化与动作纠错","谭成义 探成义 健身 增肌训练 三分化 训练计划 纠错 跟练 组次 热身 动作细节 卧推 提拉 划船 下拉 推肩 侧平举 硬拉 深蹲 臀推 提踵 肩后束 斜方肌 手臂 健腹轮 居家 three day split form exercises chest back legs shoulders gym hypertrophy training checklist"],
     "tan-90-day-plan":["nutrition","guide","Tan Chengyi’s 90-day and 40-day plans","谭成义减脂计划 · 90 天渐降与 40 天冲刺","探成义 谭成义 40 天 40天冲刺 40 day sprint 四十天 减脂大决战 90天 3个月 三个月 碳水渐降 减脂 三倍碳水 饮食 食谱 营养素 计算器 肉眼估算 反向换算 一碗米饭 手掌 鸡胸肉 餐单 饭碗 拳头 掌心 份量 portion size bowls palms meal log 米饭 燕麦 热量 食物 碳水计算器 food calories 复盘 减肥 训练 力量 三分化 爬楼机 有氧 心肺 徒步 登山 坡走 hiking stairs endurance cardio strength carbohydrate taper macros fat loss nutrition calculator"],
+    "haf-ii-500":["devices","reference","HAF II 500 fan wiring and BIOS settings","HAF II 500 风扇接线与 BIOS 调速","酷冷至尊 Cooler Master HAF 2 500 机箱 风扇曲线 迫击炮 微星 MSI MAG B850M MORTAR WIFI 集线器 Hub SATA PWM SYS_FAN F220 V180 散热 供电 转速"],
     "home-public-ip":["devices","guide","Getting a public IP at home in North America","北美家用宽带申请公网 IP","家庭网络 住宅 宽带 美国 加拿大 墨西哥 公网IP 动态 静态 固定 独享 地址 英文客服 端口转发 运营商 外网 远程 NAS CGNAT WAN IPv4 IPv6 Tailscale DDNS public static IP ISP residential AT&T ATT Fiber Xfinity Spectrum Starlink Texas TX Arlington Dallas Fort Worth DFW 德州 得州 德克萨斯 阿灵顿 达拉斯 IP Passthrough IP Reservation"],
     "synology-media-library":["devices","guide","Stream from a Synology NAS","群晖 NAS 远程媒体库","影音 网络 远程 服务器 Infuse Jellyfin Finamp"],
     "herman-miller-embody":["devices","reference","Adjust a Herman Miller Embody chair","Herman Miller Embody 座椅调节","椅子 办公椅 人体工学 坐垫"],
@@ -124,6 +125,8 @@
       ["tan-90-day-plan","calendar","Check-in dates","复盘日历"]
     ],
     "devices": [
+      ["haf-ii-500","curve","HAF II 500 fan curves","HAF II 500 风扇曲线"],
+      ["haf-ii-500","hub","Front fans on the hub","双前扇走 Hub"],
       ["home-public-ip","check","Check for CGNAT","判断家宽是否有公网 IPv4"],
       ["home-public-ip","ask","Ask your provider","申请公网 IP 的英文话术"],
       ["home-public-ip","texas","AT&T and Spectrum in Texas","德州 AT&T 与 Spectrum"],
