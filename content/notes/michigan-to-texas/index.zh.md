@@ -1,0 +1,78 @@
+---
+title: "在密歇根买二手车，怎么回德州上牌？"
+date: 2026-12-31
+description: "先验车和查产权，再选托运或自提。用成交价和官方估值试算德州使用税，下载交车清单、英文收据和官方表格。"
+topics: [automotive]
+homeNote: true
+toc: true
+minimalFooter: true
+draft: false
+---
+
+**先确认卖家能把产权证原件签转给你，再付车款。** 你可以留在德州，委托密歇根当地的修理厂验车，安排板车托运。想亲自开回来，订机票前要先确认临牌和保险。最后到德州居住县办产权和注册。
+
+[下载两页 PDF，含交车清单与英文收据](/notes/michigan-to-texas/checklist.pdf) · [试算德州使用税](#calculator) · [查看上牌材料](#texas)
+
+适用于已住在德州的买家，向密歇根的个人车主购买普通自用二手车，且有可正常签转的密州产权证。车商交易、赠与、置换、报废或重建产权需另查。规则核对至 2026 年 12 月 31 日。
+
+## 付定金前，先问车主三件事 {#before}
+
+1. **谁有权卖？** 请对方提供车辆识别码（VIN）、仪表里程和产权证（Title）正反面照片，可遮挡无关个人信息。核对登记车主和实车 VIN，再用 [TxDMV 产权查询](https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle/title-check-look-before-you-buy) 看全损、报废、水淹或重建记录。交割时核对原件和卖家证件。
+2. **谁手上有原件？** 有贷款机构（lienholder）时，直接向机构核实结清金额、解押方式和原件寄给谁。密州电子产权有未解除的留置权时无法直接转让。已还清但纸证仍列贷方，要求提供注明 VIN 的正式解押证明。[密州产权问答](https://www.michigan.gov/sos/faqs/vehicles/titles)
+3. **能否独立验车？** 自己选修理厂做购前检查（PPI），要求举升拍摄底盘、副车架和刹车管路，查看锈蚀、漏液和事故修复，读取故障码和排放就绪状态。拿到维修估算后把运费和近期整备也算进差价。先写清验车不通过时的退款条件。[美国联邦调查局的网购车辆风险提示](https://www.ic3.gov/PSA/2018/PSA180117)
+
+可以先把这段发给卖家。
+
+> Could you send the VIN, current mileage and photos of both sides of the title? You can cover private details. Is there a loan or lien on the car? Would you be willing to take it to a shop I choose for an inspection at my expense?
+
+## 低价成交，德州按多少钱收税？ {#calculator}
+
+在 [TxDMV 查询标准推定价值（SPV）](https://www.txdmv.gov/standard-presumptive-calculator) 时输入 VIN 和当前里程。将网站显示的**完整估值**填在下面。计算仅在本机进行。普通私人买卖按实际成交总对价和过户当天 SPV 的 80% 中较高者计税，税率为 [6.25%](https://comptroller.texas.gov/taxes/motor-vehicle/sales-use.php)。估值会变化，县柜台按[办理当天的数值](https://comptroller.texas.gov/taxes/publications/96-254/spv.php)结算。
+
+{{< mi-tx-tax >}}
+
+例如实付 **\$12,000**，完整 SPV 为 \$20,000。八折是 \$16,000，抵免前使用税为 **\$1,000**。买卖文件照实填 \$12,000，税基由县柜台核定。税基和车价相差 \$4,000，对应的税款差额是 \$250。
+
+如果车况确实较差，可请有相应资质的持牌车商或保险理算员实车估价，出具 [Form 14-128](https://comptroller.texas.gov/forms/14-128.pdf)。合规估价不能低于实付总对价。上例最多省 \$250，先比较估价费。普通 PPI 报告不能代替[认证估价](https://comptroller.texas.gov/taxes/publications/96-254/spv.php)。
+
+## 交车时签什么，原件谁拿？ {#documents}
+
+| 文件 | 交割时逐项核对 |
+| --- | --- |
+| [密州产权证原件](https://www.michigan.gov/sos/vehicle/buying-selling-or-leasing) | 所有列名卖方和买方按栏填写姓名、地址、日期、真实价格及适用里程并签字，勿涂改。买方收原件及适用的解押文件。 |
+| [英文买卖收据](/notes/michigan-to-texas/checklist.pdf) | 第 2 页单独打印两份。限一名卖家和一名买家，确认已付全款，车、钥匙及已签原件也已交付后再签。双方各留一份。 |
+| [德州 Form 130-U](https://www.txdmv.gov/sites/default/files/form_files/Form-130-U.pdf) | 勾选 **Title & Registration**，填真实总价。买方亲签，请卖方同签。外州卖家未签这张表时，可用其签字的收据证明价格。[德州外州购车规定](https://comptroller.texas.gov/taxes/publications/96-254/mv-use.php) |
+
+建议在银行当面交换车款、原件和钥匙。卖家摘下原车牌，留存已签转的产权证副本至少 [18 个月](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-240)。买家保留付款回执，确认本人保险从交接时覆盖这个 VIN。收据不能代替产权证。
+
+远程交易先约定验收条件、放款时点和车辆交付地点。卖家应在[交车时交付已签转的产权证原件或安排寄送](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-233)，别接受日后再补的口头承诺。独立核验[资金托管方](https://dfpi.ca.gov/regulated-industries/escrow-law/online-escrow-companies/10-tips-to-avoid-online-escrow-fraud/)，别只用卖家发来的链接或电话。密州[线上转让](https://www.michigan.gov/sos/all-services/title-transfer-and-vehicle-registration)要求双方都有有效密州驾照或州身份证，只有德州证件时应安排纸本交接。
+
+## 托运还是自己开？ {#transport}
+
+### 板车托运 {#shipping}
+
+查清谁是中介、谁实际承运，通过[联邦运输主管部门](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters)核实登记。书面确认总价、货运保险、免赔额和损坏索赔流程。装车、卸车时拍摄四角、轮圈及里程，签收前把新增损伤写在提单上。保留入州日期的证据。
+
+### 飞去自提 {#drive}
+
+订票前打密歇根州务卿办公室（SOS）**888-767-6424**，确认该分局能办[外运特别登记](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-226)。私人买家本人或持授权书的代理人到场，提交购车和州外使用、存放、登记声明及合规保险证明。最长 60 天，[服务费 \$10](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-802)。随车携带已签产权证、保险及许可，出发前确认沿途各州认可。
+
+> I live in Texas and plan to buy a used car from a private owner in Michigan. Can I get special registration under MCL 257.226(9)(b) to drive it back to Texas? Will you accept my insurance for this VIN, and what should I bring?
+
+[密州三天无牌例外](https://www.michigan.gov/sos/all-services/plate-transfer)要求带已签产权证和保险，沿最直接路线把车开回家或存放地。沿途各州未必认可。[德州免费五天通行许可](https://permit.txdmv.gov/Permit/VTPermit)针对卖方保留德州牌的情况。没确认可合法上路时，改用板车。
+
+### 两州会重复收税吗？ {#credit}
+
+上述私人交易取得特别登记并按规定外运，可适用密州[使用税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94)和[均衡税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179)。若直接托运而没有办该登记，先按实际交付地点和方式问密州如何计税。德州仍需申报。已依法向外州缴纳销售税或使用税，保留列有买方姓名和税额的凭证，向德州县柜台[申请抵免](https://comptroller.texas.gov/taxes/publications/96-254/credit.php)。临牌费不能抵税。
+
+## 到德州后，怎样办上牌？ {#texas}
+
+1. **先解决无牌移车。** 托运到家且没有有效牌照时，可拖去检测。符合条件的乘用车也可带 [VTR-66](https://www.txdmv.gov/sites/default/files/form_files/VTR-66.pdf)、保险和身份证件去县柜台或 TxDMV 地区中心办 [30 天临牌](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration)，合计 \$29.75。装好后牌，随车带回执。
+2. **按注册县查排放。** 普通非商用车已免例行安全年检。Dallas、Tarrant、Harris 等[排放检测县](https://www.dps.texas.gov/section/vehicle-inspection/inspection-criteria-emission-inspection)的汽油车车龄 2 至 24 年通常要检测，保留车辆检测报告（VIR）。无需排放或商用检查时，在 130-U 上核对实车 VIN 并勾选自证。
+3. **到[居住县税务办公室](https://www.txdmv.gov/tax-assessor-collectors/county-tax-offices)申请产权和注册。** 带产权证原件、130-U、收据、[有效德州驾照或其他合规证件](https://www.txdmv.gov/tax-assessor-collectors/photo-id-requirements)、本人责任险，以及适用的解押文件、VIR、估价及外州完税凭证。另计产权费 \$28 或 \$33、普通乘用车基础注册费 \$50.75 和其他适用费用。缴费后核对牌照、回执及产权证邮寄地址。
+
+## 从哪天开始算期限？ {#deadlines}
+
+**分别记好成交日和车进入德州的日期，争取到车第一周办完。** 按 [TxDMV 外州车指南](https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle/out-of-state-and-foreign-vehicles)，从成交日起 30 天内申请产权，从入州日起 30 天内注册。[德州交通法 §502.040(a)](https://tcss.legis.texas.gov/resources/TN/htm/TN.502.htm#502.040)的一般注册期限从购车日算起，建议在**成交后 30 天内同时申请产权和注册**。临牌不会延长期限。若运输或原件寄送可能延误，先联系县柜台。
+
+[德州税法 §§152.041(d)、152.0412(d-1)](https://tcss.legis.texas.gov/resources/TX/htm/TX.152.htm)对使用税和取得认证估价写的是入州后第 20 个工作日。[税务部门缴税指南](https://comptroller.texas.gov/taxes/motor-vehicle/sales-use.php)和[估价指南](https://comptroller.texas.gov/taxes/publications/96-254/spv.php)写 30 个自然日。按较早的期限安排。[Tarrant 县](https://www.tarrantcountytx.gov/en/tax/motor-vehicle/FAQs-Motor-Vehicle-Titles/title-fees.html)另提示估价在 20 天内完成、过户时提交。需要估价时先问受理县，并给复核留出时间。

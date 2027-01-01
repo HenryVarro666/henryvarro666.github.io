@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 360 270" role="img" aria-label="Michigan to Texas private car sale example. The $12,000 price is below 80% of a $20,000 standard presumptive value. At 6.25% of $16,000, Texas use tax is $1,000 before credits." stroke-linejoin="round" stroke-linecap="round">
+  <rect class="f-bg" width="360" height="270" rx="8"/>
+  <g transform="translate(21 15)" stroke-width="2.4">
+    <path class="f-lnink" d="M6 27H1V13L8 12 17 2H39L53 13 64 15Q69 16 69 22V27H63M50 27H20"/>
+    <path class="f-lnhl" d="M11 13H51M29 3V13"/>
+    <circle class="f-lnink" cx="13" cy="27" r="6"/>
+    <circle class="f-lnink" cx="56" cy="27" r="6"/>
+  </g>
+  <g class="f-t" font-size="22" font-weight="650">
+    <text x="112" y="40">Michigan</text>
+    <text x="274" y="40">Texas</text>
+  </g>
+  <path class="f-lnhl" stroke-width="2.6" d="M223 32H259M250 24L259 32 250 40"/>
+  <path class="f-lnrule" stroke-width="1.5" d="M20 63H340"/>
+  <g font-size="19">
+    <text x="20" y="95" class="f-t">Sale price</text>
+    <text x="340" y="95" class="f-t" text-anchor="end" font-weight="650">$12,000</text>
+    <rect class="f-bar2" x="20" y="106" width="240" height="12" rx="3"/>
+    <text x="20" y="150" class="f-h" font-weight="600">80% of $20,000 SPV</text>
+    <text x="340" y="150" class="f-h" text-anchor="end" font-weight="650">$16,000</text>
+    <rect class="f-fillhl" x="20" y="161" width="320" height="12" rx="3"/>
+  </g>
+  <rect class="f-fillsoft" x="20" y="193" width="320" height="60" rx="6"/>
+  <g class="f-h">
+    <text x="32" y="218" font-size="17" font-weight="600">Texas use tax</text>
+    <text x="32" y="240" font-size="17">$16,000 × 6.25%</text>
+    <text x="326" y="234" font-size="32" font-weight="700" text-anchor="end">$1,000</text>
+  </g>
+</svg>

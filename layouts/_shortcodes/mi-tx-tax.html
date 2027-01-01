@@ -1,0 +1,36 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $script := .Page.Resources.Get "tax.js" | fingerprint -}}
+<div class="mi-tx-estimate">
+  <style>
+    mi-tx-tax:not(:defined) { display:none; }
+    mi-tx-tax { display:block; margin:1rem 0; padding:1rem; background:var(--wash); color:var(--ink); font-size:var(--step--1); }
+    mi-tx-tax .amounts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap:.75rem 1rem; }
+    mi-tx-tax label { display:flex; flex-direction:column; justify-content:flex-end; gap:.25rem; font-weight:500; }
+    mi-tx-tax :is(input,button) { min-width:0; font:inherit; color:inherit; background:var(--paper); border:1px solid var(--muted); border-radius:3px; padding:.4rem .6rem; }
+    mi-tx-tax input { font-size:1rem; font-variant-numeric:tabular-nums; }
+    mi-tx-tax button { cursor:pointer; }
+    mi-tx-tax output { display:block; margin:.85rem 0; padding:.65rem 0; border-block:1px solid var(--rule); font-variant-numeric:tabular-nums; }
+    mi-tx-tax output span, mi-tx-tax .estimate-note { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:0 1rem; }
+    mi-tx-tax output b { font-weight:550; }
+    mi-tx-tax output span:nth-child(3) { color:var(--fig-hl); font-size:1.08rem; font-weight:650; }
+    mi-tx-tax .estimate-note { gap:.55rem 1rem; }
+    @media print { mi-tx-tax { break-inside:avoid; } mi-tx-tax button { display:none; } }
+  </style>
+  <mi-tx-tax lang="{{ if $zh }}zh-CN{{ else }}en{{ end }}">
+    <div class="amounts">
+      <label>{{ if $zh }}实际成交总价（美元）{{ else }}Total purchase price (USD){{ end }}
+        <input name="price" inputmode="decimal" autocomplete="off" value="12000" required>
+      </label>
+      <label>{{ if $zh }}完整 SPV（美元）{{ else }}Full SPV (USD){{ end }}
+        <input name="spv" inputmode="decimal" autocomplete="off" value="20000" required>
+      </label>
+    </div>
+    <output aria-live="polite" aria-atomic="true"></output>
+    <div class="estimate-note">
+      <span>{{ if $zh }}估算未计外州税抵免和其他费用。{{ else }}Estimate before tax credits and other costs.{{ end }}</span>
+      <button type="button">{{ if $zh }}恢复示例{{ else }}Reset example{{ end }}</button>
+    </div>
+  </mi-tx-tax>
+  <noscript>{{ if $zh }}启用 JavaScript 可调整金额。{{ else }}Enable JavaScript to change the amounts.{{ end }}</noscript>
+  <script defer src="{{ $script.RelPermalink }}"></script>
+</div>
