@@ -11,7 +11,7 @@ draft: false
 
 **先确认卖家能把产权证原件签转给你，再付车款。** 你可以留在德州，委托密歇根当地的修理厂验车，安排板车托运。想亲自开回来，订机票前要先确认临牌和保险。最后到德州居住县办产权和注册。
 
-[下载两页 PDF，含交车清单与英文收据](/notes/michigan-to-texas/checklist.pdf) · [试算德州使用税](#calculator) · [查看上牌材料](#texas)
+[下载两页 PDF，含交车清单与英文收据](/notes/michigan-to-texas/checklist.pdf) · [试算德州使用税](#calculator) · [自提开回德州](#drive) · [查看上牌材料](#texas)
 
 适用于已住在德州的买家，向密歇根的个人车主购买普通自用二手车，且有可正常签转的密州产权证。车商交易、赠与、置换、报废或重建产权需另查。规则核对至 2026 年 12 月 31 日。
 
@@ -53,17 +53,46 @@ draft: false
 
 查清谁是中介、谁实际承运，通过[联邦运输主管部门](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters)核实登记。书面确认总价、货运保险、免赔额和损坏索赔流程。装车、卸车时拍摄四角、轮圈及里程，签收前把新增损伤写在提单上。保留入州日期的证据。
 
-### 飞去自提 {#drive}
+### 飞去自提，开回德州 {#drive}
 
-订票前打密歇根州务卿办公室（SOS）**888-767-6424**，确认该分局能办[外运特别登记](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-226)。私人买家本人或持授权书的代理人到场，提交购车和州外使用、存放、登记声明及合规保险证明。最长 60 天，[服务费 \$10](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-802)。随车携带已签产权证、保险及许可，出发前确认沿途各州认可。
+**从安娜堡到达拉斯，建议留一个工作日交车，再用三天开回来。** 订机票前先弄清楚从卖家停车场到德州家门口，每一段用什么牌、保险何时生效。只要有一段没确认，就推迟自驾或改用[板车托运](#shipping)。
 
-> I live in Texas and plan to buy a used car from a private owner in Michigan. Can I get special registration under MCL 257.226(9)(b) to drive it back to Texas? Will you accept my insurance for this VIN, and what should I bring?
+**1. 先看验车报告，再让保险公司确认生效时间。** 拿到 VIN、里程和产权证正反面照片，按[购前清单](#before)确认原件、解押和独立验车结果。请修理厂重点看轮胎、刹车、底盘锈蚀和漏液。让保险公司按 VIN 出具保险卡或临时保险证明（binder），确认从交车时起覆盖返程和临牌使用期。安娜堡和达拉斯有一小时时差，核对保单写的是哪个时区。
 
-[密州三天无牌例外](https://www.michigan.gov/sos/all-services/plate-transfer)要求带已签产权证和保险，沿最直接路线把车开回家或存放地。沿途各州未必认可。[德州免费五天通行许可](https://permit.txdmv.gov/Permit/VTPermit)针对卖方保留德州牌的情况。没确认可合法上路时，改用板车。
+**2. 在德州先问能否提前领牌。** [TxDMV 注册手册第 13-2 页](https://www.txdmv.gov/sites/default/files/body-files/Motor_Vehicle_Registration_Manual_Book_298.pdf#page=220)把德州居民在本州驾驶挂外州牌的自有车列为违规示例。计划仅凭密州外运登记开进德州时，先向 TxDMV 核实是否有适用例外。
+
+达拉斯地区可先打 [Fort Worth TxDMV](https://www.txdmv.gov/regional-service-centers/ftworth) **817-285-1500**（2425 Gravel Drive, Fort Worth, TX 76118）。说明车仍在密州、买卖尚未完成、卖家会摘牌，以及是否另办密州登记。符合条件的车可[提前最多 60 天申请德州 30 天临牌](https://www.txdmv.gov/sites/default/files/body-files/Motor_Vehicle_Registration_Manual_Book_298.pdf#page=273)，无需提交产权证明。带 VIN、有效带照身份证件、符合德州要求的责任险证明和 [VTR-66](https://www.txdmv.gov/sites/default/files/form_files/VTR-66.pdf)，签字前确认车辆应在德州注册，且因尚未在德州注册或不享有互认待遇而无其他在德州上路的资格。费用合计 **\$29.75**，可申请从提车日生效。
+
+> I live in Texas and plan to buy a used car from a private owner in Michigan. Can I get a Texas 30-day temporary plate before the sale, effective on pickup day? What proof of insurance do you need?
+
+**3. 问密歇根州务卿办公室（SOS）要办什么。** 打 **888-767-6424**，确认提车地分局能否办理、所需材料、保险和税费，再[预约工作日时段](https://www.michigan.gov/sos/faqs/resources/secretary-of-state-offices)。如需[密州外运特别登记](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-226)，私人交易完成后由买家本人或持授权书的代理人到场。带购车文件和符合密州要求的保险证明，按要求声明车辆主要在州外使用、存放和登记，且不会带回密州使用或存放。有效期最长 60 天，[服务费 \$10](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-802)。
+
+> If I bring a Texas 30-day temporary plate, do I need Michigan special registration under MCL 257.226(9)(b)? Will you accept my Texas insurance for this VIN? Which plate should I display, and what tax applies?
+
+**4. 按实际路线逐州确认。** [德州临牌](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration)在外州能否使用，要问当地主管部门。若改用密州外运登记，也要按实际证件重新确认。走下方路线时，可联系 [Indiana 888-692-6841](https://www.in.gov/bmv/contact/)、[Illinois 217-785-3000](https://www.ilsos.gov/contact-us.html)、[Missouri 573-526-3669](https://dor.mo.gov/contact/motor-vehicle-licensing-information.html) 和 [Oklahoma 405-522-7000](https://oklahoma.gov/service/contact-us.html)。说明居住州、实际持有的临牌种类、签发州和经过日期。导航若改道经 Ohio，也要补问该州。下方问法以德州临牌为例，请按实际证件替换。
+
+> I’m a Texas resident driving a car I just bought from a private owner in Michigan. I’ll be passing through your state with a Texas 30-day temporary plate. Is that plate valid for this trip, and what paperwork must I carry?
+
+[密州三天无牌例外](https://www.michigan.gov/sos/all-services/plate-transfer)要求带已签转的产权证和保险，沿最直接路线去家里或存放地。别据此无牌绕去办事或跨州。[德州免费五天通行许可](https://permit.txdmv.gov/Permit/VTPermit)适用于卖方保留德州车牌的交易。
+
+**5. 交车当天按顺序办。**
+
+1. 让卖家把车开到约定地点，核对卖家证件、产权证原件、实车 VIN 和里程。确认试驾有保险保障，再试车。
+2. 确认自己的保险按时生效。按[交车文件表](#documents)签转产权证、填 130-U，在银行同步交款、收原件和钥匙。卖家摘牌，交付完成后双方签两份收据，各留一份。
+3. 还要去 SOS 办登记时，先把车留在获准的私人停车位，另乘车去柜台。给补材料或再次到场留出时间，未办妥就推迟出发。
+4. 登记生效后按主管部门指示展示适用牌照。使用德州金属临牌时，按 [TxDMV 要求](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration)在车尾外侧正向水平装牢，离地至少 12 英寸，保持清晰可读，随车带回执。带齐驾照、保险证明、已签转的产权证原件和买卖收据。出发前检查胎压和仪表，沿获准路线起步后先低速确认刹车正常，再上高速。
+
+**6. 次日出发，分三天回达拉斯。** 这是[安娜堡到达拉斯冬季路线](/zh/notes/ann-arbor-dallas/)的一个示例。遇冰雪就多留一天。
+
+- 第一天从 Ann Arbor 沿 I-94 向西到 Marshall，转 I-69 经 Indianapolis，住 Terre Haute。
+- 第二天经 St. Louis 到 Joplin，住第二晚。
+- 第三天经 Big Cabin 回 Dallas，记下进入德州的日期并留凭证。
+
+到家第一周完成适用的排放检测，去[居住县税务办公室办产权和正式牌照](#texas)。分别核对[成交日和入州日对应的期限](#deadlines)，别等临牌到期。
 
 ### 两州会重复收税吗？ {#credit}
 
-上述私人交易取得特别登记并按规定外运，可适用密州[使用税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94)和[均衡税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179)。若直接托运而没有办该登记，先按实际交付地点和方式问密州如何计税。德州仍需申报。已依法向外州缴纳销售税或使用税，保留列有买方姓名和税额的凭证，向德州县柜台[申请抵免](https://comptroller.texas.gov/taxes/publications/96-254/credit.php)。临牌费不能抵税。
+上述私人交易取得密州外运特别登记并按规定外运，可适用密州[使用税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94)和[均衡税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179)。若只办德州临牌或未办密州特别登记就直接托运，先按实际交付地点和方式问密州如何计税。德州仍需申报。已依法向外州缴纳销售税或使用税，保留列有买方姓名和税额的凭证，向德州县柜台[申请抵免](https://comptroller.texas.gov/taxes/publications/96-254/credit.php)。临牌费不能抵税。
 
 ## 到德州后，怎样办上牌？ {#texas}
 

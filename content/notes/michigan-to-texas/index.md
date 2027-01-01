@@ -11,7 +11,7 @@ draft: false
 
 **Before paying, confirm the seller can sign over the original Michigan title.** You can stay in Texas, hire a local mechanic to inspect the car and have it shipped. If you want to drive it home, sort out temporary registration and insurance before booking a flight. Apply for title and registration in your Texas county.
 
-[Download the Chinese checklist and English bill of sale (PDF)](/notes/michigan-to-texas/checklist.pdf) · [Estimate Texas use tax](#calculator) · [What to bring](#texas)
+[Download the Chinese checklist and English bill of sale (PDF)](/notes/michigan-to-texas/checklist.pdf) · [Estimate Texas use tax](#calculator) · [Drive it home](#drive) · [What to bring](#texas)
 
 This guide covers an existing Texas resident buying a used, noncommercial passenger car with a transferable Michigan title from a private owner making an occasional sale. Dealer sales, gifts, trade-ins, salvage and rebuilt titles need separate review. Rules checked December 31, 2026.
 
@@ -53,17 +53,46 @@ For a remote sale, agree on acceptance criteria, release of funds and place of d
 
 Identify the broker and the actual carrier. Check [federal registration](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters) and get the total price, cargo coverage, deductible and claims process in writing. Photograph each corner, the wheels and the odometer at pickup and delivery. Record new damage on the bill of lading before signing. Keep evidence of the Texas entry date.
 
-### Picking it up in person {#drive}
+### Picking up the car and driving it home {#drive}
 
-Before booking a flight, call the Michigan Secretary of State (SOS) at **888-767-6424**. Ask whether the branch can issue [special registration for removal from Michigan](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-226). The buyer or an agent with power of attorney goes in person with proof of eligible insurance and the required purchase and out-of-state use, storage and registration certifications. The maximum term is 60 days and the [service fee is \$10](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-802). Carry the assigned title, insurance and permit. Confirm recognition in each state on your route.
+**For Ann Arbor to Dallas, allow one business day for the handoff and three days to drive home.** Before booking a flight, confirm when insurance starts and which plate you can use on each leg, including the drive into Texas. If any leg remains uncertain, postpone the drive or [use a carrier](#shipping).
 
-> I live in Texas and plan to buy a used car from a private owner in Michigan. Can I get special registration under MCL 257.226(9)(b) to drive it back to Texas? Will you accept my insurance for this VIN, and what should I bring?
+**1. Review the inspection and arrange coverage.** Get the VIN, mileage and photos of both sides of the title. Use the [prepurchase checks](#before) to verify the original title, lien release and independent inspection. Ask the shop to check tires, brakes, underbody corrosion and leaks. Request an insurance card or binder for that VIN. Confirm coverage from handoff through the drive and the temporary registration period. Ann Arbor is an hour ahead of Dallas, so check the time zone on the policy.
 
-[Michigan’s three-day exception](https://www.michigan.gov/sos/all-services/plate-transfer) covers a direct trip home or to storage with the assigned title and insurance. Other states may have different rules. The [free Texas five-day transit permit](https://permit.txdmv.gov/Permit/VTPermit) is for buyers whose sellers keep the Texas plates. If you cannot verify authority for the trip, use a carrier.
+**2. Ask Texas about getting a plate before flying.** [Page 13-2 of the TxDMV registration manual](https://www.txdmv.gov/sites/default/files/body-files/Motor_Vehicle_Registration_Manual_Book_298.pdf#page=220) lists a Texas resident driving a vehicle they own in Texas with out-of-state plates as an example of a registration violation. If you plan to enter Texas on Michigan special registration alone, ask TxDMV whether an exception applies.
+
+In the Dallas area, call the [Fort Worth TxDMV office](https://www.txdmv.gov/regional-service-centers/ftworth) at **817-285-1500** (2425 Gravel Drive, Fort Worth, TX 76118). Explain that the car is in Michigan, the sale is pending and the seller will remove the plates. Mention any plans for Michigan registration. For an eligible vehicle, you can [apply for a Texas 30-day plate up to 60 days in advance](https://www.txdmv.gov/sites/default/files/body-files/Motor_Vehicle_Registration_Manual_Book_298.pdf#page=273) without submitting proof of ownership. Bring the VIN, current government photo ID, proof of Texas-compliant liability insurance and [VTR-66](https://www.txdmv.gov/sites/default/files/form_files/VTR-66.pdf). Sign only if the car requires Texas registration and lacks authority to travel there because it has no Texas registration or reciprocity. The total is **\$29.75**. Request a start date matching pickup day.
+
+> I live in Texas and plan to buy a used car from a private owner in Michigan. Can I get a Texas 30-day temporary plate before the sale, effective on pickup day? What proof of insurance do you need?
+
+**3. Check with the Michigan Secretary of State (SOS).** Call **888-767-6424** to confirm which branch handles the transaction, what to bring, insurance requirements and taxes. [Book a weekday visit](https://www.michigan.gov/sos/faqs/resources/secretary-of-state-offices). For [Michigan special registration for removal](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-226) after a private sale, the buyer or an agent with power of attorney applies in person. Bring purchase documents and proof of insurance that meets Michigan requirements. You must certify that the car will primarily be used, stored and registered outside Michigan and that you will not bring it back for use or storage. The maximum term is 60 days and the [service fee is \$10](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-802).
+
+> If I bring a Texas 30-day temporary plate, do I need Michigan special registration under MCL 257.226(9)(b)? Will you accept my Texas insurance for this VIN? Which plate should I display, and what tax applies?
+
+**4. Check each state on your route.** Confirm whether each state accepts your [Texas temporary plate](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration). If you switch to Michigan special registration, check again with each affected state. For the route below, contact [Indiana 888-692-6841](https://www.in.gov/bmv/contact/), [Illinois 217-785-3000](https://www.ilsos.gov/contact-us.html), [Missouri 573-526-3669](https://dor.mo.gov/contact/motor-vehicle-licensing-information.html) and [Oklahoma 405-522-7000](https://oklahoma.gov/service/contact-us.html). Give your home state, the exact plate type and issuing state, and your travel dates. If navigation reroutes you through Ohio, check there too. Substitute your actual permit name in this example.
+
+> I’m a Texas resident driving a car I just bought from a private owner in Michigan. I’ll be passing through your state with a Texas 30-day temporary plate. Is that plate valid for this trip, and what paperwork must I carry?
+
+[Michigan’s three-day exception](https://www.michigan.gov/sos/all-services/plate-transfer) requires the assigned title and insurance on the most direct trip home or to storage. Don’t rely on it for errands or interstate travel without plates. The [free Texas five-day transit permit](https://permit.txdmv.gov/Permit/VTPermit) is for sales where the seller keeps Texas plates.
+
+**5. On pickup day, follow this order.**
+
+1. Have the seller drive to the meeting place. Match the seller’s ID, original title, VIN on the car and odometer. Confirm coverage for a test drive before getting behind the wheel.
+2. Verify your own coverage is active at handoff. Use the [document table](#documents) to sign over the title and complete 130-U. At the bank, exchange payment for the originals and keys. The seller removes the plates. Once delivery is complete, sign two copies of the bill of sale and keep one each.
+3. If you need an SOS visit for registration, leave the car on private property with permission and get a ride to the office. Allow time for missing paperwork or a second visit. Delay departure if necessary.
+4. Once registration is effective, display the authorized plate as instructed. For a Texas metal temporary plate, [mount it on the rear exterior](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration) upright and horizontal, at least 12 inches above the ground. Keep it legible and carry the receipt. Bring your license, proof of insurance, original assigned title and bill of sale. Check tire pressure and warning lights before moving. Test the brakes at low speed on the authorized route before joining the highway.
+
+**6. Leave the next morning and take three days to reach Dallas.** This example follows the [Ann Arbor to Dallas winter itinerary](/notes/ann-arbor-dallas/). Allow an extra day for snow or ice.
+
+- On day one, take I-94 west from Ann Arbor to Marshall, then I-69 toward Indianapolis. Stay in Terre Haute.
+- On day two, drive through St. Louis and stay in Joplin.
+- On day three, return to Dallas via Big Cabin. Record the Texas entry date and keep evidence.
+
+During your first week home, complete any required emissions test and [apply for title and plates at the county office](#texas). Check the [deadlines tied to the sale and entry dates](#deadlines) before your temporary plate expires.
 
 ### Will both states collect tax? {#credit}
 
-A qualifying private sale with that special registration and proper removal can fall under Michigan’s [use tax exemption](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94) and [equalization tax exemption](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179). If shipping without that registration, ask Michigan about the actual delivery location and terms first. Report the purchase in Texas. For sales or use tax legally paid to another state, keep proof showing your name and the tax amount to [request credit](https://comptroller.texas.gov/taxes/publications/96-254/credit.php) at the county office. Permit fees do not count.
+A qualifying private sale with Michigan special registration and proper removal can fall under Michigan’s [use tax exemption](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94) and [equalization tax exemption](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179). If using only a Texas plate or shipping without Michigan special registration, ask Michigan about the actual delivery location and terms first. Report the purchase in Texas. For sales or use tax legally paid to another state, keep proof showing your name and the tax amount to [request credit](https://comptroller.texas.gov/taxes/publications/96-254/credit.php) at the county office. Permit fees do not count.
 
 ## At the Texas county office {#texas}
 
