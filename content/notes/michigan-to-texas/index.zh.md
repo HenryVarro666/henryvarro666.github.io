@@ -11,7 +11,7 @@ draft: false
 
 **先确认卖家能把产权证原件签转给你，再付车款。** 你可以留在德州，委托密歇根当地的修理厂验车，安排板车托运。想亲自开回来，订机票前要先确认临牌和保险。最后到德州居住县办产权和注册。
 
-[下载两页 PDF，含交车清单与英文收据](/notes/michigan-to-texas/checklist.pdf) · [试算德州使用税](#calculator) · [自提开回德州](#drive) · [查看上牌材料](#texas)
+[下载两页 PDF，含交车清单与英文收据](/notes/michigan-to-texas/checklist.pdf) · [试算德州使用税](#calculator) · [托运流程和费用](#shipping) · [自提开回德州](#drive) · [查看上牌材料](#texas)
 
 适用于已住在德州的买家，向密歇根的个人车主购买普通自用二手车，且有可正常签转的密州产权证。车商交易、赠与、置换、报废或重建产权需另查。规则核对至 2026 年 12 月 31 日。
 
@@ -28,6 +28,8 @@ draft: false
 ## 低价成交，德州按多少钱收税？ {#calculator}
 
 在 [TxDMV 查询标准推定价值（SPV）](https://www.txdmv.gov/standard-presumptive-calculator) 时输入 VIN 和当前里程。将网站显示的**完整估值**填在下面。计算仅在本机进行。普通私人买卖按实际成交总对价和过户当天 SPV 的 80% 中较高者计税，税率为 [6.25%](https://comptroller.texas.gov/taxes/motor-vehicle/sales-use.php)。估值会变化，县柜台按[办理当天的数值](https://comptroller.texas.gov/taxes/publications/96-254/spv.php)结算。
+
+**托运费怎么填？** [德州税务部门](https://comptroller.texas.gov/taxes/publications/96-254/total-consideration.php)将成交前的运输成本计入成交总价。成交后单列的[托运费](#shipping)只加进购车预算，不填进下方任何一栏。若车价含送车费，或约定送达验收后才成交，先向县柜台确认再扣除运费。
 
 {{< mi-tx-tax >}}
 
@@ -49,9 +51,31 @@ draft: false
 
 ## 托运还是自己开？ {#transport}
 
-### 板车托运 {#shipping}
+### 板车托运流程和费用 {#shipping}
 
-查清谁是中介、谁实际承运，通过[联邦运输主管部门](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters)核实登记。书面确认总价、货运保险、免赔额和损坏索赔流程。装车、卸车时拍摄四角、轮圈及里程，签收前把新增损伤写在提单上。保留入州日期的证据。
+**安娜堡到达拉斯，一辆能正常行驶的车，开放式拼车建议预留 \$1,100–1,250。** 你可以留在德州，让卖家在密歇根交车。装车后约 1–5 天送达，等司机取车的时间另算。
+
+| 运输方式 | 单程运费与时间 |
+| --- | --- |
+| 开放式 | **\$1,025–1,250 实付区间。** [Sherpa](https://www.sherpaautotransport.com/routes/michigan-car-shipping/ann-arbor/) 从 Ann Arbor 到 Dallas 约 1,170 英里，可正常行驶的轿车、SUV 和皮卡有一半订单落在这个区间。在途约 1–4 天。 |
+| 开放式 | **\$770 标准档估价。** [Direct Express](https://www.autotransportdirect.com/car-shipping/michigan/ann-arbor/) 对同路线普通轿车建议留 7–14 天等取车，在途约 3–5 天。加急和特急分别估价 \$910、\$1,070，主要缩短派车时间。 |
+| 封闭式 | **\$1,400–2,000 参考预算。** 参考 [Novi 到 Arlington](https://www.autotransportdirect.com/car-shipping/michigan-to-texas/) 的 \$1,415 和 [Detroit 到 Dallas](https://number1autotransport.com/routes/michigan-to-texas/) 的 \$1,800–2,000。加急或特殊装卸可能更贵。 |
+
+运价查于 2027 年 1 月 1 日，仅含运输。具体价格按两端邮编、车型、车况和取车日期询价。开放式会接触风雪、路盐和碎石。低底盘或前唇突出的车，先量离地间隙，问清能否安排[带液压升降尾板的封闭车](https://www.montway.com/luxury-exotic-car-transport)或长坡道。
+
+**从预约托运到签收**
+
+1. **先验车，再约交付。** 按[购前清单](#before)核对产权和验车报告，写清交付地点、付款及放款条件。确认自己的车险从交接时覆盖这个 VIN。提前约好大车能进、允许卸车和停放的场地。四轮离地、两端都无需开上公共道路时，通常可[无牌托运](https://www.amerifreight.net/vehicle-shipping-questions/do-i-need-license-plates-on-the-vehicle-to-transport-it)，下单前请承运方确认。
+2. **比较三家书面报价。** 问清中介费、订金是否抵扣、交车尾款、加价和取消条件，分别写明取车窗口和在途天数。
+3. **核实谁来提车。** 在 [FMCSA Motus](https://motus.dot.gov/) 分别查[中介和实际承运人的跨州资质](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters)，按 [SAFER 登记电话](https://safer.fmcsa.dot.gov/CompanySnapshot.aspx)回拨核实。[普通货运许可](https://www.fmcsa.dot.gov/registration/types-operating-authority)不能证明已投保货物险。向保险方核对装卸及在途保障、每辆车及整板所载车辆的赔付限额、免赔额和除外责任。
+4. **卖家交车。** 在订单上指定卖家为[取车联系人](https://www.montway.com/blog/door-to-door-auto-transport-explained-MCH5U6WL4NAFFQZDCJMIQMPSOURE)。按[交车文件表](#documents)约定双方签字和寄件顺序，产权证原件用可追踪快递另寄。司机只负责运输交接，不代签产权证。卖家摘牌、清空私人物品，核对车门上的公司名和 USDOT 编号再交钥匙。卖家和司机拍下四角、前唇、轮圈、玻璃和里程，在运输提单（Bill of Lading）上核对 VIN 和交接时间，标出旧损，签字留副本。
+5. **买家验收。** 卸车后按相同角度复拍。新增损伤先写进提单，请司机确认后再签收。保留装卸两份提单、运费发票和入州日期凭证。有损伤时按合同期限向承运人另提[书面索赔](https://www.law.cornell.edu/cfr/text/49/370.3)，写明运单号、损伤、承运人责任及索赔金额或足以确定金额的明细，附照片和维修估价。
+
+**卸车点离家只隔一条街，也别无牌开回去。** 需要上路检测时，先安排拖车或办合规临牌。接下来核对[运费如何计税](#calculator)、[两州税款](#credit)和[德州上牌材料](#texas)。
+
+**英文询价模板**（替换方括号里的内容）
+
+> Please quote door-to-door transport for a running [year, make, model] from [Michigan ZIP] to [Texas ZIP], ready on [date]. The seller will meet the driver at pickup. I’ll receive the car in Texas. Can you handle an unplated car at both ends? Please list the all-in price for open and enclosed transport, deposit, balance due, pickup window and transit time. Before pickup, please send the carrier’s legal name, USDOT number and proof of cargo insurance.
 
 ### 飞去自提，开回德州 {#drive}
 
@@ -92,11 +116,11 @@ draft: false
 
 ### 两州会重复收税吗？ {#credit}
 
-上述私人交易取得密州外运特别登记并按规定外运，可适用密州[使用税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94)和[均衡税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179)。若只办德州临牌或未办密州特别登记就直接托运，先按实际交付地点和方式问密州如何计税。德州仍需申报。已依法向外州缴纳销售税或使用税，保留列有买方姓名和税额的凭证，向德州县柜台[申请抵免](https://comptroller.texas.gov/taxes/publications/96-254/credit.php)。临牌费不能抵税。
+上述私人交易取得密州外运特别登记并按规定外运，可适用密州[使用税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94)和[均衡税豁免](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179)。若只办德州临牌或未办密州特别登记就直接托运，付款前向 [Michigan Treasury 517-636-6925](https://www.michigan.gov/taxes/business-taxes/sales-use-tax/ask-suw) 说明实际交付地点、交付方式和产权转移时间，确认如何计税。德州仍需申报。已依法向外州缴纳销售税或使用税，保留列有买方姓名和税额的凭证，向德州县柜台[申请抵免](https://comptroller.texas.gov/taxes/publications/96-254/credit.php)。临牌费不能抵税。
 
 ## 到德州后，怎样办上牌？ {#texas}
 
-1. **先解决无牌移车。** 托运到家且没有有效牌照时，可拖去检测。符合条件的乘用车也可带 [VTR-66](https://www.txdmv.gov/sites/default/files/form_files/VTR-66.pdf)、保险和身份证件去县柜台或 TxDMV 地区中心办 [30 天临牌](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration)，合计 \$29.75。装好后牌，随车带回执。
+1. **先解决无牌移车。** 若无需检测，可先核对实车 VIN、申请正式牌照。需要移车去检测时，可用拖车送检。符合条件的乘用车也可带 [VTR-66](https://www.txdmv.gov/sites/default/files/form_files/VTR-66.pdf)、保险和身份证件去县柜台或 TxDMV 地区中心办 [30 天临牌](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration)，合计 \$29.75。装好后牌，随车带回执。
 2. **按注册县查排放。** 普通非商用车已免例行安全年检。Dallas、Tarrant、Harris 等[排放检测县](https://www.dps.texas.gov/section/vehicle-inspection/inspection-criteria-emission-inspection)的汽油车车龄 2 至 24 年通常要检测，保留车辆检测报告（VIR）。无需排放或商用检查时，在 130-U 上核对实车 VIN 并勾选自证。
 3. **到[居住县税务办公室](https://www.txdmv.gov/tax-assessor-collectors/county-tax-offices)申请产权和注册。** 带产权证原件、130-U、收据、[有效德州驾照或其他合规证件](https://www.txdmv.gov/tax-assessor-collectors/photo-id-requirements)、本人责任险，以及适用的解押文件、VIR、估价及外州完税凭证。另计产权费 \$28 或 \$33、普通乘用车基础注册费 \$50.75 和其他适用费用。缴费后核对牌照、回执及产权证邮寄地址。
 
