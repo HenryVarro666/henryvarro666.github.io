@@ -11,7 +11,7 @@ draft: false
 
 **Before paying, confirm the seller can sign over the original Michigan title.** You can stay in Texas, hire a local mechanic to inspect the car and have it shipped. If you want to drive it home, sort out temporary registration and insurance before booking a flight. Apply for title and registration in your Texas county.
 
-[Download the Chinese checklist and English bill of sale (PDF)](/notes/michigan-to-texas/checklist.pdf) · [Estimate Texas use tax](#calculator) · [Drive it home](#drive) · [What to bring](#texas)
+[Download the Chinese checklist and English bill of sale (PDF)](/notes/michigan-to-texas/checklist.pdf) · [Estimate Texas use tax](#calculator) · [Shipping costs and steps](#shipping) · [Drive it home](#drive) · [What to bring](#texas)
 
 This guide covers an existing Texas resident buying a used, noncommercial passenger car with a transferable Michigan title from a private owner making an occasional sale. Dealer sales, gifts, trade-ins, salvage and rebuilt titles need separate review. Rules checked December 31, 2026.
 
@@ -28,6 +28,8 @@ Here’s a message you can send the seller.
 ## What if the price is unusually low? {#calculator}
 
 Use the VIN and current mileage to [look up the standard presumptive value (SPV)](https://www.txdmv.gov/standard-presumptive-calculator). Enter the **full value** shown by the Texas Department of Motor Vehicles (TxDMV). Calculations stay in your browser. In a typical private sale, Texas charges [6.25%](https://comptroller.texas.gov/taxes/motor-vehicle/sales-use.php) on the greater of the total consideration paid and 80% of the SPV. The county uses [the value on the day it processes the title or registration](https://comptroller.texas.gov/taxes/publications/96-254/spv.php), which can change.
+
+**Where does shipping go?** [Texas tax rules](https://comptroller.texas.gov/taxes/publications/96-254/total-consideration.php) include transport before the sale in the total purchase price. Add separately itemized [post-sale shipping](#shipping) to your budget only. Leave it out of both fields below. If delivery is bundled or the sale closes upon acceptance, check with the county before deducting freight.
 
 {{< mi-tx-tax >}}
 
@@ -49,9 +51,31 @@ For a remote sale, agree on acceptance criteria, release of funds and place of d
 
 ## Ship it or drive it home? {#transport}
 
-### Shipping the car {#shipping}
+### Shipping costs and pickup arrangements {#shipping}
 
-Identify the broker and the actual carrier. Check [federal registration](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters) and get the total price, cargo coverage, deductible and claims process in writing. Photograph each corner, the wheels and the odometer at pickup and delivery. Record new damage on the bill of lading before signing. Keep evidence of the Texas entry date.
+**Budget \$1,100–1,250 for an open carrier from Ann Arbor to Dallas with a running car.** You can stay in Texas and have the seller meet the driver in Michigan. Allow about 1–5 days in transit, plus time to arrange pickup.
+
+| Trailer | One-way cost and timing |
+| --- | --- |
+| Open | **\$1,025–1,250 paid.** Half of [Sherpa’s](https://www.sherpaautotransport.com/routes/michigan-car-shipping/ann-arbor/) customers shipping running cars, SUVs and pickups on this 1,170-mile route paid within this range. Transit takes about 1–4 days. |
+| Open | **\$770 standard estimate.** For a standard sedan on the same route, [Direct Express](https://www.autotransportdirect.com/car-shipping/michigan/ann-arbor/) suggests allowing 7–14 days for pickup, plus 3–5 days in transit. Expedited (\$910) and rush (\$1,070) mainly speed up dispatch. |
+| Enclosed | **\$1,400–2,000 budget estimate.** Nearby examples include [Novi to Arlington](https://www.autotransportdirect.com/car-shipping/michigan-to-texas/) at \$1,415 and [Detroit to Dallas](https://number1autotransport.com/routes/michigan-to-texas/) at \$1,800–2,000. Rush service or special loading can cost more. |
+
+Rates checked January 1, 2027. These figures cover transport only. Get a quote for both ZIP codes, the model, its condition and your pickup dates. Open trailers expose the car to snow, road salt and debris. For low ground clearance or a projecting front lip, measure clearance and ask for an [enclosed trailer with a hydraulic liftgate](https://www.montway.com/luxury-exotic-car-transport) or long ramps.
+
+**From booking to delivery**
+
+1. **Inspect the car and agree on delivery.** Complete the [title and inspection checks](#before). Agree in writing on the delivery location, payment and release of funds. Confirm insurance for this VIN starts by handoff. Choose a site where the truck can unload and the car can stay legally. If all four wheels ride on the trailer and no driving on public roads is needed at either end, [shipping without plates](https://www.amerifreight.net/vehicle-shipping-questions/do-i-need-license-plates-on-the-vehicle-to-transport-it) is generally possible. Confirm with the carrier before booking.
+2. **Compare three written quotes.** Check broker fees, how the deposit counts toward the total, the balance at delivery, surcharges and cancellation terms. Ask for the pickup window and transit time separately.
+3. **Verify the carrier.** Use [FMCSA Motus](https://motus.dot.gov/) to check [interstate authority for both the broker and the carrier](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters). Call the [number on file in SAFER](https://safer.fmcsa.dot.gov/CompanySnapshot.aspx) to confirm the assignment. [Operating authority](https://www.fmcsa.dot.gov/registration/types-operating-authority) alone does not establish cargo coverage. Ask the insurer about loading, unloading, transit, per-car and per-load limits, deductibles and exclusions.
+4. **Have the seller meet the driver.** List the seller as the [pickup contact](https://www.montway.com/blog/door-to-door-auto-transport-explained-MCH5U6WL4NAFFQZDCJMIQMPSOURE). Use the [handoff checklist](#documents) to agree on the order of signatures and send the original title separately by tracked mail. The driver handles transport only. Both parties sign their own title entries. Have the seller remove the plates and personal items, then check the truck’s company name and USDOT number before handing over the keys. Photograph all four corners, front lip, wheels, glass and odometer with the driver. Check the VIN and handoff time on the bill of lading, mark existing damage and keep a signed copy.
+5. **Inspect at delivery.** Retake the same photos after unloading. Write new damage on the bill of lading and ask the driver to acknowledge it before signing. Keep both inspection records, the transport invoice and proof of the Texas entry date. For damage, file a separate [written claim](https://www.law.cornell.edu/cfr/text/49/370.3) with the carrier within the contract deadline. Identify the shipment and damage, state why the carrier is liable and specify the amount or how to calculate it. Attach photos and a repair estimate.
+
+**Even for the last block, don’t drive home without valid plates.** If an inspection requires travel, arrange a tow or obtain a valid temporary plate. Check [how shipping affects tax](#calculator), [tax in both states](#credit) and [Texas registration documents](#texas).
+
+**Request a quote** (replace the bracketed text)
+
+> Please quote door-to-door transport for a running [year, make, model] from [Michigan ZIP] to [Texas ZIP], ready on [date]. The seller will meet the driver at pickup. I’ll receive the car in Texas. Can you handle an unplated car at both ends? Please list the all-in price for open and enclosed transport, deposit, balance due, pickup window and transit time. Before pickup, please send the carrier’s legal name, USDOT number and proof of cargo insurance.
 
 ### Picking up the car and driving it home {#drive}
 
@@ -92,11 +116,11 @@ During your first week home, complete any required emissions test and [apply for
 
 ### Will both states collect tax? {#credit}
 
-A qualifying private sale with Michigan special registration and proper removal can fall under Michigan’s [use tax exemption](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94) and [equalization tax exemption](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179). If using only a Texas plate or shipping without Michigan special registration, ask Michigan about the actual delivery location and terms first. Report the purchase in Texas. For sales or use tax legally paid to another state, keep proof showing your name and the tax amount to [request credit](https://comptroller.texas.gov/taxes/publications/96-254/credit.php) at the county office. Permit fees do not count.
+A qualifying private sale with Michigan special registration and proper removal can fall under Michigan’s [use tax exemption](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-94) and [equalization tax exemption](https://legislature.mi.gov/Laws/MCL?objectName=mcl-205-179). If using only a Texas plate or shipping without Michigan special registration, call [Michigan Treasury at 517-636-6925](https://www.michigan.gov/taxes/business-taxes/sales-use-tax/ask-suw) before paying. Explain where and how the car will be delivered and when ownership transfers to confirm which taxes apply. Report the purchase in Texas. For sales or use tax legally paid to another state, keep proof showing your name and the tax amount to [request credit](https://comptroller.texas.gov/taxes/publications/96-254/credit.php) at the county office. Permit fees do not count.
 
 ## At the Texas county office {#texas}
 
-1. **Get to the inspection legally.** If the car arrives without valid plates, have it towed. For an eligible car you can also take [VTR-66](https://www.txdmv.gov/sites/default/files/form_files/VTR-66.pdf), insurance and ID to the county office or a TxDMV regional center for a [30-day temporary plate](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration) costing \$29.75. Attach the rear plate and carry the receipt.
+1. **Get to the inspection legally.** If no inspection is required, verify the VIN on the car and apply for permanent plates first. If an unplated car needs to go to an inspection, you can have it towed. For an eligible car you can also take [VTR-66](https://www.txdmv.gov/sites/default/files/form_files/VTR-66.pdf), insurance and ID to the county office or a TxDMV regional center for a [30-day temporary plate](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration) costing \$29.75. Attach the rear plate and carry the receipt.
 2. **Check emissions by county.** Routine safety inspections ended for ordinary noncommercial vehicles. Gasoline cars aged 2 through 24 years generally need an [emissions test](https://www.dps.texas.gov/section/vehicle-inspection/inspection-criteria-emission-inspection) in counties including Dallas, Tarrant and Harris. Keep the Vehicle Inspection Report (VIR). If neither an emissions nor a commercial inspection applies, verify the VIN on the car and self-certify it on Form 130-U.
 3. **Apply for title and registration at your [county tax office](https://www.txdmv.gov/tax-assessor-collectors/county-tax-offices).** Bring the original assigned title, 130-U, bill of sale, [valid Texas license or other acceptable ID](https://www.txdmv.gov/tax-assessor-collectors/photo-id-requirements), liability insurance in your name and any applicable lien release, VIR, appraisal and out-of-state tax receipt. Allow for a \$28 or \$33 title fee, a base passenger registration fee of \$50.75 and applicable additional fees. Check your plates, receipt and title mailing address.
 
