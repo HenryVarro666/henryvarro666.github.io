@@ -32,5 +32,35 @@
     </div>
   </mi-tx-tax>
   <noscript>{{ if $zh }}启用 JavaScript 可调整金额。{{ else }}Enable JavaScript to change the amounts.{{ end }}</noscript>
+  {{- /* The paired reader may load a saved translation before deferred scripts run. */}}
+  <script>
+    (() => {
+      const version = new URLSearchParams(location.search).get('v');
+      const post = document.currentScript.closest('article.post');
+      if (!post || !version || !/^[a-f0-9]{7,40}$/i.test(version)) return;
+
+      const other = post.querySelector('.lang-switch a[hreflang]');
+      const both = post.querySelector('.both-toggle');
+      const query = '?v=' + version;
+      if (other) other.search = query;
+      if (other && both) both.dataset.src = other.pathname + query;
+
+      // Keep jumps within the same document and preserve the buyer's inputs.
+      const prose = post.querySelector('.prose');
+      const routes = new Set([location.pathname, other?.pathname]);
+      function keepVersion() {
+        for (const a of prose.querySelectorAll('a[href]')) {
+          if (a.origin !== location.origin) continue;
+          if (a.hash && routes.has(a.pathname)) a.setAttribute('href', a.hash);
+          if (a.pathname.endsWith('/checklist.pdf')) a.search = query;
+        }
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        keepVersion();
+        // Both mode replaces the top-level blocks with paired copies.
+        if (both) new MutationObserver(keepVersion).observe(prose, {childList:true});
+      }, {once:true});
+    })();
+  </script>
   <script defer src="{{ $script.RelPermalink }}"></script>
 </div>
