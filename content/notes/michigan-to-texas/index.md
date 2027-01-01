@@ -1,6 +1,7 @@
 ---
 title: "Buying a used car in Michigan and registering it in Texas"
 date: 2026-12-31
+lastmod: 2027-01-01
 description: "Check the seller’s title, estimate Texas use tax on a low price and choose between shipping and driving home. Includes a printable checklist and a fillable bill of sale."
 topics: [automotive]
 homeNote: true
@@ -11,7 +12,7 @@ draft: false
 
 **Before paying, confirm the seller can sign over the original Michigan title.** You can stay in Texas, hire a local mechanic to inspect the car and have it shipped. If you want to drive it home, sort out temporary registration and insurance before booking a flight. Apply for title and registration in your Texas county.
 
-[Download the Chinese checklist and English bill of sale (PDF)](/notes/michigan-to-texas/checklist.pdf) · [Estimate Texas use tax](#calculator) · [Shipping costs and steps](#shipping) · [Drive it home](#drive) · [What to bring](#texas)
+[Download the Chinese checklist and English bill of sale (PDF)](/notes/michigan-to-texas/checklist.pdf) · [Estimate Texas use tax](#calculator) · [Shipping costs and steps](#shipping) · [Compare options](#compare) · [Drive it home](#drive) · [What to bring](#texas)
 
 This guide covers an existing Texas resident buying a used, noncommercial passenger car with a transferable Michigan title from a private owner making an occasional sale. Dealer sales, gifts, trade-ins, salvage and rebuilt titles need separate review. Rules checked December 31, 2026.
 
@@ -53,29 +54,54 @@ For a remote sale, agree on acceptance criteria, release of funds and place of d
 
 ### Shipping costs and pickup arrangements {#shipping}
 
-**Budget \$1,100–1,250 for an open carrier from Ann Arbor to Dallas with a running car.** You can stay in Texas and have the seller meet the driver in Michigan. Allow about 1–5 days in transit, plus time to arrange pickup.
+**Budget \$1,100–1,250 for an open carrier from Ann Arbor to Dallas with a running car.** You can stay in Texas, have the seller meet the driver in Michigan and inspect the car on delivery. Allow about 1–5 days in transit, plus time to arrange pickup.
 
-| Trailer | One-way cost and timing |
+| Service | One-way cost and timing |
 | --- | --- |
-| Open | **\$1,025–1,250 paid.** Half of [Sherpa’s](https://www.sherpaautotransport.com/routes/michigan-car-shipping/ann-arbor/) customers shipping running cars, SUVs and pickups on this 1,170-mile route paid within this range. Transit takes about 1–4 days. |
-| Open | **\$770 standard estimate.** For a standard sedan on the same route, [Direct Express](https://www.autotransportdirect.com/car-shipping/michigan/ann-arbor/) suggests allowing 7–14 days for pickup, plus 3–5 days in transit. Expedited (\$910) and rush (\$1,070) mainly speed up dispatch. |
-| Enclosed | **\$1,400–2,000 budget estimate.** Nearby examples include [Novi to Arlington](https://www.autotransportdirect.com/car-shipping/michigan-to-texas/) at \$1,415 and [Detroit to Dallas](https://number1autotransport.com/routes/michigan-to-texas/) at \$1,800–2,000. Rush service or special loading can cost more. |
+| Open, flexible dates | **\$770–950 is a target when shopping for quotes.** [Direct Express](https://www.autotransportdirect.com/car-shipping/michigan/ann-arbor/) estimates \$770 for a standard sedan from Ann Arbor to Dallas. Allow 7–14 days for pickup and another 3–5 days in transit. Expedited (\$910) and rush (\$1,070) mainly speed up dispatch. |
+| Open, typical rates | **\$1,025–1,250 paid.** Half of [Sherpa Auto Transport](https://www.sherpaautotransport.com/routes/michigan-car-shipping/ann-arbor/) customers shipping running cars, SUVs and pickups on this 1,170-mile route paid within this range. Transit takes about 1–4 days. The car is exposed to rain, snow, road salt and dust. |
+| Enclosed | **\$1,400–2,000 budget estimate.** [Direct Express](https://www.autotransportdirect.com/car-shipping/michigan-to-texas/) lists Novi to Arlington at \$1,415. [Number 1 Auto Transport](https://number1autotransport.com/routes/michigan-to-texas/) lists Detroit to Dallas at \$1,800–2,000. An enclosed trailer offers more protection from weather and road debris. |
 
-Rates checked January 1, 2027. These figures cover transport only. Get a quote for both ZIP codes, the model, its condition and your pickup dates. Open trailers expose the car to snow, road salt and debris. For low ground clearance or a projecting front lip, measure clearance and ask for an [enclosed trailer with a hydraulic liftgate](https://www.montway.com/luxury-exotic-car-transport) or long ramps.
+Rates checked January 1, 2027. These figures cover transport only. Your quote depends on the addresses, model, condition, dates and loading requirements. Rush service can exceed these ranges.
 
-**From booking to delivery**
+**What would I choose for an Audi RS 7 in winter?** I’d start with **\$1,700** in the budget for an enclosed trailer and get written quotes before deciding. Have the seller measure the clearance under the front lip. Send the carrier photos and measurements to confirm it can use a [hydraulic liftgate](https://www.montway.com/luxury-exotic-car-transport) or long, shallow ramps at both ends to avoid scraping.
 
-1. **Inspect the car and agree on delivery.** Complete the [title and inspection checks](#before). Agree in writing on the delivery location, payment and release of funds. Confirm insurance for this VIN starts by handoff. Choose a site where the truck can unload and the car can stay legally. If all four wheels ride on the trailer and no driving on public roads is needed at either end, [shipping without plates](https://www.amerifreight.net/vehicle-shipping-questions/do-i-need-license-plates-on-the-vehicle-to-transport-it) is generally possible. Confirm with the carrier before booking.
-2. **Compare three written quotes.** Check broker fees, how the deposit counts toward the total, the balance at delivery, surcharges and cancellation terms. Ask for the pickup window and transit time separately.
-3. **Verify the carrier.** Use [FMCSA Motus](https://motus.dot.gov/) to check [interstate authority for both the broker and the carrier](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters). Call the [number on file in SAFER](https://safer.fmcsa.dot.gov/CompanySnapshot.aspx) to confirm the assignment. [Operating authority](https://www.fmcsa.dot.gov/registration/types-operating-authority) alone does not establish cargo coverage. Ask the insurer about loading, unloading, transit, per-car and per-load limits, deductibles and exclusions.
-4. **Have the seller meet the driver.** List the seller as the [pickup contact](https://www.montway.com/blog/door-to-door-auto-transport-explained-MCH5U6WL4NAFFQZDCJMIQMPSOURE). Use the [handoff checklist](#documents) to agree on the order of signatures and send the original title separately by tracked mail. The driver handles transport only. Both parties sign their own title entries. Have the seller remove the plates and personal items, then check the truck’s company name and USDOT number before handing over the keys. Photograph all four corners, front lip, wheels, glass and odometer with the driver. Check the VIN and handoff time on the bill of lading, mark existing damage and keep a signed copy.
-5. **Inspect at delivery.** Retake the same photos after unloading. Write new damage on the bill of lading and ask the driver to acknowledge it before signing. Keep both inspection records, the transport invoice and proof of the Texas entry date. For damage, file a separate [written claim](https://www.law.cornell.edu/cfr/text/49/370.3) with the carrier within the contract deadline. Identify the shipment and damage, state why the carrier is liable and specify the amount or how to calculate it. Attach photos and a repair estimate.
+### Six steps from remote inspection to Texas plates {#shipping-steps}
 
-**Even for the last block, don’t drive home without valid plates.** If an inspection requires travel, arrange a tow or obtain a valid temporary plate. Check [how shipping affects tax](#calculator), [tax in both states](#credit) and [Texas registration documents](#texas).
+**1. Arrange an independent inspection.** Choose a Michigan shop and ask the seller to bring the car in for a prepurchase inspection (PPI). Use the [prepurchase checklist](#before) to match the VIN on the car, mileage, seller’s ID, original title and lien status. Review the inspection report and any lien release before committing to payment or shipping.
+
+**2. Compare three transport quotes.** Provide both ZIP codes, the year, make, model, running condition and earliest pickup date. Ask for written all-in prices for open and enclosed transport. Check broker fees, deposit credit, balance due, surcharges and cancellation terms. Ask about pickup and transit separately. If all four wheels ride on the trailer and no driving on public roads is needed at either end, [shipping without plates](https://www.amerifreight.net/vehicle-shipping-questions/do-i-need-license-plates-on-the-vehicle-to-transport-it) is generally possible. Confirm before booking.
+
+Use [FMCSA Motus](https://motus.dot.gov/) to check [interstate authority for both the broker and the carrier](https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters). Call the [number on file in SAFER](https://safer.fmcsa.dot.gov/CompanySnapshot.aspx) to confirm the assignment. [Operating authority](https://www.fmcsa.dot.gov/registration/types-operating-authority) alone does not establish cargo coverage. Ask the insurer about loading, unloading, transit, per-car and per-load limits, deductibles and exclusions.
 
 **Request a quote** (replace the bracketed text)
 
 > Please quote door-to-door transport for a running [year, make, model] from [Michigan ZIP] to [Texas ZIP], ready on [date]. The seller will meet the driver at pickup. I’ll receive the car in Texas. Can you handle an unplated car at both ends? Please list the all-in price for open and enclosed transport, deposit, balance due, pickup window and transit time. Before pickup, please send the carrier’s legal name, USDOT number and proof of cargo insurance.
+
+**3. Arrange payment and sign the paperwork.** Agree in writing on the delivery location, acceptance conditions and release of funds. If using [escrow](https://dfpi.ca.gov/regulated-industries/escrow-law/online-escrow-companies/10-tips-to-avoid-online-escrow-fraud/), verify the provider and payment account independently. Use the [document table](#documents) to plan who signs and mails each document and how to confirm payment.
+
+- Complete the Michigan title assignment and include any lien release. The seller must [deliver the original or arrange delivery](https://legislature.mi.gov/Laws/MCL?objectName=mcl-257-233) at handoff. **Mail it separately with tracking. Keep it out of the car.**
+- Fill out Texas Form 130-U and the bill of sale. The receipt in this article acknowledges full payment and delivery of the car, keys and original assigned title. Sign it only once all of those statements are true.
+- Confirm your policy covers the VIN from handoff. Keep proof of payment and get a separate transport invoice. [Texas excludes separately itemized post-sale shipping](https://comptroller.texas.gov/taxes/publications/96-254/total-consideration.php) and includes pre-sale transport in the purchase price. Check [Michigan taxes](#credit) before paying based on the delivery and transfer arrangements.
+
+**4. Have the seller meet the driver.** List the seller as the [pickup contact](https://www.montway.com/blog/door-to-door-auto-transport-explained-MCH5U6WL4NAFFQZDCJMIQMPSOURE). The seller removes the plates and belongings and verifies the driver’s identity, company name and USDOT number on the truck. Before loading, the seller and driver photograph all four corners, front lip, wheels, glass and odometer. Check the VIN and handoff time on the bill of lading, mark existing damage, sign and keep a copy before handing over the keys. The driver does not sign the title on your behalf.
+
+**5. Inspect the car in Texas.** Large trucks may not fit inside an apartment complex. Agree in advance on a legal place to unload and park. Retake the same photos after unloading. Write new damage on the bill of lading and ask the driver to acknowledge it before signing. Keep both inspection records, the invoice and proof of the Texas entry date. For damage, file a separate [written claim](https://www.law.cornell.edu/cfr/text/49/370.3) with the carrier within the contract deadline. Identify the shipment and damage, state why the carrier is liable and specify the amount or how to calculate it. Attach photos and a repair estimate.
+
+**6. Get any required test and apply for plates.** Even for the last block, don’t drive home without valid plates. For road use, an eligible car can get a [Texas 30-day temporary plate](https://www.txdmv.gov/motorists/register-your-vehicle/temporary-registration) for **\$29.75**. A tow to the inspection station is another option. Complete any required emissions test, then pay tax and apply for title and registration at the [county tax office](#texas). Aim to finish the first week after delivery and check the [filing deadlines](#deadlines).
+
+### Shipping versus driving home {#compare}
+
+| Question | Fly and drive | Ship by carrier |
+| --- | --- | --- |
+| Flight | Required | Stay in Texas |
+| Miles added | About 1,170, depending on route | Minimal movement for loading and unloading |
+| Your time | About four days including one for pickup and three for driving | Arrange transport and receive the car. Allow for pickup and transit. |
+| Temporary plates | Check each state | Usually unnecessary while loaded. Check road use after unloading. |
+| Winter risks | Ice, snow and fatigue | No long drive, but delays and loading damage are possible |
+| Personal inspection | Test-drive and inspect in person | Hire a local shop and inspect again on arrival |
+
+If the seller and title check out and the independent inspection is satisfactory, shipping saves several travel days. If you want to see a cold start, drive the car yourself or exchange payment in person, use the pickup plan below.
 
 ### Picking up the car and driving it home {#drive}
 
