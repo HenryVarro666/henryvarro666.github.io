@@ -15,6 +15,12 @@ EXCLUDED = {"style-check", "vault", "fraud-detection-practice",
 # Preserve the site's real bilingual heading text. Only supplement it where the
 # phrase a reader remembers is likely to differ from either heading.
 ALIASES = {
+    "michigan-to-texas": {
+        "calculator": "SPV 计税 估价 14-128 tax calculator appraisal",
+        "documents": "产权 过户 收据 130-U PDF bill of sale title",
+        "drive": "自驾 临牌 special registration temporary plates",
+        "texas": "车检 排放 保险 上牌 county emissions VIR",
+    },
     "airflow": {"recovery": "补数 回填 失败重跑 backfill retry retries rerun"},
     "ab-testing": {"power": "样本量 statistical power sample size MDE", "srm": "样本比例失衡 sample ratio mismatch"},
     "auto-repair-english": {

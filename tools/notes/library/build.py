@@ -22,6 +22,7 @@ CALLS = ["content/notes/garage/dialogs.json", "static/media/auto-repair-english/
 TRADE_LAB = ["layouts/_shortcodes/trading-lab.html", "assets/js/trading-lab.js", "assets/css/trading-lab.css"]
 MARKET_SCREEN = ["layouts/_shortcodes/market-screen.html", "assets/js/market-screen.js", "assets/css/market-screen.css"]
 EXTRAS = {
+    "michigan-to-texas": ["layouts/_shortcodes/mi-tx-tax.html", "assets/figs/michigan-to-texas.svg"],
     "home-public-ip": ["assets/figs/home-public-ip.svg", "layouts/_shortcodes/home-ip-check.html"],
     "llm-architectures": ["assets/figs/llm-architectures.svg", "layouts/_shortcodes/kv-cache-lab.html",
                           "layouts/_shortcodes/model-figures.html"],
