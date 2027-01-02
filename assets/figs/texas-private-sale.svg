@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-svg" viewBox="0 0 360 270" role="img" aria-label="Texas private car sale. The buyer’s bank sends the wire. Wait for the seller’s bank to confirm full payment before signing the title and handing over the keys." stroke-linecap="round" stroke-linejoin="round">
+  <rect class="f-bg" width="360" height="270" rx="8"/>
+  <rect class="f-fillsoft" x="12" y="98" width="336" height="74" rx="9"/>
+  <g stroke-width="2.6">
+    <g class="f-lnink">
+      <path d="M29 39 54 25 79 39ZM35 44V59M47 44V59M61 44V59M73 44V59M32 64H76M28 69H80"/>
+    </g>
+    <circle class="f-fillhl" cx="54" cy="33" r="2.6"/>
+    <path class="f-lnhl" d="M54 78V93M48 87 54 93 60 87M54 177V192M48 186 54 192 60 186"/>
+    <g class="f-lnhl">
+      <path d="M29 127 54 113 79 127ZM35 132V147M47 132V147M59 132V137M73 132V134M32 152H55M28 157H57"/>
+      <circle cx="71" cy="149" r="12"/>
+      <path d="M65 149 69 153 77 145" stroke-width="3.2"/>
+    </g>
+    <circle class="f-fillhl" cx="54" cy="121" r="2.6"/>
+    <g transform="translate(42 234) rotate(-45)">
+      <path class="f-lnink" d="M13-6H47L53 0 47 6H40V2H34V6H28V2H22V6H13"/>
+      <rect class="f-lnink" x="-13" y="-15" width="26" height="30" rx="8"/>
+      <path class="f-lnhl" d="M-5-6V6"/>
+    </g>
+  </g>
+  <g font-size="22" font-weight="650">
+    <text class="f-t" x="104" y="42">Buyer’s bank</text>
+    <text class="f-h" x="104" y="130">Seller’s bank</text>
+    <text class="f-t" x="104" y="218">Sign the title</text>
+  </g>
+  <g font-size="19">
+    <text class="f-t" x="104" y="67">Sends the wire</text>
+    <text class="f-h" x="104" y="155" font-weight="600">Confirms full payment</text>
+    <text class="f-t" x="104" y="243">Hand over the keys</text>
+  </g>
+</svg>
