@@ -1,0 +1,48 @@
+{{- $zh := eq .Page.Language.Lang "zh" -}}
+{{- $mode := .Get 0 -}}
+<div class="{{ if eq $mode "links" }}tx-jumps{{ else }}tx-sale{{ end }}" lang="{{ .Page.Language.Locale }}">
+  {{- if eq $mode "links" }}
+    {{- $js := .Page.Resources.Get "handover.js" | fingerprint }}
+    {{- $css := .Page.Resources.Get "handover.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+    <script defer src="{{ $js.RelPermalink }}"></script>
+    <nav aria-label="{{ if $zh }}卖车速查{{ else }}Seller shortcuts{{ end }}">
+      <a href="#wire">{{ if $zh }}核实电汇{{ else }}Wire{{ end }}</a>
+      <a href="#check">{{ if $zh }}核实本票{{ else }}Check{{ end }}</a>
+      <a href="#buyer">{{ if $zh }}约买家{{ else }}Message{{ end }}</a>
+      <a href="#checklist">{{ if $zh }}交车清单{{ else }}Checklist{{ end }}</a>
+      <a href="/notes/texas-private-sale/bill-of-sale.pdf">{{ if $zh }}空白收据{{ else }}Receipt PDF{{ end }}</a>
+      <a href="https://webdealer.txdmv.gov/title/publicVehicleTransfer">{{ if $zh }}报已售 ↗{{ else }}File VTN ↗{{ end }}</a>
+    </nav>
+  {{- else if eq $mode "list" }}
+    {{- $items := slice
+      (slice "prep" "Bring the title, ID, two receipts, Form 130-U, keys and tools for the plates." "带产权证、证件、两份收据、130-U、钥匙和拆牌工具。")
+      (slice "buyer" "Check the buyer’s full name, address, phone number and insurance." "核对买家全名、完整地址、电话和保险。")
+      (slice "car" "Record the VIN, mileage, plate number, repairs and known issues." "记录 VIN、交车里程、原车牌、修复和已知问题。")
+      (slice "paid" "Confirm full payment with your own bank before signing." "亲自向自己的银行确认已收妥全款，再签字。")
+      (slice "title" "Complete the title and 130-U together. Save copies of both." "双方填妥并签署产权证和 130-U，保留副本。")
+      (slice "plates" "Take off both plates, the registration sticker and toll tag. Clear personal data." "拆前后牌、注册贴和收费标签，清除个人资料。")
+      (slice "handover" "Check the buyer’s plates, permit or tow plan. Exchange originals, keys and signed receipts." "确认新牌、单程许可或拖运安排。交原件和钥匙，双方签收据。")
+      (slice "notify" "File the seller’s transfer notice and save the confirmation." "卖家报已售，保存回执。")
+      (slice "followup" "Update toll and insurance accounts. Transfer or dispose of plates within 10 days." "处理通行费账户和保险，拆牌后 10 天内办妥转牌或处置。")
+    -}}
+    <tx-handover>
+      <div class="tx-row">
+        <strong>{{ if $zh }}交车进度{{ else }}Handover progress{{ end }} <output aria-live="polite"></output></strong>
+        <button type="button" data-reset hidden>{{ if $zh }}重置清单{{ else }}Reset checklist{{ end }}</button>
+      </div>
+      <progress max="{{ len $items }}" value="0" aria-label="{{ if $zh }}已完成{{ else }}Completed{{ end }}" hidden></progress>
+      {{ range $items }}
+        <label><input type="checkbox" autocomplete="off" data-step="{{ index . 0 }}"><span>{{ if $zh }}{{ index . 2 }}{{ else }}{{ index . 1 }}{{ end }}</span></label>
+      {{ end }}
+      <small data-hint>{{ if $zh }}仅在当前浏览器保存勾选进度。{{ else }}Checkmarks are saved only in this browser.{{ end }}</small>
+    </tx-handover>
+  {{- else }}
+    <div class="tx-row">
+      <strong>{{ if eq $mode "buyer" }}{{ if $zh }}发给买家{{ else }}Message to buyer{{ end }}{{ else }}{{ if $zh }}问自己的银行{{ else }}Ask your bank{{ end }}{{ end }}</strong>
+      <button type="button" data-copy="{{ $mode }}" hidden>{{ if $zh }}复制英文{{ else }}Copy text{{ end }}</button>
+    </div>
+    <p lang="en">{{ if eq $mode "wire" }}Can you confirm that the full amount has posted to my account as an incoming domestic wire and is available without any holds?{{ else if eq $mode "check" }}Has the issuing bank actually paid this cashier’s check, or are the funds just available provisionally?{{ else }}Can we meet at your bank on a weekday morning for a domestic wire transfer? Please bring your driver’s license and proof of insurance. Once my bank confirms full payment, we can sign the title and Form 130-U and go to your county tax office together. If the wire is delayed, we can meet again once it posts. I’ll remove my plates and registration sticker, so please plan for new plates or a valid transit permit before driving away.{{ end }}</p>
+    <small role="status"></small>
+  {{- end }}
+</div>

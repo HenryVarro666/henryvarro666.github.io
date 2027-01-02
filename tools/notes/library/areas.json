@@ -4,7 +4,7 @@
     "ml": [["Machine learning & AI","机器学习与 AI"],["Model evaluation, MLOps and agents","模型评估、MLOps、智能体"]],
     "data": [["Data & experiments","数据工程与实验"],["Pipelines, A/B tests and causality","数据管道、A/B 测试、因果推断"]],
     "languages": [["Language learning","语言学习"],["Japanese, Spanish and spoken English","日语、西班牙语、英语口语"]],
-    "auto": [["Automotive","汽车与维修"],["Buying, maintenance, parts and shop calls","购车上牌、RS 7 保养、零件图鉴、维修沟通"]],
+    "auto": [["Automotive","汽车与维修"],["Buying, selling, maintenance, parts and shop calls","购车上牌、卖车收款、RS 7 保养、零件图鉴、维修沟通"]],
     "money": [["Personal finance","个人财务"],["Stock charts, options, trading risk and pay","美股读图、期权、交易风险与薪资换算"]],
     "nutrition": [["Nutrition & fitness","营养与健身"],["Meal planning and training logs","三餐搭配与训练记录"]],
     "devices": [["Devices & home network","设备与家庭网络"],["Home internet, Synology NAS, Embody and PS5","家用宽带、群晖 NAS、座椅、手柄"]]
@@ -31,6 +31,7 @@
     "spanish-from-zero":["languages","guide","Conversational Spanish in eight weeks","从零学西班牙语 · 8 周日常对话","西语 Español 口语 西文 教材 拉美 西班牙文"],
     "spanish-56-days":["languages","course","56 days of Spanish practice","西班牙语 56 天打卡","西语打卡 Español 口语 视频 课表 56天 每日练习 8周 西班牙文"],
     "auto-english-plan":["languages","course","28 days of repair shop English","28 天汽修英语打卡计划","口语 打卡 每日 英语 听力 修车 汽修 课程 维修店 英文","auto"],
+    "texas-private-sale":["auto","guide","Selling a car privately in Texas","德州私人卖车与安全收款","得州 二手车 卖车 交车 电汇 银行本票 防骗 英文 收款 过户 已售通知 拆牌 Texas cashier's check wire transfer title bill of sale private sale VTN 130-U"],
     "michigan-to-texas":["auto","guide","Buying in Michigan and registering in Texas","密歇根私人购车与德州上牌","密州 密西根 得州 德克萨斯 私人交易 二手车 过户 托运 临牌 车辆使用税 估价 产权证 收据 外州买车 Michigan Texas private sale registration shipping title SPV 130-U bill of sale"],
     "rs7-apr":["auto","reference","RS 7 APR Stage 1 · UltraLink or a shop? 中文","RS 7 APR 一阶 · 自刷与到店","RS7 奥迪 Audi C8 ECU 调校 一阶 自刷 到店 门店 风险 91 93 达拉斯 DFW APR UltraLink DIY tuning costs quote"],
     "garage":["auto","guide","From a Camry to an Audi RS 7 · 中文","从零学修车 · 从凯美瑞到奥迪 RS 7","奥迪 RS7 Toyota Camry Audi 养车 汽车 故障码 费用"],
@@ -83,6 +84,8 @@
       ["auto-english-plan","","Daily English","汽修英语打卡"]
     ],
     "auto": [
+      ["texas-private-sale","wire","Verify a car payment","卖车收款核实"],
+      ["texas-private-sale","checklist","Seller checklist","卖车交接清单"],
       ["michigan-to-texas","calculator","Texas use tax calculator","德州购车税试算"],
       ["rs7-apr","","APR Stage 1 · DIY vs. shop","APR 一阶自刷与到店"],
       ["garage","apr","DFW APR shops","DFW 授权店"],
@@ -147,6 +150,7 @@
     ["databricks-guide","mlops-learning-guide","spark-pyspark"],
     ["rs7-apr","garage"],
     ["garage","auto-parts","auto-repair-english","auto-english-plan"],
+    ["texas-private-sale","michigan-to-texas"],
     ["michigan-to-texas","garage","auto-repair-english"],
     ["spanish-from-zero","spanish-56-days"],
     ["japanese-from-zero","spanish-from-zero","auto-english-plan","spanish-56-days"],

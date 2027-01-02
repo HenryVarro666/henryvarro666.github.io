@@ -15,6 +15,14 @@ EXCLUDED = {"style-check", "vault", "fraud-detection-practice",
 # Preserve the site's real bilingual heading text. Only supplement it where the
 # phrase a reader remembers is likely to differ from either heading.
 ALIASES = {
+    "texas-private-sale": {
+        "wire": "电汇到账时间 银行收款 验款 domestic wire transfer pending",
+        "check": "银行本票 现金 支票 兑付 cashier's check cash",
+        "buyer": "约见面 英文话术 message to buyer",
+        "title": "产权 过户 130-U 收据 空白表格 bill of sale PDF",
+        "plates": "拆牌 单程许可 Vehicle Transit Permit",
+        "notify": "已售通知 VTN VTR-346 TollTag insurance",
+    },
     "michigan-to-texas": {
         "calculator": "SPV 计税 估价 14-128 tax calculator appraisal",
         "documents": "产权 过户 收据 130-U PDF bill of sale title",
